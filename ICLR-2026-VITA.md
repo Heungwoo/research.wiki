@@ -36,4 +36,4 @@ Removes the **reward-design bottleneck** that limited RL-based VLA fine-tuning. 
 - [[VLA-RFT|ICLR-2026-VLA-RFT]]
 - [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]]
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

@@ -2,7 +2,11 @@
 
 A living survey of recent papers on **Vision-Language-Action (VLA) models** and **robot manipulation**, organized by venue and year.
 
-## Conferences
+## Two ways to browse
+
+Every paper is reachable from **both axes** — by conference and by research topic. Pick whichever matches your question.
+
+## 1. By conference
 
 | Venue | Description | Status |
 |---|---|---|
@@ -11,6 +15,15 @@ A living survey of recent papers on **Vision-Language-Action (VLA) models** and 
 | [[CVPR]] | Computer Vision and Pattern Recognition | placeholder |
 | [[CoRL]] | Conference on Robot Learning | placeholder |
 | [[IROS]] | International Conference on Intelligent Robots and Systems | placeholder |
+
+## 2. By research topic
+
+| Topic | Description | Status |
+|---|---|---|
+| **[[RL for VLA\|RL]]** | Reinforcement learning methods for vision-language-action models (residual RL, world-model RFT, RL Tokens, SimpleVLA-RL, RECAP, stage-aware, VLM-as-reward, …) | **Active — 10+ papers** |
+| *(Architecture)* | *Coming soon — will consolidate discrete-diffusion, tokenizers, memory, cross-embodiment* | planned |
+| *(Data & Benchmarks)* | *Coming soon — EgoDex, RoboCasa365, RoboArena ∞, WorldGym, …* | planned |
+| *(Dexterous Manipulation)* | *Coming soon — EgoDex, UniHM, DexNDM, RFS, …* | planned |
 
 ## Latest survey
 
@@ -21,12 +34,18 @@ A living survey of recent papers on **Vision-Language-Action (VLA) models** and 
 
 ```
 Home
-├── ICLR
-│   └── ICLR 2026
-│       ├── VLA & Manipulation Survey  (overview, trends, reading list)
-│       └── Per-paper pages           (one wiki page per paper)
-├── ICML / CVPR / CoRL / IROS         (placeholders for future surveys)
+├── Conferences (axis 1: by venue)
+│   ├── ICLR
+│   │   └── ICLR 2026
+│   │       ├── VLA & Manipulation Survey  (overview, trends, reading list)
+│   │       └── Per-paper pages           (one wiki page per paper)
+│   └── ICML / CVPR / CoRL / IROS         (placeholders for future surveys)
+│
+└── Topics (axis 2: by research theme)
+    └── RL                                 (cross-venue RL for VLA)
 ```
+
+Papers are leaf nodes linked from both axes. A paper published at ICLR 2026 on RL will appear under `ICLR → ICLR 2026` **and** under `Topics → RL`, so you can find it from either direction.
 
 Per-paper pages follow a fixed format:
 - **Metadata** — venue, category, links to arXiv / OpenReview / project page

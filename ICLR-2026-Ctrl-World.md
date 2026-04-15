@@ -44,4 +44,4 @@ The infrastructure piece for the world-model-based RL and evaluation agenda. Tog
 - [[WorldGym|ICLR-2026-WorldGym]] (evaluation consumer)
 - [[Cosmos Policy|ICLR-2026-Cosmos-Policy]] (related video-FM angle)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

@@ -44,4 +44,4 @@ Most compelling single demonstration that **RL fine-tuning of VLAs is practical*
 - [[π*0.6 + RECAP|ICLR-2026-RECAP]] (flow-matching-specific alternative)
 - [[RFS|ICLR-2026-RFS]] (residual-RL applied to dexterity)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

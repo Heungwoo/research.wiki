@@ -38,4 +38,4 @@ The cleanest "**model-based RL × VLA**" recipe in 2026. Foreshadows a broader d
 - [[WorldGym|ICLR-2026-WorldGym]] (world-model evaluation)
 - [[PLD|ICLR-2026-PLD]] (residual-RL alternative)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

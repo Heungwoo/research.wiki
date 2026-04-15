@@ -44,4 +44,4 @@ Establishes that **R1-style RL** can be applied to embodied reasoning, not just 
 - [[Hybrid Training|ICLR-2026-Hybrid-Training]]
 - [[InstructVLA|ICLR-2026-InstructVLA]]
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

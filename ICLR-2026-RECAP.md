@@ -48,4 +48,4 @@ Unblocks RL for flow-matching VLAs. Combined with [[PLD|ICLR-2026-PLD]] (residua
 - [[PLD|ICLR-2026-PLD]] (residual RL alternative)
 - [[VLA-RFT|ICLR-2026-VLA-RFT]] (world-model RFT alternative)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

@@ -116,6 +116,8 @@ The "data + RL" era of dexterity. The same recipes used for tabletop generalist 
 
 ## 5. Reinforcement Learning for VLA
 
+See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of all recipes (residual RL, world-model RFT, RL-token interface, outcome-conditioned, stage-aware, VLM-as-reward, scaling infrastructure).
+
 | Method | Key trick | Headline result |
 |---|---|---|
 | [[PLD|ICLR-2026-PLD]] | Residual RL on frozen VLA, then distill | ~99% LIBERO; +50% SimplerEnv; 100% real Franka & YAM |
@@ -123,6 +125,8 @@ The "data + RL" era of dexterity. The same recipes used for tabletop generalist 
 | [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]] | Reach → Grasp → Transport → Place stage rewards | Stable RL where sparse-reward fails |
 | [[VITA|ICLR-2026-VITA]] | VLM as zero-shot reward model via test-time adaptation | No hand-engineered rewards |
 | [[π*0.6 + RECAP|ICLR-2026-RECAP]] | Positive/negative outcome conditioning (no log-probs needed) | RL for flow-matching policies |
+| **🆕 [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]]** | Compact "RL token" interface between frozen π0.6 and a tiny actor/critic | Up to **3× speedup** on precise contact-rich tasks, surpasses human teleop, hours not days |
+| **🆕 [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]]** | Scalable open-source RL framework for VLA (built on veRL) with VLA-aware parallelization | SOTA LIBERO; **beats π0 on RoboTwin 1.0 & 2.0**; discovers the **"pushcut"** phenomenon — RL finds patterns absent from SFT data |
 
 ---
 

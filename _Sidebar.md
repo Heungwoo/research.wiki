@@ -2,6 +2,9 @@
 
 - [[Home]]
 
+### Research topics
+- **[[RL for VLA|RL]]** *(cross-venue)*
+
 ### Conferences
 - [[ICLR]]
   - [[ICLR 2026|ICLR-2026]]
@@ -51,9 +54,11 @@
   - [[DexNDM|ICLR-2026-DexNDM]]
   - [[UniHM|ICLR-2026-UniHM]]
   - [[RFS|ICLR-2026-RFS]]
-- RL for VLA
+- RL for VLA *(see also topic [[RL]])*
   - [[PLD|ICLR-2026-PLD]]
   - [[VLA-RFT|ICLR-2026-VLA-RFT]]
   - [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]]
   - [[VITA|ICLR-2026-VITA]]
   - [[Ctrl-World|ICLR-2026-Ctrl-World]]
+  - [[RL Tokens (RLT, PI)|ICLR-2026-RL-Tokens]] 🆕
+  - [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] 🆕

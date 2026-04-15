@@ -38,4 +38,4 @@ Practical contribution that makes RL **tractable for generic manipulation** with
 - [[PLD|ICLR-2026-PLD]] (residual-RL alternative)
 - [[VITA|ICLR-2026-VITA]] (reward modeling alternative)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

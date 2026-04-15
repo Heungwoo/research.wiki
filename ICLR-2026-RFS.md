@@ -36,4 +36,4 @@ Brings the residual-RL approach from tabletop manipulation ([[PLD|ICLR-2026-PLD]
 - [[EgoDex|ICLR-2026-EgoDex]]
 - [[UniHM|ICLR-2026-UniHM]]
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]]

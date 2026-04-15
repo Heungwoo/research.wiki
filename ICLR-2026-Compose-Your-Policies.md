@@ -37,4 +37,4 @@ Opens a third axis for improving policies (beyond "train more" and "train differ
 - [[π0.6|ICLR-2026-pi06]] (flow-based policy candidate)
 - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]] (diffusion-based policy candidate)
 
-← Back to [[ICLR-2026]]
+← Back to [[ICLR-2026]] · Topic: [[RL]] *(adjacent — test-time composition)*
