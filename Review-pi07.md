@@ -1,9 +1,24 @@
 # In-Depth Review — π0.7: A Steerable Generalist Robotic Foundation Model
 
 > **Paper:** π0.7: A Steerable Generalist Robotic Foundation Model with Emergent Capabilities · Physical Intelligence · April 16, 2026
-> **Related summary:** [[π0.7|ICLR-2026-pi07]] · **Series context:** [[π series evolution|pi-series-evolution]]
+> **Related summary:** [[π0.7|ICLR-2026-pi07]]
 
 This page is the long-form, numbers-heavy companion to the [[π0.7 summary|ICLR-2026-pi07]]. Everything here is sourced from the paper at https://www.pi.website/download/pi07.pdf (and the blog at https://www.pi.website/blog/pi07).
+
+## 📎 π series context — read alongside this review
+
+π0.7 is the latest step in a 2024–2026 lineage. These pages give the context this review assumes:
+
+| Release | Date | Page | Role in the lineage |
+|---|---|---|---|
+| **π0** | Oct 2024 (RSS 2025) | — | First cross-embodiment flow-matching VLA; the architectural ancestor |
+| **π0.5** | Apr 2025 (CoRL 2025 Oral) | [[π0.5\|CoRL-2025-pi05]] | Hierarchical subtask head + co-training — the recipe π0.7 still inherits |
+| **π0.6** | Nov 2025 | [[π0.6\|ICLR-2026-pi06]] | Gemma3-4B backbone + Knowledge Insulation + optional metadata |
+| **π*0.6 + RECAP** | Nov 2025 | [[π*0.6 + RECAP\|ICLR-2026-RECAP]] | RL-from-experience specialists; **π0.7 distills these back into a generalist** |
+| **π0.7** | Apr 2026 | *this review* / [[summary\|ICLR-2026-pi07]] | MEM history + subgoal-image world model + metadata prompting |
+| **(meta)** | — | **[[π series evolution\|pi-series-evolution]]** | 📊 **Side-by-side comparison table** of model / data / training across π0 → π0.7 |
+
+If you're reading this without the series context, start with **[[π series evolution|pi-series-evolution]]** first — it takes 5 minutes and makes every section below more useful.
 
 ---
 

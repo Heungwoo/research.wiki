@@ -1,10 +1,10 @@
 # VLA / Manipulation Research Wiki
 
-A living survey of recent papers on **Vision-Language-Action (VLA) models** and **robot manipulation**, organized by venue and year.
+A living survey of recent papers on **Vision-Language-Action (VLA) models** and **robot manipulation**, organized by venue, research topic, and in-depth reviews.
 
-## Two ways to browse
+## Three ways to browse
 
-Every paper is reachable from **both axes** — by conference and by research topic. Pick whichever matches your question.
+Every paper is reachable from **three axes** — by conference, by research topic, or via an in-depth cross-paper review. Pick whichever matches your question.
 
 ## 1. By conference
 
@@ -13,7 +13,7 @@ Every paper is reachable from **both axes** — by conference and by research to
 | [[ICLR]] | International Conference on Learning Representations | 2026 survey live |
 | [[ICML]] | International Conference on Machine Learning | placeholder |
 | [[CVPR]] | Computer Vision and Pattern Recognition | placeholder |
-| [[CoRL]] | Conference on Robot Learning | placeholder |
+| [[CoRL]] | Conference on Robot Learning | 2025 survey live |
 | [[IROS]] | International Conference on Intelligent Robots and Systems | placeholder |
 
 ## 2. By research topic
@@ -25,6 +25,21 @@ Every paper is reachable from **both axes** — by conference and by research to
 | *(Data & Benchmarks)* | *Coming soon — EgoDex, RoboCasa365, RoboArena ∞, WorldGym, …* | planned |
 | *(Dexterous Manipulation)* | *Coming soon — EgoDex, UniHM, DexNDM, RFS, …* | planned |
 
+## 3. 📖 In-depth reviews
+
+Long-form, numbers-heavy walkthroughs with full results tables, ablations, and limitations. Each review goes deeper than the per-paper summary pages — use these when you want the *how* and *why*, not just the *what*.
+
+| Review | Scope | Format |
+|---|---|---|
+| **[[π0.7 — long-form review\|Review-pi07]]** | Physical Intelligence's Apr 2026 steerable generalist — full architecture, all accuracy tables, ablations, limitations. Cross-links to [[π series evolution\|pi-series-evolution]]. | Single paper |
+| **[[VLM4VLA — long-form review\|Review-VLM4VLA]]** | The "VLM score ≠ VLA performance" paper — 9 VLM backbones × 3 benchmarks with full tables, 7 auxiliary-task ablations, vision-encoder-is-the-bottleneck finding. | Single paper |
+| **[[VLA Memory Architectures\|Review-VLA-Memory]]** | MEM (π0.6/0.7) / MemoryVLA / HAMLET / MemER / SAM2Act+ and 13 others — **categorized into 6 groups** with pros/cons and a practical decision guide. | Cross-paper |
+| **[[Cross-Embodiment Training\|Review-Cross-Embodiment]]** | X-VLA / XR-1 / UniVLA / X-Sim / DexUMI / Gemini Robotics 1.5 / GR00T / π0.7 and 19 others — **7 categories** from unified-token to scale+prompt, with AnyBody as the falsifier for novel-morphology claims. | Cross-paper |
+
+## 4. Series evolution
+
+- **[[π series evolution\|pi-series-evolution]]** — π0 → π0.5 → π0.6 → π*0.6 → π0.7 side-by-side on model / data / training. The π series is the production baseline most 2026 VLA papers compare against.
+
 ## Latest surveys
 
 - **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026)*
@@ -34,35 +49,46 @@ Every paper is reachable from **both axes** — by conference and by research to
 
 ## What's new
 
-- 📖 **In-depth reviews** — long-form, numbers-heavy walkthroughs:
-  - [[π0.7 (long-form review)|Review-pi07]] 🆕
-  - [[VLM4VLA (long-form review)|Review-VLM4VLA]] 🆕
-  - [[VLA Memory Architectures — cross-paper review|Review-VLA-Memory]] 🆕 *(MEM / MemoryVLA / HAMLET / MemER / SAM2Act+ / 13 others, categorized into 6 groups)*
-  - [[Cross-Embodiment Training — cross-paper review|Review-Cross-Embodiment]] 🆕 *(X-VLA / XR-1 / UniVLA / X-Sim / DexUMI / Gemini Robotics 1.5 / GR00T / π0.7 / 15 others, 7 categories with AnyBody falsifier)*
-- **[[π0.7|ICLR-2026-pi07]]** *(Apr 16, 2026)* — Physical Intelligence's new steerable generalist. Matches RL-specialist performance out-of-the-box and shows compositional generalization (e.g., operating a never-seen air fryer). See [[π series evolution|pi-series-evolution]] for a π0 → π0.7 side-by-side.
+*Most recent additions — newest first.*
+
+- 🆕 **[[Cross-Embodiment Training Review|Review-Cross-Embodiment]]** — 27-paper cross-paper review across 7 categories (X-VLA, XR-1, UniVLA, X-Sim, DexUMI, Gemini Robotics 1.5, GR00T, π0.7, …). Frames the π0.7 UR5e zero-shot result against the AnyBody extrapolation falsifier.
+- 🆕 **[[VLA Memory Architectures Review|Review-VLA-Memory]]** — 18-paper cross-paper review across 6 categories (MEM, MemoryVLA, HAMLET, MemER, SAM2Act+, ContextVLA, CronusVLA, …). Practical decision guide for shipping VLAs.
+- 🆕 **[[π0.7 in-depth review|Review-pi07]]** and **[[VLM4VLA in-depth review|Review-VLM4VLA]]** — long-form per-paper reviews with paper figures, accuracy tables, ablations, limitations.
+- 🆕 **[[π0.7|ICLR-2026-pi07]]** *(Apr 16, 2026)* — Physical Intelligence's new steerable generalist. Matches RL-specialist performance out-of-the-box, shows compositional generalization (operates a never-seen air fryer), and zero-shots UR5e laundry folding at expert teleoperator level. See [[π series evolution|pi-series-evolution]] for the π0 → π0.7 side-by-side.
+- 🆕 **[[CoRL 2025 — VLA & Manipulation Survey|CoRL-2025-VLA-Manipulation-Survey]]** — retrospective compilation with the flagship [[π0.5|CoRL-2025-pi05]] and 14 standout papers.
 
 ## How this wiki is organized
 
 ```
 Home
-├── Conferences (axis 1: by venue)
+├── 1. Conferences (by venue)
 │   ├── ICLR
 │   │   └── ICLR 2026
 │   │       ├── VLA & Manipulation Survey  (overview, trends, reading list)
 │   │       └── Per-paper pages           (one wiki page per paper)
-│   └── ICML / CVPR / CoRL / IROS         (placeholders for future surveys)
+│   ├── CoRL
+│   │   └── CoRL 2025
+│   │       ├── VLA & Manipulation Survey
+│   │       └── Per-paper pages
+│   └── ICML / CVPR / IROS                 (placeholders)
 │
-└── Topics (axis 2: by research theme)
-    └── RL                                 (cross-venue RL for VLA)
+├── 2. Topics (by research theme)
+│   └── RL                                 (cross-venue RL for VLA)
+│
+└── 3. In-depth reviews (long-form)
+    ├── Per-paper:  π0.7, VLM4VLA
+    └── Cross-paper: Memory, Cross-Embodiment
 ```
 
-Papers are leaf nodes linked from both axes. A paper published at ICLR 2026 on RL will appear under `ICLR → ICLR 2026` **and** under `Topics → RL`, so you can find it from either direction.
+Papers are leaf nodes reachable from all three axes. A paper published at ICLR 2026 on RL will appear under `ICLR → ICLR 2026`, under `Topics → RL`, and — if covered — in the relevant cross-paper in-depth review.
 
 Per-paper pages follow a fixed format:
 - **Metadata** — venue, category, links to arXiv / OpenReview / project page
 - **Approach diagram** — a mermaid flowchart describing the paper's pipeline (so you can grasp the method at a glance even without the original figures)
 - **Problem → Method → Results → Significance** — same four-field structure as the survey appendix
 - **Links** — pointer to the original paper, project page, and code where available
+
+In-depth review pages go further: they include the original paper's key figures (with attribution), full accuracy tables, ablation breakdowns, stated and inferred limitations, and — for cross-paper reviews — a taxonomy with pros, cons, and a practical decision guide.
 
 ## Contributing
 
