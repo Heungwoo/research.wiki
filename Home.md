@@ -34,6 +34,9 @@ Every paper is reachable from **both axes** — by conference and by research to
 
 ## What's new
 
+- 📖 **In-depth reviews** — long-form, numbers-heavy walkthroughs with full results tables, ablations, and limitations:
+  - [[π0.7 (long-form review)|Review-pi07]] 🆕
+  - [[VLM4VLA (long-form review)|Review-VLM4VLA]] 🆕
 - **[[π0.7|ICLR-2026-pi07]]** *(Apr 16, 2026)* — Physical Intelligence's new steerable generalist. Matches RL-specialist performance out-of-the-box and shows compositional generalization (e.g., operating a never-seen air fryer). See [[π series evolution|pi-series-evolution]] for a π0 → π0.7 side-by-side.
 
 ## How this wiki is organized

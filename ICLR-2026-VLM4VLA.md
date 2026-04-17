@@ -33,8 +33,13 @@ The most practically consequential "**surprising finding**" in 2026 VLA research
 - **Action-aware VLM pretraining objectives**
 - **New proxy benchmarks** that actually predict downstream control performance
 
+## 📖 In-depth review
+For a long-form review with all 9 VLMs benchmarked, full ablation tables, and limitations: **[[In-Depth Review of VLM4VLA|Review-VLM4VLA]]**.
+
 ## Links
-- ICLR 2026 listing
+- arXiv: https://arxiv.org/abs/2601.03309
+- OpenReview: https://openreview.net/forum?id=tc2UsBeODW
+- ICLR 2026 poster: https://iclr.cc/virtual/2026/poster/10006964
 
 ## Related pages
 - [[π0.6|ICLR-2026-pi06]] (uses Gemma3-4B — informative reference point)

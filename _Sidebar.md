@@ -5,6 +5,10 @@
 ### Research topics
 - **[[RL for VLA|RL]]** *(cross-venue)*
 
+### 📖 In-depth reviews
+- [[π0.7 (long-form)|Review-pi07]] 🆕
+- [[VLM4VLA (long-form)|Review-VLM4VLA]] 🆕
+
 ### Conferences
 - [[ICLR]]
   - [[ICLR 2026|ICLR-2026]]
