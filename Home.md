@@ -30,6 +30,10 @@ Every paper is reachable from **both axes** — by conference and by research to
 - **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026)*
   Five categories — VLA architecture, data, training approaches, dexterous manipulation, RL for VLA — plus 8 trend analyses and per-paper appendix entries (~37 papers).
 
+## What's new
+
+- **[[π0.7|ICLR-2026-pi07]]** *(Apr 16, 2026)* — Physical Intelligence's new steerable generalist. Matches RL-specialist performance out-of-the-box and shows compositional generalization (e.g., operating a never-seen air fryer). See [[π series evolution|pi-series-evolution]] for a π0 → π0.7 side-by-side.
+
 ## How this wiki is organized
 
 ```

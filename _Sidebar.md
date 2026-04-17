@@ -16,8 +16,10 @@
 ### ICLR 2026
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
 - Baselines
+  - [[π0.7|ICLR-2026-pi07]] 🆕
   - [[π0.6|ICLR-2026-pi06]]
   - [[π*0.6 + RECAP|ICLR-2026-RECAP]]
+  - [[π series evolution|pi-series-evolution]] 📊
 - Architecture (Discrete Diffusion)
   - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
   - [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]]
