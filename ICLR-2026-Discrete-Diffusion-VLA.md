@@ -44,6 +44,9 @@ Crystallizes the discrete-diffusion VLA design philosophy: unify action generati
 - HuggingFace paper page: https://huggingface.co/papers/2508.20072
 - OpenReview: https://openreview.net/forum?id=YWeNCMxdhM
 
+## 📖 In-depth architecture review
+For how discrete diffusion compares against AR / flow matching / continuous diffusion / world-model backbones / dual-system / reasoning-augmented / tokenizer-centric / small-efficient / 3D-tactile / hybrid approaches — **10+ categories** across ~60 VLA papers: **[[VLA Architectures Review|Review-VLA-Architecture]]**.
+
 ## Related pages
 - [[π0.6|ICLR-2026-pi06]] (the flow-matching baseline this paper challenges)
 - [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]] (joint frame+action denoising)
