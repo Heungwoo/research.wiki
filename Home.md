@@ -11,6 +11,7 @@ Every paper is reachable from **both axes** — by conference or via an in-depth
 | Venue | Description | Status |
 |---|---|---|
 | [[ICLR]] | International Conference on Learning Representations | 2026 survey live |
+| [[NeurIPS]] | Neural Information Processing Systems | **2025 survey live** 🆕 |
 | [[ICML]] | International Conference on Machine Learning | placeholder |
 | [[CVPR]] | Computer Vision and Pattern Recognition | placeholder |
 | [[CoRL]] | Conference on Robot Learning | 2025 survey live |
@@ -46,11 +47,14 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
   Five categories — VLA architecture, data, training approaches, dexterous manipulation, RL for VLA — plus 8 trend analyses and per-paper appendix entries (~37 papers).
 - **[[CoRL 2025 — VLA & Manipulation Survey|CoRL-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
   Seven sections plus a CoRL 2025 → ICLR 2026 lineage map. Covers the π0.5 flagship + 14 standout papers (awards, DSRL, DreamGen, DexUMI, …).
+- 🆕 **[[NeurIPS 2025 — VLA & Manipulation Survey|NeurIPS-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
+  33 confirmed VLA papers across 9 categories. Flagship: **Knowledge Insulation** (PI Spotlight — the published recipe that bridges π0.5 → π0.6 → π0.7). Includes a **CoRL 2025 → NeurIPS 2025 → ICLR 2026 lineage map**.
 
 ## What's new
 
 *Most recent additions — newest first.*
 
+- 🆕 **[[NeurIPS 2025 survey|NeurIPS-2025-VLA-Manipulation-Survey]]** — 33 VLA papers, 9 categories, 3-conference lineage map. Flagship: **Knowledge Insulation** (PI Spotlight — the π0.5 → π0.6 → π0.7 training-recipe bridge). 15 standout per-paper pages (ChatVLA-2, DreamVLA, VLA-OS, Fast-in-Slow, ThinkAct, Chain-of-Action, RTC, ReinFlow, What-Can-RL-Bring, SafeVLA, LPB, Robo2VLM-1, VideoVLA, …).
 - 🆕 **[[VLA Architectures Review|Review-VLA-Architecture]]** — **10+ category** cross-paper review covering traditional AR (OpenVLA, VLA-0), flow matching (π-series), continuous diffusion (RDT-1B, DexVLA), discrete diffusion (DDVLA, UDVLA, dVLA), world-model / VAM (Cosmos Policy, DreamGen, mimic-video, Avi), dual-system / MoE (GR00T, HiMoE, WholeBodyVLA), reasoning-augmented (ECoT, MolmoAct, Vlaser), tokenizer-centric (FAST, FASTER, OmniSAT), small/efficient (SmolVLA, RoboMamba, FLOWER), and sensory-augmented (PointVLA, Tactile-VLA, E-VLA).
 - 🆕 **[[Cross-Embodiment Training Review|Review-Cross-Embodiment]]** — 27-paper cross-paper review across 7 categories (X-VLA, XR-1, UniVLA, X-Sim, DexUMI, Gemini Robotics 1.5, GR00T, π0.7, …). Frames the π0.7 UR5e zero-shot result against the AnyBody extrapolation falsifier.
 - 🆕 **[[VLA Memory Architectures Review|Review-VLA-Memory]]** — 18-paper cross-paper review across 6 categories (MEM, MemoryVLA, HAMLET, MemER, SAM2Act+, ContextVLA, CronusVLA, …). Practical decision guide for shipping VLAs.

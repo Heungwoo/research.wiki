@@ -15,10 +15,12 @@
 ### Conferences
 - [[ICLR]]
   - [[ICLR 2026|ICLR-2026]]
+- [[NeurIPS]]
+  - [[NeurIPS 2025|NeurIPS-2025]] 🆕
 - [[ICML]]
 - [[CVPR]]
 - [[CoRL]]
-  - [[CoRL 2025|CoRL-2025]] 🆕
+  - [[CoRL 2025|CoRL-2025]]
 - [[IROS]]
 
 ### ICLR 2026
@@ -73,7 +75,29 @@
   - [[RL Tokens (RLT, PI)|ICLR-2026-RL-Tokens]] 🆕
   - [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] 🆕
 
-### CoRL 2025 🆕
+### NeurIPS 2025 🆕
+- [[Survey: VLA & Manipulation (NeurIPS 2025)|NeurIPS-2025-VLA-Manipulation-Survey]]
+- Spotlights
+  - [[Knowledge Insulation (PI)|NeurIPS-2025-Knowledge-Insulation]]
+  - [[SafeVLA|NeurIPS-2025-SafeVLA]]
+  - [[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]
+  - [[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]
+- Architecture / Dual-system
+  - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]
+  - [[DreamVLA|NeurIPS-2025-DreamVLA]]
+  - [[VLA-OS|NeurIPS-2025-VLA-OS]]
+  - [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]
+  - [[ThinkAct|NeurIPS-2025-ThinkAct]]
+  - [[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]
+- Training / Inference
+  - [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]
+- RL for VLA
+  - [[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]
+  - [[ReinFlow|NeurIPS-2025-ReinFlow]]
+- World models
+  - [[VideoVLA|NeurIPS-2025-VideoVLA]]
+
+### CoRL 2025
 - [[Survey: VLA & Manipulation (CoRL 2025)|CoRL-2025-VLA-Manipulation-Survey]]
 - Flagship
   - [[π0.5|CoRL-2025-pi05]] *(Oral)*
