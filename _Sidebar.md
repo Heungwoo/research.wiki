@@ -11,6 +11,7 @@
 - [[ICML]]
 - [[CVPR]]
 - [[CoRL]]
+  - [[CoRL 2025|CoRL-2025]] 🆕
 - [[IROS]]
 
 ### ICLR 2026
@@ -64,3 +65,28 @@
   - [[Ctrl-World|ICLR-2026-Ctrl-World]]
   - [[RL Tokens (RLT, PI)|ICLR-2026-RL-Tokens]] 🆕
   - [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] 🆕
+
+### CoRL 2025 🆕
+- [[Survey: VLA & Manipulation (CoRL 2025)|CoRL-2025-VLA-Manipulation-Survey]]
+- Flagship
+  - [[π0.5|CoRL-2025-pi05]] *(Oral)*
+- Awards
+  - [[Fabrica|CoRL-2025-Fabrica]] *(Best Paper)*
+  - [[UniFP|CoRL-2025-UniFP]] *(Best Paper)*
+  - [[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]] *(Best Student)*
+- VLA Architecture
+  - [[DexVLA|CoRL-2025-DexVLA]]
+  - [[TA-VLA|CoRL-2025-TA-VLA]]
+  - [[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]]
+- Training / inference
+  - [[ECoT-Lite|CoRL-2025-ECoT-Lite]]
+  - [[RoboMonkey|CoRL-2025-RoboMonkey]]
+- Dexterous / Cross-Embodiment
+  - [[DexUMI|CoRL-2025-DexUMI]]
+  - [[ClutterDexGrasp|CoRL-2025-ClutterDexGrasp]]
+  - [[X-Sim|CoRL-2025-X-Sim]]
+- Diffusion / RL / World models
+  - [[DSRL|CoRL-2025-DSRL]]
+  - [[DreamGen|CoRL-2025-DreamGen]]
+- Benchmarks
+  - [[ManipBench|CoRL-2025-ManipBench]]

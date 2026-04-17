@@ -25,10 +25,12 @@ Every paper is reachable from **both axes** — by conference and by research to
 | *(Data & Benchmarks)* | *Coming soon — EgoDex, RoboCasa365, RoboArena ∞, WorldGym, …* | planned |
 | *(Dexterous Manipulation)* | *Coming soon — EgoDex, UniHM, DexNDM, RFS, …* | planned |
 
-## Latest survey
+## Latest surveys
 
 - **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026)*
   Five categories — VLA architecture, data, training approaches, dexterous manipulation, RL for VLA — plus 8 trend analyses and per-paper appendix entries (~37 papers).
+- **[[CoRL 2025 — VLA & Manipulation Survey|CoRL-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
+  Seven sections plus a CoRL 2025 → ICLR 2026 lineage map. Covers the π0.5 flagship + 14 standout papers (awards, DSRL, DreamGen, DexUMI, …).
 
 ## What's new
 
