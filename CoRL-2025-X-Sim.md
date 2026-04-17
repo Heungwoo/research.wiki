@@ -29,6 +29,9 @@ A clean, principled cross-embodiment recipe that sidesteps the retargeting trap.
 ## Links
 - arXiv: https://arxiv.org/abs/2505.07096
 
+## 📖 In-depth cross-paper review
+For a taxonomy of cross-embodiment approaches across ICLR 2026 + CoRL 2025 + π0.7: **[[Cross-Embodiment Training Review|Review-Cross-Embodiment]]**.
+
 ## Related pages
 - [[DexUMI|CoRL-2025-DexUMI]] · [[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]]
 - [[Survey (CoRL 2025)|CoRL-2025-VLA-Manipulation-Survey]]

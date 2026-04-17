@@ -32,6 +32,9 @@ Converts cross-embodiment scaling from an architecture problem into a **data pro
 ## Links
 - ICLR 2026 listing
 
+## 📖 In-depth cross-paper review
+For how X-VLA compares to the full cross-embodiment landscape (soft-prompt vs. unified tokens vs. invariant latents vs. human-video bridging vs. morphology-aware vs. scale+prompt vs. world-model): **[[Cross-Embodiment Training Review|Review-Cross-Embodiment]]**.
+
 ## Related pages
 - [[XR-1|ICLR-2026-XR-1]] (UVMC alternative)
 - [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] (MoE alternative)

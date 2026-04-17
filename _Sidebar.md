@@ -9,6 +9,7 @@
 - [[π0.7 (long-form)|Review-pi07]] 🆕
 - [[VLM4VLA (long-form)|Review-VLM4VLA]] 🆕
 - [[VLA Memory Architectures|Review-VLA-Memory]] 🆕
+- [[Cross-Embodiment Training|Review-Cross-Embodiment]] 🆕
 
 ### Conferences
 - [[ICLR]]
