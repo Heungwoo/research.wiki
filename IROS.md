@@ -1,5 +1,15 @@
 # IROS — IEEE/RSJ International Conference on Intelligent Robots and Systems
 
-*Placeholder.* No surveys for this venue yet. Will be populated as relevant VLA / manipulation papers from IROS are reviewed.
+IROS is the IEEE/RSJ systems venue for robotics. VLA/manipulation coverage here is more hardware-and-deployment heavy than at CoRL / NeurIPS / ICLR: teleoperation interfaces, humanoid platforms, real-robot systems integration, dexterous/tactile manipulation hardware.
+
+## Surveys
+
+- **[[IROS 2025 — VLA & Manipulation Survey|IROS-2025-VLA-Manipulation-Survey]]** *(April 2026, retrospective)* — 1,991 accepted papers total; flagship **AgiBot World Colosseo** (1M+ trajectories, Best Paper Finalist) + **Neural MP** (Best Student Paper). 7 categories spanning VLA architecture, real-robot deployment, dexterous manipulation, mobile manipulation, humanoid/whole-body, data/benchmarks, teleoperation interfaces. Includes a CoRL 2025 → IROS 2025 → NeurIPS 2025 / ICLR 2026 lineage map.
+
+## Related venue surveys
+
+- [[CoRL 2025 — VLA & Manipulation Survey|CoRL-2025-VLA-Manipulation-Survey]] (Seoul, Sept 2025)
+- [[NeurIPS 2025 — VLA & Manipulation Survey|NeurIPS-2025-VLA-Manipulation-Survey]] (San Diego, Dec 2025)
+- [[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]] (Apr 2026)
 
 ← Back to [[Home]]

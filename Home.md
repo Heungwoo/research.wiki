@@ -13,9 +13,9 @@ Every paper is reachable from **both axes** — by conference or via an in-depth
 | [[ICLR]] | International Conference on Learning Representations | 2026 survey live |
 | [[NeurIPS]] | Neural Information Processing Systems | **2025 survey live** 🆕 |
 | [[ICML]] | International Conference on Machine Learning | placeholder |
-| [[CVPR]] | Computer Vision and Pattern Recognition | placeholder |
+| [[CVPR]] | Computer Vision and Pattern Recognition | **2025 survey live** 🆕 |
 | [[CoRL]] | Conference on Robot Learning | 2025 survey live |
-| [[IROS]] | International Conference on Intelligent Robots and Systems | placeholder |
+| [[IROS]] | International Conference on Intelligent Robots and Systems | **2025 survey live** 🆕 |
 
 ## 2. 📖 In-depth reviews
 
@@ -50,11 +50,17 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
   Seven sections plus a CoRL 2025 → ICLR 2026 lineage map. Covers the π0.5 flagship + 14 standout papers (awards, DSRL, DreamGen, DexUMI, …).
 - 🆕 **[[NeurIPS 2025 — VLA & Manipulation Survey|NeurIPS-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
   33 confirmed VLA papers across 9 categories. Flagship: **Knowledge Insulation** (PI Spotlight — the published recipe that bridges π0.5 → π0.6 → π0.7). Includes a **CoRL 2025 → NeurIPS 2025 → ICLR 2026 lineage map**.
+- 🆕 **[[IROS 2025 — VLA & Manipulation Survey|IROS-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
+  1,991 accepted main-track papers (Hangzhou, Oct). 7 categories: VLA architecture / real-robot deployment / dexterous / mobile / humanoid / data+benchmarks / teleoperation hardware. Flagship: **AgiBot World Colosseo** (1M+ trajectories, Best Paper Finalist) + **Neural MP** (Best Student Paper). Positions IROS as the hardware-deployment companion to the CoRL/NeurIPS/ICLR triad.
+- 🆕 **[[CVPR 2025 — VLA & Manipulation Survey|CVPR-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
+  2,878 accepted of 13,008 (Nashville, June). 19 VLA/manipulation papers in 7 buckets. No VLA paper won a top award; closest distinctions: **RoboSpatial** (Oral), **OmniManip** / **DexGrasp Anything** (Highlights). Flagship bridge: **CoT-VLA** → ICLR 2026 **[[dVLA|ICLR-2026-dVLA]]** (visual CoT matures into discrete-diffusion decoding). CVPR is the **perception-first** companion to the ML-venue triad — 3D VLAs, spatial reasoning, grounding masks, visual CoT.
 
 ## What's new
 
 *Most recent additions — newest first.*
 
+- 🆕 **[[CVPR 2025 survey|CVPR-2025-VLA-Manipulation-Survey]]** — perception-first VLA papers from the vision venue. 19 papers indexed (CoT-VLA, Magma, UniAct, RoboSpatial Oral, OmniManip Highlight, DexGrasp Anything Highlight, 3D-MVP, Lift3D, G3Flow, VidBot, ManipTrans, GenManip, …). Strong cross-venue seed: **CoT-VLA → ICLR 2026 [[dVLA|ICLR-2026-dVLA]]**.
+- 🆕 **[[IROS 2025 survey|IROS-2025-VLA-Manipulation-Survey]]** — IROS-specific VLA / manipulation lens. Covers **AgiBot World Colosseo** (Best Paper Finalist, 1M+ trajectories), **Neural MP** (Best Student Paper), **iDP3 humanoid**, **TinyVLA / PD-VLA / ReBot / RPD** (VLA deployment), **HACTS / Bunny-VisionPro / MoMa-Teleop** (teleop hardware), **VTAO-BiManip / RoboDexVLM / LDexMM** (dexterous). Includes 5 distinctive IROS-vs-ML-venue trends.
 - 🆕 **[[π0.6 in-depth review|Review-pi06]]** — long-form review of the **production baseline of 2026**. Model-card Figure 1 (architecture) + Figure 2 (static-task accuracy bars), all static/mobile/generalization numbers, Knowledge Insulation mechanics, and a π0.6 → π*0.6 → π0.7 axis-by-axis delta table.
 - 🆕 **[[NeurIPS 2025 survey|NeurIPS-2025-VLA-Manipulation-Survey]]** — 33 VLA papers, 9 categories, 3-conference lineage map. Flagship: **Knowledge Insulation** (PI Spotlight — the π0.5 → π0.6 → π0.7 training-recipe bridge). 15 standout per-paper pages (ChatVLA-2, DreamVLA, VLA-OS, Fast-in-Slow, ThinkAct, Chain-of-Action, RTC, ReinFlow, What-Can-RL-Bring, SafeVLA, LPB, Robo2VLM-1, VideoVLA, …).
 - 🆕 **[[VLA Architectures Review|Review-VLA-Architecture]]** — **10+ category** cross-paper review covering traditional AR (OpenVLA, VLA-0), flow matching (π-series), continuous diffusion (RDT-1B, DexVLA), discrete diffusion (DDVLA, UDVLA, dVLA), world-model / VAM (Cosmos Policy, DreamGen, mimic-video, Avi), dual-system / MoE (GR00T, HiMoE, WholeBodyVLA), reasoning-augmented (ECoT, MolmoAct, Vlaser), tokenizer-centric (FAST, FASTER, OmniSAT), small/efficient (SmolVLA, RoboMamba, FLOWER), and sensory-augmented (PointVLA, Tactile-VLA, E-VLA).

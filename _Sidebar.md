@@ -20,9 +20,11 @@
   - [[NeurIPS 2025|NeurIPS-2025]] 🆕
 - [[ICML]]
 - [[CVPR]]
+  - [[CVPR 2025|CVPR-2025]] 🆕
 - [[CoRL]]
   - [[CoRL 2025|CoRL-2025]]
 - [[IROS]]
+  - [[IROS 2025|IROS-2025]] 🆕
 
 ### ICLR 2026
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
