@@ -35,6 +35,7 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
 | Review | Paper |
 |---|---|
 | **[[π0.7 long-form\|Review-pi07]]** | Physical Intelligence's Apr 2026 steerable generalist — full architecture, all accuracy tables, ablations, limitations. |
+| **[[π0.6 long-form\|Review-pi06]]** 🆕 | The Nov 2025 production baseline — Gemma3-4B + KI + metadata. Model-card figures + all static/mobile/generalization numbers + π0.6 → π*0.6 → π0.7 delta table. |
 | **[[VLM4VLA long-form\|Review-VLM4VLA]]** | The "VLM score ≠ VLA performance" paper — 9 VLM backbones × 3 benchmarks with full tables, 7 auxiliary-task ablations. |
 
 ## 3. Series evolution
@@ -54,6 +55,7 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
 
 *Most recent additions — newest first.*
 
+- 🆕 **[[π0.6 in-depth review|Review-pi06]]** — long-form review of the **production baseline of 2026**. Model-card Figure 1 (architecture) + Figure 2 (static-task accuracy bars), all static/mobile/generalization numbers, Knowledge Insulation mechanics, and a π0.6 → π*0.6 → π0.7 axis-by-axis delta table.
 - 🆕 **[[NeurIPS 2025 survey|NeurIPS-2025-VLA-Manipulation-Survey]]** — 33 VLA papers, 9 categories, 3-conference lineage map. Flagship: **Knowledge Insulation** (PI Spotlight — the π0.5 → π0.6 → π0.7 training-recipe bridge). 15 standout per-paper pages (ChatVLA-2, DreamVLA, VLA-OS, Fast-in-Slow, ThinkAct, Chain-of-Action, RTC, ReinFlow, What-Can-RL-Bring, SafeVLA, LPB, Robo2VLM-1, VideoVLA, …).
 - 🆕 **[[VLA Architectures Review|Review-VLA-Architecture]]** — **10+ category** cross-paper review covering traditional AR (OpenVLA, VLA-0), flow matching (π-series), continuous diffusion (RDT-1B, DexVLA), discrete diffusion (DDVLA, UDVLA, dVLA), world-model / VAM (Cosmos Policy, DreamGen, mimic-video, Avi), dual-system / MoE (GR00T, HiMoE, WholeBodyVLA), reasoning-augmented (ECoT, MolmoAct, Vlaser), tokenizer-centric (FAST, FASTER, OmniSAT), small/efficient (SmolVLA, RoboMamba, FLOWER), and sensory-augmented (PointVLA, Tactile-VLA, E-VLA).
 - 🆕 **[[Cross-Embodiment Training Review|Review-Cross-Embodiment]]** — 27-paper cross-paper review across 7 categories (X-VLA, XR-1, UniVLA, X-Sim, DexUMI, Gemini Robotics 1.5, GR00T, π0.7, …). Frames the π0.7 UR5e zero-shot result against the AnyBody extrapolation falsifier.

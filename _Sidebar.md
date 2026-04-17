@@ -10,6 +10,7 @@
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
 - **Per-paper:**
   - [[π0.7 (long-form)|Review-pi07]]
+  - [[π0.6 (long-form)|Review-pi06]] 🆕
   - [[VLM4VLA (long-form)|Review-VLM4VLA]]
 
 ### Conferences
