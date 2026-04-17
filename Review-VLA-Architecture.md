@@ -134,6 +134,19 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **villa-X** | [2507.23682](https://arxiv.org/abs/2507.23682) | (latent) | Enhanced latent-action modeling |
 | **BayesianVLA** | [2601.15197](https://arxiv.org/abs/2601.15197) / 2026 | (latent) | Perceiver-resampler-style Latent Action Queries + PMI objective |
 | **VLM4VLA** | [2601.03309](https://arxiv.org/abs/2601.03309) / ICLR 2026 | (analysis) | See [[Review-VLM4VLA]] — VLM-bottleneck analysis |
+| **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** | NeurIPS 2025 **Spotlight**, PI | B (training recipe) | Gradient-insulated VLM + continuous action expert; the published π0.5-KI → π0.6 → π0.7 bridge |
+| **[[ChatVLA-2\|NeurIPS-2025-ChatVLA-2]]** | NeurIPS 2025 | F | Dynamic MoE that preserves VLM pretraining during action fine-tuning; 82.7% on open-world math-matching |
+| **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** | NeurIPS 2025 | E+G | Multi-modal world-knowledge forecasting (dynamic regions + depth + geom + seg) as inverse-dynamics signal |
+| **[[VLA-OS\|NeurIPS-2025-VLA-OS]]** | NeurIPS 2025 | F (meta-study) | Controlled architecture ablation: Hierarchical > Integrated > Action-Only; visual-grounded > language-grounded planning |
+| **[[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]]** | NeurIPS 2025 | F | **Embedded** (not cascaded) System-1-in-System-2 via shared parameters; 117.7 Hz control |
+| **[[ThinkAct\|NeurIPS-2025-ThinkAct]]** | NeurIPS 2025 / NVIDIA | F+G | MLLM plans rewarded by RL (goal completion + trajectory consistency); plan → visual latent → action |
+| **[[Chain-of-Action\|NeurIPS-2025-Chain-of-Action]]** | NeurIPS 2025 / ByteDance | A+G | **Backward** trajectory AR from goal keyframe — global-to-local action CoT |
+| **[[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]]** | NeurIPS 2025 / PI + Berkeley | B+H | Async chunk inpainting — no pause at boundaries; works on any diffusion/flow VLA |
+| **[[ReinFlow\|NeurIPS-2025-ReinFlow]]** | NeurIPS 2025 | B (RL) | Learnable noise injection gives exact likelihoods → online RL on π0/π0.5/GR00T-N1.5 |
+| **[[VideoVLA\|NeurIPS-2025-VideoVLA]]** | NeurIPS 2025 | E (VAM) | Multimodal DiT jointly predicts action chunks + future video; imagined futures correlate with success |
+| **CogVLA** | [2508.21046](https://arxiv.org/abs/2508.21046) / NeurIPS 2025 | I+H | FiLM-based instruction-driven routing + token pruning; 2.5× training / 2.8× inference speedup |
+| **BridgeVLA** | [2506.07961](https://arxiv.org/abs/2506.07961) / NeurIPS 2025 | J (3D) | Projects 3D to multi-view 2D; I/O unified as 2D heatmaps; 96.8% real on 10 tasks w/ 3 trajectories each |
+| **DynaGuide** | [2506.13922](https://arxiv.org/abs/2506.13922) / NeurIPS 2025 / Stanford | C | Latent-dynamics-guided inference-time steering of pretrained diffusion policies; up-weights rare behaviors |
 
 ---
 
@@ -211,7 +224,7 @@ flowchart LR
 
 ### Category B — Flow-matching action expert
 - **Mechanism:** Separate continuous-valued head attached to the VLM; produces a full action chunk in a handful of ODE integration steps by matching a learned vector field.
-- **Exemplars:** **π0 → π0.5 → π0.6 → π0.7** (canonical), **RFS** (residual), **FLOWER** (efficient 950M).
+- **Exemplars:** **π0 → π0.5 → π0.6 → π0.7** (canonical), **RFS** (residual), **FLOWER** (efficient 950M). **NeurIPS 2025 additions:** **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** (PI Spotlight — the published training recipe that enables this category to coexist with a VLM), **[[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]** (async chunk inpainting for boundary smoothness), **[[ReinFlow|NeurIPS-2025-ReinFlow]]** (learnable noise injection → RL-trainable flow policies).
 - **Pros:** ✅ Smooth continuous actions · ✅ **5 Euler steps** on H100 → 63 ms on π0.6 · ✅ clean separation of reasoning vs. control.
 - **Cons:** ❌ Two-stage objective is finicky; action-head gradients corrupt VLM features → **Knowledge Insulation** needed · ❌ separate head complicates the pipeline.
 - **Pick when:** Production system with latency budget and continuous-action smoothness requirements.
@@ -233,23 +246,23 @@ flowchart LR
 ### Category E — World-model-based / VAM backbones
 - **Mechanism:** Predict future observations (frames, point clouds, latents); derive actions via inverse dynamics, imitation of imagined rollouts, or joint generation. Sub-patterns:
   - *Auxiliary world model* (Cosmos Policy, DreamVLA, WorldVLA, Unified Diffusion VLA)
-  - *VLM replaced by video-generation backbone* = **VAM** (mimic-video, DiT4DiT, S-VAM)
+  - *VLM replaced by video-generation backbone* = **VAM** (mimic-video, DiT4DiT, S-VAM, [[VideoVLA|NeurIPS-2025-VideoVLA]])
   - *Predict geometry, solve for action* (Avi — future point cloud → IK)
-- **Exemplars:** **[[Cosmos Policy|ICLR-2026-Cosmos-Policy]]**, **[[DreamGen|CoRL-2025-DreamGen]]**, **[[Ctrl-World|ICLR-2026-Ctrl-World]]**, **WorldVLA**, **DreamVLA**, **mimic-video**, **DiT4DiT**, **S-VAM**, **Avi**.
+- **Exemplars:** **[[Cosmos Policy|ICLR-2026-Cosmos-Policy]]**, **[[DreamGen|CoRL-2025-DreamGen]]**, **[[Ctrl-World|ICLR-2026-Ctrl-World]]**, **WorldVLA**, **mimic-video**, **DiT4DiT**, **S-VAM**, **Avi**. **NeurIPS 2025 additions:** **[[DreamVLA|NeurIPS-2025-DreamVLA]]** (multi-modal world-knowledge forecasting — depth + geom + seg + dynamic-region mask), **[[VideoVLA|NeurIPS-2025-VideoVLA]]** (the VAM instance at NeurIPS 2025 — joint action + video generation), SAMPO (scale-wise AR), OSVI-WM (one-shot visual imitation via world model), RLVR-World (RL for world-model quality).
 - **Pros:** ✅ Exploits internet-scale video pretraining · ✅ strong novel-scene generalization · ✅ explicit physical reasoning · ✅ can bootstrap with zero real robot data (sim-to-real).
 - **Cons:** ❌ Expensive to train / run (frame generation at inference) · ❌ action extraction from frames is non-trivial · ❌ long-horizon drift.
 - **Pick when:** No robot data for the target, or you want video-pretraining advantages.
 
 ### Category F — Hierarchical / dual-system / MoE
 - **Mechanism:** Decompose the policy into asynchronous components: slow System 2 VLM for planning + fast System 1 for control, optionally with sparse mixture-of-experts in either.
-- **Exemplars:** **GR00T N1/N1.5/N1.6**, **Hi-Robot**, **[[π0.5|CoRL-2025-pi05]]** / **[[π0.7|ICLR-2026-pi07]]** (subtask + action expert), **[[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]**, **[[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]**, **AdaMoE**, **RoboDual**, **OpenHelix**, **VITA-VLA** (reverse distillation).
+- **Exemplars:** **GR00T N1/N1.5/N1.6**, **Hi-Robot**, **[[π0.5|CoRL-2025-pi05]]** / **[[π0.7|ICLR-2026-pi07]]** (subtask + action expert), **[[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]**, **[[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]**, **AdaMoE**, **RoboDual**, **OpenHelix**, **VITA-VLA** (reverse distillation). **NeurIPS 2025 additions:** **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** (S1 *embedded inside* S2 via shared parameters, not cascaded), **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** (Dynamic MoE that routes reasoning vs. action), **[[ThinkAct|NeurIPS-2025-ThinkAct]]** (NVIDIA — MLLM plans rewarded via RL, compressed to visual latent for action head), **[[VLA-OS|NeurIPS-2025-VLA-OS]]** (controlled study that validates Hierarchical > Integrated > Action-Only).
 - **Pros:** ✅ Decouples control frequency from reasoning frequency · ✅ capacity scaling via sparse experts · ✅ best empirical results on long-horizon tasks.
 - **Cons:** ❌ Coordination between systems is finicky · ❌ sparsity training is unstable · ❌ MoE memory footprint · ❌ hand-designed inter-tier interface.
 - **Pick when:** Long-horizon / multi-embodiment / you can afford the coordination complexity.
 
 ### Category G — Reasoning-augmented (CoT)
 - **Mechanism:** Emit natural-language or symbolic intermediate tokens (plans, affordances, trajectory sketches, point-traces) before or alongside action tokens.
-- **Exemplars:** **ECoT / ECoT-Lite**, **[[Hybrid Training|ICLR-2026-Hybrid-Training]]**, **CoT-VLA**, **[[Embodied-R1|ICLR-2026-Embodied-R1]]**, **[[InstructVLA|ICLR-2026-InstructVLA]]**, **MolmoAct**, **Vlaser**, **VLA-R1**, **CoA-VLA**, **ACoT-VLA**, **TraceVLA**, **[[dVLA|ICLR-2026-dVLA]]** (CoT channel).
+- **Exemplars:** **ECoT / ECoT-Lite**, **[[Hybrid Training|ICLR-2026-Hybrid-Training]]**, **CoT-VLA**, **[[Embodied-R1|ICLR-2026-Embodied-R1]]**, **[[InstructVLA|ICLR-2026-InstructVLA]]**, **MolmoAct**, **Vlaser**, **VLA-R1**, **CoA-VLA**, **ACoT-VLA**, **TraceVLA**, **[[dVLA|ICLR-2026-dVLA]]** (CoT channel). **NeurIPS 2025 additions:** **[[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]** (ByteDance — backward trajectory AR from goal keyframe), **[[ThinkAct|NeurIPS-2025-ThinkAct]]** (RL-shaped MLLM plans as visual latent), **Robot-R1** (R1-style RL on keypoint reasoning — 7B beats GPT-4o on low-level spatial), **[[DreamVLA|NeurIPS-2025-DreamVLA]]** (multi-modal forecasting as implicit CoT).
 - **Pros:** ✅ Interpretable · ✅ works with few demos · ✅ composes with any action-decoder category (A/B/C/D).
 - **Cons:** ❌ Longer sequences → slower inference (until [[dVLA|ICLR-2026-dVLA]] solved this for D) · ❌ reasoning quality is weakly supervised · ❌ hallucinated reasoning decouples from actions.
 - **Pick when:** Long-horizon / need interpretability / few-shot adaptation.
@@ -263,14 +276,14 @@ flowchart LR
 
 ### Category I — Small / efficient VLAs
 - **Mechanism:** Architectural choices targeting parameter / latency / single-GPU budgets — smaller backbones, Mamba SSMs, layer pruning, distillation.
-- **Exemplars:** **TinyVLA** (2409.12514), **SmolVLA** (<0.5B), **RoboMamba** (SSM), **FLOWER** (950M flow-matching), **NORA** (Qwen-2.5-VL-3B), **Lite VLA** (CPU edge), **ChatVLA**, **CogACT**.
+- **Exemplars:** **TinyVLA** (2409.12514), **SmolVLA** (<0.5B), **RoboMamba** (SSM), **FLOWER** (950M flow-matching), **NORA** (Qwen-2.5-VL-3B), **Lite VLA** (CPU edge), **ChatVLA**, **CogACT**. **NeurIPS 2025 additions:** **CogVLA** ([2508.21046](https://arxiv.org/abs/2508.21046) — FiLM-based instruction-driven routing + token pruning; 97.4% LIBERO, 2.5× training / 2.8× inference speedup over OpenVLA).
 - **Pros:** ✅ Deployable on edge / consumer HW · ✅ democratizes research · ✅ fast iteration.
 - **Cons:** ❌ Performance gap on hardest tasks · ❌ less cross-embodiment headroom.
 - **Pick when:** Edge deployment, consumer robot, or limited GPU budget.
 
 ### Category J — Sensory-augmented (3D / tactile / event)
 - **Mechanism:** Modify the *input side*, not the action decoder — add point clouds, tactile, event cameras, or depth.
-- **Exemplars (3D):** **SpatialVLA**, **PointVLA**, **GeoVLA**, **Avi** (also E). **(Tactile/Force):** **Tactile-VLA**, **VLA-Touch**, **TaF-VLA**, **OmniVTLA**. **(Event):** **E-VLA**. **(Depth):** AugVLA-3D.
+- **Exemplars (3D):** **SpatialVLA**, **PointVLA**, **GeoVLA**, **Avi** (also E), **BridgeVLA** (NeurIPS 2025 — projects 3D to multi-view 2D heatmaps for unified I/O). **(Tactile/Force):** **Tactile-VLA**, **VLA-Touch**, **TaF-VLA**, **OmniVTLA**. **(Event):** **E-VLA**. **(Depth):** AugVLA-3D.
 - **Pros:** ✅ Unlocks contact-rich manipulation · ✅ better geometric grounding · ✅ closer to real robot sensing stack.
 - **Cons:** ❌ Extra sensor pipelines + data collection · ❌ less internet-pretraining benefit for non-RGB modalities · ❌ harder to scale cross-embodiment.
 - **Pick when:** Contact-rich / 3D-critical tasks where RGB+language alone fails.
@@ -313,9 +326,9 @@ flowchart LR
 
 1. **AR → flow matching → back to discrete (diffusion) → counter-swing to AR.** 2023–early 2024 was OpenVLA-style AR tokens; mid 2024–2025 the π-series made flow matching dominant; ICLR 2026 brought discrete diffusion (DDVLA, UDVLA, dVLA, DIVA); and **VLA-0** (2510.13054, NVIDIA 2025) is the counter-swing arguing the simplest AR-over-text recipe already wins.
 
-2. **Decoupling reasoning from control — dual-system and MoE ascendant.** GR00T N1's System-2/System-1 split (Mar 2025) has become reference architecture. Extensions: RoboDual, OpenHelix, [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], AdaMoE. Open question: where the inter-tier interface lives (token stream vs. latent vs. action chunk).
+2. **Decoupling reasoning from control — dual-system and MoE ascendant.** GR00T N1's System-2/System-1 split (Mar 2025) has become reference architecture. **NeurIPS 2025 cemented this**: [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] (Dynamic MoE), [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] (embedded S1-in-S2), [[ThinkAct|NeurIPS-2025-ThinkAct]] (RL visual plans) all appeared in the same conference — and [[VLA-OS|NeurIPS-2025-VLA-OS]]'s controlled study empirically validated Hierarchical > Integrated > Action-Only. Extensions into ICLR 2026: RoboDual, OpenHelix, [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], AdaMoE. Open question: where the inter-tier interface lives (token stream vs. latent vs. action chunk).
 
-3. **World models eat VLAs.** [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[DreamGen|CoRL-2025-DreamGen]], WorldVLA, DreamVLA augment with future-frame prediction. **mimic-video / VAM** (Dec 2025) goes further and *replaces* the VLM with a video-generation backbone. **Avi** (Oct 2025) replaces action tokens with predicted point-cloud geometry. This is the most active architectural frontier going into 2026.
+3. **World models eat VLAs.** [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[DreamGen|CoRL-2025-DreamGen]], WorldVLA augment with future-frame prediction. **NeurIPS 2025 deepened this**: [[DreamVLA|NeurIPS-2025-DreamVLA]] forecasts structured multi-modal world knowledge (depth + geom + seg + dynamic regions), [[VideoVLA|NeurIPS-2025-VideoVLA]] is the NeurIPS VAM instance (joint action + video DiT), plus SAMPO, OSVI-WM, RLVR-World and the EWM workshop. **mimic-video / VAM** (Dec 2025) goes further and *replaces* the VLM with a video-generation backbone. **Avi** (Oct 2025) replaces action tokens with predicted point-cloud geometry. This is the most active architectural frontier going into 2026.
 
 4. **Tokenizer arms race.** FAST → [[FASTER|ICLR-2026-FASTER]] → [[OmniSAT|ICLR-2026-OmniSAT]] → [[HyperVLA|ICLR-2026-HyperVLA]] → [[AutoQVLA|ICLR-2026-AutoQVLA]] → RVQ + DCT variants. Compute/latency wins increasingly come from action-encoding, not generation.
 

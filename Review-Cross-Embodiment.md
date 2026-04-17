@@ -80,6 +80,7 @@ flowchart TB
 | **WholeBodyVLA** | ICLR 2026 | E | Humanoid whole-body unified latent → coordinated base/arms |
 | **π0.6** | Nov 2025 | F | Gemma3-4B + KI + optional metadata |
 | **π0.7** | [pi.website/pi07](https://www.pi.website/blog/pi07) / Apr 2026 | F | Metadata + MEM + subgoal images → zero-shot UR5e laundry ≈ expert |
+| **Grasp2Grasp** | NeurIPS 2025, [2506.02489](https://arxiv.org/abs/2506.02489) | C (grasp-level) | Princeton — **Schrödinger-Bridge** for cross-morphology grasp translation; stochastic transport between grasp distributions with physics costs |
 
 ---
 
@@ -266,8 +267,8 @@ flowchart TB
 - **Pick when:** You have many robots and want the cheapest possible extension to a new one.
 
 ### Category C — Embodiment-invariant intermediate representation
-- **Mechanism:** Learn a latent that isn't about motors: object motion, skill embedding, trace, atomic action code.
-- **Exemplars:** **X-Sim** (object motion), **UniSkill** (skill embedding), **UniVLA-2505** (latent actions), **UniAct** (atomic codes), **TraceVLA** (visual traces), **XR-1** (UVMC shared codebook).
+- **Mechanism:** Learn a latent that isn't about motors: object motion, skill embedding, trace, atomic action code, or a grasp manifold.
+- **Exemplars:** **X-Sim** (object motion), **UniSkill** (skill embedding), **UniVLA-2505** (latent actions), **UniAct** (atomic codes), **TraceVLA** (visual traces), **XR-1** (UVMC shared codebook). **NeurIPS 2025 addition:** **Grasp2Grasp** ([Princeton, 2506.02489](https://arxiv.org/abs/2506.02489)) — treats cross-morphology grasp transfer as **stochastic transport between grasp distributions via Schrödinger Bridges**, with physics-informed costs on base pose / contact map / wrench / manipulability. Applies specifically to **grasp-level** transfer (not full trajectory) but generalizes across very different hands.
 - **Pros:** ✅ Transfers across very different bodies · ✅ strong inductive bias · ✅ human↔robot transfer works.
 - **Cons:** ❌ Latent quality is the ceiling · ❌ fine-grained contact often doesn't fit · ❌ ambiguous intents confuse latents.
 - **Pick when:** You want clean human↔robot or multi-morphology transfer.

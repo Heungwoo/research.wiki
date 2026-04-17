@@ -1,6 +1,6 @@
 # Reinforcement Learning for VLA / Manipulation — Topic Landing
 
-> Cross-venue topical index of RL papers covered in this wiki. Currently focused on ICLR 2026 + closely-related contemporary work (e.g., Physical Intelligence's RL Tokens). Will be extended as CoRL / NeurIPS / RSS / ICRA RL papers are reviewed.
+> Cross-venue topical index of RL papers covered in this wiki. Covers ICLR 2026 + CoRL 2025 + **NeurIPS 2025** + closely-related contemporary work (e.g., Physical Intelligence's RL Tokens).
 
 ## Why a separate RL section
 
@@ -47,6 +47,15 @@ Sidesteps the standard policy-gradient requirement of action log-probabilities �
 |---|---|---|
 | **[[π*0.6 + RECAP\|ICLR-2026-RECAP]]** *(PI tech report, Nov 2025)* | Label actions positive/negative by outcome; train both; condition on positive at deployment | Real-robot improvement from experience without explicit log-probs |
 
+## 3a. Making flow-matching policies RL-trainable (log-prob-exact)
+
+An alternative to the outcome-conditioned workaround: *modify the flow-matching formulation itself* so that it exposes exact action log-probabilities, allowing standard PPO/GRPO.
+
+| Paper | Mechanism | Headline result |
+|---|---|---|
+| **🆕 [[ReinFlow\|NeurIPS-2025-ReinFlow]]** *(NeurIPS 2025)* | **Inject learnable noise** into deterministic flow path → discrete-time Markov process with exact likelihoods | +135% reward on legged, +40% manipulation; drops into π0 / π0.5 / GR00T-N1.5 |
+| **[[DSRL\|CoRL-2025-DSRL]]** *(CoRL 2025 Oral)* | RL in the initial-noise latent space of a *frozen* diffusion policy | Ancestor of ReinFlow and the RL-on-pretrained-flow line |
+
 ## 4. World-model RFT
 
 Roll out RL inside a learned, controllable world model with verified rewards. Sidesteps real-rollout cost and the sim-to-real gap.
@@ -79,6 +88,8 @@ Apply R1-style RL not to action prediction but to the embodied chain-of-thought 
 | Paper | Intermediate | Headline result |
 |---|---|---|
 | **[[Embodied-R1\|ICLR-2026-Embodied-R1]]** *(ICLR 2026)* | Pointing primitives REG/RRG/OFG/VTG, two-stage RFT curriculum | Strong embodied-reasoning transfer across tasks and robots |
+| **🆕 [[ThinkAct\|NeurIPS-2025-ThinkAct]]** *(NeurIPS 2025, NVIDIA)* | MLLM reasoning plans rewarded by RL (goal completion + trajectory consistency); plan → visual latent → action | Few-shot adaptation, long-horizon planning, self-correction |
+| **🆕 Robot-R1** *(NeurIPS 2025, [arXiv 2506.00070](https://arxiv.org/abs/2506.00070))* | R1-style RL that reinforces reasoning traces leading to accurate keypoint predictions | **7B model beats GPT-4o** on low-level spatial reasoning |
 
 ## 8. Scaling-focused RL infrastructure
 
@@ -87,6 +98,13 @@ Open-source frameworks built specifically to make VLA RL **scale**: parallel rol
 | Paper | Infrastructure | Headline result |
 |---|---|---|
 | **🆕 [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]]** *(ICLR 2026, arXiv 2509.09674)* | veRL-based framework + VLA-specific sampling, parallelization, rendering, loss | SOTA LIBERO; **beats π0 on RoboTwin 1.0 & 2.0**; introduces the **"pushcut"** phenomenon (RL discovers patterns not in SFT data) |
+
+## 9. Empirical studies & human-preference RL
+
+| Paper | Contribution | Headline result |
+|---|---|---|
+| **🆕 [[What Can RL Bring to VLA Generalization?\|NeurIPS-2025-What-Can-RL-Bring]]** *(NeurIPS 2025, [rlvla.github.io](https://rlvla.github.io/))* | Controlled head-to-head: PPO vs. DPO vs. GRPO on VLA semantic + execution-robustness generalization | **PPO wins both axes** — informs every ICLR 2026 RL-for-VLA paper's algorithm choice |
+| **🆕 APO — Action Preference Optimization** *(NeurIPS 2025, [arXiv 2506.07127](https://arxiv.org/abs/2506.07127))* | Binary-signal adaptive reweighting RLHF-for-VLAs; learns from on-deployment failures collected via HRI | Refines policies from binary intervention signals without reward engineering |
 
 ## Adjacent — test-time composition (not RL but related)
 
@@ -119,11 +137,15 @@ RL papers depend critically on having benchmarks that don't saturate. Two ICLR 2
 ## Reading order for someone new to VLA RL in 2026
 
 1. Read [[π0.6|ICLR-2026-pi06]] first (the production baseline).
-2. Read [[PLD|ICLR-2026-PLD]] — the cleanest residual-RL story at benchmark level.
-3. Read [[RL Tokens|ICLR-2026-RL-Tokens]] — the same idea engineered for real-robot deployment.
-4. Read [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] — for the scaling perspective and the pushcut finding.
-5. Read [[VLA-RFT|ICLR-2026-VLA-RFT]] — for the world-model alternative.
-6. Then dive into the rest as needed.
+2. Read **[[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]** — empirical "which RL algorithm?" answer (PPO).
+3. Read [[PLD|ICLR-2026-PLD]] — the cleanest residual-RL story at benchmark level.
+4. Read [[RL Tokens|ICLR-2026-RL-Tokens]] — the same idea engineered for real-robot deployment.
+5. Read **[[ReinFlow|NeurIPS-2025-ReinFlow]]** — how to make a flow-matching policy RL-trainable with exact log-probs.
+6. Read **[[ThinkAct|NeurIPS-2025-ThinkAct]]** — RL for reasoning plans, not raw actions.
+7. Read [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] — scaling + the pushcut finding.
+8. Read [[VLA-RFT|ICLR-2026-VLA-RFT]] — the world-model alternative.
+9. Read [[RECAP|ICLR-2026-RECAP]] — outcome-conditioned alternative to exact log-probs.
+10. Then dive into the rest as needed.
 
 ---
 
