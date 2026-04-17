@@ -18,7 +18,21 @@ Everyone assumed the recipe for a better VLA was "use the strongest available VL
 
 Practitioners have been picking VLM backbones heuristically — "use the newest/largest/best-MMMU-score model." This paper is the first systematic controlled study asking whether that heuristic is even valid.
 
-## 3. Representative diagram
+## 3. Representative diagrams
+
+### Figure 1 from the paper — evaluation pipeline
+
+![VLM4VLA framework (Figure 1 from Zhang et al., 2026)](assets/vlm4vla_fig1_framework.png)
+
+*Figure 1 of the [VLM4VLA paper](https://arxiv.org/abs/2601.03309) (Zhang et al., ICLR 2026, **CC-BY-4.0**). **Left:** the evaluation pipeline, which fine-tunes different VLM backbones on robot data and evaluates on downstream tasks, plus an optional fine-tuning stage on auxiliary embodied tasks. **Top right:** systematic investigation of three axes influencing VLM-to-VLA transfer — the choice of VLM backbone, the impact of fine-tuning on auxiliary embodied tasks, and the influence of different training strategies (Frozen vs. fine-tuned different VLM modules). **Bottom right:** visualization of inconsistent performance of various VLM backbones across downstream tasks.*
+
+### Figure 2 from the paper — VLM4VLA network
+
+![VLM4VLA network architecture (Figure 2 from Zhang et al., 2026)](assets/vlm4vla_fig2_network.png)
+
+*Figure 2 of the [VLM4VLA paper](https://arxiv.org/abs/2601.03309). The **minimal adaptation harness**: a learnable **action query** token is appended after vision and text tokens; the VLM backbone processes the sequence; the action query output is decoded by a small **MLP** into an action chunk. **All VLM parameters are tuned** (vision encoder, LLM, word embeddings), and only <1% new parameters are introduced — deliberately minimal so comparisons isolate the effect of the VLM backbone itself.*
+
+### Our reconstruction as mermaid
 
 ```mermaid
 flowchart TB

@@ -20,7 +20,21 @@ This page is the long-form, numbers-heavy companion to the [[π0.7 summary|ICLR-
 
 π0.7 targets all four.
 
-## 3. Representative diagram
+## 3. Representative diagrams
+
+### Figure 2 from the paper — architecture overview
+
+![π0.7 architecture (Figure 2 from Physical Intelligence, 2026)](assets/pi07_fig2_architecture.png)
+
+*Figure 2 of the [π0.7 paper](https://www.pi.website/download/pi07.pdf) (Physical Intelligence, Apr 2026). The 5B-parameter VLA = **Gemma3-4B** VLM backbone (including a 400M vision encoder) + **MEM-style video-history encoder** + **860M flow-matching action expert**. At runtime, the subtask instruction is produced by a high-level semantic policy based on the same architecture; the subgoal images are produced by a lightweight **BAGEL-14B** world model. Included for scholarly review.*
+
+### Figure 3 from the paper — prompt composition
+
+![π0.7 prompt overview (Figure 3 from Physical Intelligence, 2026)](assets/pi07_fig3_prompts.png)
+
+*Figure 3 of the [π0.7 paper](https://www.pi.website/download/pi07.pdf). π0.7 uses diverse modalities of context in the prompt: subtask instructions, subgoal images, and episode metadata (speed / quality / mistake). Each component is trained with dropout so any subset can be provided at test time — e.g., for UR5e bimanual shirt folding the authors use subgoal image + metadata prompting (bottom row).*
+
+### Our reconstruction as mermaid
 
 ```mermaid
 flowchart TB
