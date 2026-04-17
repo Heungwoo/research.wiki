@@ -36,6 +36,9 @@ Mirrors human memory architecture (perceptual ↔ cognitive) and bets that inter
 ## Links
 - ICLR 2026 listing
 
+## 📖 In-depth cross-paper review
+For a comparison with all major VLA memory architectures (MEM, HAMLET, MemER, SAM2Act+, etc.) — categorized into 6 groups with pros/cons: **[[VLA Memory Architectures Review|Review-VLA-Memory]]**.
+
 ## Related pages
 - [[HAMLET|ICLR-2026-HAMLET]]
 

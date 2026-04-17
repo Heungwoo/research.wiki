@@ -30,6 +30,9 @@ Plug-and-play design makes long-horizon capability a cheap add-on, not a reason 
 ## Links
 - ICLR 2026 listing
 
+## 📖 In-depth cross-paper review
+For a comparison with all major VLA memory architectures (MEM, MemoryVLA, MemER, SAM2Act+, etc.) — categorized into 6 groups with pros/cons: **[[VLA Memory Architectures Review|Review-VLA-Memory]]**.
+
 ## Related pages
 - [[MemoryVLA|ICLR-2026-MemoryVLA]] (perceptual + cognitive memory bank)
 
