@@ -35,7 +35,8 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
 | Review | Paper |
 |---|---|
 | **[[π0.7 long-form\|Review-pi07]]** | Physical Intelligence's Apr 2026 steerable generalist — full architecture, all accuracy tables, ablations, limitations. |
-| **[[π0.6 long-form\|Review-pi06]]** 🆕 | The Nov 2025 production baseline — Gemma3-4B + KI + metadata. Model-card figures + all static/mobile/generalization numbers + π0.6 → π*0.6 → π0.7 delta table. |
+| **[[π0.6 long-form\|Review-pi06]]** | The Nov 2025 production baseline — Gemma3-4B + KI + metadata. Model-card figures + all static/mobile/generalization numbers + π0.6 → π*0.6 → π0.7 delta table. |
+| **[[Fast-in-Slow long-form\|Review-Fast-in-Slow]]** 🆕 | NeurIPS 2025 embedded-dual-system VLA — S1 is the **last 2 transformer blocks** of the VLM, repurposed. Paper figure + RLBench / real-robot tables + all ablations (shared-block count, 1:4 frequency ratio, dual loss components). **117.7 Hz control**, +8% sim / +11% real. |
 | **[[VLM4VLA long-form\|Review-VLM4VLA]]** | The "VLM score ≠ VLA performance" paper — 9 VLM backbones × 3 benchmarks with full tables, 7 auxiliary-task ablations. |
 
 ## 3. Series evolution
@@ -59,6 +60,7 @@ Long-form, numbers-heavy walkthroughs with full results tables, ablations, and l
 
 *Most recent additions — newest first.*
 
+- 🆕 **[[Fast-in-Slow in-depth review|Review-Fast-in-Slow]]** — the NeurIPS 2025 embedded-dual-system VLA where System 1 = the last 2 transformer blocks of the VLM, repurposed via partial parameter sharing. Full architecture figure, RLBench and real-robot numbers (+8% sim / +11% real), ablations on shared-block count (2 is optimal), 1:4 frequency ratio, and dual-loss co-training (removing ℒ_slow drops RLBench 69 → 62%). 117.7 Hz control on NVIDIA 4090.
 - 🆕 **[[CVPR 2025 survey|CVPR-2025-VLA-Manipulation-Survey]]** — perception-first VLA papers from the vision venue. 19 papers indexed (CoT-VLA, Magma, UniAct, RoboSpatial Oral, OmniManip Highlight, DexGrasp Anything Highlight, 3D-MVP, Lift3D, G3Flow, VidBot, ManipTrans, GenManip, …). Strong cross-venue seed: **CoT-VLA → ICLR 2026 [[dVLA|ICLR-2026-dVLA]]**.
 - 🆕 **[[IROS 2025 survey|IROS-2025-VLA-Manipulation-Survey]]** — IROS-specific VLA / manipulation lens. Covers **AgiBot World Colosseo** (Best Paper Finalist, 1M+ trajectories), **Neural MP** (Best Student Paper), **iDP3 humanoid**, **TinyVLA / PD-VLA / ReBot / RPD** (VLA deployment), **HACTS / Bunny-VisionPro / MoMa-Teleop** (teleop hardware), **VTAO-BiManip / RoboDexVLM / LDexMM** (dexterous). Includes 5 distinctive IROS-vs-ML-venue trends.
 - 🆕 **[[π0.6 in-depth review|Review-pi06]]** — long-form review of the **production baseline of 2026**. Model-card Figure 1 (architecture) + Figure 2 (static-task accuracy bars), all static/mobile/generalization numbers, Knowledge Insulation mechanics, and a π0.6 → π*0.6 → π0.7 axis-by-axis delta table.

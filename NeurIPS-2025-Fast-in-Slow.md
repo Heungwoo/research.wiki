@@ -38,6 +38,9 @@ Resolves the "dual-system overhead" problem without giving up dual-system benefi
 - arXiv: https://arxiv.org/abs/2506.01953
 - NeurIPS virtual page: https://neurips.cc/virtual/2025/loc/san-diego/poster/119931
 
+## 📖 In-depth review
+For a long-form review with the paper's architecture figure, RLBench + real-robot accuracy numbers, ablations (shared-block count, 1:4 frequency ratio, loss components), and limitations: **[[In-Depth Review of Fast-in-Slow|Review-Fast-in-Slow]]**.
+
 ## Related pages
 - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] · [[ThinkAct|NeurIPS-2025-ThinkAct]] (dual-system siblings)
 - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] · [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] (ICLR 2026 descendants)
