@@ -4,7 +4,8 @@
 
 ### 📖 In-depth reviews
 - **Cross-paper:**
-  - [[VLA Architectures|Review-VLA-Architecture]] 🆕
+  - [[VLA Architectures|Review-VLA-Architecture]]
+  - [[VLM↔Action Connection|Review-VLM-Action-Connection]] 🆕
   - [[RL for VLA|RL]]
   - [[VLA Memory|Review-VLA-Memory]]
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
