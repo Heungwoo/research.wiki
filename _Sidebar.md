@@ -5,10 +5,11 @@
 ### 📖 In-depth reviews
 - **Cross-paper:**
   - [[VLA Architectures|Review-VLA-Architecture]]
-  - [[VLM↔Action Connection|Review-VLM-Action-Connection]] 🆕
+  - [[VLM↔Action Connection|Review-VLM-Action-Connection]]
   - [[RL for VLA|RL]]
   - [[VLA Memory|Review-VLA-Memory]]
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
+  - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] 🆕
 - **Per-paper:**
   - [[π0.7 (long-form)|Review-pi07]]
   - [[π0.6 (long-form)|Review-pi06]]
