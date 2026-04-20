@@ -14,7 +14,8 @@
   - [[π0.7 (long-form)|Review-pi07]]
   - [[π0.6 (long-form)|Review-pi06]]
   - [[VLM4VLA (long-form)|Review-VLM4VLA]]
-  - [[Fast-in-Slow (long-form)|Review-Fast-in-Slow]] 🆕
+  - [[Fast-in-Slow (long-form)|Review-Fast-in-Slow]]
+  - [[Discrete Diffusion VLA (long-form)|Review-Discrete-Diffusion-VLA]] 🆕
 
 ### Conferences
 - [[ICLR]]

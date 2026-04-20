@@ -44,6 +44,9 @@ Crystallizes the discrete-diffusion VLA design philosophy: unify action generati
 - HuggingFace paper page: https://huggingface.co/papers/2508.20072
 - OpenReview: https://openreview.net/forum?id=YWeNCMxdhM
 
+## 📖 In-depth review
+For a long-form review with the paper's architecture figure, full LIBERO (96.3%) + SimplerEnv (64.1% Fractal / 54.2% Bridge) numbers, all ablations (adaptive ordering, re-masking, temperature schedule, OOD robustness), and limitations: **[[In-Depth Review of Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]]**.
+
 ## 📖 In-depth architecture review
 For how discrete diffusion compares against AR / flow matching / continuous diffusion / world-model backbones / dual-system / reasoning-augmented / tokenizer-centric / small-efficient / 3D-tactile / hybrid approaches — **10+ categories** across ~60 VLA papers: **[[VLA Architectures Review|Review-VLA-Architecture]]**.
 
