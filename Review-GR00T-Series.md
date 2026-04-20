@@ -25,6 +25,8 @@ Across all four versions, GR00T keeps the same **Category C connection (cross-at
 
 **License flip at N1.7** is arguably more significant than any single architectural delta.
 
+**Training-data thread** (detailed in §6): N1 established a three-tier data pyramid (web/ego-video → synthetic sim + neural → real teleop). Each version then scaled a different tier hardest: **N1/N1.5 synthetic-scaled** (DexMimicGen 780k + DreamGen), **N1.6 real-teleop-scaled** (thousands of hours of YAM/AGIBot/Galaxea/G1), **N1.7 human-video-scaled** (EgoScale 20,854h action-labeled ego-video, with a log-linear scaling law fit `L_val = 0.024 − 0.003·ln(D)`, R²=0.9983).
+
 ---
 
 ## 2. The unifying architecture — dual-system VLA
@@ -317,7 +319,117 @@ Translation: most DiT blocks cross-attend to **image tokens only**; every 2N-th 
 
 ---
 
-## 6. Where GR00T's interface sits in the taxonomy
+## 6. Training data — version-by-version evolution
+
+This is the second most-asked question about GR00T after VLM→DiT connection: *which data source is "the main" training set for each version, and how is it processed?* The answer shifts significantly release-to-release — each version bets on a different tier of the same underlying pyramid.
+
+### 6.1 The N1 "data pyramid" blueprint (inherited by all versions)
+
+The N1 paper (§4) introduced a three-tier blueprint that every subsequent release kept:
+
+```mermaid
+flowchart TB
+  WV["Base — web + human ego-video<br/>7 datasets, VQ-VAE latent actions<br/>(unlabeled, pseudo-actions)"]
+  SIM["Middle — synthetic<br/>780k DexMimicGen sim (~6,500h)<br/>+ 827h neural trajectories<br/>(action-labeled, cheap to scale)"]
+  ROBOT["Peak — real robot teleop<br/>88h GR-1 + OpenX + 140k AgiBot-Alpha<br/>(action-labeled, grounded, scarce)"]
+  WV --> SIM --> ROBOT
+  classDef base fill:#e8f5e9,stroke:#2e7d32,color:#000
+  classDef mid fill:#fff3e0,stroke:#ef6c00,color:#000
+  classDef peak fill:#e3f2fd,stroke:#1565c0,color:#000
+  class WV base
+  class SIM mid
+  class ROBOT peak
+```
+
+- **Peak (real robot).** Smallest, most grounded layer. 88h Fourier GR-1 teleop + Open-X-Embodiment (RT-1, Bridge-v2, Language Table, DROID, MUTEX, RoboSet, Plex) + 140k AgiBot-Alpha trajectories across 100 robots.
+- **Middle (synthetic).** Two generators:
+  - **DexMimicGen**: segments dozens of human teleop demos into object-centric subtasks → aligns with new object positions → interpolates → executes → retains only successful trajectories. Yields **780k demos (~6,500h)** across 54 source×target receptacle combinations.
+  - **Neural trajectories**: fine-tunes an image-to-video model on 3k real-robot samples with novel language prompts (commercial LLM generates feasible `pick up {object} from {A} to {B}` task combos) → **827h of generated video** (≈10× the 88h seed) → commercial LLM filters 8-frame samples for instruction adherence → re-captioning.
+- **Base (web + ego-video).** Seven public ego-video datasets — **Ego4D, Ego-Exo4D, Assembly-101, EPIC-KITCHENS, HOI4D, HoloAssist, RH20T-Human**. No action labels, so N1 trains a **VQ-VAE-style latent-action encoder** on `(x_t, x_{t+H})` future-frame pairs and uses the pre-quantized embeddings as pseudo-actions for a dedicated "LAPA" embodiment head.
+
+**Co-training recipe:** flow-matching loss jointly on all three layers; action-less sources use latent / IDM-predicted pseudo-actions; batches sample heterogeneously across the pyramid. ~50,000 H100-hours for GR00T-N1-2B pretrain on up to 1,024 H100s via NVIDIA **OSMO** orchestration.
+
+### 6.2 Which source is "the main data" per version?
+
+The answer changes every release. Volumes below are volume-dominant, not impact-dominant — the small real-robot peak remains the "golden" set that grounds everything.
+
+| Version | **Volume-dominant source** | What shifted |
+|---|---|---|
+| **N1** (Mar 2025) | **780k DexMimicGen sim trajectories (~6,500h)** dominate by volume; 88h real GR-1 is the grounded peak | Establishes the pyramid; synthetic-scaled |
+| **N1.5** (Jun 2025) | **DreamGen-generated neural trajectories** + sim GR-1 (DexMG) — still synthetic-scaled; adds **AgiBot-Beta** on the real side; new embodiment data (Unitree G1, SO-100/101) | DreamGen ([arXiv 2505.12705](https://arxiv.org/abs/2505.12705)) replaces N1's ad-hoc video generator; DreamGen blueprint claims 36h sim ≈ 3 months of teleop |
+| **N1.6** (Sep 2025) | **Several thousand hours of real teleop** becomes dominant — bimanual YAM + AGIBot Genie1 + Galaxea R1 Pro + Unitree G1 whole-body + BEHAVIOR sim + DROID | Real-teleop-scaled — first release where teleop corpus size is measured in "thousands of hours" |
+| **N1.7** (Apr 2026) | **EgoScale — 20,854h action-labeled egocentric human video** becomes the single largest source | Human-video-scaled — ~20× every prior human-video effort; robot teleop inherited from N1.6 |
+
+**Reading the shift:** N1 / N1.5 were **synthetic-scaled**; N1.6 was **real-teleop-scaled**; N1.7 is **human-video-scaled**. Each phase bets on a different tier of the pyramid — the pyramid itself is invariant, only which layer is being scaled hardest changes.
+
+### 6.3 N1.7 training-data pipeline in detail (EgoScale)
+
+N1.7 is the first GR00T where the **data story is the headline**, not the architecture. The EgoScale pipeline ([arXiv 2602.16710](https://arxiv.org/abs/2602.16710)) produces action-labeled human video at unprecedented scale.
+
+#### 6.3.1 Source composition
+
+- **~20,000h of in-the-wild egocentric recordings** — household, industrial, retail, educational (the majority of the 20,854h total)
+- **829h of EgoDex** — Apple-Vision-Pro-collected ego video with higher-precision hand/wrist tracking; the precise-pose subset used for anchoring
+- **Total:** **20,854 hours** — dwarfs Ego4D-scale efforts and makes the base layer of the pyramid the single largest source
+
+#### 6.3.2 Action-labeling pipeline
+
+```mermaid
+flowchart LR
+  V["Raw ego-video frame"] --> SLAM["Monocular SLAM<br/>T_w←c ∈ SE(3)"]
+  V --> HPE["Hand-pose estimator<br/>21 keypoints per frame<br/>H_c,i ∈ SE(3)"]
+  SLAM --> RT["Optimization-based retargeting<br/>CasADi + IPOPT<br/>URDF FK, joint limits,<br/>keypoint-pose error min"]
+  HPE --> RT
+  RT --> ACT["Action label<br/>wrist: ΔW_t ∈ SE(3)<br/>hand: 22-DoF joint angles"]
+  ACT --> SMOOTH["Exponential smoothing"]
+  SMOOTH --> OUT["Training-ready<br/>action-labeled frames"]
+  classDef step fill:#f3e5f5,stroke:#6a1b9a,color:#000
+  class SLAM,HPE,RT,ACT,SMOOTH step
+```
+
+1. **Camera motion.** Off-the-shelf monocular SLAM recovers per-frame camera extrinsics `T_w←c^t ∈ SE(3)`.
+2. **Hand pose.** Hand-pose estimator outputs 21 keypoints per frame as rigid transforms `H_c,i^t` in camera frame.
+3. **Retargeting.** Nonlinear optimization (CasADi + IPOPT) maps 21 human keypoints → dexterous-robot-hand joint angles, subject to URDF-based FK, joint limits, and keypoint-pose error minimization.
+4. **Action representation.**
+   - **Wrist:** relative end-effector SE(3) motion `ΔW_t` between consecutive frames
+   - **Hand:** 22-DoF joint angles on the default dexterous hand
+5. **Smoothing.** Exponential smoothing over the optimized trajectory. No explicit filtering thresholds for noisy SLAM / pose estimates are reported — the scaling-law fit suggests the quantity-over-quality bet pays off.
+
+#### 6.3.3 Three-stage training recipe
+
+| Stage | Data | Steps | Batch | LR | Unfrozen |
+|---|---|---|---|---|---|
+| **I — Human pretrain** | 20,854h EgoScale | 100k | 8,192 | 5e-5 | **All params** |
+| **II — Aligned mid-training** | 50h human play + 4h robot play (matched scenes, calibrated cameras, Vive wrist + Manus glove GT) | 50k | 2,048 | 3e-5 | Vision encoder + DiT; VLM backbone frozen |
+| **III — Post-training** | Task-specific robot demos (~100 trajectories per task) | 10k | 512 | 3e-5 | Task head |
+
+**Why the three stages?** The key novelty is **Stage II's aligned mid-training** — a tiny dataset (50h human + 4h robot) where humans and the robot perform *the same tabletop task* in *the same scene* under *matched camera intrinsics*. Ground-truth wrist pose from Vive trackers (3D position + orientation); ground-truth hand pose from Manus gloves (25 joint transforms). This bridges the human → robot distribution gap *before* the tiny post-training set (Stage III) sees the task. Without Stage II, the massive Stage-I human prior would need to cross the embodiment gap during Stage III's ~100-trajectory post-train — too little signal.
+
+#### 6.3.4 The scaling law
+
+EgoScale fits a log-linear relationship between validation loss and human-pretrain hours across the 1k–20k-hour range:
+
+$$\mathcal{L}_{\text{val}} = 0.024 - 0.003 \cdot \ln(D)$$
+
+with **R² = 0.9983**. The paper claims the fit "strongly correlates with downstream real-robot completion scores" — the quantitative basis for NVIDIA's bet on human-video scaling. Independent replication has not happened yet (see §9).
+
+### 6.4 Continuity vs. rupture across versions
+
+**Continuity threads:**
+- DexMimicGen sim (from N1+) and DreamGen neural trajectories (from N1.5+) remain in every subsequent mix
+- Seven ego-video datasets from N1 stay in the pretrain — EgoScale *augments*, not replaces
+- The data-pyramid blueprint itself is invariant; only the layer being scaled hardest shifts
+
+**Rupture points:**
+- **N1.5's DreamGen introduction** displaces N1's ad-hoc video model with a first-class world-model-based trajectory generator
+- **N1.6's shift to thousand-hour teleop** when partner-collected data finally reached VLA-scale
+- **N1.7's EgoScale** redefines what the "base layer" means: from passive internet ego-video (weak context via VQ-VAE latents) → 20kh of *action-labeled* ego-video as a first-class training signal with its own scaling law
+
+The N1.7 shift is the central narrative: NVIDIA frames it as **the first robotics-scaling law where *human-video hours* is the x-axis** — analogous to LLM compute/data scaling, but with an embodied validation-loss y-axis. Whether this scales to 200kh remains the open research question for post-N1.7.
+
+---
+
+## 7. Where GR00T's interface sits in the taxonomy
 
 From [[Review-VLM-Action-Connection]]: GR00T is the **canonical Category C (cross-attention)** VLA. Specifically:
 
@@ -339,7 +451,7 @@ GR00T N1's original mid-layer tap (layer 12) was empirically motivated in the pa
 
 ---
 
-## 7. Why iterate the VLM every release?
+## 8. Why iterate the VLM every release?
 
 GR00T changed VLM backbone **three times in 13 months**: Eagle-2 → Eagle-2.5 → Cosmos-Reason → Cosmos-Reason2. The rationale per release:
 
@@ -351,7 +463,7 @@ GR00T changed VLM backbone **three times in 13 months**: Eagle-2 → Eagle-2.5 �
 
 ---
 
-## 8. Limitations & gaps
+## 9. Limitations & gaps
 
 ### Authors' (implied / stated)
 - **No published head-to-head benchmark tables** for N1.6 or N1.7 against predecessors. NVIDIA's claims are qualitative ("outperforms N1.5", "comparable to N1.6 with improved generalization"). Rigorous comparison is impossible without this.
@@ -368,7 +480,7 @@ GR00T changed VLM backbone **three times in 13 months**: Eagle-2 → Eagle-2.5 �
 
 ---
 
-## 9. Significance — why the GR00T series matters
+## 10. Significance — why the GR00T series matters
 
 1. **Most-iterated open humanoid VLA of 2025–2026.** Four releases in 13 months with public code; the π-series had five but with closed weights.
 2. **Reference dual-system architecture.** "GR00T N1's System-2/System-1 split has become reference architecture" — cited in [[Review-VLA-Architecture]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]], [[ReinFlow|NeurIPS-2025-ReinFlow]] (which runs RL on GR00T-N1.5), and VLA-0 (NVIDIA, arXiv 2510.13054).
@@ -378,7 +490,7 @@ GR00T changed VLM backbone **three times in 13 months**: Eagle-2 → Eagle-2.5 �
 
 ---
 
-## 10. Positioning vs π-series
+## 11. Positioning vs π-series
 
 | Axis | GR00T | π-series |
 |---|---|---|
@@ -397,7 +509,7 @@ GR00T changed VLM backbone **three times in 13 months**: Eagle-2 → Eagle-2.5 �
 
 ---
 
-## 11. Reading path
+## 12. Reading path
 
 ```mermaid
 flowchart LR
@@ -409,7 +521,7 @@ flowchart LR
 
 ---
 
-## 12. Sources
+## 13. Sources
 
 - **arXiv N1 paper:** https://arxiv.org/abs/2503.14734 · HTML v1: https://arxiv.org/html/2503.14734v1
 - **NVIDIA Research — N1 publication:** https://research.nvidia.com/publication/2025-03_nvidia-isaac-gr00t-n1-open-foundation-model-humanoid-robots
@@ -426,7 +538,7 @@ flowchart LR
 - **Cosmos-Reason2-2B:** https://huggingface.co/nvidia/Cosmos-Reason2-2B
 - **The Robot Report on Newton + N1.6:** https://www.therobotreport.com/nvidia-launches-newton-physics-engine-gr00t-ai-corl-2025/
 
-## 13. Related wiki pages
+## 14. Related wiki pages
 
 - [[π series evolution|pi-series-evolution]] — the closed-weights counterpart
 - [[Review-pi06]] · [[Review-pi07]] — per-paper π-series reviews
