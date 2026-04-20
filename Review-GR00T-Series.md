@@ -31,28 +31,55 @@ Across all four versions, GR00T keeps the same **Category C connection (cross-at
 
 ```mermaid
 flowchart LR
-  I[Multi-view images<br/>224×224] --> VE[VLM vision encoder<br/>SigLip2-class]
-  L[Language instruction] --> VT[VLM text tokenizer]
-  VE & VT --> LLM[VLM LLM layers<br/>truncated at select_layer]
-  LLM -- hidden_states[select_layer] --> PRE[vlln LayerNorm<br/>(N1.6+)]
-  PRE --> VLSA[vl_self_attention<br/>SelfAttentionTransformer<br/>(N1.7 only)]
-  VLSA --> VLEmb[vl_embeds]
-  VLEmb -. cross-attention .-> DiT[DiT<br/>action head]
+  subgraph S2[System 2 — VLM backbone]
+    direction TB
+    I[Multi-view images 224x224]
+    L[Language instruction]
+    VE[Vision encoder<br/>SigLip2 class]
+    VT[Text tokenizer]
+    LLM[LLM layers<br/>truncated at select_layer<br/>last-layer output used]
+    I --> VE --> LLM
+    L --> VT --> LLM
+  end
 
-  S[State history] --> SE[CategorySpecificMLP<br/>state_encoder]
-  N[Noised action chunk] --> AE[MultiEmbodimentActionEncoder]
-  EID[Embodiment ID] --> SE
-  EID --> AE
-  SE & AE --> Cat[concat: state + action tokens]
-  Cat --> DiT
-  DiT -- flow matching<br/>K=4-5 steps --> ActDec[CategorySpecificMLP<br/>action_decoder]
-  ActDec --> OUT[Action chunk<br/>H=16]
+  LLM --> BF[backbone features]
+  BF --> VLLN[vlln LayerNorm]
+  VLLN --> VLSA[vl_self_attention]
+  VLSA --> VLE[vl_embeds]
+
+  subgraph INP[State and action inputs]
+    direction TB
+    S[State history] --> SE[state_encoder<br/>CategorySpecificMLP]
+    AN[Noised action chunk] --> AE[action_encoder<br/>MultiEmbodimentActionEncoder]
+    EID[Embodiment ID] --> SE
+    EID --> AE
+  end
+
+  SE --> CONCAT[concat state + action tokens]
+  AE --> CONCAT
+
+  subgraph S1[System 1 — DiT action head]
+    direction TB
+    DIT[DiT blocks<br/>self-attn on state+action<br/>cross-attn on vl_embeds]
+    AD[action_decoder<br/>CategorySpecificMLP]
+    DIT --> AD
+  end
+
+  CONCAT --> DIT
+  VLE -. cross-attention source .-> DIT
+  AD --> OUT[Action chunk H=16<br/>flow matching K=4 to 5 steps]
 
   classDef new fill:#ffe8c2,stroke:#b47820,color:#000
-  class VLSA,PRE new
+  class VLLN,VLSA new
 ```
 
-Orange = components added progressively. The **core pattern** (separate DiT cross-attending to truncated-VLM features, with per-embodiment MLPs on state/action) is unchanged N1 → N1.7. The evolution is all in the orange boxes + VLM identity + training recipe.
+**Reading the diagram:**
+- S2 (VLM backbone) produces `backbone_features` from the last layer of a **physically truncated** LLM (the `select_layer` code `layers.pop()`s all layers past that index — there's no separate "tap" layer).
+- The orange path between S2 and S1 is where GR00T evolved version-to-version: `vlln` LayerNorm added in **N1.6**, `vl_self_attention` SelfAttentionTransformer added in **N1.7**. N1 and N1.5 feed raw `backbone_features` directly to DiT as `encoder_hidden_states`.
+- S1 (DiT action head) does **self-attention over concatenated state + action tokens** and **cross-attention into `vl_embeds`** inside each `BasicTransformerBlock`. `N1.6+`'s `AlternateVLDiT` optionally alternates image-only vs. image+text cross-attention across blocks.
+- The `state_encoder` / `action_encoder` / `action_decoder` are all **per-embodiment** (`CategorySpecificMLP` selects which head by `embodiment_id`), which is what gives GR00T cross-embodiment support.
+
+The **core pattern** (separate DiT cross-attending to truncated-VLM features with per-embodiment MLPs on state/action) is unchanged N1 → N1.7. Evolution is in the orange pre-DiT path, the VLM identity, and the training recipe — §3 below details each.
 
 ---
 
