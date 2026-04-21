@@ -16,27 +16,30 @@ Every variant below is a point in this trade-off space.
 
 ```mermaid
 flowchart TB
-  ROOT[Attention]
-  ROOT --> SOFT[Softmax family<br/>O(N²) quadratic]
-  ROOT --> LIN[Linear / kernel family<br/>O(N) recurrent or chunked]
+  ROOT["Attention"]
+  ROOT --> SOFT["Softmax family<br/>quadratic O N squared"]
+  ROOT --> LIN["Linear / kernel family<br/>linear O of N"]
 
-  SOFT --> MHA[MHA<br/>Multi-Head]
-  SOFT --> MQA[MQA<br/>Multi-Query]
-  SOFT --> GQA[GQA<br/>Grouped-Query ★ Qwen3]
-  SOFT --> CAUSAL[Causal mask<br/>LLM decoder]
-  SOFT --> BIDIR[Bidirectional<br/>encoder / DDVLA actions]
-  SOFT --> SWIN[Sliding-window<br/>local only]
-  SOFT --> CROSS[Cross-attention<br/>★ GR00T DiT]
-  SOFT --> QKN[+ QK-Norm<br/>★ Qwen3 stability]
-  SOFT --> FLASH[FlashAttention-2/3<br/>kernel, not a variant]
+  SOFT --> SG1["Head grouping<br/>MHA, MQA, GQA"]
+  SOFT --> SG2["Masking<br/>Causal, Bidirectional,<br/>Sliding-window, Block-causal"]
+  SOFT --> SG3["Cross-attention"]
+  SOFT --> SG4["Stability<br/>QK-Norm"]
+  SOFT --> SG5["Kernel<br/>FlashAttention-2 / 3"]
 
-  LIN --> LINEAR[Linear attention<br/>Performer / Linformer]
-  LIN --> SSM[State-space /<br/>Mamba / Mamba-2]
-  LIN --> DELTA[DeltaNet<br/>Gated DeltaNet ★ Qwen3.5]
-  LIN --> GATED[Gated Attention<br/>★ Qwen3-Next / 3.5]
+  LIN --> LG1["Linear attention<br/>Performer, Linformer"]
+  LIN --> LG2["State-space<br/>Mamba, Mamba-2"]
+  LIN --> LG3["Delta rule<br/>DeltaNet,<br/>Gated DeltaNet"]
+  LIN --> LG4["Gated softmax<br/>Gated Attention"]
+
+  SG1:::shipped
+  SG3:::shipped
+  SG4:::shipped
+  LG3:::shipped
+  LG4:::shipped
+  classDef shipped fill:#fff3b0,stroke:#b58900,color:#333
 ```
 
-★ = actually shipped in a 2026 VLA or Qwen release (details in §5).
+**Legend.** Yellow-filled boxes are actually shipped in a 2026 VLA or Qwen release (details in §5): GQA is used in Qwen3 dense and MoE; cross-attention connects GR00T's DiT to its VLM; QK-Norm was added in Qwen3 for training stability; Gated DeltaNet and Gated Attention together form the Qwen3-Next / Qwen3.5 hybrid.
 
 ---
 
