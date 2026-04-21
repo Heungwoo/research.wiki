@@ -2,6 +2,11 @@
 
 - [[Home]]
 
+### 🧠 ML foundations 🆕
+- [[ML Foundations|ML]]
+  - [[Attention Variants|ML-Attention]]
+  - [[Normalization Variants|ML-Normalization]]
+
 ### 📖 In-depth reviews
 - **Cross-paper:**
   - [[VLA Architectures|Review-VLA-Architecture]]
