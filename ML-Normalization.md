@@ -14,24 +14,31 @@ Normalization layers exist to fix three separate problems, and each "variant" tr
 
 ```mermaid
 flowchart TB
-  ROOT[Normalization]
-  ROOT --> STAT[Statistical<br/>reshape distribution]
-  ROOT --> COND[Conditional<br/>inject a signal]
+  ROOT["Normalization"]
+  ROOT --> STAT["Statistical<br/>reshape distribution"]
+  ROOT --> COND["Conditional<br/>inject a signal"]
 
-  STAT --> BN[BatchNorm<br/>over batch dim]
-  STAT --> LN[LayerNorm<br/>over feature dim]
-  STAT --> RMSN["RMSNorm<br/>★ Qwen3, Llama"]
-  STAT --> GN[GroupNorm<br/>over feature groups]
-  STAT --> IN[InstanceNorm<br/>over H×W]
+  STAT --> BN["BatchNorm<br/>over batch dim"]
+  STAT --> LN["LayerNorm<br/>over feature dim"]
+  STAT --> RMSN["RMSNorm"]
+  STAT --> GN["GroupNorm<br/>over feature groups"]
+  STAT --> INORM["InstanceNorm<br/>over H and W"]
 
-  COND --> ADALN["AdaLN / scale-shift<br/>★ DiT"]
-  COND --> ADALNZ["AdaLN-Zero<br/>★ DiT-XL"]
-  COND --> ADARMS["adaptive RMSNorm<br/>★ π0.7"]
-  COND --> FILM[FiLM<br/>affine per-channel]
-  COND --> QKN["QK-Norm<br/>★ Qwen3 stability"]
+  COND --> ADALN["AdaLN scale-shift"]
+  COND --> ADALNZ["AdaLN-Zero"]
+  COND --> ADARMS["Adaptive RMSNorm"]
+  COND --> FILM["FiLM<br/>affine per-channel"]
+  COND --> QKN["QK-Norm"]
+
+  RMSN:::shipped
+  ADALN:::shipped
+  ADALNZ:::shipped
+  ADARMS:::shipped
+  QKN:::shipped
+  classDef shipped fill:#fff3b0,stroke:#b58900,color:#333
 ```
 
-★ = shipped in a 2026 VLA or Qwen release (details in §5).
+**Legend.** Yellow-filled boxes are actually shipped in a 2026 VLA or Qwen release (details in §8): RMSNorm is standard in Qwen3 and Llama; AdaLN and AdaLN-Zero are the DiT-family modulation used in GR00T; adaptive RMSNorm is π0.7's timestep injection; QK-Norm is the Qwen2.5 to Qwen3 stability upgrade.
 
 ---
 
@@ -106,12 +113,12 @@ Placement matters. It is the single most important stability choice in a transfo
 
 ```mermaid
 flowchart LR
-  subgraph Post["Post-norm (original, GPT-1 / BERT)"]
-    PIN[x] --> PATT[attention] --> PADD1[+ residual] --> PLN1[LayerNorm] --> PFF[FFN] --> PADD2[+ residual] --> PLN2[LayerNorm] --> POUT[out]
+  subgraph Post["Post-norm: original GPT-1 and BERT"]
+    PIN["x"] --> PATT["attention"] --> PADD1["residual add"] --> PLN1["LayerNorm"] --> PFF["FFN"] --> PADD2["residual add"] --> PLN2["LayerNorm"] --> POUT["out"]
   end
-  subgraph Pre["Pre-norm (GPT-2 onward, Qwen3, Llama, all 2024+ LLMs)"]
-    RIN[x] --> RLN1[LayerNorm] --> RATT[attention] --> RADD1[+ residual]
-    RADD1 --> RLN2[LayerNorm] --> RFF[FFN] --> RADD2[+ residual] --> ROUT[out]
+  subgraph Pre["Pre-norm: GPT-2 onward, Qwen3, Llama, all 2024+ LLMs"]
+    RIN["x"] --> RLN1["LayerNorm"] --> RATT["attention"] --> RADD1["residual add"]
+    RADD1 --> RLN2["LayerNorm"] --> RFF["FFN"] --> RADD2["residual add"] --> ROUT["out"]
   end
 ```
 
@@ -125,14 +132,15 @@ Discussed also on the [[Attention page|ML-Attention]]. The full norm story:
 
 ```mermaid
 flowchart LR
-  X[Input x] --> WQ[W_Q · x] --> Qraw[Q_raw] --> QNORM["RMSNorm per-head<br/>over head_dim"] --> Q[Q]
-  X --> WK[W_K · x] --> Kraw[K_raw] --> KNORM["RMSNorm per-head<br/>over head_dim"] --> K[K]
-  X --> WV[W_V · x] --> V[V]
-  Q --> DOT[Q · Kᵀ / √d_head]
+  X["Input x"] --> WQ["W_Q times x"] --> Qraw["Q_raw"] --> QNORM["RMSNorm per-head<br/>over head_dim"] --> Q["Q"]
+  X --> WK["W_K times x"] --> Kraw["K_raw"] --> KNORM["RMSNorm per-head<br/>over head_dim"] --> K["K"]
+  X --> WV["W_V times x"] --> V["V"]
+  Q --> DOT["Q · K_transposed<br/>scaled by sqrt d_head"]
   K --> DOT
-  DOT --> SOFT[softmax]
-  SOFT --> MUL
-  V --> MUL[·V] --> Y
+  DOT --> SOFT["softmax"]
+  SOFT --> MUL["times V"]
+  V --> MUL
+  MUL --> Y["Y"]
 ```
 
 Qwen3 specifics (verbatim from `transformers/models/qwen3/modeling_qwen3.py`):
@@ -161,14 +169,14 @@ Equivalent mermaid:
 
 ```mermaid
 flowchart LR
-  T[timestep t] --> EMB[sinusoidal embed<br/>+ MLP] --> THREE["γ, β, α ∈ ℝ^d"]
-  X[x] --> LN[LayerNorm] --> SCALE["·γ"]
+  T["timestep t"] --> EMB["sinusoidal embed<br/>then MLP"] --> THREE["produce gamma, beta, alpha<br/>each of dim d"]
+  X["x"] --> LN["LayerNorm"] --> SCALE["scale by gamma"]
   THREE --> SCALE
-  SCALE --> SHIFT["+ β"]
+  SCALE --> SHIFT["add beta"]
   THREE --> SHIFT
-  SHIFT --> GATE["·α (gate)"]
+  SHIFT --> GATE["gate by alpha"]
   THREE --> GATE
-  GATE --> OUT[out]
+  GATE --> OUT["out"]
 ```
 
 **AdaLN-Zero** (DiT-XL) initializes α to zero, so the block is the identity at init; this dramatically stabilizes training because the conditioning path has to earn its weight.
@@ -247,17 +255,17 @@ This is the normalization choice that is most instructive for a working VLA engi
 
 ```mermaid
 flowchart LR
-  subgraph N1[N1: no interface norm]
-    V1[VLM hidden states] --> DITCA1[DiT cross-attention]
+  subgraph N1["N1 — no interface norm"]
+    V1["VLM hidden states"] --> DITCA1["DiT cross-attention"]
   end
-  subgraph N15[N1.5: adapter MLP + LN]
-    V2[VLM hidden states<br/>frozen] --> ADAPTER[adapter MLP] --> LN15[LayerNorm] --> DITCA2[DiT cross-attention]
+  subgraph N15["N1.5 — adapter MLP and LayerNorm"]
+    V2["VLM hidden states<br/>frozen"] --> ADAPTER["adapter MLP"] --> LN15["LayerNorm"] --> DITCA2["DiT cross-attention"]
   end
-  subgraph N16[N1.6: vlln drops the adapter]
-    V3[VLM hidden states<br/>top-4 layers tuned] --> VLLN[vlln = LayerNorm] --> DITCA3[DiT cross-attention]
+  subgraph N16["N1.6 — vlln replaces the adapter"]
+    V3["VLM hidden states<br/>top-4 layers tuned"] --> VLLN["vlln LayerNorm"] --> DITCA3["DiT cross-attention"]
   end
-  subgraph N17[N1.7: vlln + vl_self_attention]
-    V4[VLM hidden states<br/>Qwen3-VL-2B] --> VLLN2[vlln = LayerNorm] --> VSA[vl_self_attention<br/>SelfAttentionTransformer] --> DITCA4[DiT cross-attention]
+  subgraph N17["N1.7 — vlln and vl_self_attention"]
+    V4["VLM hidden states<br/>Qwen3-VL-2B"] --> VLLN2["vlln LayerNorm"] --> VSA["vl_self_attention<br/>SelfAttentionTransformer"] --> DITCA4["DiT cross-attention"]
   end
 ```
 

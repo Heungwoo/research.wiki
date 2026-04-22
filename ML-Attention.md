@@ -57,16 +57,16 @@ Diagram:
 
 ```mermaid
 flowchart LR
-  X[Input tokens<br/>X ∈ ℝ^{N×d}] --> QP[W_Q] --> Q[Q]
-  X --> KP[W_K] --> K[K]
-  X --> VP[W_V] --> V[V]
-  Q --> DOT[Q·Kᵀ / √d_head]
+  X["Input tokens<br/>X in R^(N x d)"] --> QP["W_Q"] --> Q["Q"]
+  X --> KP["W_K"] --> K["K"]
+  X --> VP["W_V"] --> V["V"]
+  Q --> DOT["Q · K_transposed<br/>divided by sqrt d_head"]
   K --> DOT
-  DOT --> MASK[optional mask<br/>causal / local / cross]
-  MASK --> SM[softmax row-wise] --> A[attention matrix<br/>N×N]
-  A --> MUL[A · V] --> V2[ ]
+  DOT --> MASK["optional mask<br/>causal, local, or cross"]
+  MASK --> SM["softmax<br/>row-wise"] --> A["attention matrix<br/>shape N by N"]
+  A --> MUL["attention · V"]
   V --> MUL
-  MUL --> Y[Output Y ∈ ℝ^{N×d}]
+  MUL --> Y["Output Y"]
 ```
 
 Everything below is a **modification** of this pipeline.
@@ -81,20 +81,20 @@ These three are algebraically the same, and differ only in **how many KV heads e
 
 ```mermaid
 flowchart TB
-  subgraph MHA["MHA — Multi-Head (vanilla)"]
-    Q1[Q heads: 16] --> AT1[attention] --> O1[out]
-    K1[K heads: 16] --> AT1
-    V1[V heads: 16] --> AT1
+  subgraph MHA["MHA Multi-Head vanilla"]
+    Q1["Q heads = 16"] --> AT1["attention"] --> O1["out"]
+    K1["K heads = 16"] --> AT1
+    V1["V heads = 16"] --> AT1
   end
-  subgraph GQA["GQA — Grouped-Query (Qwen3, Llama 3+)"]
-    Q2[Q heads: 16] --> AT2[attention] --> O2[out]
-    K2[K heads: 8<br/>each shared by 2 Q heads] --> AT2
-    V2[V heads: 8] --> AT2
+  subgraph GQA["GQA Grouped-Query used in Qwen3 and Llama 3"]
+    Q2["Q heads = 16"] --> AT2["attention"] --> O2["out"]
+    K2["K heads = 8<br/>each shared by 2 Q heads"] --> AT2
+    V2["V heads = 8"] --> AT2
   end
-  subgraph MQA["MQA — Multi-Query (PaLM, Falcon)"]
-    Q3[Q heads: 16] --> AT3[attention] --> O3[out]
-    K3[K heads: 1<br/>shared by ALL Q heads] --> AT3
-    V3[V heads: 1] --> AT3
+  subgraph MQA["MQA Multi-Query used in PaLM and Falcon"]
+    Q3["Q heads = 16"] --> AT3["attention"] --> O3["out"]
+    K3["K heads = 1<br/>shared by ALL Q heads"] --> AT3
+    V3["V heads = 1"] --> AT3
   end
 ```
 
@@ -121,17 +121,17 @@ The mask is applied to `Q·Kᵀ` before softmax. The *attention code itself is u
 
 ```mermaid
 flowchart LR
-  subgraph C["Causal (decoder / LLM)"]
+  subgraph C["Causal: decoder / LLM"]
     direction TB
     c1["token i sees tokens 0..i only<br/>triangular mask"]
   end
-  subgraph B["Bidirectional (encoder / DDVLA actions)"]
+  subgraph B["Bidirectional: encoder / DDVLA actions"]
     direction TB
     b1["token i sees ALL tokens<br/>no mask"]
   end
-  subgraph BC["Block-causal (π0.7)"]
+  subgraph BC["Block-causal: π0.7"]
     direction TB
-    bc1["block A: bidirectional inside<br/>block B: attends A + itself (bidir within B)<br/>block C: causal over A,B,C"]
+    bc1["block A -- bidirectional inside<br/>block B -- attends A and itself, bidir within B<br/>block C -- causal over A, B, C"]
   end
 ```
 
@@ -160,17 +160,17 @@ Queries come from one stream, keys & values from another. This is the canonical 
 
 ```mermaid
 flowchart LR
-  subgraph Decoder["Decoder stream (action DiT)"]
-    X1[state+action tokens] --> WQ[W_Q] --> Qd[Q]
+  subgraph Decoder["Decoder stream: action DiT"]
+    X1["state and action tokens"] --> WQ["W_Q"] --> Qd["Q"]
   end
-  subgraph Encoder["Encoder stream (VLM features)"]
-    X2[VLM hidden states] --> WK[W_K] --> Kd[K]
-    X2 --> WV[W_V] --> Vd[V]
+  subgraph Encoder["Encoder stream: VLM features"]
+    X2["VLM hidden states"] --> WK["W_K"] --> Kd["K"]
+    X2 --> WV["W_V"] --> Vd["V"]
   end
-  Qd --> ATTN[softmax(QKᵀ/√d)·V]
+  Qd --> ATTN["softmax Q · K_T scaled by sqrt d<br/>times V"]
   Kd --> ATTN
   Vd --> ATTN
-  ATTN --> OUT[action output]
+  ATTN --> OUT["action output"]
 ```
 
 GR00T (all versions) uses cross-attention from its DiT into the frozen/tuned VLM hidden states. RDT-1B, DexVLA, Fast-in-Slow all use some cross-attention variant. π-series **does not** — it uses same-stack MoE with prefix-KV instead (see [[Review-VLM-Action-Connection]]).
@@ -183,14 +183,15 @@ GR00T (all versions) uses cross-attention from its DiT into the frozen/tuned VLM
 
 ```mermaid
 flowchart LR
-  X[Input] --> WQ[W_Q] --> Qraw[Q_raw] --> QN[RMSNorm<br/>per-head<br/>over head_dim] --> Q[Q]
-  X --> WK[W_K] --> Kraw[K_raw] --> KN[RMSNorm<br/>per-head<br/>over head_dim] --> K[K]
-  X --> WV[W_V] --> V[V]
-  Q --> DOT[Q·Kᵀ / √d_head]
+  X["Input"] --> WQ["W_Q"] --> Qraw["Q_raw"] --> QN["RMSNorm<br/>per-head<br/>over head_dim"] --> Q["Q"]
+  X --> WK["W_K"] --> Kraw["K_raw"] --> KN["RMSNorm<br/>per-head<br/>over head_dim"] --> K["K"]
+  X --> WV["W_V"] --> V["V"]
+  Q --> DOT["Q · K_transposed<br/>scaled by sqrt d_head"]
   K --> DOT
-  DOT --> SM[softmax] --> A[attention]
-  A --> MUL
-  V --> MUL[· V] --> OUT[Y]
+  DOT --> SM["softmax"] --> A["attention"]
+  A --> MUL["multiply by V"]
+  V --> MUL
+  MUL --> OUT["Y"]
 ```
 
 Exact code from `transformers/models/qwen3/modeling_qwen3.py`:
@@ -272,14 +273,14 @@ This is the part that is novel to this wiki.
 
 ```mermaid
 flowchart TB
-  IN[Input tokens]
-  IN --> B0[Block 1: Gated DeltaNet → MoE]
-  B0 --> B1[Block 2: Gated DeltaNet → MoE]
-  B1 --> B2[Block 3: Gated DeltaNet → MoE]
-  B2 --> B3["Block 4: Gated Attention (softmax, GQA) → MoE"]
-  B3 --> B4[Block 5: Gated DeltaNet → MoE]
-  B4 --> DOTS[... 12 repeats of this 4-block pattern ...]
-  DOTS --> OUT[Output]
+  IN["Input tokens"]
+  IN --> B0["Block 1 — Gated DeltaNet then MoE"]
+  B0 --> B1["Block 2 — Gated DeltaNet then MoE"]
+  B1 --> B2["Block 3 — Gated DeltaNet then MoE"]
+  B2 --> B3["Block 4 — Gated Attention softmax GQA then MoE"]
+  B3 --> B4["Block 5 — Gated DeltaNet then MoE"]
+  B4 --> DOTS["repeat the 4-block pattern 12 times"]
+  DOTS --> OUT["Output"]
 ```
 
 - 48 total layers laid out as `12 × (3 DeltaNet → MoE blocks + 1 Gated-Attention → MoE block)`.
@@ -312,13 +313,13 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-  subgraph DiT[GR00T N1.6+ AlternateVLDiT, 32 blocks total]
+  subgraph DiT["GR00T N1.6 AlternateVLDiT, 32 blocks total"]
     direction TB
-    SA[Self-attention<br/>on state+action]
-    CA[Cross-attention<br/>to VL features]
+    SA["Self-attention<br/>on state and action"]
+    CA["Cross-attention<br/>to VL features"]
   end
-  CA -->|block 0, 4, 8, …<br/>every 2·N blocks| TEXT_IMG["cross-attend to<br/>TEXT + IMAGE"]
-  CA -->|block 1, 2, 3, 5, 6, 7, …| IMG_ONLY["cross-attend to<br/>IMAGE only"]
+  CA -->|"block 0, 4, 8 ... every 2N blocks"| TEXT_IMG["cross-attend to<br/>TEXT and IMAGE"]
+  CA -->|"block 1, 2, 3, 5, 6, 7 ..."| IMG_ONLY["cross-attend to<br/>IMAGE only"]
 ```
 
 The mask is constructed inside the block:
@@ -336,12 +337,12 @@ Reason: image patch tokens outnumber text tokens ~100:1, so giving every block e
 
 ```mermaid
 flowchart LR
-  subgraph Prefix[Prefix — computed once, cached]
-    OBS[image tokens<br/>bidirectional among themselves] --> SG[subgoal tokens<br/>bidir within; can attend obs]
-    SG --> TXT[text tokens<br/>causal after obs & subgoal]
+  subgraph Prefix["Prefix: computed once, cached"]
+    OBS["image tokens<br/>bidirectional among themselves"] --> SG["subgoal tokens<br/>bidir within<br/>can attend obs"]
+    SG --> TXT["text tokens<br/>causal after obs and subgoal"]
   end
-  subgraph Action[Action tokens — re-computed every denoising step]
-    A[action tokens<br/>bidirectional among themselves<br/>attend all of Prefix]
+  subgraph Action["Action tokens: re-computed every denoising step"]
+    A["action tokens<br/>bidirectional among themselves<br/>attend all of Prefix"]
   end
   Prefix --> Action
 ```
@@ -354,14 +355,14 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  subgraph Causal[Standard VLM causal mask]
-    A0[a0] --> A1[a1] --> A2[a2] --> A3[a3]
+  subgraph Causal["Standard VLM causal mask"]
+    A0["a0"] --> A1["a1"] --> A2["a2"] --> A3["a3"]
     A3 -- "sees 0..3" --> A3
   end
-  subgraph Bidir[DDVLA action span: mask replaced with all-ones]
-    B0[a0] <--> B1[a1]
-    B1 <--> B2[a2]
-    B2 <--> B3[a3]
+  subgraph Bidir["DDVLA action span: mask replaced with all-ones"]
+    B0["a0"] <--> B1["a1"]
+    B1 <--> B2["a2"]
+    B2 <--> B3["a3"]
     B0 <--> B2
     B0 <--> B3
     B1 <--> B3
