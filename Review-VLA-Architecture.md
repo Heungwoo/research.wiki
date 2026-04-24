@@ -254,6 +254,8 @@ flowchart LR
 - **Pick when:** No robot data for the target, or you want video-pretraining advantages.
 
 ### Category F — Hierarchical / dual-system / MoE
+> 📖 Deeper treatment of the **cognitive framing** (Kahneman → Bengio → Chiriatti, Figure Helix-02, Sharpa CraftNet, ~26 dual/triple-system papers): see [[Review: System 0 / 1 / 2 for Humanoids|Review-System-0-1-2]].
+
 - **Mechanism:** Decompose the policy into asynchronous components: slow System 2 VLM for planning + fast System 1 for control, optionally with sparse mixture-of-experts in either.
 - **Exemplars:** **GR00T N1/N1.5/N1.6**, **Hi-Robot**, **[[π0.5|CoRL-2025-pi05]]** / **[[π0.7|ICLR-2026-pi07]]** (subtask + action expert), **[[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]**, **[[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]**, **AdaMoE**, **RoboDual**, **OpenHelix**, **VITA-VLA** (reverse distillation). **NeurIPS 2025 additions:** **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** (S1 *embedded inside* S2 via shared parameters, not cascaded), **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** (Dynamic MoE that routes reasoning vs. action), **[[ThinkAct|NeurIPS-2025-ThinkAct]]** (NVIDIA — MLLM plans rewarded via RL, compressed to visual latent for action head), **[[VLA-OS|NeurIPS-2025-VLA-OS]]** (controlled study that validates Hierarchical > Integrated > Action-Only).
 - **Pros:** ✅ Decouples control frequency from reasoning frequency · ✅ capacity scaling via sparse experts · ✅ best empirical results on long-horizon tasks.

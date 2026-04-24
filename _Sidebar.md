@@ -11,6 +11,7 @@
 - **Cross-paper:**
   - [[VLA Architectures|Review-VLA-Architecture]]
   - [[VLM↔Action Connection|Review-VLM-Action-Connection]]
+  - [[System 0 / 1 / 2|Review-System-0-1-2]] 🆕
   - [[RL for VLA|RL]]
   - [[VLA Memory|Review-VLA-Memory]]
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
