@@ -25,7 +25,7 @@ A side-by-side comparison of Physical Intelligence's VLA releases through **mode
 | **Proprioception** | Discretized tokens | Discretized tokens | Discretized tokens | **Linear projection** to backbone dim |
 | **Input cameras** | 3 | up to 3 | up to 4 (base + 2 wrist + rear) @ 448² | 4 cameras + up to **3 subgoal images** |
 | **Action chunk / denoise** | 50 / 10 | 50 / fewer | 50 / **5** (63ms on H100) | 50 / 5 (+ RTC training for 0–240ms latency) |
-| **Attention mask** | Causal | Bidirectional on images | Bidirectional on images/actions, causal on text | Block-causal: obs & subgoals bidirectional; subgoals attend obs |
+| **Attention mask** | Causal | **Global bidirectional** (image + text 모두 bidir, per π0.7 Appendix B) | (paper 명시 없음 — π0.7 Appendix B "no image goals → π0.5 동일"에서 역추론하면 π0.5와 같은 global bidirectional일 가능성 높음) | **Conditional block-causal** (Appendix B): subgoal images 있을 때 → obs & subgoal tokens bidir within themselves, subgoal이 obs attend, **후속 text tokens (subtask/metadata) causal**, 50 action tokens bidir + VLM activations attend; 이미지 goals 없을 때 → π0.5-style global bidirectional로 fallback |
 
 ## Training recipe deltas
 

@@ -87,7 +87,10 @@ Orange boxes = changes relative to π0.6. The VLM backbone + flow-matching actio
 - **History encoder (NEW).** MEM-style video encoder. Takes up to **4 cameras** (base + 2 wrist + optional rear) × **up to 6 history frames** at **448×448**; compresses spatially and temporally to a single frame's worth of tokens regardless of # frames. History stride = 1 s; full history dropped with p = 0.3, rear view dropped with p = 0.3.
 - **Proprioception (NEW).** Unlike π0.6 which used discretized text tokens, π0.7 embeds the robot state via a **linear projection** to the backbone dimension; each history-state gets its own token.
 - **Action expert.** 860M flow-matching transformer, **50-token** chunk. Uses adaptive RMSNorm for timestep injection. Action tokens attend bidirectionally among themselves and can attend all VLM activations.
-- **Attention.** Block-causal: observation & subgoal tokens use bidirectional attention within themselves; subgoal tokens can attend observations; subsequent text tokens use causal attention.
+- **Attention (conditional, per Appendix B).** π0.7 uses *different* attention patterns depending on what's in the prompt:
+  - **No image goals in prompt** → falls back to **the same global bidirectional attention as π0.5** (image and text embeddings all attend each other bidirectionally). This is the important correction over earlier wiki notes that claimed π0.6 already used causal-on-text — Appendix B explicitly says "in absence of image goals we use the same attention patterns as in π0.5, with global bidirectional attention between embeddings for all".
+  - **With image goals (subgoal images)** → switches to **block-causal**: observation tokens and subgoal-image tokens are bidirectional within themselves; subgoal-image tokens can additionally attend observations; **the following text tokens (subtask, metadata) use causal attention**. This is the change motivated by the new prompt modalities (subgoal images, metadata) — bidirectional everywhere would let metadata leak across components and clash with the per-component dropout + CFG-on-metadata recipe.
+  - **Action tokens** (50 tokens, in both modes) attend bidirectionally among themselves and can attend all VLM activations.
 - **Total parameters.** ~5B (π0.7 policy) + 14B (BAGEL world model) + small high-level policy.
 
 ### 4.2 Knowledge Insulation (inherited from π0.6)
