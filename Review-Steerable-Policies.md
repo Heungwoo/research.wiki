@@ -119,18 +119,18 @@ The training data isn't human-labeled at multiple levels — that would not scal
 
 ```mermaid
 flowchart LR
-  D[Bridge V2 demos<br/>WidowX trajectories] --> G[Gemini-based labeler]
-  G --> S1[Subtask labels]
-  G --> S2[Atomic-motion labels]
-  G --> S3[Point labels<br/>(u,v) per step]
-  G --> S4[Gripper-trace labels<br/>short (u,v) sequences]
-  G --> S5[Hybrid combinations]
-  S1 --> T[Training data<br/>each frame paired with<br/>multiple steering commands]
+  D["Bridge V2 demos<br/>WidowX trajectories"] --> G["Gemini-based labeler"]
+  G --> S1["Subtask labels"]
+  G --> S2["Atomic-motion labels"]
+  G --> S3["Point labels<br/>(u, v) per step"]
+  G --> S4["Gripper-trace labels<br/>short (u, v) sequences"]
+  G --> S5["Hybrid combinations"]
+  S1 --> T["Training data<br/>each frame paired with<br/>multiple steering commands"]
   S2 --> T
   S3 --> T
   S4 --> T
   S5 --> T
-  T --> POL[Steerable Policy<br/>OpenVLA or π0.5 fine-tune]
+  T --> POL["Steerable Policy<br/>OpenVLA or π0.5 fine-tune"]
   classDef data fill:#e1bee7,stroke:#6a1b9a,color:#000
   classDef step fill:#fff9c4,stroke:#f57f17,color:#000
   class D,T data
