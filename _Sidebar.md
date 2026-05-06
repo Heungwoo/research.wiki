@@ -23,7 +23,8 @@
   - [[VLM4VLA (long-form)|Review-VLM4VLA]]
   - [[Fast-in-Slow (long-form)|Review-Fast-in-Slow]]
   - [[Discrete Diffusion VLA (long-form)|Review-Discrete-Diffusion-VLA]]
-  - [[GR00T series N1 → N1.7|Review-GR00T-Series]] 🆕
+  - [[GR00T series N1 → N1.7|Review-GR00T-Series]]
+  - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
 
 ### Conferences
 - [[ICLR]]
@@ -77,6 +78,7 @@
   - [[Hybrid Training|ICLR-2026-Hybrid-Training]]
   - [[Embodied-R1|ICLR-2026-Embodied-R1]]
   - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]]
+  - [[LBM Co-training Study (TRI)|ICLR-2026-LBM-Cotraining]] 🆕
 - Dexterous Manipulation
   - [[DexNDM|ICLR-2026-DexNDM]]
   - [[UniHM|ICLR-2026-UniHM]]
