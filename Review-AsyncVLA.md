@@ -55,23 +55,23 @@ If that deployment model becomes standard — and the trend lines for [[ICLR-202
 
 ```mermaid
 flowchart TB
-  subgraph Remote[Remote workstation · NVIDIA RTX 4090]
+  subgraph Remote["Remote workstation · NVIDIA RTX 4090"]
     direction TB
-    G[Goal: 2D pose OR language] --> BVLA
-    HX[Past observation I_{t-k}] --> BVLA[OmniVLA · 8.26B<br/>SigLIP + DINOv2 + LLaMA-2-7B<br/>5 Hz]
-    BVLA --> Z[Action-token embedding z_{t-k}]
+    G["Goal: 2D pose OR language"] --> BVLA
+    HX["Past observation I(t−k)"] --> BVLA["OmniVLA · 8.26B<br/>SigLIP + DINOv2 + LLaMA-2-7B<br/>5 Hz"]
+    BVLA --> Z["Action-token embedding z(t−k)"]
   end
 
-  Z -- WiFi · 0.28-6.0 s --> NET((stale<br/>delivery))
+  Z -- "WiFi · 0.28–6.0 s" --> NET(("stale<br/>delivery"))
 
-  subgraph Edge[Robot · Jetson Orin 30W]
+  subgraph Edge["Robot · Jetson Orin 30W"]
     direction TB
-    NET --> EA[Edge Adapter · 76M params · 8 Hz]
-    OBSC[Recent observation I_t] --> EA
-    HXC[Same delayed I_{t-k} the cloud used] --> EA
-    EA --> AC[Refined action chunk a_t..a_{t+H}]
-    AC --> PD[PD controller · 10 Hz]
-    PD --> ROB[Vizbot]
+    NET --> EA["Edge Adapter · 76M params · 8 Hz"]
+    OBSC["Recent observation I(t)"] --> EA
+    HXC["Same delayed I(t−k) the cloud used"] --> EA
+    EA --> AC["Refined action chunk a(t) … a(t+H)"]
+    AC --> PD["PD controller · 10 Hz"]
+    PD --> ROB["Vizbot"]
   end
 
   classDef remote fill:#bbdefb,stroke:#1565c0,color:#000
@@ -114,10 +114,10 @@ Note that the Edge Adapter (**76 M**) is *smaller* than the OmniVLA-edge baselin
 
 ```mermaid
 flowchart LR
-  D[Training trajectories] --> CLF{|p_final - p_chunk_start| > d_th = 1m?}
-  CLF -- yes --> UP[Up-weight in loss<br/>"reactive sample"]
-  CLF -- no --> NORM[Normal weight]
-  UP --> L[Imitation + smoothing loss]
+  D["Training trajectories"] --> CLF{"chunk Δpose > d_th = 1.0 m ?"}
+  CLF -- yes --> UP["Up-weight in loss<br/>(reactive sample)"]
+  CLF -- no --> NORM["Normal weight"]
+  UP --> L["Imitation + smoothing loss"]
   NORM --> L
 
   classDef d fill:#e1bee7,stroke:#6a1b9a,color:#000
