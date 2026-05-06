@@ -25,6 +25,7 @@
   - [[Discrete Diffusion VLA (long-form)|Review-Discrete-Diffusion-VLA]]
   - [[GR00T series N1 → N1.7|Review-GR00T-Series]]
   - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
+  - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
 
 ### Conferences
 - [[ICLR]]
@@ -79,6 +80,7 @@
   - [[Embodied-R1|ICLR-2026-Embodied-R1]]
   - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]]
   - [[LBM Co-training Study (TRI)|ICLR-2026-LBM-Cotraining]] 🆕
+  - [[AsyncVLA (Levine lab)|ICLR-2026-AsyncVLA]] 🆕
 - Dexterous Manipulation
   - [[DexNDM|ICLR-2026-DexNDM]]
   - [[UniHM|ICLR-2026-UniHM]]
