@@ -12,9 +12,9 @@ This page sits in the [[Review-VLA-Architecture|VLA architectures review]] as a 
 
 ## 1. TL;DR
 
-Standard hierarchical VLA stacks (GR00T, π0.5, Hi Robot) use **natural-language subtask strings** as the System-2 ↔ System-1 interface. The authors argue this NL bottleneck is too vague to actually steer low-level control — "move arm left" doesn't distinguish 1 cm from 10 cm, and "pick the carrot" doesn't say *which* carrot or *which side* to grasp. Their fix: train **Steerable Policies** that accept a **mixed multi-level command vocabulary** (subtasks + atomic motions + pixel-grounded points + gripper traces + hybrids) generated automatically by a foundation-model annotator. They then drive the steered policy two different ways — (a) a fine-tuned chain-of-thought reasoner, (b) an off-the-shelf API VLM (Gemini) via in-context learning — and beat ECoT, ECoT-Lite, OpenVLA, π0.5, and SayCan-like baselines on real-robot Bridge WidowX evaluations.
+Standard hierarchical VLA stacks (GR00T, π0.5, Hi Robot, RoboBrain) use **natural-language subtask strings** as the System-2 ↔ System-1 interface. The authors argue this NL bottleneck is too vague to actually steer low-level control — "move arm left" doesn't distinguish 1 cm from 10 cm, and "pick the carrot" doesn't say *which* carrot or *which side* to grasp. Their fix: train **Steerable Policies** that accept a **6-category command vocabulary** (Tasks · Subtasks · Atomic motions · Points · Gripper traces · Combinations) generated automatically by a foundation-model labeling pipeline (Molmo + SAM2 + DETR + Gemini), expanding Bridge V2 from **38k task-level labels → 206k subtasks → ~2M total steering commands**. They then drive the steered policy two different ways — (a) a fine-tuned embodied-reasoning VLM that queries every 5 env steps, (b) an off-the-shelf Gemini API via in-context learning that queries every 20 env steps — and beat ECoT, ECoT-Lite, OpenVLA, π0.5, and SayCan-like baselines on real-robot Bridge WidowX evaluations.
 
-The headline contribution is **the interface, not a new architecture** — Steerable Policies are instantiated on existing backbones (**OpenVLA** AR-token and **π0.5** flow-matching) without changing their attention or action head.
+The headline contribution is **the interface, not a new architecture** — Steerable Policies are instantiated on existing backbones (**OpenVLA** AR-token and **π0.5** flow-matching) without changing their attention or action head. All steering commands are emitted as **plain text tokens** so the policy's existing tokenizer handles them.
 
 ---
 
@@ -50,38 +50,54 @@ The authors quote Sec. 1: NL subtasks "remain too formulaic and vague to induce 
 
 ---
 
-## 3. The 5-level steering vocabulary
+## 3. The 6-category steering vocabulary
+
+The paper defines **six categories** of steering commands (Sec. IV-A), all emitted as text tokens so the same VLM tokenizer handles them. Earlier descriptions (including a prior version of this wiki page) under-counted to 5 by collapsing the default Task label into the trained vocabulary; the paper treats Tasks as a category in its own right.
 
 ```mermaid
 flowchart TB
-  subgraph Levels[5 abstraction levels — concurrent during training]
+  subgraph Levels["6 categories — concurrent during training, randomly substituted for the standard task label"]
     direction TB
-    L1["1. Semantic subtask<br/>'reach for the carrot'"]
-    L2["2. Atomic motion<br/>'move left and grasp'"]
-    L3["3. Pointing<br/>pixel (u, v) of target"]
-    L4["4. Gripper trace<br/>short (u, v) sequence<br/>= proto-trajectory"]
-    L5["5. Hybrid<br/>combine any of the above"]
-    L1 --> L2 --> L3 --> L4 --> L5
+    L0["1. Tasks<br/>'put the carrot in the pot'<br/>(default VLA task label)"]
+    L1["2. Subtasks<br/>'reach for the carrot'<br/>(intermediate semantic skill)"]
+    L2["3. Atomic motions<br/>'move left' / 'open gripper'<br/>(low-level motion verb)"]
+    L3["4. Points<br/>'grasp at [x, y]' /<br/>'lift above ⟨pot position⟩'"]
+    L4["5. Gripper traces<br/>'move from [x₁, y₁] to [x₂, y₂]'<br/>(short pixel-trajectory)"]
+    L5["6. Combinations<br/>'move left from [x, y] to<br/>the carrot at ⟨carrot position⟩'<br/>(hybrid)"]
+    L0 --> L1 --> L2 --> L3 --> L4 --> L5
   end
 
   classDef l fill:#fff9c4,stroke:#f57f17,color:#000
-  class L1,L2,L3,L4,L5 l
+  class L0,L1,L2,L3,L4,L5 l
 ```
 
-A single training example may attach **multiple levels** to the same trajectory. At inference, the high-level controller picks the **right level per step** — language for easy steps, point or trace when fine spatial control matters. This is the structural claim: **the right abstraction is task- and step-dependent, so the policy needs to accept all of them**.
+| # | Category | Example | Strength |
+|---|---|---|---|
+| 1 | Tasks | "put the carrot in the pot" | Default — most semantic, least spatially grounded |
+| 2 | Subtasks | "reach for the carrot" | Intermediate — like ECoT/Hi Robot subgoal strings |
+| 3 | Atomic motions | "move left", "open gripper" | Direct motion verbs, but unitless |
+| 4 | Points | "grasp at [x, y]" | **Pixel-grounded target** — disambiguates which object/where |
+| 5 | Gripper traces | "move from [x₁, y₁] to [x₂, y₂]" | **Proto-trajectory** — shape AND spatial scale |
+| 6 | Combinations | "move left from [x, y] to the carrot at ⟨carrot position⟩" | Hybrid — mixes language semantics with pixel grounding |
+
+A single demo trajectory yields commands at **all 6 categories** simultaneously through the auto-labeling pipeline (§5). During training the policy is trained with the steering command **randomly replacing the standard task label** — so at inference any of the 6 categories can drive it. The high-level controller picks the right category per step: language for easy semantic steps, points or traces when fine spatial control matters.
+
+Structural claim: **the right abstraction is task- and step-dependent, so the policy must accept all of them**.
 
 ---
 
 ## 4. Architecture — backbone-agnostic
 
-The paper instantiates Steerable Policies on two existing VLA backbones to show the recipe transfers:
+The paper instantiates Steerable Policies on two existing VLA backbones to show the recipe transfers. **No architectural surgery** — the policy is "modified to map steering commands (rather than standard task labels) and third-person RGB images to end effector actions" via behavior cloning, with the steering command randomly substituted for the task label during training.
 
 | Instantiation | Backbone | Action head | Attention | What's added |
 |---|---|---|---|---|
-| **Steerable-OpenVLA** | Prismatic 7B (Llama-2 + SigLIP/DINO) | AR discretized tokens | causal LM | Steering tokens prepended to the AR stream |
-| **Steerable-π0.5** | PaliGemma-3B | flow-matching expert | block-causal (PaliGemma prefix-LM + bidir on actions) | Steering tokens go into the prefix |
+| **Steerable-OpenVLA** | Prismatic 7B (Llama-2 + SigLIP/DINO) | AR discretized action tokens | causal LM | Steering text tokens prepended to the AR stream — same tokenizer, no learned input projector |
+| **Steerable-π0.5** | PaliGemma-3B | flow-matching expert | block-causal (PaliGemma prefix-LM + bidir on actions) | Steering text tokens go into the prefix — same tokenizer |
 
-No new attention pattern is introduced. **All capability gain is from the input-side conditioning**, similar in spirit to π0.7's "prompt is the new integration surface" claim — except where π0.7 adds *modalities* (subgoal images, metadata), this paper adds *abstraction levels* of language/spatial commands.
+No new attention pattern. No new position embeddings. No new tokenizer. **All capability gain is from the input-side conditioning**, similar in spirit to π0.7's "prompt is the new integration surface" claim — except where π0.7 adds *modalities* (subgoal images, metadata), this paper adds *abstraction levels* of language/spatial commands within the same text channel.
+
+**Why this matters.** Because the gain is interface-only and not architectural, the recipe inherits the strengths of whichever backbone it's bolted onto: Steerable-OpenVLA gets OpenVLA's open-weights story, Steerable-π0.5 gets π0.5's flow-matching action quality. A practitioner can adopt the multi-level vocabulary on top of *any* future VLA without retraining the backbone from scratch — only the BC fine-tune on the relabeled data.
 
 ```mermaid
 flowchart TB
@@ -115,76 +131,176 @@ flowchart TB
 
 ## 5. Method — automated multi-level annotation pipeline
 
-The training data isn't human-labeled at multiple levels — that would not scale. Instead, a **foundation-model (Gemini)-based pipeline** re-labels existing demonstrations:
+The training data isn't human-labeled at multiple levels — that would not scale. Instead, a **four-stage foundation-model pipeline** re-labels Bridge V2 demonstrations. Crucially, this is not just Gemini — it's a stack of specialist vision models feeding Gemini grounded features:
 
 ```mermaid
-flowchart LR
-  D["Bridge V2 demos<br/>WidowX trajectories"] --> G["Gemini-based labeler"]
-  G --> S1["Subtask labels"]
-  G --> S2["Atomic-motion labels"]
-  G --> S3["Point labels<br/>(u, v) per step"]
-  G --> S4["Gripper-trace labels<br/>short (u, v) sequences"]
-  G --> S5["Hybrid combinations"]
-  S1 --> T["Training data<br/>each frame paired with<br/>multiple steering commands"]
-  S2 --> T
-  S3 --> T
-  S4 --> T
-  S5 --> T
-  T --> POL["Steerable Policy<br/>OpenVLA or π0.5 fine-tune"]
+flowchart TB
+  D["Bridge V2 demos<br/>WidowX trajectories<br/>38k task-level labels"] --> S1
+  subgraph S1["Stage 1 — Feature extraction (specialist VLMs)"]
+    direction LR
+    F1["Molmo<br/>object names → masks"]
+    F2["SAM2<br/>temporal mask tracking"]
+    F3["DETR<br/>gripper traces"]
+  end
+  S1 --> S2["Stage 2 — Subtask decomposition<br/>(Gemini)<br/>extract motion language,<br/>segment episodes into semantic subtasks<br/>→ 206k subtasks"]
+  S2 --> S3["Stage 3 — Command generation<br/>(Gemini conditioned on grounded features)<br/>restate each subtask in all 6 categories<br/>→ ~2M total steering commands"]
+  S3 --> S4["Stage 4 — Rationalization<br/>(Gemini, only for reasoner training)<br/>post-hoc explanations of<br/>why each command is appropriate"]
+  S3 --> POL["Steerable Policy<br/>BC fine-tune on Bridge V2 +<br/>random command substitution"]
+  S4 --> RZN["Embodied Reasoner VLM<br/>fine-tuned on rationale + command pairs"]
+
   classDef data fill:#e1bee7,stroke:#6a1b9a,color:#000
-  classDef step fill:#fff9c4,stroke:#f57f17,color:#000
-  class D,T data
-  class G,S1,S2,S3,S4,S5,POL step
+  classDef stage fill:#bbdefb,stroke:#1565c0,color:#000
+  classDef out fill:#c8e6c9,stroke:#2e7d32,color:#000
+  class D data
+  class S1,S2,S3,S4,F1,F2,F3 stage
+  class POL,RZN out
 ```
 
-Each demo trajectory yields **all 5 levels of steering commands** automatically. During training the policy is conditioned on a randomly sampled level per training example — so at inference any level can drive it.
+**Pipeline quantification:**
 
-This pipeline is the practical bottleneck: **the multi-level command quality is upper-bounded by the Gemini labeler's quality**. The paper acknowledges this as a limitation.
+| Stage | Tool | Input → Output |
+|---|---|---|
+| 1 — feature extraction | Molmo, SAM2, DETR | demo frames → object masks, tracked masks, gripper-trace pixels |
+| 2 — subtask decomposition | Gemini | episode → ordered subtasks (38k tasks → **206k subtasks**) |
+| 3 — command generation | Gemini + grounded features | each subtask → command in all 6 styles (**~2M total commands**) |
+| 4 — rationalization | Gemini | command → grounded rationale (only for reasoner training data) |
+
+The pipeline produces **all 6 categories of steering commands** for every demo. During training the policy is conditioned on a randomly sampled category per training example — so at inference any category can drive it.
+
+The 38k → 206k → 2M cascade is the data side of why this paper works: Bridge V2's 38k human-supplied task labels become **2M synthetic steering targets** without any new robot data collection. This is the same data-scaling pattern as π0.7's metadata-via-annotation and GR00T N1.7's EgoScale 20kh — **2026 VLA training is partly a labeling-pipeline-engineering problem**.
+
+**Practical bottleneck.** The multi-level command quality is upper-bounded by the Gemini labeler's quality + the specialist-VLM quality (Molmo / SAM2 / DETR). If Molmo mis-segments the carrot, all downstream point/trace commands for that frame are wrong. The paper acknowledges this as a limitation.
 
 ---
 
 ## 6. Two ways to steer at inference
 
-### 6.1 Fine-tuned chain-of-thought reasoner
+### 6.1 Fine-tuned embodied reasoner (Variant A · §VI-B)
 
-A separate VLM is fine-tuned to emit, for each robot observation:
-1. A **grounded rationale** ("the carrot is on the left side of the cutting board, the gripper needs to approach from above to avoid the knife")
-2. A **steering command at the appropriate level** (often a point or trace for fine steps, language for navigation)
+A separate VLM is fine-tuned on the Stage-4 rationalization data to emit, for each robot observation:
 
-This is in the **ECoT lineage** but with a key difference: rationales are followed by **structured steering primitives** (points, traces) rather than only text — closer to MolmoAct's pointing-as-action than to ECoT's pure-text CoT.
+1. A **grounded rationale** — *"the carrot is on the left side of the cutting board, the gripper needs to approach from above to avoid the knife"*
+2. A **steering command in any of the 6 categories** — typically a point or trace for fine spatial steps, language for higher-level steps.
 
-### 6.2 Off-the-shelf API VLM (Gemini) via in-context learning
+**Inference cadence:** the reasoner is queried **every N=5 environment steps**. Between queries, the steerable policy continues executing under the most recent command at its native ~5 Hz control rate.
 
-No fine-tuning on the high level. The authors prompt Gemini with:
-- The robot observation
-- A few in-context examples of "(observation → multi-level steering command)"
-- Ask Gemini to emit the next steering command
+This is in the **ECoT lineage** but with a key difference: rationales are followed by **structured grounded primitives** (points, traces) rather than only text — closer to MolmoAct's pointing-as-action than to ECoT's pure-text CoT.
 
-This works because the Steerable Policy itself accepts any of the 5 levels — so Gemini can match its emission to whatever level it finds easiest to reason about (often points or short language).
+### 6.2 Off-the-shelf Gemini API via in-context learning (Variant B · §VI-C)
+
+No fine-tuning on the high level. The authors prompt the Gemini API with:
+
+- The current robot observation
+- A handful of in-context examples of *(observation → multi-category steering command)*
+- A request to emit the next steering command
+
+**Inference cadence:** Gemini is queried **every N=20 environment steps** — 4× less frequent than the fine-tuned reasoner, because each Gemini API call is much slower and (critically) costs money per call.
+
+This works because the Steerable Policy *itself* accepts any of the 6 categories — so Gemini can match its emission to whatever category it finds easiest to reason about. Empirically Gemini gravitates to **points** and **short subtask language**.
+
+### 6.3 The Reasoner-vs-ICL trade
+
+| Axis | Fine-tuned reasoner (A) | Gemini ICL (B) |
+|---|---|---|
+| High-level fine-tune required | ✓ | ✗ |
+| Inference cadence | every 5 steps | every 20 steps |
+| Per-call cost | self-hosted (free) | Gemini API (paid) |
+| Failure mode | overfits to Bridge | API rate limits / hallucinated points |
+| Where evaluated in paper | §VI-B (embodied-reasoning suite) | §VI-C (long-horizon suite) |
+
+Because the two variants are evaluated on **different task suites**, the paper does *not* directly compare them head-to-head. This is one of the bigger missed opportunities (see §10 limitations).
 
 ---
 
 ## 7. Experimental setup
 
-- **Real-robot platform:** Bridge V2 WidowX 250.
-- **Tasks:** four generalization axes — in-distribution / motion generalization / spatial generalization / semantic generalization. Plus long-horizon multi-step tasks for the ICL evaluation.
-- **Baselines:**
-  - Standard OpenVLA (no steering)
-  - Standard π0.5 (no steering)
-  - **ECoT-Lite** (chain-of-thought distilled to a small head)
-  - **ECoT** (full chain-of-thought)
-  - Non-reasoning hierarchical ablation
-  - **SayCan-like baseline** (for the ICL long-horizon comparison)
+### 7.1 Robot
+
+- **Platform:** Bridge V2 WidowX 250 — 6-DoF arm + parallel gripper, single third-person RGB camera.
+- **Control rate:** 5 Hz end-effector deltas.
+- **Observation:** third-person RGB only — no wrist camera, no depth, no proprioceptive state.
+
+### 7.2 Two evaluation suites (different tasks per variant)
+
+```mermaid
+flowchart LR
+  subgraph SuiteA["Suite A — embodied-reasoning suite (§VI-B)"]
+    direction TB
+    A1["In-distribution"]
+    A2["Motion generalization<br/>new motion patterns on seen objects"]
+    A3["Spatial generalization<br/>new positions / orientations"]
+    A4["Semantic generalization<br/>new object categories / paraphrases"]
+  end
+  subgraph SuiteB["Suite B — long-horizon multi-step suite (§VI-C)"]
+    direction TB
+    B1["Multi-step compositional tasks<br/>(carrot-in-pot → wipe → bag)"]
+    B2["OOD object combinations"]
+    B3["Long-horizon with sub-failures"]
+  end
+
+  classDef a fill:#fff9c4,stroke:#f57f17,color:#000
+  classDef b fill:#bbdefb,stroke:#1565c0,color:#000
+  class A1,A2,A3,A4 a
+  class B1,B2,B3 b
+```
+
+The reasoner variant is evaluated on **Suite A**, the Gemini-ICL variant on **Suite B**. This is the cleanest empirical separation in the paper and also its main weakness for cross-method comparison.
+
+### 7.3 Baselines
+
+| Baseline | Where used | What it tests |
+|---|---|---|
+| OpenVLA (vanilla) | both suites | "is the steering interface needed at all?" |
+| π0.5 (vanilla) | both suites | "is the steering interface needed for flow-matching too?" |
+| **ECoT** (full chain-of-thought) | Suite A | "does ECoT-style text CoT match the 6-category vocabulary?" |
+| **ECoT-Lite** (CoT distilled to a small head) | Suite A | "does the cheap-CoT version match?" |
+| Non-reasoning hierarchical ablation | Suite A | "is the gain from the reasoner, or from the interface?" |
+| **SayCan-like baseline** (subtask-only NL) | Suite B | "does NL-only multi-step planning match the 6-category vocabulary?" |
+| **Non-reasoning ICL** (Gemini emits commands without rationale) | Suite B | "is the gain from the rationale, or from the steering interface?" |
+| **Human oracle** (Fig. 4) | sanity check | "given perfect commands, can the policy execute these tasks?" |
 
 ---
 
-## 8. Results — headline numbers
+## 8. Results — what the paper actually reports
 
-The paper's key claim is that **Steerable Policies + reasoner** beats all of {OpenVLA, π0.5, ECoT, ECoT-Lite, non-reasoning hierarchical} on Bridge WidowX across all four generalization axes. Specific percentages are in Figs. 5–6 of the paper PDF.
+### 8.1 Headline reads
 
-The **ICL (Gemini) variant** beats a SayCan-like baseline on long-horizon multi-step tasks — the more interesting result, because it's *zero fine-tune on the high level*. This implies the steering interface is rich enough that a frozen, general-purpose VLM can drive it without retraining.
+The paper presents results almost entirely as **bar charts** (Figs. 4–6) without exact numeric tables. The reads are:
 
-Open question the paper does not directly answer: **how much of the gain is from steering richness vs. better reasoning training data?** A clean ablation would be Steerable Policy + ECoT-style reasoner (same data, same recipe, only the interface differs).
+**Suite A — Steerable + reasoner vs. baselines:**
+
+- **Steerable + reasoner > all baselines** (OpenVLA, π0.5, ECoT, ECoT-Lite, non-reasoning hierarchical) **across all four generalization axes**.
+- Holds for **both backbones** — Steerable-OpenVLA and Steerable-π0.5 each beat their respective vanilla counterparts and the ECoT variants.
+- The non-reasoning hierarchical ablation is *better than vanilla baselines* but *worse than full Steerable + reasoner* — implying both the interface *and* the reasoning supply gain.
+
+**Suite B — Steerable + Gemini ICL vs. baselines:**
+
+- **Steerable + Gemini ICL > OpenVLA + SayCan-like baseline** on long-horizon tasks. *No fine-tune on the high level.*
+- **Non-reasoning ICL ablation** (Gemini emits commands without rationales) **still beats the SayCan baseline** but with a smaller margin — confirming part of the gain is from the interface alone, part from the rationale.
+
+**Fig. 4 — Human Oracle upper bound:**
+
+- A human picks the best steering category per step (unrestricted): **near 100% success**.
+- Each individual category alone (Tasks-only, Subtasks-only, Atomic-only, Points-only, Traces-only) succeeds on a *different* subset of tasks. **No single category dominates.**
+
+This last finding is structurally important: it confirms the paper's central claim that **the right abstraction is task- and step-dependent**, so the policy needs to accept all 6.
+
+### 8.2 What the paper does *not* report (and why this matters)
+
+- **No numeric success-rate tables.** All results are bar charts; readers cannot easily compare exact deltas across methods.
+- **No head-to-head reasoner vs. Gemini-ICL.** Different task suites — so we don't know which high-level strategy wins on equal footing.
+- **No per-category ablation of the trained policy** — Fig. 4 isolates each category for the *human oracle*, but the trained policy is never evaluated as "Steerable trained on Tasks-only", "trained on Points-only", etc. So we don't know which categories carry the weight at training time.
+- **No latency numbers.** The paper notes the hierarchical setup "speeds up inference" vs. end-to-end embodied reasoning "even without compilation techniques," but no absolute milliseconds.
+
+The single biggest missing experiment: a **clean ablation isolating interface richness from reasoning quality** — Steerable + non-reasoning, or non-Steerable + Gemini ICL. The paper provides partial versions of both but they're scattered across §VI-B and §VI-C with different task suites.
+
+### 8.3 Inference cadence summary
+
+| Variant | High-level call frequency | Low-level control rate |
+|---|---|---|
+| Reasoner (A) | every 5 env steps | 5 Hz |
+| Gemini ICL (B) | every 20 env steps | 5 Hz |
+| Vanilla OpenVLA / π0.5 | n/a (no high level) | 5 Hz |
 
 ---
 

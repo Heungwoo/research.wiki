@@ -24,6 +24,7 @@
   - [[Fast-in-Slow (long-form)|Review-Fast-in-Slow]]
   - [[Discrete Diffusion VLA (long-form)|Review-Discrete-Diffusion-VLA]]
   - [[GR00T series N1 → N1.7|Review-GR00T-Series]]
+  - [[Steerable Policies (Berkeley+PI)|Review-Steerable-Policies]] 🆕
   - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
 
@@ -81,6 +82,7 @@
   - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]]
   - [[LBM Co-training Study (TRI)|ICLR-2026-LBM-Cotraining]] 🆕
   - [[AsyncVLA (Levine lab)|ICLR-2026-AsyncVLA]] 🆕
+  - [[Steerable Policies (Berkeley+PI)|ICLR-2026-Steerable-Policies]] 🆕
 - Dexterous Manipulation
   - [[DexNDM|ICLR-2026-DexNDM]]
   - [[UniHM|ICLR-2026-UniHM]]
