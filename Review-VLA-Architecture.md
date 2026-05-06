@@ -71,6 +71,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **[[π0.7\|ICLR-2026-pi07]]** | Apr 2026 | B+F+G | MEM history + subgoal-image world model + metadata CFG |
 | **[[RFS\|ICLR-2026-RFS]]** | ICLR 2026 | B | **R**esidual **F**low **S**teering — residual flow head on frozen base |
 | **FLOWER** | [2509.04996](https://arxiv.org/abs/2509.04996) / CoRL 2025 | B+I | 950M flow-matching VLA, 200 H100-hr pretrain |
+| **[[Genesis AI GENE-26.5\|Review-Genesis-GENE]]** | [genesis.ai blog](https://www.genesis.ai/blog/gene-26-5-advancing-robotic-manipulation-to-human-level) / May 2026 | B+J | Flow-matching unified VLA · 200,000+ h glove+ego+teleop+web · 3 ms / 500 Hz · closed weights · no arXiv |
 | **RDT-1B** | ICLR 2025 | C | 1.2B diffusion transformer, Physically Interpretable Unified Action Space |
 | **[[DexVLA\|CoRL-2025-DexVLA]]** | CoRL 2025 | C | ~1B plug-in diffusion action expert across arms/dex hands/bimanual |
 | **Diffusion Policy** | RSS 2023 | C | The original continuous-diffusion manipulation policy |
