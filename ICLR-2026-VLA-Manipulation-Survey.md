@@ -82,19 +82,19 @@ flowchart TB
 
 **Confirmed at ICLR 2026:**
 - [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]] — *Vision-Language-Action Model via Joint Discrete Denoising Diffusion Process*
-- *HybridVLA: Collaborative Diffusion and Autoregression in a Unified VLA*
-- *OneTwoVLA: A Unified VLA with Adaptive Reasoning*
-- *Discrete Diffusion for Reflective VLA in Autonomous Driving* (the only "discrete-diffusion VLA" at ICLR 2026 — autonomous-driving variant)
+- [[HybridVLA|ICLR-2026-HybridVLA]] — *Collaborative Diffusion and Autoregression in a Unified VLA*
+- [[OneTwoVLA|ICLR-2026-OneTwoVLA]] — *Unified VLA with Adaptive Reasoning* (S2/S1 switching inside one model)
+- [[Reflective DDVLA|ICLR-2026-Reflective-DDVLA]] — *Discrete Diffusion for Reflective VLA in Autonomous Driving* (the only "discrete-diffusion VLA" at ICLR 2026 — autonomous-driving variant)
 
 ### 1.2 Action tokenizers · efficiency · quantization
 
 - [[FASTER|ICLR-2026-FASTER]] — *FASTer: Powerful and Efficient AR VLAs with Learnable Action Tokenizer and Block-wise Decoding*
 - [[AutoQVLA|ICLR-2026-AutoQVLA]] — *QVLA: Not All Channels Are Equal in VLA Quantization*
-- *Action-aware Dynamic Pruning for Efficient VLA Manipulation*
-- *SP-VLA: Joint Model Scheduling and Token Pruning for VLA Acceleration*
-- *Block-wise Adaptive Caching for Accelerating Diffusion Policy*
-- *Real-Time Robot Execution with Masked Action Chunking*
-- *Verifier-free Test-Time Sampling for VLA*
+- [[Action-aware Dynamic Pruning|ICLR-2026-Action-Aware-Pruning]] — phase-adaptive token pruning, 1.35× on OpenVLA-OFT
+- [[SP-VLA|ICLR-2026-SP-VLA]] — joint model scheduling + token pruning, 1.5×/2.4× speedup
+- [[Verifier-free Test-Time Sampling|ICLR-2026-Verifier-Free-Sampling]] — MG-Select via KL-to-masked-reference
+- *Block-wise Adaptive Caching for Accelerating Diffusion Policy* (page pending)
+- *Real-Time Robot Execution with Masked Action Chunking* (page pending)
 
 ### 1.3 Memory · MoE · Cross-embodiment
 
@@ -105,13 +105,13 @@ flowchart TB
 - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — *Unified Latent VLA for Whole-body Loco-manipulation Control*
 - [[Cosmos Policy|ICLR-2026-Cosmos-Policy]] — *Fine-Tuning Video Models for Visuomotor Control*
 - [[VLM4VLA|ICLR-2026-VLM4VLA]] — *Revisiting Vision-Language-Models in VLA*
-- *Vlaser: VLA with Synergistic Embodied Reasoning*
-- *villa-X: Enhancing Latent Action Modeling in VLA*
-- *MetaVLA: Unified Meta Co-Training for Efficient Embodied Adaptation*
-- *PixelVLA: Advancing Pixel-level Understanding in VLA*
-- *TwinVLA: Data-Efficient Bimanual Manipulation with Twin Single-Arm VLA*
-- *VER: Vision Expert Transformer for Robot Learning via Foundation Distillation*
-- *Abstracting Robot Manipulation Skills via Mixture-of-Experts Diffusion Policies*
+- [[Vlaser|ICLR-2026-Vlaser]] — *VLA with Synergistic Embodied Reasoning* (Vlaser-6M reasoning corpus)
+- [[villa-X|ICLR-2026-villa-X]] — *Enhancing Latent Action Modeling in VLA* (Vision-Language-Latent-Action)
+- [[MetaVLA|ICLR-2026-MetaVLA]] — *Unified Meta Co-Training for Efficient Embodied Adaptation*
+- [[PixelVLA|ICLR-2026-PixelVLA]] — *Advancing Pixel-level Understanding in VLA*
+- [[TwinVLA|ICLR-2026-TwinVLA]] — *Twin Single-Arm VLAs for Bimanual Manipulation*
+- [[VER|ICLR-2026-VER]] — *Vision Expert Transformer for Robot Learning via Foundation Distillation*
+- *Abstracting Robot Manipulation Skills via Mixture-of-Experts Diffusion Policies* (page pending)
 
 ---
 
@@ -125,9 +125,9 @@ flowchart TB
 | VLA-IT 650K ([[InstructVLA\|ICLR-2026-InstructVLA]]) | 650k QA / instruction pairs | VLA instruction tuning | Preserve language while teaching manipulation |
 | [[RoboArena ∞\|ICLR-2026-RoboArena]] | unbounded | Real-to-sim translation | Auto-generated benchmarks |
 | [[WorldGym\|ICLR-2026-WorldGym]] | — | Action-conditioned video world model | Closed-loop policy evaluation |
-| *DataMIL* | — | Datamodel-based selection | Curating imitation data |
-| *Seeing Across Views* | — | Multi-view spatial reasoning | Benchmarks 3D understanding gap of VLMs |
-| *REI-Bench* | — | Vague human instructions | Tests embodied agents' instruction handling |
+| [[DataMIL\|ICLR-2026-DataMIL]] | — | Datamodel-based selection | Curating imitation data |
+| [[Seeing Across Views\|ICLR-2026-Seeing-Across-Views]] | 1.7k QA, 8 subtasks | Multi-view spatial reasoning | Benchmarks 3D understanding gap of VLMs |
+| [[REI-Bench\|ICLR-2026-REI-Bench]] | 36.9% degradation finding | Vague human instructions | Tests embodied agents' instruction handling |
 | *Memory, Benchmark & Robots* | — | Long-horizon RL | Memory-required complex tasks |
 | *AutoBio* | — | Digital biology lab | Robotic automation in scientific workflows |
 | *ArtVIP* | — | Articulated digital assets | Visual / interaction / physical realism |
@@ -140,8 +140,9 @@ flowchart TB
 - **Avoid catastrophic forgetting:** [[Actions as Language|ICLR-2026-Actions-as-Language]], [[InstructVLA|ICLR-2026-InstructVLA]]
 - **Embodied chain-of-thought (ECoT) — train-time CoT:** [[Hybrid Training|ICLR-2026-Hybrid-Training]] (CoT helps as a *training-time* signal, not at inference), [[Embodied-R1|ICLR-2026-Embodied-R1]] (point/trace supervision)
 - **Compositional / test-time:** [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]] (distribution-level composition of diffusion / flow policies at test time)
-- **Reasoning-augmented backbones:** *Vlaser*, *OneTwoVLA*, *From Seeing to Doing*, *OmniEVA*, *Self-Refining VLM for Robotic Failure Detection*
-- **Auto-generated supervision:** *VLMgineer* (VLMs as robotic toolsmiths), *Self-Improving Loops for Visual Robotic Planning*, *Policy Contrastive Decoding for Robotic Foundation Models*
+- **Reasoning-augmented backbones:** [[Vlaser|ICLR-2026-Vlaser]], [[OneTwoVLA|ICLR-2026-OneTwoVLA]], [[From Seeing to Doing|ICLR-2026-From-Seeing-To-Doing]], [[OmniEVA|ICLR-2026-OmniEVA]], [[Self-Refining VLM (ARMOR)|ICLR-2026-Self-Refining-VLM]]
+- **Auto-generated supervision:** [[VLMgineer|ICLR-2026-VLMgineer]] (VLMs as robotic toolsmiths), *Self-Improving Loops for Visual Robotic Planning* (page pending), *Policy Contrastive Decoding for Robotic Foundation Models* (page pending), [[DataMIL|ICLR-2026-DataMIL]] (datamodel-based imitation-data selection)
+- **Architectural / representation:** [[Cortical Policy|ICLR-2026-Cortical-Policy]] (dual-stream view transformer), [[RoboInter|ICLR-2026-RoboInter]] (intermediate representation suite)
 
 ---
 
@@ -149,29 +150,29 @@ flowchart TB
 
 A new ICLR 2026 cluster — explicitly using 3D / spatial signals to improve VLA action grounding:
 
-- *Spatial Forcing: Implicit Spatial Representation Alignment for VLA*
-- *Spatially Guided Training for VLA*
-- *From Spatial to Actions: Grounding VLA in Spatial Foundation Priors*
-- *Seeing Across Views: Benchmarking Spatial Reasoning of VLMs in Robotic Scenes*
-- *PA3FF: Learning Part-Aware Dense 3D Feature Field for Generalizable Articulated Object Manipulation*
-- *Generalizable Coarse-to-Fine Robot Manipulation via Language-Aligned 3D Keypoints*
-- *Towards Physically Executable 3D Gaussian for Embodied Navigation*
-- *EquAct: SE(3)-Equivariant Multi-Task Transformer for 3D Robotic Manipulation*
+- [[Spatial Forcing|ICLR-2026-Spatial-Forcing]] — *Implicit Spatial Representation Alignment for VLA*
+- [[Spatially Guided Training|ICLR-2026-Spatially-Guided]] — SP-VLA two-stage spatial pretraining (SimplerEnv 66 → 84%)
+- [[From Spatial to Actions (FALCON)|ICLR-2026-Spatial-to-Actions]] — 3D tokens injected at the action head
+- [[Seeing Across Views|ICLR-2026-Seeing-Across-Views]] — MV-RoboBench (1.7k QA, 8 subtasks)
+- [[PA3FF|ICLR-2026-PA3FF]] — Part-aware dense 3D feature field + Part-Aware Diffusion Policy
+- [[EquAct|ICLR-2026-EquAct]] — SE(3)-equivariant multi-task transformer + iFiLM language conditioning
+- *Generalizable Coarse-to-Fine Robot Manipulation via Language-Aligned 3D Keypoints* (page pending)
+- *Towards Physically Executable 3D Gaussian for Embodied Navigation* (page pending)
 
 ---
 
 ## 5. Robustness · Efficiency · Adaptation
 
-- *On Robustness of VLA against Multi-Modal Perturbations* — the empirical robustness baseline
-- *Robust Fine-tuning of VLA Robot Policies via Parameter Merging*
-- *Align-Then-stEer: Adapting VLA Models through Unified Latent Guidance*
-- *When would Vision-Proprioception Policies Fail in Robotic Manipulation?*
-- *Demystifying Robot Diffusion Policies: Action Memorization and a Simple Lookup Table Alternative*
-- *Cross-Embodiment Offline Reinforcement Learning for Heterogeneous Robot Datasets*
-- *Disentangled Robot Learning via Separate Forward and Inverse Dynamics Pretraining*
-- *Scaling up Memory for Robotic Control via Experience Retrieval*
-- *RoboMD: Uncovering Robot Vulnerabilities through Semantic Potential Fields*
-- *Remotely Detectable Robot Policy Watermarking* (security)
+- [[On Robustness of VLA|ICLR-2026-VLA-Robustness]] — RobustVLA, 17 perturbations / 4 modalities, +12.6% on π₀
+- [[Robust Fine-tuning via Parameter Merging|ICLR-2026-Robust-Param-Merging]] — pretrained ↔ finetuned weight interpolation
+- [[Align-Then-Steer|ICLR-2026-Align-Then-Steer]] — VAE-aligned latents, +9.8% sim / +32% real cross-embodiment
+- *When would Vision-Proprioception Policies Fail in Robotic Manipulation?* (page pending)
+- *Demystifying Robot Diffusion Policies: Action Memorization and a Simple Lookup Table Alternative* (page pending)
+- *Cross-Embodiment Offline Reinforcement Learning for Heterogeneous Robot Datasets* (page pending)
+- *Disentangled Robot Learning via Separate Forward and Inverse Dynamics Pretraining* (page pending)
+- *Scaling up Memory for Robotic Control via Experience Retrieval* (page pending)
+- *RoboMD: Uncovering Robot Vulnerabilities through Semantic Potential Fields* (page pending)
+- *Remotely Detectable Robot Policy Watermarking* (page pending — security)
 
 ---
 
@@ -184,25 +185,25 @@ The "data + RL" era of dexterity matures. Same recipes used for tabletop general
 - [[UniHM|ICLR-2026-UniHM]] — *Unified Dexterous Hand Manipulation with VLM*
 - [[DexNDM|ICLR-2026-DexNDM]] — sim-to-real for in-hand rotation via joint-wise neural dynamics
 - [[RFS|ICLR-2026-RFS]] — *RL with Residual Flow Steering for Dexterous Manipulation*
-- *DemoGrasp: Universal Dexterous Grasping from a Single Demonstration*
-- *DexMove: Tactile-Guided Non-Prehensile Manipulation with Dexterous Hands*
-- *D-REX: Differentiable Real-to-Sim-to-Real Engine for Dexterous Grasping*
-- *Emergent Dexterity Via Diverse Resets and Large-Scale RL*
-- *House Of Dextra: Cross-Embodied Co-Design for Dexterous Hands*
+- [[DemoGrasp|ICLR-2026-DemoGrasp]] — Universal dexterous grasping from a single demonstration
+- [[DexMove|ICLR-2026-DexMove]] — Tactile-Guided Non-Prehensile Manipulation
+- [[D-REX|ICLR-2026-D-REX]] — Differentiable Real-to-Sim-to-Real Engine
+- *Emergent Dexterity Via Diverse Resets and Large-Scale RL* (page pending)
+- *House Of Dextra: Cross-Embodied Co-Design for Dexterous Hands* (page pending)
 
 **Bimanual / mobile manipulation:**
-- *VLBiMan: Vision-Language Anchored Bimanual Manipulation*
-- *MoMaGen: Bimanual Mobile Manipulation Demos under Constraints*
-- *RoboPARA: Dual-Arm Planning with Parallel Allocation*
-- *TwinVLA: Bimanual VLA from Two Single-Arm VLAs*
+- [[VLBiMan|ICLR-2026-VLBiMan]] — Vision-Language Anchored Bimanual from one-shot demos
+- [[MoMaGen|ICLR-2026-MoMaGen]] — Bimanual mobile manipulation demos under constraints
+- [[TwinVLA|ICLR-2026-TwinVLA]] — Bimanual VLA from two single-arm VLAs
+- *RoboPARA: Dual-Arm Planning with Parallel Allocation* (page pending)
 
 **Humanoid · whole-body · locomanipulation:**
 - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — unified-latent VLA for whole-body loco-manip
-- *BFM-Zero: Promptable Behavioral Foundation Model for Humanoid Control via Unsupervised RL*
-- *Towards Bridging the Gap between Large-Scale Pretraining and Efficient Finetuning for Humanoid Control*
-- *HWC-Loco: Hierarchical Whole-Body Control for Robust Humanoid Locomotion*
-- *From Language to Locomotion: Retargeting-free Humanoid Control via Motion Latent Guidance*
-- *Hierarchical Value-Decomposed Offline RL for Whole-Body Control*
+- [[BFM-Zero|ICLR-2026-BFM-Zero]] — Promptable Behavioral Foundation Model for Humanoid Control via Unsupervised RL
+- [[HWC-Loco|ICLR-2026-HWC-Loco]] — Hierarchical Whole-Body Control for Robust Humanoid Locomotion
+- [[From Language to Locomotion|ICLR-2026-Lang-To-Loco]] — Retargeting-free Humanoid Control via Motion Latent Guidance
+- *Towards Bridging the Gap between Large-Scale Pretraining and Efficient Finetuning for Humanoid Control* (page pending)
+- *Hierarchical Value-Decomposed Offline RL for Whole-Body Control* (page pending)
 
 **Tactile sensing:**
 - *AnyTouch 2: General Optical Tactile Representation Learning For Dynamic Tactile Perception*
@@ -220,12 +221,12 @@ See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of al
 | [[Stage-Aware RL\|ICLR-2026-Stage-Aware-RL]] (SARM) | Stage-aware reward modeling for long-horizon manipulation | Stable RL where sparse-reward fails |
 | [[VITA\|ICLR-2026-VITA]] | VLM as zero-shot reward model via test-time adaptation | No hand-engineered rewards |
 | [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]] | Scalable open-source RL framework for VLA (built on veRL) | SOTA LIBERO; **beats π0 on RoboTwin 1.0 & 2.0**; discovers the "pushcut" phenomenon |
-| *Flow Matching Policy Gradients* | Policy gradient for flow-matching policies | RL recipe for flow-matching VLAs |
-| *Translating Flow to Policy via Hindsight Online Imitation* | Hindsight online imitation for flow models | Flow-policy adaptation |
-| *Guided Flow Policy: Learning from High-Value Actions in Offline RL* | Offline RL with high-value flow guidance | Sample-efficient offline RL |
-| *Cross-Embodiment Offline RL for Heterogeneous Robot Datasets* | Multi-embodiment offline RL | Heterogeneous-data RL |
-| *What Matters for Batch Online Reinforcement Learning in Robotics?* | Empirical study | Batch online RL recipe analysis |
-| *When a Robot is More Capable than a Human: Learning from Constrained Demonstrators* | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
+| [[Flow Matching Policy Gradients\|ICLR-2026-Flow-Matching-PG]] (FPO) | Policy gradient for flow-matching policies | RL recipe for flow-matching VLAs |
+| [[Translating Flow to Policy\|ICLR-2026-Flow-To-Policy]] (HinFlow) | Hindsight online imitation for flow models | >2× improvement on flow-policy adaptation |
+| [[Guided Flow Policy\|ICLR-2026-Guided-Flow-Policy]] | Offline RL with high-value flow guidance | Sample-efficient offline RL across 144 tasks |
+| *Cross-Embodiment Offline RL for Heterogeneous Robot Datasets* (page pending) | Multi-embodiment offline RL | Heterogeneous-data RL |
+| *What Matters for Batch Online Reinforcement Learning in Robotics?* (page pending) | Empirical study | Batch online RL recipe analysis |
+| *When a Robot is More Capable than a Human: Learning from Constrained Demonstrators* (page pending) | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
 
 **Companion (PI technical reports — not at ICLR 2026):** [[π*0.6 + RECAP|ICLR-2026-RECAP]] (positive/negative outcome conditioning for flow-matching), [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]] (compact RL-token interface, 3× contact-rich speedup).
 
@@ -235,16 +236,16 @@ See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of al
 
 A new ICLR 2026 cluster building on Cosmos / DreamGen / Vid2World:
 
-- *WMPO: World Model-based Policy Optimization for VLA*
-- *Genie Envisioner: Unified World Foundation Platform for Robotic Manipulation*
-- *Vid2World: Crafting Video Diffusion Models to Interactive World Models*
-- *ViPRA: Video Prediction for Robot Actions*
-- *Geometry-aware 4D Video Generation for Robot Manipulation*
-- *Robotic Manipulation by Imitating Generated Videos Without Physical Demonstrations*
-- *Sim2Real VLA: Zero-Shot Generalization of Synthesized Skills to Realistic Manipulation*
-- *Sparse Imagination for Efficient Visual World Model Planning*
-- *Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments*
+- [[WMPO|ICLR-2026-WMPO]] — *World Model-based Policy Optimization for VLA*
+- [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] — *Unified World Foundation Platform for Robotic Manipulation*
+- [[Vid2World|ICLR-2026-Vid2World]] — *Crafting Video Diffusion Models to Interactive World Models*
+- [[ViPRA|ICLR-2026-ViPRA]] — *Video Prediction for Robot Actions* (+16% SIMPLER, +13% real, 22 Hz)
+- [[Geometry-aware 4D Video Generation|ICLR-2026-Geometry-4D-Video]] — 4D video gen for manipulation
+- [[Sim2Real VLA|ICLR-2026-Sim2Real-VLA]] — zero-shot synthesized-skills transfer
 - [[Ctrl-World|ICLR-2026-Ctrl-World]] — *Controllable Generative World Model for Robot Manipulation*
+- *Robotic Manipulation by Imitating Generated Videos Without Physical Demonstrations* (page pending)
+- *Sparse Imagination for Efficient Visual World Model Planning* (page pending)
+- *Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments* (page pending)
 
 ---
 
@@ -268,14 +269,14 @@ A new ICLR 2026 cluster building on Cosmos / DreamGen / Vid2World:
 
 | Category | Must-read at ICLR 2026 |
 |---|---|
-| VLA architecture | [[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]], [[FASTER\|ICLR-2026-FASTER]], [[X-VLA\|ICLR-2026-X-VLA]], [[HAMLET\|ICLR-2026-HAMLET]], [[MemoryVLA\|ICLR-2026-MemoryVLA]], [[VLM4VLA\|ICLR-2026-VLM4VLA]], *HybridVLA*, *OneTwoVLA*, *Vlaser*, *villa-X*, *MetaVLA* |
-| Spatial / 3D grounding | *Spatial Forcing*, *Spatially Guided Training*, *From Spatial to Actions*, *EquAct*, *PA3FF* |
-| Data & benchmarks | [[EgoDex\|ICLR-2026-EgoDex]], [[RoboCasa365\|ICLR-2026-RoboCasa365]], [[RoboArena ∞\|ICLR-2026-RoboArena]], [[WorldGym\|ICLR-2026-WorldGym]], *Seeing Across Views*, *REI-Bench* |
+| VLA architecture | [[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]], [[FASTER\|ICLR-2026-FASTER]], [[X-VLA\|ICLR-2026-X-VLA]], [[HAMLET\|ICLR-2026-HAMLET]], [[MemoryVLA\|ICLR-2026-MemoryVLA]], [[VLM4VLA\|ICLR-2026-VLM4VLA]], [[HybridVLA\|ICLR-2026-HybridVLA]], [[OneTwoVLA\|ICLR-2026-OneTwoVLA]], [[Vlaser\|ICLR-2026-Vlaser]], [[villa-X\|ICLR-2026-villa-X]], [[MetaVLA\|ICLR-2026-MetaVLA]] |
+| Spatial / 3D grounding | [[Spatial Forcing\|ICLR-2026-Spatial-Forcing]], [[Spatially Guided Training\|ICLR-2026-Spatially-Guided]], [[From Spatial to Actions\|ICLR-2026-Spatial-to-Actions]], [[EquAct\|ICLR-2026-EquAct]], [[PA3FF\|ICLR-2026-PA3FF]] |
+| Data & benchmarks | [[EgoDex\|ICLR-2026-EgoDex]], [[RoboCasa365\|ICLR-2026-RoboCasa365]], [[RoboArena ∞\|ICLR-2026-RoboArena]], [[WorldGym\|ICLR-2026-WorldGym]], [[Seeing Across Views\|ICLR-2026-Seeing-Across-Views]], [[REI-Bench\|ICLR-2026-REI-Bench]] |
 | Training approach | [[Actions as Language\|ICLR-2026-Actions-as-Language]], [[InstructVLA\|ICLR-2026-InstructVLA]], [[Hybrid Training\|ICLR-2026-Hybrid-Training]], [[Compose Your Policies\|ICLR-2026-Compose-Your-Policies]], [[Embodied-R1\|ICLR-2026-Embodied-R1]] |
-| Robustness & efficiency | [[AutoQVLA\|ICLR-2026-AutoQVLA]] (QVLA), *On Robustness of VLA*, *Robust Fine-tuning via Parameter Merging*, *SP-VLA*, *Verifier-free Test-Time Sampling*, *Action-aware Dynamic Pruning* |
-| Dexterous · bimanual · humanoid | [[DexNDM\|ICLR-2026-DexNDM]], [[UniHM\|ICLR-2026-UniHM]], [[RFS\|ICLR-2026-RFS]], [[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]], *VLBiMan*, *MoMaGen*, *BFM-Zero*, *DemoGrasp*, *DexMove* |
-| RL for VLA | [[PLD\|ICLR-2026-PLD]], [[Stage-Aware RL\|ICLR-2026-Stage-Aware-RL]], [[VITA\|ICLR-2026-VITA]], [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]], *Flow Matching Policy Gradients* |
-| World models for actions | [[Ctrl-World\|ICLR-2026-Ctrl-World]], *WMPO*, *Genie Envisioner*, *Vid2World*, *ViPRA*, *Geometry-aware 4D Video Generation* |
+| Robustness & efficiency | [[AutoQVLA\|ICLR-2026-AutoQVLA]] (QVLA), [[VLA-Robustness\|ICLR-2026-VLA-Robustness]], [[Robust-Param-Merging\|ICLR-2026-Robust-Param-Merging]], [[SP-VLA\|ICLR-2026-SP-VLA]], [[Verifier-Free-Sampling\|ICLR-2026-Verifier-Free-Sampling]], [[Action-aware Dynamic Pruning\|ICLR-2026-Action-Aware-Pruning]] |
+| Dexterous · bimanual · humanoid | [[DexNDM\|ICLR-2026-DexNDM]], [[UniHM\|ICLR-2026-UniHM]], [[RFS\|ICLR-2026-RFS]], [[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]], [[VLBiMan\|ICLR-2026-VLBiMan]], [[MoMaGen\|ICLR-2026-MoMaGen]], [[BFM-Zero\|ICLR-2026-BFM-Zero]], [[DemoGrasp\|ICLR-2026-DemoGrasp]], [[DexMove\|ICLR-2026-DexMove]] |
+| RL for VLA | [[PLD\|ICLR-2026-PLD]], [[Stage-Aware RL\|ICLR-2026-Stage-Aware-RL]], [[VITA\|ICLR-2026-VITA]], [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]], [[Flow Matching Policy Gradients\|ICLR-2026-Flow-Matching-PG]] |
+| World models for actions | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[WMPO\|ICLR-2026-WMPO]], [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]], [[Vid2World\|ICLR-2026-Vid2World]], [[ViPRA\|ICLR-2026-ViPRA]], [[Geometry-aware 4D Video Generation\|ICLR-2026-Geometry-4D-Video]] |
 
 ---
 
