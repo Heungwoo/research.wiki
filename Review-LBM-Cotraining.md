@@ -349,7 +349,126 @@ Distilled from §III of the paper:
 
 ---
 
-## 11. Limitations & open questions
+## 11. Full training recipe — hyperparameters, ratios & loss weights
+
+This section consolidates everything needed to reproduce the **Final Model** ("+Cross-Embodiment-Robot-Data" row in Table S1) — the recipe that achieved the best generalization in the paper. Numbers are pulled from Appendix 1B (Hyperparameter Ablation) and Appendix 2 (Training Details) of the paper.
+
+### 11.1 Optimal data composition for the Final Model
+
+The best-performing policy is a **three-phase** schedule that mixes five modalities at carefully tuned ratios:
+
+| Modality | Volume | Role |
+|---|---|---|
+| **TRI-Ramen** (target dual-Franka teleop) | 523 h | Continuous flow-matching anchor — the "golden" target distribution |
+| **OXE-Ramen** (cross-embodiment) | 1,150 h, 466k demos, 12 robots, 924 tasks | Continuous flow-matching, phase-1+2 only (dropped in phase 3) |
+| **Standard VL** (RoboPoint 8.2M QA + RefSpatial 20M QA) | ≈ 50M VL samples | CE on language head; throughout all phases |
+| **GPT-5 language annotations of TRI-Ramen** | ≈ 523 h × 1–2 captions/s | CE on language head; throughout all phases |
+| **GPT-5 language annotations of human videos** (Ego4D 774.5 h, EgoDex 744.4 h + reversed 455.7 h, Sth-Sth-V2 155.8 h, Epic Kitchen 60.4 h, HoloAssist 80.8 h ≈ 2,271.6 h) | 9.0M annotations across 2,271.6 h | CE on language head; throughout all phases |
+
+**Excluded** by ablation: FAST tokens, VQ-VAE tokens, latent video tokens (no measurable gain at LBM scale), CoT-at-inference (degrades).
+
+### 11.2 The three-phase training schedule (Final Model)
+
+```mermaid
+flowchart TB
+  P1["Phase 1 — pure co-training (BS=384)<br/>VL : Lang-anno-TRI-Ramen : Lang-anno-human-video<br/>= 1 : 1 : 1<br/>(no continuous robot actions yet)"]
+  P2["Phase 2 — joint specialization (BS=256)<br/>TRI-Ramen : VL : OXE-Ramen : Lang-anno-human<br/>= 4 : 1 : 4 : 1<br/>(introduce target + cross-embodiment continuous actions)"]
+  P3["Phase 3 — target specialization (BS=128)<br/>TRI-Ramen : VL : Lang-anno-human<br/>= 9 : 0.5 : 0.5<br/>(drop OXE; keep CE language regularizers)"]
+  P1 --> P2 --> P3
+  classDef ph fill:#fff9c4,stroke:#f57f17,color:#000
+  class P1,P2,P3 ph
+```
+
+**Reading the schedule:**
+- **Phase 1 (warm-start the VL side).** No continuous-action robot data yet — only language streams. This builds spatial/semantic priors in the VLM half before action gradients touch it.
+- **Phase 2 (introduce robot continuous actions).** Target robot + cross-embodiment robot at **4:4** with VL + human-video captions kept at **1:1** as regularizers. This is the only phase where OXE's morphology gradients enter.
+- **Phase 3 (drop cross-embodiment, specialize on target).** Robot:VL:human-caption = **9 : 0.5 : 0.5** — the 9:1 robot-to-co-training ratio established by the ablation in Fig. S3.
+
+For other "special" policies (latent-action three-phase, FAST-only, etc.), Table S1 ratios are:
+
+| Policy | Phase 1 | Phase 2 | Phase 3 |
+|---|---|---|---|
+| Three-phase latent-action | TRI-Ramen : OXE-Ramen : Human videos = **3 : 3 : 4**, BS=256 | TRI-Ramen : OXE-Ramen = **6 : 4**, BS=128 | TRI-Ramen : OXE-Ramen = **9 : 1**, BS=128 |
+| VL + TRI-OXE-Ramen (FAST) | TRI-Ramen-FAST : VL : OXE-Ramen-FAST = **5 : 2 : 3**, BS=128 | TRI-Ramen : VL = **9 : 1**, BS=128 | — |
+| +Robot-Annotation-Data | VL : TRI-Ramen-LangAnno = **1 : 1**, BS=256 | TRI-Ramen : VL = **9 : 1**, BS=128 | — |
+| +Human-Annotation-Data | VL : TRI-Ramen-LangAnno : Human-LangAnno = **1 : 1 : 1**, BS=384 | TRI-Ramen : VL : Human-LangAnno = **9 : 0.5 : 0.5**, BS=128 | — |
+| **+Cross-Embodiment (Final)** | VL : TRI-Ramen-LangAnno : Human-LangAnno = **1 : 1 : 1**, BS=384 | TRI-Ramen : VL : OXE-Ramen : Human-LangAnno = **4 : 1 : 4 : 1**, BS=256 | TRI-Ramen : VL : Human-LangAnno = **9 : 0.5 : 0.5**, BS=128 |
+
+### 11.3 Shared training hyperparameters (Table S2 + Appendix 2)
+
+| Hyperparameter | Value |
+|---|---|
+| **Optimizer** | AdamW (implicit; standard PaliGemma2 recipe) |
+| **Peak learning rate** | 2e-5 |
+| **LR warm-up steps** | 1,000 |
+| **LR warm-up scheduler** | linear |
+| **LR decay scheduler** | cosine decay 2e-5 → 2e-6 over the **last 60k steps** of each phase |
+| **Steps per phase (default)** | 200,000 |
+| **Default batch size** | 128 (256 or 384 in specific phases per Table S1) |
+| **Single-task fine-tune steps** | 30,000 (cosine decay 2e-5 → 2e-6 over last 24k steps) |
+| **Hardware** | 16 × NVIDIA H100 |
+| **Wall-clock per phase** | ≈ 64 hours on 16 H100s @ BS=128 |
+| **Image observation horizon** | 1 (no temporal stacking) |
+| **Cameras (TRI-Ramen)** | 4 (2 scene + 1 wrist per arm) |
+| **Image augmentation** | Random crop 256×342 → 224×224; color jitter (brightness 0.3, contrast 0.4, saturation 0.5, hue 0.05) |
+| **Action chunk horizon H** | 16 (relative EE pose + gripper width) |
+| **Inference** | Predict 16-step chunk → execute first 8 in open loop → temporal-ensemble across 4 most recent chunks (uniform average); 0.146 s avg latency |
+
+**Architecture-comparison note (Fig. S1):** π0-equivalent and π0.5-equivalent variants use BS=112 for 230k steps (higher memory); LBM (this paper) and πFAST-equivalent use BS=128 for 200k steps.
+
+### 11.4 Loss formulation & weights
+
+The combined objective (Eq. 3 of the paper):
+
+$$\mathcal{L} \;=\; M_{FM} \cdot \mathcal{L}_{FM} \;+\; w \cdot M_{CE} \cdot \mathcal{L}_{CE}$$
+
+where:
+- $\mathcal{L}_{FM}$ — flow-matching MSE on continuous actions (target robot + cross-embodiment robot)
+- $\mathcal{L}_{CE}$ — cross-entropy on language tokens / discrete action tokens / latent action tokens
+- $M_{FM}, M_{CE}$ — per-sample masks selecting which loss applies to which batch item
+- **$w = 0.02$** — the CE loss weight; tuned in Appendix 1B / Fig. S2
+
+**Why w = 0.02?** Fig. S2 ablation under single-phase VL co-training:
+- $w$ too high → VLM gradient dominates → in-distribution action performance degrades
+- $w$ too low → no generalization gain from co-training
+- **0.02 is the empirical sweet spot**
+
+**Robot-to-co-training ratio sweet spot (Fig. S3):**
+- Higher robot ratio → better in-distribution, worse generalization
+- Lower robot ratio → better generalization, worse in-distribution
+- **9 : 1** (robot : co-training) chosen for the unpaired modalities (VL, OXE, human videos) in the specialization phase
+- **6 : 4** (target : OXE) used during phase-1 cross-embodiment mixing — both contribute to the same flow-matching objective so the higher OXE share is tolerable
+
+### 11.5 Auxiliary head specifications
+
+| Head | Tokens / chunk | Codebook / vocab | Notes |
+|---|---|---|---|
+| **FAST** (Pertsch et al.) | 42.1 avg per 16-step chunk | 2,048 | Off-the-shelf — fine-tuning on TRI-Ramen yielded 36.8 tokens but no perf gain (reconstruction error 2.26e-4 either way) |
+| **VQ-VAE** (this paper) | 8 per chunk | 32 | 1D conv encoder + residual blocks; reconstruction + quantization + commitment loss |
+| **Latent Action Model (LAM)** | 8 per video chunk | 32 | 12-layer spatial-temporal IDM transformer + 12-layer spatial FDM + lightweight ActionFDM convolutional decoder |
+| **GPT-5 captions** | language tokens | PaliGemma2 vocab | CE on standard LM head |
+
+**LAM training (when used):**
+- Batch size **1024** on 16 H100s
+- **300k steps** (~68 hours)
+- LR **1e-4** with **1k-step linear warmup** and **20k-step cosine decay**
+- Trained on the full 2,271.6 h human-video corpus
+
+### 11.6 Distilled "do-this" recipe for reproduction
+
+If you only have a fixed budget and want the Final Model:
+
+1. **Architecture:** PaliGemma2-3B-PT (frozen) + 8-layer ActionFT flow-matching transformer, single observation token aggregated from last 4 VLM layers via adaLN.
+2. **Phase 1** (200k steps, BS=384, 16 H100 ≈ 64 h): VL : TRI-Ramen-LangAnno : Human-LangAnno = **1 : 1 : 1**. Pure CE — no continuous actions.
+3. **Phase 2** (200k steps, BS=256, ≈ 64 h): TRI-Ramen : VL : OXE-Ramen : Human-LangAnno = **4 : 1 : 4 : 1**. Introduce flow matching + keep CE.
+4. **Phase 3** (200k steps, BS=128, ≈ 64 h): TRI-Ramen : VL : Human-LangAnno = **9 : 0.5 : 0.5**. Drop OXE.
+5. **Loss:** $\mathcal{L} = M_{FM}\mathcal{L}_{FM} + 0.02 \cdot M_{CE}\mathcal{L}_{CE}$ throughout.
+6. **Optimizer:** AdamW; LR 2e-5 with 1,000-step linear warmup; cosine decay 2e-5 → 2e-6 over the **last 60k of each 200k phase**.
+7. **Total compute:** ≈ 192 H100-GPU-days (3 phases × 64 h × 16 H100s) for the multi-task pretrain; +~10 H100-GPU-days per single-task fine-tune (30k steps).
+
+---
+
+## 12. Limitations & open questions
 
 The paper is admirably explicit about its scope:
 
@@ -368,7 +487,7 @@ What the field still needs:
 
 ---
 
-## 12. Pointers to related pages
+## 13. Pointers to related pages
 
 - **Per-paper page:** [[LBM Co-training Study|ICLR-2026-LBM-Cotraining]]
 - [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] — the gradient-routing companion
