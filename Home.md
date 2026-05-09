@@ -66,8 +66,8 @@ Primer-level reviews of the transformer building blocks that every modern VLA/VL
 
 ## Latest surveys
 
-- **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026)*
-  Five categories — VLA architecture, data, training approaches, dexterous manipulation, RL for VLA — plus 8 trend analyses and per-paper appendix entries (~37 papers).
+- **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026 · **rebuilt May 2026** vs. official accepted list)*
+  Now organized into 8 thematic sections — VLA architecture · data & benchmarks · training approaches · spatial / 3D grounding · robustness / efficiency · dexterous / bimanual / humanoid · RL for VLA · world models for actions — plus 11 trend findings. Coverage: **~211 VLA / robot-manipulation papers** identified in the **5,691** ICLR 2026 accepted list. Companion technical reports (π0.6 / π0.7 / RECAP / RLT) and Feb-2026 arXiv preprints (LBM / AsyncVLA / Steerable-Policies) relocated to a separate section in the [[ICLR-2026]] index.
 - **[[CoRL 2025 — VLA & Manipulation Survey|CoRL-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
   Seven sections plus a CoRL 2025 → ICLR 2026 lineage map. Covers the π0.5 flagship + 14 standout papers (awards, DSRL, DreamGen, DexUMI, …).
 - 🆕 **[[NeurIPS 2025 — VLA & Manipulation Survey|NeurIPS-2025-VLA-Manipulation-Survey]]** *(compiled in retrospect)*
