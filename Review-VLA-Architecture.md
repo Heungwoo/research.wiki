@@ -20,7 +20,7 @@ The 2026 question isn't "what's the best VLA?" but **"which architectural family
 
 ---
 
-## 2. The 10+ categories at a glance
+## 2. The 13 categories at a glance
 
 ```mermaid
 flowchart TB
@@ -28,29 +28,33 @@ flowchart TB
   B[B. Flow-matching<br/>action expert]
   C[C. Continuous<br/>diffusion head]
   D[D. Discrete diffusion<br/>in the VLM]
-  E[E. World-model /<br/>VAM backbones]
+  E[E. World-model /<br/>video-action / VAM]
   F[F. Hierarchical /<br/>dual-system / MoE]
   G[G. Reasoning-<br/>augmented CoT]
   H[H. Tokenizer-centric<br/>efficiency]
   I[I. Small / efficient]
-  J[J. Sensory-augmented<br/>3D / tactile / event]
+  J[J. Sensory-augmented<br/>3D-input / tactile / event]
   K[K. Hybrid<br/>AR + diffusion]
+  L[L. 3D-foundation-<br/>aligned VLA]
+  M[M. Latent-action /<br/>video-pretrained]
 
   CHOICE{What matters most?}
   CHOICE -- simplest LLM-style recipe --> A
   CHOICE -- smooth continuous control --> B
   CHOICE -- multimodal action distribution --> C
   CHOICE -- one unified transformer --> D
-  CHOICE -- video-pretrain wins --> E
+  CHOICE -- video-pretrain wins / world simulator --> E
   CHOICE -- decouple reasoning from servo --> F
   CHOICE -- interpretable / few-shot --> G
   CHOICE -- latency / training cost --> H
   CHOICE -- edge deployment --> I
-  CHOICE -- contact-rich / 3D-critical --> J
+  CHOICE -- contact-rich / native 3D sensor --> J
   CHOICE -- "can't choose" --> K
+  CHOICE -- 3D-aware from RGB via foundation models --> L
+  CHOICE -- unlabeled-video pretraining --> M
 ```
 
-§5 details each category with exemplars, pros, cons, when to pick.
+§5 details each category with exemplars, pros, cons, when to pick. **Categories E, L, M are new or expanded in this rebuild** — E now distinguishes five world-model sub-patterns, while L (3D-foundation-aligned) and M (latent-action / video-pretrained) are promoted to full categories given ICLR 2026's volume of papers in each.
 
 ---
 
@@ -82,15 +86,20 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **[[DIVA & Fast-dVLA\|ICLR-2026-DIVA-Fast-dVLA]]** | ICLR 2026 | D+H | Latency optimizations for discrete-diffusion VLAs |
 | **MMaDA-VLA** | [2603.25406](https://arxiv.org/abs/2603.25406) | D | Large diffusion-LM VLA with unified instruction + generation |
 | **Dream-VL / Dream-VLA** | [2512.22615](https://arxiv.org/abs/2512.22615) | D | Whole backbone is a diffusion language model |
-| **[[Cosmos Policy\|ICLR-2026-Cosmos-Policy]]** | ICLR 2026 | E | NVIDIA Cosmos video foundation + control tokens |
-| **[[DreamGen\|CoRL-2025-DreamGen]]** | CoRL 2025 | E | Policy training inside video-world-model rollouts |
-| **[[Ctrl-World\|ICLR-2026-Ctrl-World]]** | ICLR 2026 | E | Pose-conditioned controllable world model, 20s+ consistency |
-| **WorldVLA** | [2506.21539](https://arxiv.org/abs/2506.21539) / 2025 | E | VLA + world model co-training |
-| **DreamVLA** | [2507.04447](https://arxiv.org/abs/2507.04447) / 2025 | E+G | Self-reflective; predicts dynamic regions / depth / semantics alongside action |
-| **mimic-video (VAM)** | [2512.15692](https://arxiv.org/abs/2512.15692) / 2025 | E | **Replaces** VLM with pretrained video-generation model; order-of-magnitude better sample efficiency |
-| **DiT4DiT** | [2603.10448](https://arxiv.org/abs/2603.10448) / 2026 | E | Dual-DiT video-action model; no VLM autoregressive backbone |
-| **S-VAM** | [2603.16195](https://arxiv.org/abs/2603.16195) / 2026 | E | Shortcut VAM via self-distilling foresight |
-| **Avi** | [2510.21746](https://arxiv.org/abs/2510.21746) / ICLR 2026 | E+J | **Predicts future point cloud**, extracts action via IK — skips action tokens entirely |
+| **[[Cosmos Policy\|ICLR-2026-Cosmos-Policy]]** | ICLR 2026 | E1 | NVIDIA Cosmos video foundation + control tokens (auxiliary world-model loss) |
+| **[[DreamGen\|CoRL-2025-DreamGen]]** | CoRL 2025 | E2 | Policy training inside video-world-model rollouts (world model as data factory) |
+| **[[Ctrl-World\|ICLR-2026-Ctrl-World]]** | ICLR 2026 | E3 | Pose-conditioned controllable world model as **environment for policy evaluation** |
+| **[[WMPO\|ICLR-2026-WMPO]]** | ICLR 2026 | E3 | World-model-based policy optimization (GRPO on OpenSora rollouts; 53→70% Mimicgen) |
+| **[[Genie Envisioner\|ICLR-2026-Genie-Envisioner]]** | ICLR 2026 | E1+E2 | LTX-Video 2B + GE-Act 160M; **5 Hz video / 30 Hz action** async; 1M-episode AgiBot-World-Beta |
+| **[[ViPRA\|ICLR-2026-ViPRA]]** | ICLR 2026 | E2 | NSVQ 8-codebook + DINOv2 video pretrain → flow head; +16% SIMPLER, 22 Hz |
+| **[[Vid2World\|ICLR-2026-Vid2World]]** | ICLR 2026 | E1 | DynamiCrafter 1.1B + Diffusion Forcing + Causal Action Injection; CS:GO FVD −71%, RECON nav |
+| **[[Geometry-aware 4D Video\|ICLR-2026-Geometry-4D-Video]]** | ICLR 2026 | E1+J | Geometry-grounded video gen (FVD/AbsRel/δ₁) + flow-matching policy |
+| **WorldVLA** | [2506.21539](https://arxiv.org/abs/2506.21539) / 2025 | E1 | VLA + world model co-training |
+| **DreamVLA** | [2507.04447](https://arxiv.org/abs/2507.04447) / 2025 | E1+G | Self-reflective; predicts dynamic regions / depth / semantics alongside action |
+| **mimic-video (VAM)** | [2512.15692](https://arxiv.org/abs/2512.15692) / 2025 | E4 | **Replaces** VLM with pretrained video-generation model; order-of-magnitude better sample efficiency |
+| **DiT4DiT** | [2603.10448](https://arxiv.org/abs/2603.10448) / 2026 | E4 | Dual-DiT video-action model; no VLM autoregressive backbone |
+| **S-VAM** | [2603.16195](https://arxiv.org/abs/2603.16195) / 2026 | E4 | Shortcut VAM via self-distilling foresight |
+| **Avi** | [2510.21746](https://arxiv.org/abs/2510.21746) / ICLR 2026 | E5+J | **Predicts future point cloud**, extracts action via IK — skips action tokens entirely (geometry-first) |
 | **GR00T N1 / N1.5 / N1.6** | [2503.14734](https://arxiv.org/abs/2503.14734) / 2025 | F | Dual-system: Eagle-2 VLM + DiT; open humanoid foundation |
 | **Hi-Robot** | 2025 | F | Hierarchical planner + low-level controller |
 | **[[HiMoE-VLA\|ICLR-2026-HiMoE-VLA]]** | ICLR 2026 | F | Hierarchical MoE routing |
@@ -121,9 +130,16 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **Lite VLA** | [2511.05642](https://arxiv.org/abs/2511.05642) / 2025 | I | CPU-bound edge deployment |
 | **ChatVLA** | [2502.14420](https://arxiv.org/abs/2502.14420) | I | Unified multimodal understanding + control |
 | **CogACT** | [2411.19650](https://arxiv.org/abs/2411.19650) | I+F | Cognition + action synergy |
-| **SpatialVLA** | RSS 2025 | J+I | 3D Egocentric Position Encoding + Adaptive Spatial Grids |
+| **SpatialVLA** | RSS 2025 | L | 3D Egocentric Position Encoding + Adaptive Spatial Grids (foundation 3D priors from RGB) |
 | **PointVLA** | [2503.07511](https://arxiv.org/abs/2503.07511) / 2025 | J | 3D point-cloud features injected into frozen VLA |
-| **GeoVLA** | [2508.09071](https://arxiv.org/abs/2508.09071) / 2025 | J | Parallel 2D VLM + Point Embedding Network |
+| **GeoVLA** | [2508.09071](https://arxiv.org/abs/2508.09071) / 2025 | L | Parallel 2D VLM + Point Embedding Network (geometry features from RGB) |
+| **[[Spatial Forcing\|ICLR-2026-Spatial-Forcing]]** | ICLR 2026 | L | Implicit alignment to **VGGT 3D foundation model** at VLM layer 24; LIBERO 98.5% |
+| **[[Spatially Guided Training (ST4VLA)\|ICLR-2026-Spatially-Guided]]** | ICLR 2026 | L | Two-stage spatial pretraining + DiT actor; SimplerEnv 66→84% |
+| **[[Spatial-to-Actions (FALCON)\|ICLR-2026-Spatial-to-Actions]]** | ICLR 2026 | L | Kosmos-2 + ESM spatial foundation priors injected at action head |
+| **[[EquAct\|ICLR-2026-EquAct]]** | ICLR 2026 | L | SE(3)-equivariant transformer + iFiLM; 18 RLBench tasks |
+| **[[PA3FF\|ICLR-2026-PA3FF]]** | ICLR 2026 | L | Sonata/PTv3 part-aware 3D feature field + SigLIP semantic supervision |
+| **BridgeVLA** | [2506.07961](https://arxiv.org/abs/2506.07961) / NeurIPS 2025 | L | Projects 3D to multi-view 2D heatmaps for unified I/O; 96.8% real on 10 tasks |
+| **[[Seeing Across Views\|ICLR-2026-Seeing-Across-Views]]** | ICLR 2026 | L (eval) | MV-RoboBench: VLMs struggle with multi-view spatial reasoning (best ~56% vs human 91%) |
 | **Tactile-VLA** | [2507.09160](https://arxiv.org/abs/2507.09160) | J | Tactile + π0-style backbone + hybrid position-force |
 | **VLA-Touch** | [2507.17294](https://arxiv.org/abs/2507.17294) | J | Pretrained tactile-language + diffusion controller |
 | **TaF-VLA** | [2601.20321](https://arxiv.org/abs/2601.20321) / 2026 | J | Tactile + 6-axis force/torque |
@@ -180,26 +196,57 @@ flowchart LR
 
 The VLM backbone is shared across all three; what differs is **where actions are generated** (same transformer vs. separate expert) and **by what objective** (cross-entropy vs. flow-matching vs. masked CE).
 
-### 4.2 World-model / VAM coupling
+### 4.2 World-model / video-based action — five sub-patterns
+
+The "world model in a VLA" thread is large enough that the five sub-patterns deserve to be named explicitly. Each sub-pattern uses the world / video model at a different point in the policy lifecycle:
 
 ```mermaid
-flowchart LR
-  subgraph VLM_aug[VLM + auxiliary world model]
-    V1[current obs] --> VLM1[VLM]
-    VLM1 --> AE[action expert]
-    VLM1 -.aux loss.-> WM[future frame pred]
+flowchart TB
+  subgraph E1[E1 — World model as <b>auxiliary loss</b>]
+    direction LR
+    E1_V[obs] --> E1_VLM[VLM]
+    E1_VLM --> E1_AE[action head]
+    E1_VLM -. future-frame loss .-> E1_WM[future video prediction]
   end
-  subgraph VAM[Video-Action Model — VLM replaced]
-    V2[obs + language] --> VID[video-gen backbone<br/>pretrained on web video]
-    VID --> Dec[small action decoder]
+  subgraph E2[E2 — World model as <b>data factory</b> for SFT]
+    direction LR
+    E2_LANG[novel prompt] --> E2_VG[video generator]
+    E2_VG --> E2_FRAMES[generated rollouts]
+    E2_FRAMES -- IDM / re-captioning --> E2_DATA[synthetic action-labeled data]
+    E2_DATA --> E2_POL[downstream policy SFT]
   end
-  subgraph Geom[Geometry-first — Avi]
-    V3[obs + language] --> PC[predict future point cloud]
-    PC -- inverse kinematics --> Act[action]
+  subgraph E3[E3 — World model as <b>environment</b> for policy optimization]
+    direction LR
+    E3_POL[policy π] --> E3_ACT[a_t]
+    E3_ACT --> E3_WM[learned world model<br/>future-frame predictor]
+    E3_WM --> E3_NEXT[ŝ_{t+1} + reward]
+    E3_NEXT --> E3_POL
+  end
+  subgraph E4[E4 — VAM: video-gen model <b>replaces the VLM</b>]
+    direction LR
+    E4_OBS[obs + language] --> E4_VID[video-gen backbone<br/>pretrained on web video]
+    E4_VID --> E4_DEC[small action decoder]
+    E4_DEC --> E4_A[action]
+  end
+  subgraph E5[E5 — <b>Geometry-first</b>: predict 4D / point cloud → IK]
+    direction LR
+    E5_OBS[obs + language] --> E5_GEN[predict future point cloud<br/>or 4D Gaussian]
+    E5_GEN --> E5_IK[inverse kinematics / contact search]
+    E5_IK --> E5_A[action]
   end
 ```
 
-Three progressively more aggressive claims: (1) world model as *auxiliary*; (2) world/video model *replaces* the VLM; (3) predict geometry and solve for action — skip action generation entirely.
+| Sub-pattern | Where the world model lives | Exemplars |
+|---|---|---|
+| **E1** auxiliary loss | Parallel head on top of VLM features; supervises representation | [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[Vid2World\|ICLR-2026-Vid2World]], [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Base), WorldVLA, DreamVLA, [[VideoVLA\|NeurIPS-2025-VideoVLA]] |
+| **E2** data factory | Generates trajectories; policy never queries WM at inference | [[DreamGen\|CoRL-2025-DreamGen]], [[ViPRA\|ICLR-2026-ViPRA]] (NSVQ + DINOv2 video pretrain), GR00T-Dreams blueprint, "Robotic Manipulation by Imitating Generated Videos" |
+| **E3** environment for RL/MPC | World model serves as simulator; policy is optimized against it | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[WMPO\|ICLR-2026-WMPO]] (OpenSora + VideoMAE reward → GRPO), RLVR-World |
+| **E4** VAM — video-gen as backbone | The "VLM" *is* a video-generation model; small action decoder rides on top | mimic-video, DiT4DiT, S-VAM, [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Act on LTX-Video features) |
+| **E5** geometry-first | Predict 4D geometry / point cloud / Gaussians and solve for action | Avi (point cloud → IK), [[Geometry-aware 4D Video\|ICLR-2026-Geometry-4D-Video]] (Stanford + MIT + TRI), 4DPiVAE |
+
+The five sub-patterns reflect progressively more aggressive claims about how much of the policy should be ceded to the world model: from "regularize features" (E1) → "generate data" (E2) → "replace the simulator" (E3) → "replace the backbone" (E4) → "skip action generation" (E5).
+
+§5 Category E expands each sub-pattern with pros/cons and when to pick.
 
 ### 4.3 Hierarchical / dual-system pattern
 
@@ -245,15 +292,55 @@ flowchart LR
 - **Cons:** ❌ Discretization loss persists · ❌ newer — training recipes less mature · ❌ latency still catching up to flow matching ([[DIVA|ICLR-2026-DIVA-Fast-dVLA]] targets parity).
 - **Pick when:** You want the unification argument and can tolerate early-adopter risk.
 
-### Category E — World-model-based / VAM backbones
-- **Mechanism:** Predict future observations (frames, point clouds, latents); derive actions via inverse dynamics, imitation of imagined rollouts, or joint generation. Sub-patterns:
-  - *Auxiliary world model* (Cosmos Policy, DreamVLA, WorldVLA, Unified Diffusion VLA)
-  - *VLM replaced by video-generation backbone* = **VAM** (mimic-video, DiT4DiT, S-VAM, [[VideoVLA|NeurIPS-2025-VideoVLA]])
-  - *Predict geometry, solve for action* (Avi — future point cloud → IK)
-- **Exemplars:** **[[Cosmos Policy|ICLR-2026-Cosmos-Policy]]**, **[[DreamGen|CoRL-2025-DreamGen]]**, **[[Ctrl-World|ICLR-2026-Ctrl-World]]**, **WorldVLA**, **mimic-video**, **DiT4DiT**, **S-VAM**, **Avi**. **NeurIPS 2025 additions:** **[[DreamVLA|NeurIPS-2025-DreamVLA]]** (multi-modal world-knowledge forecasting — depth + geom + seg + dynamic-region mask), **[[VideoVLA|NeurIPS-2025-VideoVLA]]** (the VAM instance at NeurIPS 2025 — joint action + video generation), SAMPO (scale-wise AR), OSVI-WM (one-shot visual imitation via world model), RLVR-World (RL for world-model quality).
-- **Pros:** ✅ Exploits internet-scale video pretraining · ✅ strong novel-scene generalization · ✅ explicit physical reasoning · ✅ can bootstrap with zero real robot data (sim-to-real).
-- **Cons:** ❌ Expensive to train / run (frame generation at inference) · ❌ action extraction from frames is non-trivial · ❌ long-horizon drift.
-- **Pick when:** No robot data for the target, or you want video-pretraining advantages.
+### Category E — World-model / video-based action
+
+This category covers **every architectural pattern where a generative model of future observations is part of the policy** — whether as a regularizer, a data source, an environment, a backbone, or a substitute for action generation entirely. The §4.2 diagram lays out the five sub-patterns; below is per-sub-pattern detail.
+
+**Why this category exploded in 2025–2026.** Three forces converged: (1) **video-generation models** (LTX-Video, OpenSora, Wan2.1, Cosmos, DynamiCrafter) became cheap enough to fine-tune on robot data; (2) **action-conditioned world models** with bounded long-horizon error (Ctrl-World's 20+ s consistency, WMPO's reward F1 ≥ 0.95) made E3-style policy optimization viable; (3) ICLR 2026 confirmed strong empirical wins — Genie-Envisioner's 1M-episode AgiBot-World-Beta scale, WMPO's 53→70% real-robot lift, ViPRA's +16% SIMPLER. The thread is now the **largest growth area in the ICLR 2026 VLA cohort**.
+
+#### E1 — World model as auxiliary loss
+- **Mechanism:** Predict future frames / depth / segmentation as an auxiliary objective on top of VLM features; action head still drives behavior.
+- **Exemplars:** [[Cosmos Policy|ICLR-2026-Cosmos-Policy]] (NVIDIA Cosmos foundation + control tokens), [[Vid2World|ICLR-2026-Vid2World]] (DynamiCrafter + Diffusion Forcing + Causal Action Injection — CS:GO FVD −71%, RT-1 FVD 18.5 vs 24.2 baselines), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (GE-Base: LTX-Video 2B trained on 1M AgiBot episodes), [[Geometry-aware 4D Video|ICLR-2026-Geometry-4D-Video]] (Stanford+MIT+TRI — joint geometry + appearance grounding), WorldVLA, [[DreamVLA|NeurIPS-2025-DreamVLA]] (multi-modal world-knowledge forecasting: depth + geom + seg + dynamic-region mask), [[VideoVLA|NeurIPS-2025-VideoVLA]].
+- **Pros:** ✅ Strong representation regularizer · ✅ no inference-time generation cost (WM is off-policy at deploy) · ✅ composes with any action head (A/B/C/D).
+- **Cons:** ❌ Loss-balancing finicky · ❌ doesn't *directly* improve action prediction — gain is via shared features only.
+- **Pick when:** You already have a VLA that works and want extra grounding without changing the action path.
+
+#### E2 — World model as data factory
+- **Mechanism:** Train a controllable video generator on real robot data + novel language prompts; harvest the generated rollouts (with re-captioning + IDM-derived pseudo-actions) as synthetic SFT data.
+- **Exemplars:** [[DreamGen|CoRL-2025-DreamGen]] (NVIDIA's GR00T-Dreams blueprint — claim: 36h sim ≈ 3 months of teleop), [[ViPRA|ICLR-2026-ViPRA]] (NSVQ 8-codebook + DINOv2 video pretrain → flow head; +16% SIMPLER, +13% real, 22 Hz, **240k pretrain + 50k finetune steps on 8×H100 over 312h**), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (the SFT half of the GE-Base/GE-Act pipeline), "Robotic Manipulation by Imitating Generated Videos Without Physical Demonstrations" (ICLR 2026).
+- **Pros:** ✅ Decouples from real data collection · ✅ enables novel-verb training data · ✅ benefits from web-video pretraining of the generator.
+- **Cons:** ❌ Filtering generated rollouts is hard — N1 used a commercial-LLM judge on 8-frame samples · ❌ generator hallucinations propagate to policy · ❌ generator + IDM training is itself costly.
+- **Pick when:** You have an abundant world model + scarce target-robot data.
+
+#### E3 — World model as environment for policy optimization
+- **Mechanism:** Use the learned video / state predictor as a *simulator* — rollout policy inside it, compute imagined rewards, optimize with policy-gradient or model-based RL. Distinct from E2 because the policy queries the WM at training time, not just learns from frozen rollouts.
+- **Exemplars:** [[Ctrl-World|ICLR-2026-Ctrl-World]] (pose-conditioned controllable WM, 20+ s consistency for closed-loop policy evaluation), [[WMPO|ICLR-2026-WMPO]] (OpenSora world model + VideoMAE reward model F1 ≥ 0.95 → GRPO policy update; 4-task Mimicgen 33.6 → 47.1 → 57.6 across budgets; **real-world 53 → 70%**), [[WorldGym|ICLR-2026-WorldGym]] (world-model-as-benchmark), RLVR-World (RL for world-model quality, NeurIPS 2025).
+- **Pros:** ✅ Avoids expensive real rollouts during RL · ✅ closed-loop evaluation pipeline · ✅ scales with WM quality, not robot count.
+- **Cons:** ❌ Sim2real-style WM-to-reality gap reappears · ❌ WM artifacts can short-circuit the reward (model-exploiting policies) · ❌ training-time inference cost is high.
+- **Pick when:** You want RL on expensive embodiments and you can train a high-fidelity WM cheaply.
+
+#### E4 — VAM: video-generation model *replaces* the VLM backbone
+- **Mechanism:** Skip the VLM entirely. The backbone is a pretrained video-generation model (Cosmos, LTX-Video, DynamiCrafter); a small action decoder rides on top. Argument: web-video pretraining beats web-image+text pretraining for embodied tasks.
+- **Exemplars:** mimic-video (Dec 2025 — "VAM" position piece), DiT4DiT (dual-DiT video-action, 2603.10448), S-VAM (shortcut VAM via self-distilling foresight, 2603.16195), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (GE-Act: 160M action decoder block-aligned with LTX-Video 2B features, 5 Hz video + 30 Hz action async).
+- **Pros:** ✅ Exploits true internet-scale video data · ✅ video features encode dynamics natively · ✅ "scale beats architecture" empirical bet.
+- **Cons:** ❌ Loses language-grounding flexibility — verb generalization unclear · ❌ video backbones are 1–3B params with high latency · ❌ data is even larger than VLM-style.
+- **Pick when:** You believe web-video pretraining is the right prior and you have the compute.
+
+#### E5 — Geometry-first: predict 4D / point cloud → IK
+- **Mechanism:** Predict future point cloud, 4D Gaussian field, or scene geometry; derive action via inverse kinematics / contact search. Skip action token generation entirely.
+- **Exemplars:** Avi (2510.21746, ICLR 2026 — predict future point cloud → IK; sidesteps cross-embodiment action-vocabulary problem), [[Geometry-aware 4D Video|ICLR-2026-Geometry-4D-Video]] (E1 + E5 hybrid — predicts video *and* geometry for the action policy), [[PA3FF|ICLR-2026-PA3FF]] (part-aware 3D feature field — could be either L or E5 depending on use).
+- **Pros:** ✅ No action-vocabulary commitment · ✅ naturally cross-embodiment · ✅ explicit physical grounding.
+- **Cons:** ❌ Generating future geometry is harder than future frames · ❌ IK adds a second optimization at inference · ❌ contact-rich manipulation requires physics-aware planning, not just IK.
+- **Pick when:** Cross-embodiment is the primary axis and contact dynamics are tractable.
+
+#### When E vs. its alternatives
+- **E1 vs. plain B/C/D:** add E1 if you want a free representation regularizer with no inference cost. Not a substitute for the action head.
+- **E2 vs. teleop scaling:** E2 only wins if your WM is genuinely better than what you'd get from 100h additional teleop on the target robot.
+- **E3 vs. real-robot RL:** E3 is the path when real RL is impossible (expensive embodiment, safety constraints). Otherwise real RL is still cleaner.
+- **E4 vs. B (π-style flow matching):** E4 is the contrarian bet — strong on video-rich domains, weaker on language-rich ones.
+- **E5 vs. category J (sensor-augmented 3D):** E5 *generates* geometry; J *senses* geometry. Different commitments.
+
+**Pick category E when:** No robot data for the target (E2/E4), expensive embodiment without sim (E3), strong video-pretraining ecosystem (E1/E4), or cross-embodiment is the primary axis (E5).
 
 ### Category F — Hierarchical / dual-system / MoE
 > 📖 Deeper treatment of the **cognitive framing** (Kahneman → Bengio → Chiriatti, Figure Helix-02, Sharpa CraftNet, ~26 dual/triple-system papers): see [[Review: System 0 / 1 / 2 for Humanoids|Review-System-0-1-2]].
@@ -285,12 +372,19 @@ flowchart LR
 - **Cons:** ❌ Performance gap on hardest tasks · ❌ less cross-embodiment headroom.
 - **Pick when:** Edge deployment, consumer robot, or limited GPU budget.
 
-### Category J — Sensory-augmented (3D / tactile / event)
-- **Mechanism:** Modify the *input side*, not the action decoder — add point clouds, tactile, event cameras, or depth.
-- **Exemplars (3D):** **SpatialVLA**, **PointVLA**, **GeoVLA**, **Avi** (also E), **BridgeVLA** (NeurIPS 2025 — projects 3D to multi-view 2D heatmaps for unified I/O). **(Tactile/Force):** **Tactile-VLA**, **VLA-Touch**, **TaF-VLA**, **OmniVTLA**. **(Event):** **E-VLA**. **(Depth):** AugVLA-3D.
-- **Pros:** ✅ Unlocks contact-rich manipulation · ✅ better geometric grounding · ✅ closer to real robot sensing stack.
-- **Cons:** ❌ Extra sensor pipelines + data collection · ❌ less internet-pretraining benefit for non-RGB modalities · ❌ harder to scale cross-embodiment.
-- **Pick when:** Contact-rich / 3D-critical tasks where RGB+language alone fails.
+### Category J — Sensory-augmented input (native 3D / tactile / event)
+
+> **Contrast with Category L (3D-foundation-aligned).** J = *the robot has a non-RGB sensor* (depth camera, GelSight tactile, event camera) and the VLA ingests it natively. L = *the robot has only RGB* but training aligns features to a 3D foundation model. Different deployment costs, different data-collection requirements.
+
+- **Mechanism:** Modify the *input side*, not the action decoder — feed the policy point clouds, tactile, event-camera streams, or depth maps from real sensors.
+- **Exemplars:**
+  - **Native 3D point-cloud input:** **PointVLA** (3D point-cloud features into frozen VLA), **DexMove** ([[ICLR-2026-DexMove]] — R-Tac tactile sensor + 3D contact perception), Avi (input *and* output side — also E5)
+  - **Tactile / force:** **Tactile-VLA**, **VLA-Touch** (pretrained tactile-language), **TaF-VLA** (tactile + 6-axis force/torque), **OmniVTLA** (vision-tactile-language-action), DexMove (R-Tac 120 FPS markers + Farneback flow)
+  - **Event cameras:** **E-VLA** ([2604.04834](https://arxiv.org/abs/2604.04834) / 2026) — first event-camera VLA for dark/blurred scenes
+  - **Depth + RGB-D:** AugVLA-3D
+- **Pros:** ✅ Unlocks contact-rich manipulation · ✅ direct geometric/force grounding · ✅ closer to real robot sensing stack · ✅ tactile is the only path to deformable / slip / friction-sensitive tasks.
+- **Cons:** ❌ Extra sensor pipelines + data collection · ❌ less internet-pretraining benefit for non-RGB modalities (no web-scale tactile data) · ❌ harder to scale cross-embodiment · ❌ sensor calibration / synchronization is a real deployment cost.
+- **Pick when:** Contact-rich / deformable / 3D-critical tasks where RGB+language alone fails. Combine with **L** if you have *both* sensors *and* foundation-model alignment.
 
 ### Category K — Hybrid AR + diffusion
 - **Mechanism:** Combine autoregressive next-token prediction with diffusion denoising in a single policy — interleave the two objectives or ensemble their outputs.
@@ -299,12 +393,38 @@ flowchart LR
 - **Cons:** ❌ Architectural complexity · ❌ two objectives to tune · ❌ unclear when to pick over A or D alone.
 - **Pick when:** You already have AR baseline and want diffusion's multimodality without migrating.
 
-### Bonus: Latent-action / Perceiver / Q-former
-- **Mechanism:** Extract **latent action tokens** from unlabeled video, then ground them to robot actions — cleanly decouples "what" (latent) from "how" (per-embodiment decoder).
-- **Exemplars:** **LAPA** (ICLR 2025), **UniVLA** (latent actions), **villa-X**, **LatBot**, **BayesianVLA** (Perceiver-resampler Latent Action Queries + PMI loss).
-- **Pros:** ✅ Unsupervised pretraining from web video · ✅ cross-embodiment transfer (see [[Review-Cross-Embodiment]] §4.10) · ✅ strong sample efficiency (UniVLA ~1/20 compute vs. OpenVLA).
-- **Cons:** ❌ Latent quality is the ceiling · ❌ fine-grained contact often doesn't fit · ❌ task-centric latents collapse on busy but task-irrelevant video.
-- **Pick when:** You have abundant video but limited robot data.
+### Category L — 3D-foundation-aligned VLAs *(new in this rebuild)*
+
+> **Why it's its own category, distinct from J.** Category J (sensory-augmented) is about **the input modality**: the robot has a depth camera / tactile sensor / event camera, and the VLA ingests it. Category L is about **the representation prior**: the VLA only sees RGB+language at deploy, but during training its features are explicitly aligned to a 3D foundation model (VGGT, ESM, Sonata/PTv3, DINOv2-3D, SuperPoint). This is a 2025–2026 thread that bypasses the data-collection cost of native-3D sensing while keeping the geometric grounding.
+
+- **Mechanism:** Train the VLA to predict / align with outputs of a frozen 3D foundation model — depth maps, point clouds, part-aware feature fields, SE(3) transformations — typically via an auxiliary loss at a specific VLM layer or a parallel head. Action prediction is otherwise standard (flow-matching, AR, or discrete diffusion).
+- **Exemplars:**
+  - **[[Spatial Forcing|ICLR-2026-Spatial-Forcing]]** — implicit alignment to **VGGT** (Wang et al. 2025) at VLM layer 24 of 32; LIBERO **98.5%** average, **5.9× data efficiency** vs the OpenVLA-OFT base
+  - **[[Spatially Guided Training (ST4VLA)|ICLR-2026-Spatially-Guided]]** — Qwen2.5-VL-3B + DiT actor + 8.7 MB querying transformer with 0.5 gradient decay; **SimplerEnv 66 → 84%** on Visual Aggregation
+  - **[[Spatial-to-Actions / FALCON|ICLR-2026-Spatial-to-Actions]]** — Kosmos-2 + 1.0B Embodied Spatial Module; stochastic Bernoulli p=0.66 conditioning of depth/pose; full CALVIN + SimplerEnv tables
+  - **[[EquAct|ICLR-2026-EquAct]]** — SE(3)-equivariant multi-task transformer + iFiLM language conditioning; 18 RLBench tasks (Northeastern)
+  - **[[PA3FF|ICLR-2026-PA3FF]]** — Sonata/PTv3 part-aware dense 3D feature field + SigLIP semantic supervision; **PartInstruct 28.79 vs GenDP 19.36**, PartNetE **70.6 mAP50** zero-shot
+  - **SpatialVLA** (RSS 2025) — 3D Egocentric Position Encoding + Adaptive Spatial Grids derived from foundation 3D priors
+  - **GeoVLA** ([2508.09071](https://arxiv.org/abs/2508.09071) / 2025) — parallel 2D VLM + Point Embedding Network derived from RGB
+  - **BridgeVLA** ([2506.07961](https://arxiv.org/abs/2506.07961) / NeurIPS 2025) — projects 3D to multi-view 2D heatmaps for unified I/O; **96.8% real on 10 tasks** with 3 trajectories each
+  - **Evaluation companion:** [[Seeing Across Views|ICLR-2026-Seeing-Across-Views]] (MV-RoboBench) shows even GPT-5 reaches only **56.4%** vs human **91.0%** on multi-view spatial reasoning — the gap is the motivation for this whole category
+- **Pros:** ✅ Geometric grounding without 3D sensors at deploy · ✅ stacks with any action head · ✅ **5–10× data efficiency** reported across the cluster · ✅ benefits scale with 3D foundation model quality, not robot data.
+- **Cons:** ❌ Depends on a strong 3D foundation model (VGGT, Sonata, ESM, etc.) — quality is the ceiling · ❌ alignment layer choice is empirical (Spatial Forcing settled on layer 24/32 by sweep) · ❌ adds compute during training even though inference is RGB-only.
+- **Pick when:** You want geometric grounding but cannot deploy depth sensors, or you want to multiply RGB sample efficiency.
+
+### Category M — Latent-action / video-pretraining-derived VLAs *(promoted from "Bonus" given 2025–2026 maturity)*
+- **Mechanism:** Extract **latent action tokens** from unlabeled video, then ground them to robot actions — cleanly decouples "what" (latent) from "how" (per-embodiment decoder). Multiple sub-flavors: VQ-VAE quantization (LAPA), DINO-space task-centric (UniVLA), enhanced latent with proprio FDM (villa-X), Perceiver-resampler queries (BayesianVLA).
+- **Exemplars:**
+  - **LAPA** (ICLR 2025) — first unsupervised VLA pretraining via VQ-VAE latent actions from video
+  - **UniVLA latent** ([2505.06111](https://arxiv.org/abs/2505.06111)) — task-centric latent actions in DINO space, ~1/20 compute vs OpenVLA
+  - **[[villa-X|ICLR-2026-villa-X]]** — PaliGemma 3B + 18-layer ACT-latent + 18-layer ACT-robot; proprio-FDM with 50%/50% stochastic masking; **SIMPLER Google 77.7% / WidowX 62.5%** vs π0 58.7%; 1.6M robot trajectories + 3.6M human-video clips
+  - **BayesianVLA** ([2601.15197](https://arxiv.org/abs/2601.15197) / 2026) — Perceiver-resampler-style Latent Action Queries + PMI objective
+  - **[[XR-1|ICLR-2026-XR-1]]** — Unified Vision-Motion Codes (UVMC) as latent action representation for cross-embodiment
+  - **NavFoM (latent token application)** — [[Embodied Navigation Foundation Model|ICLR-2026-Embodied-Nav-FM]] uses **TVI (Temporal-Viewpoint Indicator) tokens** as a latent embodiment-context representation
+  - **GR00T's "LAPA embodiment" head** — pre-quantized VQ-VAE latents as pseudo-actions for unlabeled human ego-video (in the [[GR00T series|Review-GR00T-Series]] data pyramid base layer)
+- **Pros:** ✅ Unsupervised pretraining from web video at scale · ✅ cross-embodiment transfer is natural (see [[Review-Cross-Embodiment]] §4.10) · ✅ strong sample efficiency (UniVLA ~1/20 compute vs. OpenVLA, villa-X transfers to XHand 12-DoF dexterous w/o dexterous pretraining data) · ✅ a clean separation of "intent" (latent) and "execution" (per-embodiment decoder) for the right tasks.
+- **Cons:** ❌ Latent quality is the ceiling — and quality depends on the video corpus · ❌ fine-grained contact often doesn't fit a low-dim latent · ❌ task-centric latents collapse on busy but task-irrelevant video · ❌ a separate latent codebook complicates the training pipeline · ❌ [[LBM Co-training Study|ICLR-2026-LBM-Cotraining]] empirically reports that *latent-action variants of human-video co-training do not help at LBM scale* — the gain comes from text captions, not from the latent codebook (Modality 4 verdict).
+- **Pick when:** You have abundant unlabeled video and limited robot data, and you can tolerate the latent-codebook engineering cost. **Be aware of the LBM-Cotraining caveat** before committing.
 
 ---
 
@@ -332,15 +452,19 @@ flowchart LR
 
 2. **Decoupling reasoning from control — dual-system and MoE ascendant.** GR00T N1's System-2/System-1 split (Mar 2025) has become reference architecture. **NeurIPS 2025 cemented this**: [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] (Dynamic MoE), [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] (embedded S1-in-S2), [[ThinkAct|NeurIPS-2025-ThinkAct]] (RL visual plans) all appeared in the same conference — and [[VLA-OS|NeurIPS-2025-VLA-OS]]'s controlled study empirically validated Hierarchical > Integrated > Action-Only. Extensions into ICLR 2026: RoboDual, OpenHelix, [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], AdaMoE. Open question: where the inter-tier interface lives (token stream vs. latent vs. action chunk).
 
-3. **World models eat VLAs.** [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[DreamGen|CoRL-2025-DreamGen]], WorldVLA augment with future-frame prediction. **NeurIPS 2025 deepened this**: [[DreamVLA|NeurIPS-2025-DreamVLA]] forecasts structured multi-modal world knowledge (depth + geom + seg + dynamic regions), [[VideoVLA|NeurIPS-2025-VideoVLA]] is the NeurIPS VAM instance (joint action + video DiT), plus SAMPO, OSVI-WM, RLVR-World and the EWM workshop. **mimic-video / VAM** (Dec 2025) goes further and *replaces* the VLM with a video-generation backbone. **Avi** (Oct 2025) replaces action tokens with predicted point-cloud geometry. This is the most active architectural frontier going into 2026.
+3. **World models eat VLAs — and the category forks into five sub-patterns.** §5 Category E now distinguishes **E1 auxiliary loss** ([[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[Vid2World|ICLR-2026-Vid2World]], [[Geometry-aware 4D|ICLR-2026-Geometry-4D-Video]], [[DreamVLA|NeurIPS-2025-DreamVLA]], [[VideoVLA|NeurIPS-2025-VideoVLA]]), **E2 data factory** ([[DreamGen|CoRL-2025-DreamGen]], [[ViPRA|ICLR-2026-ViPRA]], "Imitating Generated Videos"), **E3 environment for RL/MPC** ([[Ctrl-World|ICLR-2026-Ctrl-World]], [[WMPO|ICLR-2026-WMPO]], [[WorldGym|ICLR-2026-WorldGym]], RLVR-World), **E4 VAM-as-backbone** (mimic-video, [[Genie Envisioner|ICLR-2026-Genie-Envisioner]], DiT4DiT, S-VAM) and **E5 geometry-first** (Avi, [[Geometry-aware 4D|ICLR-2026-Geometry-4D-Video]]). ICLR 2026 confirmed the empirical wins: WMPO **53→70% real**, Genie-Envisioner 1M-episode scale, ViPRA +16% SIMPLER. **This is now the largest growth area in the ICLR 2026 VLA cohort by paper count.**
 
-4. **Tokenizer arms race.** FAST → [[FASTER|ICLR-2026-FASTER]] → [[OmniSAT|ICLR-2026-OmniSAT]] → [[HyperVLA|ICLR-2026-HyperVLA]] → [[AutoQVLA|ICLR-2026-AutoQVLA]] → RVQ + DCT variants. Compute/latency wins increasingly come from action-encoding, not generation.
+4. **3D-foundation-aligned VLAs emerge as a distinct family (new Category L).** ICLR 2026 introduced **at least 5 papers** that train RGB VLAs to align with frozen 3D foundation models — [[Spatial Forcing|ICLR-2026-Spatial-Forcing]] (VGGT alignment, 5.9× data efficiency, LIBERO 98.5%), [[Spatially Guided / ST4VLA|ICLR-2026-Spatially-Guided]] (66→84% SimplerEnv VA), [[FALCON|ICLR-2026-Spatial-to-Actions]] (Kosmos-2 + 1B ESM), [[EquAct|ICLR-2026-EquAct]] (SE(3)-equivariant), [[PA3FF|ICLR-2026-PA3FF]] (part-aware 3D feature field). The pattern bypasses depth-sensor deployment cost while keeping geometric grounding. **[[Seeing Across Views|ICLR-2026-Seeing-Across-Views]]** evaluation companion shows the gap is real — GPT-5 only **56.4%** vs human **91.0%** on multi-view spatial reasoning.
 
-5. **Modality expansion: 3D / tactile / event / depth.** 2025 saw the first wave of native-3D VLAs (**PointVLA**, **SpatialVLA**, **GeoVLA**, **Avi**) and native-tactile VLAs (**Tactile-VLA**, **VLA-Touch**, **TaF-VLA**, **OmniVTLA**). **E-VLA** (2026) is the first event-camera VLA. Expect 2026 to merge 3D + tactile + proprioception into sensor-agnostic VLAs.
+5. **Tokenizer arms race.** FAST → [[FASTER|ICLR-2026-FASTER]] → [[OmniSAT|ICLR-2026-OmniSAT]] → [[HyperVLA|ICLR-2026-HyperVLA]] → [[AutoQVLA|ICLR-2026-AutoQVLA]] → RVQ + DCT variants. Compute/latency wins increasingly come from action-encoding, not generation.
 
-6. **"Zero modification" and efficiency backlash.** **VLA-0**, **SmolVLA**, **RoboMamba**, **FLOWER**, **NORA**, **Lite VLA** argue the field has overbuilt. Expect a 2026 shakeout where simple strong baselines displace many custom-head recipes.
+6. **Modality expansion: 3D / tactile / event / depth.** 2025 saw the first wave of native-3D VLAs (**PointVLA**, **Avi**, **DexMove** at ICLR 2026) and native-tactile VLAs (**Tactile-VLA**, **VLA-Touch**, **TaF-VLA**, **OmniVTLA**). **E-VLA** (2026) is the first event-camera VLA. With Category L now separating *foundation-prior-aligned* from *native-sensor* approaches, the two threads can co-exist (use both for contact-rich tasks).
 
-7. **Hybrid AR + diffusion emerges.** **HybridVLA** (+14–19% over SOTA), **AR-VLA**, **MMaDA-VLA** suggest the pure "AR vs diffusion" framing is ending — the winning recipe may combine both.
+7. **Latent-action / video-pretraining matures into Category M.** LAPA (ICLR 2025) → UniVLA → [[villa-X|ICLR-2026-villa-X]] (PaliGemma 3B + 18-layer ACT-latent + ACT-robot, SIMPLER Google 77.7%, transfers to XHand 12-DoF dexterous w/o dexterous pretrain) → BayesianVLA. **Caveat from [[LBM Co-training|ICLR-2026-LBM-Cotraining]]:** at LBM scale, latent-action variants of human-video co-training do *not* help — the gain comes from text captions, not the latent codebook.
+
+8. **"Zero modification" and efficiency backlash.** **VLA-0**, **SmolVLA**, **RoboMamba**, **FLOWER**, **NORA**, **Lite VLA** argue the field has overbuilt. Expect a 2026 shakeout where simple strong baselines displace many custom-head recipes.
+
+9. **Hybrid AR + diffusion emerges.** **[[HybridVLA|ICLR-2026-HybridVLA]]** (+14–19% over SOTA — confirmed at ICLR 2026), **AR-VLA**, **MMaDA-VLA**, **[[OneTwoVLA|ICLR-2026-OneTwoVLA]]** (adaptive AR-vs-reasoning switching) suggest the pure "AR vs diffusion" framing is ending — the winning recipe may combine both.
 
 ---
 
@@ -356,7 +480,15 @@ flowchart LR
 
 5. **Does reasoning CoT generalize, or does it just memorize traces?** ECoT, MolmoAct, VLA-R1, ACoT-VLA, Vlaser all report gains, but evaluations are on similar train/test distributions. Whether reasoning traces deliver real OOD generalization vs. just chain-lengthening is unresolved.
 
-6. **Is the 10-category taxonomy stable, or will VAMs + hybrid AR+diffusion collapse several categories into one?** If mimic-video's thesis holds (video backbones replace VLMs) and HybridVLA's thesis holds (AR + diffusion unify), 2027 might reduce to 4–5 architectural families, not 10.
+6. **Is the 13-category taxonomy stable, or will VAMs + hybrid AR+diffusion collapse several categories into one?** If mimic-video / Genie-Envisioner's thesis holds (video backbones replace VLMs — E4) and HybridVLA's thesis holds (AR + diffusion unify — K), 2027 might reduce to 6–7 architectural families, not 13.
+
+7. **Does E1 (auxiliary world-model loss) actually improve the action head, or only the representation?** Cosmos Policy, Vid2World, and Geometry-aware 4D Video all show better video-generation metrics but the *direct* benefit to action prediction (vs. extra regularization on shared features) hasn't been cleanly ablated. Without that ablation, E1 is empirically beneficial but theoretically unclear.
+
+8. **E3 (world model as environment) vs. real-robot RL — when does the WM-to-reality gap kill the win?** WMPO reports **53→70%** on real Franka, but no paper has shown a regime where real-robot RL is impossible and E3 still wins by a clear margin. The empirical line where E3 dominates is unknown.
+
+9. **L (3D-foundation-aligned) vs. J (native 3D sensor) — when each wins.** Spatial Forcing reports 5.9× data efficiency by aligning to VGGT; native-3D Avi reports cross-embodiment wins. No head-to-head at matched data and matched task suite. Practitioners should default to L (cheaper deployment), but the comparison is open.
+
+10. **Does Category M (latent-action) survive the [[LBM Co-training|ICLR-2026-LBM-Cotraining]] verdict?** TRI's controlled study (Feb 2026) found latent-action variants of human-video co-training "do not help at LBM scale." villa-X's strong 2026 results contradict this. The reconciliation — whether it's data scale, latent codebook design, or evaluation distribution — is the open empirical question for the category.
 
 ---
 
@@ -369,12 +501,14 @@ If you're shipping a VLA and wondering which family to pick:
 3. **Long-horizon tasks or compositional generalization?** → **[[π0.7|ICLR-2026-pi07]]** (B+F+G) or **GR00T N1.6** (F).
 4. **Want interpretability + few-shot adaptation?** → **[[dVLA|ICLR-2026-dVLA]]** (D+G) — discrete diffusion + text CoT in one transformer.
 5. **Edge deployment / consumer hardware?** → **SmolVLA** (I), **RoboMamba** (I), **FLOWER** (B+I).
-6. **No real robot data for the target?** → **VAM** (E — mimic-video), **DreamGen** (E), or **Avi** (E+J).
-7. **Contact-rich dex / 3D-critical tasks?** → **Tactile-VLA** (J), **PointVLA** (J), **[[RFS|ICLR-2026-RFS]]** (B residual).
-8. **Cross-embodiment-first?** → See [[Review-Cross-Embodiment]] — different taxonomy, choose from there.
-9. **Want to be on the 2026 research frontier?** → **Discrete diffusion** (D) or **VAM** (E). Both are active and both have open problems.
+6. **No real robot data for the target?** → **E2** ([[DreamGen|CoRL-2025-DreamGen]] / [[ViPRA|ICLR-2026-ViPRA]] / [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] data factory), **E3** ([[WMPO|ICLR-2026-WMPO]] world model as RL environment), **E4** (mimic-video / VAM-as-backbone), or **E5** (Avi geometry-first).
+7. **Contact-rich dex / 3D-critical tasks?** → **Tactile-VLA** / [[DexMove|ICLR-2026-DexMove]] (J), **PointVLA** (J), **[[RFS|ICLR-2026-RFS]]** (B residual). Stack with **L** if you have only RGB sensors but want geometric grounding.
+8. **RGB-only deploy but want 3D awareness?** → **L** — [[Spatial Forcing|ICLR-2026-Spatial-Forcing]] (VGGT alignment), [[FALCON|ICLR-2026-Spatial-to-Actions]], [[ST4VLA|ICLR-2026-Spatially-Guided]], [[EquAct|ICLR-2026-EquAct]], [[PA3FF|ICLR-2026-PA3FF]] — 5-10× data efficiency without depth sensors.
+9. **Cross-embodiment-first?** → See [[Review-Cross-Embodiment]] — different taxonomy, choose from there. Strong candidates: **M** (latent-action via UniVLA / [[villa-X|ICLR-2026-villa-X]]) or **E5** (geometry-first sidesteps the action-vocabulary problem).
+10. **Abundant video data but scarce robot data?** → **M** ([[villa-X|ICLR-2026-villa-X]] latent action, LAPA, UniVLA). **Heed the [[LBM Co-training|ICLR-2026-LBM-Cotraining]] caveat:** at LBM scale, latent variants of human-video may not help — captions might be more valuable.
+11. **Want to be on the 2026 research frontier?** → **Discrete diffusion** (D), **World model / VAM** (E — pick a sub-pattern E1–E5), **3D-foundation-aligned** (L), or **Latent-action** (M). All four are active with open problems.
 
-**Don't mix categories thoughtlessly.** Some stack cleanly (A + G; B + F; D + G; H stacks with A or D). Others conflict (B and D compete for the same action-head slot; VAMs replace what A/B/C/D produce).
+**Don't mix categories thoughtlessly.** Some stack cleanly (A + G; B + F; D + G; H stacks with A or D; **L stacks with any action-head category B/C/D**; **E1 stacks with B/C/D as auxiliary loss**; **M stacks with B for video-pretrained flow matching à la villa-X**). Others conflict (B and D compete for the same action-head slot; **E4 VAM-as-backbone replaces** what A/B/C/D's VLM produces; **E5 geometry-first skips** action token generation entirely).
 
 ---
 
