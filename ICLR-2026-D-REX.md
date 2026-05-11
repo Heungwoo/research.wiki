@@ -12,7 +12,7 @@ flowchart LR
   GS --> MJCF[VLM-generated MJCF<br/>initial physical params]
   MJCF --> Sim[Brax/MuJoCo<br/>differentiable engine]
   Real2[Real robot push trajectory<br/>FoundationPose poses] --> Loss
-  Sim --> Loss[L_traj : ||s_sim(m) - s_real||²<br/>over T steps]
+  Sim --> Loss["L_traj : ‖s_sim(m) − s_real‖²<br/>over T steps"]
   Loss -->|∇_m via adjoint| Mass[Identified mass m*]
   Hum[Human grasp video] --> HaMeR[HaMeR + MCC-HO<br/>hand+object pose]
   HaMeR --> Retgt[Dex-Retargeting<br/>→ Allegro joint angles]

@@ -20,7 +20,7 @@ flowchart LR
   EOD --> AR[Autoregressive<br/>discrete action tokens]
   Diff --> dAct[Diffusion action a^d]
   AR --> arAct[AR action a^ar + confidence c^ar]
-  dAct --> Ens[Collaborative Action Ensemble<br/>if c^ar > 0.96: avg, else diffusion only]
+  dAct --> Ens["Collaborative Action Ensemble<br/>if c^ar &gt; 0.96 → average, else diffusion only"]
   arAct --> Ens
   Ens --> A[Action]
 ```

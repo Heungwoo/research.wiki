@@ -19,7 +19,7 @@ flowchart LR
   D2 --> Loss
   D3 --> Loss
   Loss --> Frozen[Frozen experts after pretrain]
-  Frozen --> RR[Robot Router<br/>< 0.4% params<br/>PER + Curriculum Top-K Annealing]
+  Frozen --> RR["Robot Router<br/>under 0.4% params<br/>PER + Curriculum Top-K Annealing"]
   RobotImg[Robot images] --> RR
   RR --> Pol[Policy head<br/>ViLT / Diffusion / Flow-matching]
   Pol --> Act[Action]

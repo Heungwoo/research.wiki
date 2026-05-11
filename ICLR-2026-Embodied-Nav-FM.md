@@ -21,7 +21,7 @@ flowchart LR
   BATS --> LLM[Qwen2-7B LLM]
   Tok --> LLM
   LLM --> Head[3-layer MLP planner A_θ]
-  Head --> Traj[τ = α_task · A_θ E_T^A<br/>M=8 waypoints · normalized [-1,1]]
+  Head --> Traj["τ = α_task · A_θ E_T^A<br/>M=8 waypoints · normalized to (−1, 1)"]
   Traj --> Embod[VLN / search / track / driving<br/>quadruped · drone · wheeled · car]
 ```
 

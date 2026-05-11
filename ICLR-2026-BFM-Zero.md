@@ -17,7 +17,7 @@ flowchart LR
   FB --> Z[Latent task space Z<br/>r_z = φ(s)^T z]
   Z --> Track[Zero-shot motion tracking<br/>z_t = Σ B(s_t')]
   Z --> Goal[Goal reaching<br/>z_g = B(s_g)]
-  Z --> Rew[Reward inference<br/>z_r = E[B(s)·r(s)]]
+  Z --> Rew["Reward inference<br/>z_r = E(B(s)·r(s))"]
   Z --> Few[Few-shot CEM / DIAL-MPC<br/>in latent space]
   Pol --> G1[Real Unitree G1 @ 50 Hz<br/>29 DoF]
 ```

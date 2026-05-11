@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart LR
-  HV[Human videos<br/>SSv2 198k] --> LAT[Latent Action Tokenizer I_β<br/>NSVQ codebook |C|=8<br/>DINOv2 spatio-temporal enc.]
+  HV[Human videos<br/>SSv2 198k] --> LAT["Latent Action Tokenizer I_β<br/>NSVQ codebook size 8<br/>DINOv2 spatio-temporal enc."]
   RV[Robot videos<br/>Fractal 87k · Bridge 25k · Kuka 86k] --> LAT
   LAT --> Z[Discrete latent action chunks<br/>z_t..z_t+L-1<br/>perceptual + L1 + RAFT optical-flow loss]
   Z --> PT[LWM-Chat-1M backbone G_θ<br/>predicts future tokens x_t+H<br/>+ latent action tokens z_t..z_t+H-1]

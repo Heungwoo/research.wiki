@@ -17,7 +17,7 @@ flowchart LR
   end
   EVAL --> F1[Finding 1: actions most fragile]
   EVAL --> F2[Finding 2: visual-robust methods do not transfer]
-  EVAL --> F3[Finding 3: π₀ &gt; π₀-FAST &gt; OpenVLA in robustness]
+  EVAL --> F3["Finding 3: π₀ beats π₀-FAST beats OpenVLA in robustness"]
   F3 --> RVLA[RobustVLA on π₀ backbone]
   subgraph METHOD[Step 2: RobustVLA training objective]
     RVLA --> OUT[Output robustness L_out:<br/>PGD worst-case δ on action<br/>TRADES-style flow-matching loss]

@@ -18,7 +18,7 @@ flowchart LR
     Diff --> Lref[Motion latent l_ref · 64-d]
   end
   subgraph Stage2[Stage 2 · Hybrid Teacher-Student RL]
-    Priv[Privileged sim info<br/>root vel · global joints<br/>friction · motor strength<br/>reference motion 69-d] --> MoE[5-expert MoE teacher policy<br/>Actor [512,256,128] · PPO]
+    Priv[Privileged sim info<br/>root vel · global joints<br/>friction · motor strength<br/>reference motion 69-d] --> MoE["5-expert MoE teacher policy<br/>Actor 512-256-128 · PPO"]
     Lref --> Stud[Student diffusion policy<br/>4-MLP 256·256·256<br/>AdaLN conditioning]
     Prop[Proprioception 75 × 10 history] --> Stud
     MoE -->|DAgger optimal a^t| Stud

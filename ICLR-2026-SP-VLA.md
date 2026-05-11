@@ -10,11 +10,11 @@
 ```mermaid
 flowchart LR
   Hist[Action buffer S_A<br/>last n=6 actions] --> SCH[Action-aware Scheduler<br/>velocity check + intuitive ratio τ=0.5]
-  SCH -- Deliberative<br/>low speed | low intuitive ratio --> TP[Spatio-Semantic Token Pruning<br/>velocity-adaptive prune ratio]
+  SCH -- "Deliberative path<br/>low speed or low intuitive ratio" --> TP[Spatio-Semantic Token Pruning<br/>velocity-adaptive prune ratio]
   TP --> ENC[ViT Encoder]
   ENC --> LLM[7B LLM<br/>e.g. Llama 2 / OpenVLA / CogACT]
   LLM --> AH[Action Head<br/>D-tokenizer or diffusion]
-  SCH -- Intuitive<br/>v in v_min,v_max & N_G/N_A>τ --> RIDGE[Lightweight Generator<br/>Ridge Regression on action buffer<br/>< 1K params]
+  SCH -- "Intuitive path<br/>v in v_min..v_max and N_G/N_A above τ" --> RIDGE["Lightweight Generator<br/>Ridge Regression on action buffer<br/>under 1K params"]
   RIDGE --> CHK[Validity check]
   AH --> ACT[Robot action]
   CHK --> ACT

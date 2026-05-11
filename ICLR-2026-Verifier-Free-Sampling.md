@@ -11,8 +11,8 @@
 flowchart LR
   Obs[Observation o_t, q_t<br/>+ Instruction I] --> VLA[Autoregressive VLA π_θ<br/>e.g. π0-FAST / OpenVLA]
   VLA -->|temperature τ=0.5| Cand[N candidates ã^1..ã^N<br/>parallel sampling]
-  Obs --> Ref[Same VLA with masked inputs<br/>π_θ(.|o, ∅, I, .) state-mask<br/>π_θ(.|o, q, ∅, .) text-mask<br/>τ_ref=4.0]
-  Cand --> KL[Token-level KL Q || P<br/>per-candidate]
+  Obs --> Ref["Same VLA with masked inputs<br/>π_θ given (o, ∅, I) — state-mask<br/>π_θ given (o, q, ∅) — text-mask<br/>τ_ref=4.0"]
+  Cand --> KL["Token-level KL(Q ‖ P)<br/>per-candidate"]
   Ref --> KL
   KL --> Agg[Aggregate: First-5 tokens<br/>FAST-tokenizer aware]
   Agg --> Pick[argmax → a*]
