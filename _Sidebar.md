@@ -36,7 +36,8 @@
   - [[NeurIPS 2025|NeurIPS-2025]] 🆕
 - [[ICML]]
 - [[CVPR]]
-  - [[CVPR 2025|CVPR-2025]] 🆕
+  - [[CVPR 2026|CVPR-2026]] 🆕
+  - [[CVPR 2025|CVPR-2025]]
 - [[CoRL]]
   - [[CoRL 2025|CoRL-2025]]
 - [[IROS]]
@@ -96,6 +97,47 @@
   - [[Ctrl-World|ICLR-2026-Ctrl-World]]
   - [[RL Tokens (RLT, PI)|ICLR-2026-RL-Tokens]] 🆕
   - [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] 🆕
+
+### CVPR 2026 🆕
+- [[Survey: VLA & Manipulation (CVPR 2026)|CVPR-2026-VLA-Manipulation-Survey]]
+- VLA Architecture
+  - [[OptimusVLA|CVPR-2026-OptimusVLA]]
+  - [[Boost-FAN|CVPR-2026-Boost-FAN]]
+  - [[Fast-ThinkAct|CVPR-2026-Fast-ThinkAct]]
+  - [[DM0|CVPR-2026-DM0]]
+  - [[RDT2|CVPR-2026-RDT2]]
+  - [[DiT4DiT|CVPR-2026-DiT4DiT]]
+- Reasoning / CoT / Self-Correction
+  - [[ACoT-VLA|CVPR-2026-ACoT-VLA]]
+  - [[Action-Sketcher|CVPR-2026-Action-Sketcher]] *(Highlight)*
+  - [[CycleVLA|CVPR-2026-CycleVLA]]
+- World-Model / RL-augmented
+  - [[GigaBrain-0.5M|CVPR-2026-GigaBrain-0.5M]]
+  - [[Robo-Dopamine|CVPR-2026-Robo-Dopamine]]
+  - [[CoWVLA|CVPR-2026-CoWVLA]]
+- Egocentric & Human-Video
+  - [[UniDex|CVPR-2026-UniDex]]
+  - [[EgoVLA|CVPR-2026-EgoVLA]]
+  - [[EgoScale|CVPR-2026-EgoScale]]
+  - [[FunREC|CVPR-2026-FunREC]]
+- Humanoid / Loco-Manipulation
+  - [[VIRAL|CVPR-2026-VIRAL]]
+  - [[Open-Sim-to-Real|CVPR-2026-Open-Sim-to-Real]]
+  - [[Humanoid-GPT|CVPR-2026-Humanoid-GPT]]
+  - [[Gallant|CVPR-2026-Gallant]]
+- Affordance / Grounding
+  - [[RealVLG-R1|CVPR-2026-RealVLG-R1]]
+  - [[SaPaVe|CVPR-2026-SaPaVe]]
+  - [[PanoAffordanceNet|CVPR-2026-PanoAffordanceNet]] *(likely)*
+- Diffusion / Mobile
+  - [[AnchorVLA|CVPR-2026-AnchorVLA]] *(likely)*
+  - [[EchoVLA|CVPR-2026-EchoVLA]] *(likely)*
+- Tactile / Bimanual
+  - [[HapticVLA|CVPR-2026-HapticVLA]] *(likely)*
+  - [[HandX|CVPR-2026-HandX]]
+- Benchmarks / Robustness
+  - [[LIBERO-Plus|CVPR-2026-LIBERO-Plus]]
+  - [[RC-NF|CVPR-2026-RC-NF]]
 
 ### NeurIPS 2025 🆕
 - [[Survey: VLA & Manipulation (NeurIPS 2025)|NeurIPS-2025-VLA-Manipulation-Survey]]
