@@ -6,8 +6,8 @@
 
 ```mermaid
 flowchart LR
-  PC[Point cloud] --> UNet[SE(3)-equivariant point-cloud U-Net<br/>spherical Fourier features]
-  Lang[Language] --> iFiLM[SE(3)-invariant FiLM layers]
+  PC[Point cloud] --> UNet["SE(3)-equivariant point-cloud U-Net<br/>spherical Fourier features"]
+  Lang[Language] --> iFiLM["SE(3)-invariant FiLM layers"]
   iFiLM --> UNet
   UNet --> Act[Action]
 ```

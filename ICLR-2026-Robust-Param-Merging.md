@@ -10,13 +10,13 @@
 flowchart LR
   PT[Pretrained generalist VLA<br/>θ_pre = π0-FAST-DROID / π0-LIBERO] --> FT[Task-FT or Co-FT<br/>~50-100 demos]
   FT --> THFT[Fine-tuned weights θ_ft]
-  PT --> Merge[θ̃ = (1-α) θ_pre + α θ_ft<br/>α tuned on val OOD scene]
+  PT --> Merge["θ̃ = (1-α) · θ_pre + α · θ_ft<br/>α tuned on val OOD scene"]
   THFT --> Merge
   Merge --> Eval[Three evaluations]
   Eval --> ID[Target task ID]
   Eval --> OOD[Target task OOD]
   Eval --> Gen[Generalist tasks]
-  Merge -->|continual| Merge2[θ̃_2 = (1-α) θ̃_1 + α θ_ft,2<br/>add next skill]
+  Merge -->|continual| Merge2["θ̃_2 = (1-α) · θ̃_1 + α · θ_ft,2<br/>add next skill"]
 ```
 
 ## Problem

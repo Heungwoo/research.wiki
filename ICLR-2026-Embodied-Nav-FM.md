@@ -15,8 +15,8 @@ flowchart LR
   end
   Cams --> VE[DINOv2 + SigLIP encoders<br/>concat-channel · 576 patches]
   VE --> GP[Grid Average Pooling<br/>fine 64-d for current obs<br/>coarse 4-d for history]
-  GP --> TVI[TVI tokens · E_base + P_time(t) + P_angle(φ)<br/>navigation: time + angle<br/>video QA: time only<br/>image QA: base only]
-  TVI --> BATS[Budget-Aware Temporal Sampling<br/>P(t) = (1-ε)e^{k(t-T)/T} + ε<br/>token budget B = 1600/2048]
+  GP --> TVI["TVI tokens · E_base + P_time(t) + P_angle(φ)<br/>navigation: time + angle<br/>video QA: time only<br/>image QA: base only"]
+  TVI --> BATS["Budget-Aware Temporal Sampling<br/>P(t) = (1-ε)·e^(k(t-T)/T) + ε<br/>token budget B = 1600/2048"]
   Inst --> Tok[Language tokens E_L]
   BATS --> LLM[Qwen2-7B LLM]
   Tok --> LLM

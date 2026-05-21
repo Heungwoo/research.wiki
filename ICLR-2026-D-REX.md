@@ -16,7 +16,7 @@ flowchart LR
   Loss -->|∇_m via adjoint| Mass[Identified mass m*]
   Hum[Human grasp video] --> HaMeR[HaMeR + MCC-HO<br/>hand+object pose]
   HaMeR --> Retgt[Dex-Retargeting<br/>→ Allegro joint angles]
-  Mass --> Pol[GraspMLP π_φ<br/>predicts (Â, r̂, f̂)<br/>conditioned on K, m]
+  Mass --> Pol["GraspMLP π_φ<br/>predicts (Â, r̂, f̂)<br/>conditioned on K, m"]
   Retgt --> Pol
   Pol --> Deploy[Real-world grasp<br/>force-aware control]
 ```

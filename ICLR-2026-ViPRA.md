@@ -14,7 +14,7 @@ flowchart LR
   LAT --> Z[Discrete latent action chunks<br/>z_t..z_t+L-1<br/>perceptual + L1 + RAFT optical-flow loss]
   Z --> PT[LWM-Chat-1M backbone G_θ<br/>predicts future tokens x_t+H<br/>+ latent action tokens z_t..z_t+H-1]
   Img[o_t-1, o_t · task c] --> PT
-  PT --> FM[Flow-matching decoder H_η<br/>Beta(1.5,1.0) interp.<br/>10 Euler steps]
+  PT --> FM["Flow-matching decoder H_η<br/>Beta(1.5, 1.0) interp.<br/>10 Euler steps"]
   FM --> A[Continuous action chunk<br/>H=14 · up to 22 Hz]
 ```
 

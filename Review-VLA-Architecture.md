@@ -294,6 +294,8 @@ flowchart LR
 
 ### Category E — World-model / video-based action
 
+> 📖 **Key empirical reference for E4 (video-backbone WAMs):** [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — Huawei + UToronto, Mar 2026 ([arXiv 2603.22078](https://arxiv.org/abs/2603.22078)). The first controlled benchmark of 7 VLAs + 2 hybrids + 4 WAMs on LIBERO-Plus + the new RoboTwin 2.0-Plus, with the headline mixed verdict: WAMs win noise/light/layout (Cosmos-Policy 82.2% LIB, LingBot-VA 74.2% RT) but lose camera + robot-state, π0.5 leads LIBERO-Plus overall (85.7%), and WAM inference latency is 4.8×–83× π0.5. Empirically grounds the **E4 = video-generation-backbone-as-policy** sub-pattern below.
+
 This category covers **every architectural pattern where a generative model of future observations is part of the policy** — whether as a regularizer, a data source, an environment, a backbone, or a substitute for action generation entirely. The §4.2 diagram lays out the five sub-patterns; below is per-sub-pattern detail.
 
 **Why this category exploded in 2025–2026.** Three forces converged: (1) **video-generation models** (LTX-Video, OpenSora, Wan2.1, Cosmos, DynamiCrafter) became cheap enough to fine-tune on robot data; (2) **action-conditioned world models** with bounded long-horizon error (Ctrl-World's 20+ s consistency, WMPO's reward F1 ≥ 0.95) made E3-style policy optimization viable; (3) ICLR 2026 confirmed strong empirical wins — Genie-Envisioner's 1M-episode AgiBot-World-Beta scale, WMPO's 53→70% real-robot lift, ViPRA's +16% SIMPLER. The thread is now the **largest growth area in the ICLR 2026 VLA cohort**.
@@ -321,10 +323,11 @@ This category covers **every architectural pattern where a generative model of f
 
 #### E4 — VAM: video-generation model *replaces* the VLM backbone
 - **Mechanism:** Skip the VLM entirely. The backbone is a pretrained video-generation model (Cosmos, LTX-Video, DynamiCrafter); a small action decoder rides on top. Argument: web-video pretraining beats web-image+text pretraining for embodied tasks.
-- **Exemplars:** mimic-video (Dec 2025 — "VAM" position piece), DiT4DiT (dual-DiT video-action, 2603.10448), S-VAM (shortcut VAM via self-distilling foresight, 2603.16195), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (GE-Act: 160M action decoder block-aligned with LTX-Video 2B features, 5 Hz video + 30 Hz action async).
-- **Pros:** ✅ Exploits true internet-scale video data · ✅ video features encode dynamics natively · ✅ "scale beats architecture" empirical bet.
-- **Cons:** ❌ Loses language-grounding flexibility — verb generalization unclear · ❌ video backbones are 1–3B params with high latency · ❌ data is even larger than VLM-style.
-- **Pick when:** You believe web-video pretraining is the right prior and you have the compute.
+- **Exemplars:** mimic-video (Dec 2025 — "VAM" position piece), DiT4DiT (dual-DiT video-action, 2603.10448), S-VAM (shortcut VAM via self-distilling foresight, 2603.16195), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (GE-Act: 160M action decoder block-aligned with LTX-Video 2B features, 5 Hz video + 30 Hz action async), **Cosmos-Policy** ([[ICLR-2026-Cosmos-Policy]]), **LingBot-VA** (Wan2.2-5B), **Fast-WAM** (Wan2.2-5B, joint-denoise + skip-video-at-test), DreamZero (Wan2.1-14B), GigaWorld-Policy (action-conditioned video).
+- **Pros:** ✅ Exploits true internet-scale video data · ✅ video features encode dynamics natively · ✅ "scale beats architecture" empirical bet · ✅ **strong visual-perturbation robustness** (noise/light/layout) per [[Review-WAM-vs-VLA-Robustness|the Huawei robustness study]] — Cosmos-Policy 82.2% LIBERO-Plus, LingBot-VA 74.2% RoboTwin 2.0-Plus.
+- **Cons:** ❌ Loses language-grounding flexibility — verb generalization unclear · ❌ video backbones are 1–3B params with high latency · ❌ data is even larger than VLM-style · ❌ **weak on geometric perturbations** (camera viewpoint, robot init state) — video priors don't transfer to scene geometry; latency 4.8×–83× π0.5 even with denoising-step reductions ([[Review-WAM-vs-VLA-Robustness]]).
+- **Open empirical reference:** [[Review-WAM-vs-VLA-Robustness|"Do WAMs Generalize Better than VLAs?" Huawei Mar 2026]] — the controlled benchmark across 7 VLAs + 2 hybrids + 4 WAMs on LIBERO-Plus + RoboTwin 2.0-Plus.
+- **Pick when:** You believe web-video pretraining is the right prior, you have the compute, you can tolerate the latency, and visual-perturbation robustness matters more than camera-geometry robustness.
 
 #### E5 — Geometry-first: predict 4D / point cloud → IK
 - **Mechanism:** Predict future point cloud, 4D Gaussian field, or scene geometry; derive action via inverse kinematics / contact search. Skip action token generation entirely.

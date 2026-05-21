@@ -11,18 +11,18 @@
 flowchart LR
   subgraph S1[Stage 1: Unified Action Latent Space]
     PT[Pre-training action chunks<br/>OXE / DROID / ALOHA / Kuka] --> V1[InfoVAE V_phi<br/>Transformer enc/dec<br/>latent dim 512]
-    V1 -.KL→N(0,I).-> Prior[Pretrain latent prior q_phi(z)]
+    V1 -. "KL to N(0,I)" .-> Prior["Pretrain latent prior q_phi(z)"]
     Adapt[Adaptation action chunks<br/>RoboTwin / ManiSkill / RealMan] --> V2[InfoVAE V_psi<br/>same architecture]
-    V2 -.reverse KL → q_phi(z).-> Mode[Mode-seeking embed<br/>into one mode of q_phi]
+    V2 -. "reverse KL to q_phi(z)" .-> Mode[Mode-seeking embed<br/>into one mode of q_phi]
   end
   subgraph S2[Stage 2: Classifier Guidance Steers Fine-tuning]
     Mode --> E[Frozen E_psi encoder]
     Noisy[a^k_t:t+h noisy chunk] --> E
     Clean[a^0_t:t+h clean chunk] --> E
-    E --> Dist[‖E_psi(a^k) − E_psi(a^0)‖²]
-    Dist --> Grad[g = -∇_a ‖z_hat − z‖²]
-    Grad --> Diff[Diffusion-VLA loss + √(1−ᾱ_k)·λ·g]
-    Grad --> Flow[Flow-VLA loss + ((1−τ)/τ)·λ·g]
+    E --> Dist["‖E_psi(a^k) − E_psi(a^0)‖²"]
+    Dist --> Grad["g = -∇_a ‖z_hat − z‖²"]
+    Grad --> Diff["Diffusion-VLA loss + √(1−ᾱ_k)·λ·g"]
+    Grad --> Flow["Flow-VLA loss + ((1−τ)/τ)·λ·g"]
   end
   Diff --> POL[Adapted RDT / DP]
   Flow --> POL2[Adapted π₀]

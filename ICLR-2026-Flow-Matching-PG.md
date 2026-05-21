@@ -10,10 +10,10 @@
 flowchart LR
   Pol[Flow-matching policy v̂_θ<br/>denoising MLP / VLA head] --> Roll[Rollouts: any sampler<br/>10-step Euler / stochastic / det.]
   Roll --> Adv[GAE advantage Â_t]
-  Roll --> MC[Store N_mc<br/>(τ_i, ε_i) pairs per (o_t,a_t)]
-  Adv --> Ratio[FPO ratio:<br/>r̂ = exp(L_CFM,θ_old − L_CFM,θ)]
+  Roll --> MC["Store N_mc<br/>(τ_i, ε_i) pairs per (o_t,a_t)"]
+  Adv --> Ratio["FPO ratio:<br/>r̂ = exp(L_CFM,θ_old − L_CFM,θ)"]
   MC --> Ratio
-  Ratio --> Clip[PPO-clip surrogate<br/>min(r̂Â, clip(r̂)Â)]
+  Ratio --> Clip["PPO-clip surrogate<br/>min(r̂Â, clip(r̂)Â)"]
   Clip --> Pol
 ```
 

@@ -15,7 +15,7 @@ flowchart LR
   TS --> D1[DINOv2 head]
   TS --> D2[ViT/MAE head]
   TS --> D3[CLIP head]
-  D1 --> Loss[L_distill = α·Lcos + (1-α)·LsL1<br/>+ γ·L_mi mutual info]
+  D1 --> Loss["L_distill = α·Lcos + (1-α)·LsL1<br/>+ γ·L_mi mutual info"]
   D2 --> Loss
   D3 --> Loss
   Loss --> Frozen[Frozen experts after pretrain]

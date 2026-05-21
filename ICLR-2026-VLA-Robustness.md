@@ -21,7 +21,7 @@ flowchart LR
   F3 --> RVLA[RobustVLA on π₀ backbone]
   subgraph METHOD[Step 2: RobustVLA training objective]
     RVLA --> OUT[Output robustness L_out:<br/>PGD worst-case δ on action<br/>TRADES-style flow-matching loss]
-    RVLA --> IN[Input robustness L_in:<br/>action consistency under ω_i(o_t)<br/>+ PGD on observation]
+    RVLA --> IN["Input robustness L_in:<br/>action consistency under ω_i(o_t)<br/>+ PGD on observation"]
     RVLA --> UCB[UCB bandit over Ω<br/>reward = flow-matching loss gap]
   end
   OUT --> Total[L_total = L_π₀ + λ_out L_out + λ_in L_in]
