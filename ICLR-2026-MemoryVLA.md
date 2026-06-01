@@ -8,32 +8,40 @@
 
 ```mermaid
 flowchart LR
-  Obs[Observation history] --> P[Perceptual memory bank<br/>compressed visual embeddings]
-  Obs --> C[Cognitive memory bank<br/>text-valued propositions<br/>from VLM language head]
-  P --> Q[Query at each step]
-  C --> Q
-  Q --> Pol[Policy]
-  Pol --> A[Action]
-  C --> Dbg[Inspectable for debugging<br/>what did the policy KNOW?]
+  Obs[Observation] --> VLM[Prismatic-7B VLM<br/>DINOv2+SigLIP + LLaMA-7B]
+  VLM --> P[Perceptual tokens<br/>256 compressed visual tokens]
+  VLM --> C[Cognitive token<br/>EOS-position latent embedding]
+  P --> Bank[Perceptual-Cognitive Memory Bank]
+  C --> Bank
+  Bank --> Q[Retrieve + gated fusion<br/>at each step]
+  Q --> Pol[DiT action head<br/>DDIM, 10 steps, ~300M]
+  Pol --> A[Action chunk]
 ```
 
 ## Problem
-Like [[HAMLET|ICLR-2026-HAMLET]]: long-horizon manipulation needs memory beyond a typical attention window. MemoryVLA takes a more ambitious view by distinguishing **perceptual** memory (raw visual features) from **cognitive** memory (higher-level symbolic facts).
+Like [[HAMLET|ICLR-2026-HAMLET]]: long-horizon manipulation is non-Markovian and needs memory beyond a typical attention window. MemoryVLA distinguishes **perceptual** memory (low-level visual details) from **cognitive** memory (high-level semantics), both stored as latent representations consolidated from working memory.
 
 ## Method
-Two memory banks:
-- **Perceptual bank:** compressed visual embeddings of recent frames
-- **Cognitive bank:** higher-level propositions from the VLM's language head, **text-valued** (not latent) so they are interpretable
+Built on a **Prismatic-7B VLM** (DINOv2 + SigLIP vision encoders, LLaMA-7B), further pretrained on Open-X Embodiment, with a **diffusion Transformer (DiT) action head** (DDIM, 10 steps, ~300M params) — a CogACT-style backbone.
 
-Policy queries both at each step.
+Per step the VLM produces working memory: **256 perceptual tokens** (SE-bottleneck-compressed visual features) and a single **cognitive token** taken from the **EOS-position output** ($c \in \mathbb{R}^{1\times d_c}$). Note: both are **latent embeddings, not text/symbolic** — the page previously claimed the cognitive bank was "text-valued" and human-readable, which the paper contradicts.
+
+A **Perceptual-Cognitive Memory Bank** stores consolidated entries:
+- **Retrieval:** current tokens query the bank via scaled dot-product attention (with sinusoidal timestep positional encodings on stored entries).
+- **Fusion:** a learned gate adaptively blends retrieved and current tokens, $\tilde{x} = g^x \odot H^x + (1-g^x)\odot x$ (MLP→sigmoid gate).
+- **Consolidation:** on capacity overflow, adjacent entries with highest cosine similarity are merged by averaging (token-merge), beating FIFO.
 
 ## Results
-Competitive or superior long-horizon performance vs context-only and single-bank baselines, with the added benefit of **introspectable** memory contents.
+On SimplerEnv: **71.9%** Bridge (+14.6 vs baseline), **72.7%** Fractal, **96.5%** LIBERO; **41.2%** on Mikasa-Robo (+11.8). Across 12 real-world tasks **84.0%** average, with **+26** on long-horizon tasks vs the SOTA baseline. Baselines include CogACT, π₀, OpenVLA, Octo, TraceVLA, RoboVLMs.
+
+Decisive ablations (SimplerEnv-Bridge): combining both banks (71.9%) beats cognitive-only (63.5%) or perceptual-only (64.6%); gated fusion > addition (71.9 vs 67.7); token-merge consolidation > FIFO (71.9 vs 66.7); memory length 16 is the sweet spot.
 
 ## Significance
-Mirrors human memory architecture (perceptual ↔ cognitive) and bets that interpretable symbolic memory will be more robust at long horizons than raw-embedding memory. A concrete step toward **debuggable** VLAs — you can read the cognitive memory as text.
+Mirrors a human-like memory split (perceptual ↔ cognitive) and shows that consolidating both low-level and high-level latent memory into a retrievable bank substantially improves long-horizon, temporally dependent manipulation over context-only and single-bank baselines. (The cognitive memory is a latent embedding, not inspectable text — it is not positioned as a "debuggable/readable" memory.)
 
 ## Links
+- [arXiv:2508.19236](https://arxiv.org/abs/2508.19236)
+- [Project page](https://shihao1895.github.io/MemoryVLA)
 - ICLR 2026 listing
 
 ## 📖 In-depth cross-paper review

@@ -12,7 +12,7 @@ flowchart LR
   subgraph LAM[Latent Action Model]
     O1[o_t] --> IDM[IDM]
     O2[o_t+K] --> IDM
-    IDM --> VQ[VQ codebook<br/>continuous center]
+    IDM --> VQ[VQ codebook<br/>size 32]
     VQ --> z[Latent action z_t]
     z --> FDM[Visual FDM]
     FDM --> Vrec[ô_t+K image]
@@ -42,7 +42,7 @@ Standard recipe is z_t = IDM(o_t, o_{t+K}), ô_{t+K} = FDM(o_t, z_t), trained on
 
 (q̂_{t+1},…,q̂_{t+K}, â_{t+1},…,â_{t+K}) = proprio-FDM(q_t, z_t, c_e)
 
-with **embodiment context** c_e = f(dataset ID, control frequency) — dataset IDs map to learnable embeddings, frequencies are sinusoidal-encoded then MLP'd. This disambiguates heterogeneous robot platforms so the latent itself does not have to encode "which robot." Joint loss = visual reconstruction + proprioceptive prediction + VQ commitment. For human video that has no proprio labels, only the visual term is active. The **continuous codebook center** of the VQ output is what downstream policy training sees.
+with **embodiment context** c_e = (dataset ID, control frequency), embedded via **learnable embeddings** and concatenated with the robot state before being fed into the proprio-FDM. This disambiguates heterogeneous robot platforms so the latent itself does not have to encode "which robot." Joint loss = visual reconstruction + proprioceptive prediction + VQ commitment. For human video that has no proprio labels, only the visual term is active. The LAM uses a **vector-quantization module with a codebook of size 32**; the resulting latent action z_t is what downstream policy training predicts (via flow matching) and conditions on.
 
 ### ACT (ACTor module) — joint diffusion of latent + robot actions
 The policy factorizes:
@@ -60,7 +60,7 @@ For grouped variable x_t = (z, a) and conditioning O_t = (o_t, l, q_t, c_e):
 
 L_τ(θ) = E[ ‖ v^θ_τ(x^τ_t, O_t) − u(x^τ_t | x_t) ‖² ]
 
-where x^τ_t = τ x_t + (1−τ)ε and u(x^τ_t|x_t) = ε − x_t. τ is sampled from beta distributions, with **different betas for latent vs robot actions** (latent biased toward noisier regime so it learns longer-horizon plans).
+where x^τ_t = τ x_t + (1−τ)ε and u(x^τ_t|x_t) = ε − x_t. Both the ACT-latent and ACT-robot experts are trained with flow matching, with the robot-action diffusion process conditioned (via attention) on the latent-action diffusion process so that information transfers from latent plan to robot action. (The specific τ-sampling distribution per expert is not stated in the paper's main text.)
 
 ### Stochastic attention masking (key trick)
 To stop ACT-robot from short-circuiting through latent tokens, the authors apply two complementary dropout schemes:
@@ -86,7 +86,7 @@ Per-embodiment state-projection and action-projection layers (HPT design) wrap a
 ### LAM-quality probing (Section 4.1)
 3-layer MLP probes trained on frozen latent actions to predict LIBERO ground-truth robot actions (eight dims: 3 pos + 4 rot + 1 gripper). Maximum-L1 error histograms show the **w/pp** (with proprio-FDM) variant produces strictly more low-error samples than **wo/pp** (visual-only).
 
-### SIMPLER (Table 1: latent-integration ablation; Table 2: full comparison)
+### SIMPLER (Table 2: full comparison; Table 1: latent-integration ablation)
 **Google robot / WidowX averages, success-rate %:**
 
 | Model | Google avg | WidowX avg |
@@ -107,27 +107,29 @@ Per-embodiment state-projection and action-projection layers (HPT design) wrap a
 | **villa-X w/o latent** (ablation) | 36.5 | 49.0 |
 | **villa-X (Ours)** | **77.7** | **62.5** |
 
-Per-task on Google robot: villa-X **98.7 / 75.0 / 59.3** (Pick / Move / Drawer); on WidowX **46.3 / 64.6 / 77.9 / 61.3** (Carrot / Eggplant / Spoon / Cube).
+(* = evaluated directly after pretraining; all other baselines are evaluated after post-training. Baseline scores are cited from the original publications or related literature, with missing entries N/A.)
 
-LAM-design ablation (also Table 1):
+Per-task on Google robot (3 tasks): villa-X **98.7 / 75.0 / 59.3** (Pick / Move / Drawer → avg 77.7); on WidowX (4 tasks) **46.3 / 64.6 / 77.9 / 61.3** (Carrot / Eggplant / Spoon / Cube → avg 62.5).
+
+LAM-design + integration ablation (Table 1 of paper; Google avg over 3 tasks, WidowX over 4):
 | Latent design | Google avg | WidowX avg |
 |---|---|---|
 | Ours (w/pp) | 58.5 | 40.8 |
 | wo/pp (visual-FDM only) | 57.4 | 32.3 |
 | wo/LAM (no latent) | 35.0 | 33.1 |
 | LAPA-style integration | 43.8 | 1.0 |
-| GO-1-style integration | 43.9 | 36.5 |
+| GO-1-style integration | 32.8 | 14.8 |
 
 (These are at smaller pretraining scale: 10% Fractal + 10% Bridge V2 + 100% SSv2.)
 
 ### Real Realman gripper (Table 4; 10 trials/task)
 | Method | Pick-in | Pick-out | Push | Stack | Unstack | Color-OOD | Table-OOD |
 |---|---|---|---|---|---|---|---|
-| π0 | 40 | 70 | 60 | 50 | 70 | 40 | 40 |
 | GR00T | 30 | 70 | 10 | 10 | 60 | 50 | 30 |
-| OpenVLA-OFT | 50 | 70 | 10 | 50 | 80 | 40 | 50 |
 | Ours w/o latent | 40 | 80 | 30 | 60 | 70 | 40 | 30 |
 | **Ours** | 30 | **100** | 50 | 50 | **100** | **60** | **60** |
+
+(Table 4 of the paper compares only GR00T, Ours w/o latent, and Ours on Realman.)
 
 Fine-tuned on 375 teleop trajectories (75 per task).
 
@@ -148,8 +150,8 @@ Demonstrates **embodiment transfer** to a 12-DoF hand the model has never seen.
 On a Realman arm (unseen embodiment) with symbol cards (e.g. "touch the corn"): ACT-latent rolls out latent action plans and a separately trained world model renders them. Authors qualitatively show the rendered trajectories follow open-vocabulary symbolic instructions, evidencing both embodiment-agnostic and open-vocab generalization.
 
 ## Ablation Studies
-- **Proprio-FDM (w/pp vs wo/pp):** +1.1 pp Google / +8.5 pp WidowX SIMPLER avg.
-- **Latent expert (Ours vs Ours w/o latent):** +41.2 pp Google / +13.5 pp WidowX in SIMPLER (Table 2).
+- **Proprio-FDM (w/pp vs wo/pp):** +1.1 pp Google (58.5 vs 57.4) / +8.5 pp WidowX (40.8 vs 32.3) SIMPLER avg (Table 1).
+- **Latent expert (Ours vs Ours w/o latent):** +41.2 pp Google (77.7 vs 36.5) / +13.5 pp WidowX (62.5 vs 49.0) in SIMPLER (Table 2).
 - **Embodiment context c_e** (Sec. D.3): "Ours w/o context" produces higher visual-FDM and proprio-FDM reconstruction loss on validation; on the Realman novel-embodiment probing experiment, removing c_e degrades latent-quality probing (numbers in Appendix D.3).
 - **LAPA-style vs GO-1-style integration:** both significantly underperform villa-X's joint-diffusion integration with the same data and backbone (Table 1).
 - **Stochastic latent-attention masking:** "We found this design crucial in practice" — the masking is what prevents ACT-robot from learning trivial shortcuts through latents. (No explicit numerical sweep but the authors flag it as essential.)
@@ -160,11 +162,10 @@ On a Realman arm (unseen embodiment) with symbol cards (e.g. "touch the corn"): 
 3. Cost: LAM pretrain takes 4 days × 128 A100 = ~12,288 A100-hours; ACT pretrain 4 days × 64 A100 ≈ 6,144 A100-hours. Reproducibility at smaller compute is not characterized.
 
 ## Significance & Positioning
-- **vs LAPA (Ye et al. 2024):** LAPA learns latents from video, then **discards the latent prediction head** and continues training on robot data with a new action head. villa-X jointly models latent + robot via flow-matching, never throws latents away — and outperforms LAPA-style by +33.9 pp on Google SIMPLER and +61.5 pp on WidowX in like-for-like comparison.
-- **vs GR00T-N1.5 (NVIDIA 2025):** GR00T treats latents as a distinct embodiment; villa-X treats them as a mid-level plan that conditions actions. **+19.8 pp** Google avg; +0.5 pp WidowX (largely tied on WidowX, big gap on Google).
-- **vs GO-1:** GO-1 autoregresses discrete latents and conditions actions on them with teacher forcing; villa-X uses joint diffusion (no teacher-forcing inconsistency between train and test). +33.8 pp Google; +26.0 pp WidowX in same-budget comparison.
-- **vs π0 / π0.5 / π0.6 / π0.7 lineage:** π-series use VLM + flow-matching expert directly without latent intermediate. villa-X argues a **mid-level latent plan** distilled from human + robot video adds significant generalization, especially on dexterous-hand (XHand: +24 pp seen / +12 pp unseen vs OpenVLA-OFT-class baselines).
-- **vs OpenVLA-OFT:** OpenVLA-OFT 63.0% Google, villa-X 77.7% — +14.7 pp.
+- **vs LAPA (Ye et al. 2024):** LAPA learns latents from video, then **discards the latent prediction head** and continues training on robot data with a new action head. villa-X jointly models latent + robot via flow-matching, never throws latents away — and outperforms the LAPA-style integration by +14.7 pp on Google SIMPLER and +39.8 pp on WidowX in the like-for-like Table 1 comparison (58.5/40.8 vs 43.8/1.0).
+- **vs GO-1:** GO-1 autoregresses discrete latents and conditions actions on them with teacher forcing; villa-X uses joint diffusion (no teacher-forcing inconsistency between train and test). +25.7 pp Google; +26.0 pp WidowX in the same-budget Table 1 comparison (58.5/40.8 vs 32.8/14.8).
+- **vs GR00T-N1.5:** the paper's own GR00T-N1.5 run scores 57.9/62.0 on SIMPLER (Google/WidowX, Table 2), versus villa-X 77.7/62.5; on the Realman gripper and XHand dexterous setups villa-X also outperforms GR00T on most tasks.
+- **vs π0 lineage:** the π-series use VLM + flow-matching expert directly without a latent intermediate. In the paper's Table 2 they are competitive baselines (π0 58.7/27.1, π0-FAST 61.9/32.1, OpenVLA-OFT 63.0/N/A), all surpassed by villa-X (77.7/62.5). villa-X argues a **mid-level latent plan** distilled from human + robot video adds significant generalization, especially on dexterous-hand (XHand: villa-X vs GR00T +40 pp Pick&Place seen / +40 pp unseen). (Note: π0, π0-FAST, OpenVLA-OFT, TraceVLA, and Magma ARE all reported baselines in Table 2; the wiki previously stated the opposite, which was incorrect.)
 - **Cross-embodiment claim:** zero-shot to Realman + zero-shot to 12-DoF XHand (no dexterous data in pretraining) is the strongest evidence so far that latent actions can transfer across kinematic morphologies.
 
 ## Links

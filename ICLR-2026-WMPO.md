@@ -119,7 +119,7 @@ That is the only stated limitation. Implicit limitations:
 ## Significance & Positioning
 
 WMPO targets a specific point in the world-model-for-VLA design space:
-- Versus **latent world models** (Dreamer V3, Genie 2, IRIS): pixel space keeps the VLA's pretrained vision intact. The argument is that VLAs are trained on web-scale images, so any latent space — however well-learned — is a domain shift the VLA cannot exploit.
+- Versus **latent world models** (the paper's cited contrast is the Dreamer family / RSSM, refs 16–18; it also notes large video world models such as Genie 3): pixel space keeps the VLA's pretrained vision intact. The argument is that VLAs are trained on web-scale images, so any latent space — however well-learned — is a domain shift the VLA cannot exploit.
 - Versus [[Ctrl-World|ICLR-2026-Ctrl-World]] (controllable world model infrastructure): Ctrl-World focuses on world-model design and controllability; WMPO closes the loop with on-policy RL and shows it actually improves a real VLA.
 - Versus [[VLA-RFT|ICLR-2026-VLA-RFT]] / [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]]: those use sim or real-robot RL; WMPO uses imagination, with explicit policy-behavior alignment as the mechanism to make imagined failures useful.
 - Versus [[Genie Envisioner|ICLR-2026-Genie-Envisioner]]: similar pixel-space philosophy but Envisioner is a generic world-model engine; WMPO is the dedicated RL recipe on top.

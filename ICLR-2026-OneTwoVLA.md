@@ -3,7 +3,7 @@
 > **Venue:** ICLR 2026
 > **Category:** VLA Architecture — Reasoning / Dual-System
 > **Trend tag:** Adaptive reasoning · System-1/System-2 unification
-> **Affiliation:** Tsinghua University · Shanghai Qi Zhi Institute · Spirit AI
+> **Affiliation:** Tsinghua University · Shanghai Qi Zhi Institute · Shanghai AI Lab · Fudan University · Spirit AI
 
 ## Approach diagram
 
@@ -49,7 +49,7 @@ Each demonstration is split into **reasoning intervals** (around sub-task transi
 A two-stage pipeline labels real demonstrations: (1) **Interval annotation** — Gemini 2.5 reads N=32 uniformly subsampled frames, locates K+1 reasoning intervals after each pre-defined sub-task; (2) **Content generation** — for each interval, Gemini generates D_j from the midpoint frame, fills in P, H_j, X_j. On the Tomato-Egg task, **81.5%** of intervals were judged correct by humans and **83.3%** of scene descriptions reasonable.
 
 ### Synthetic VL data pipeline (16K samples)
-To get generalization beyond the small set of robot demonstrations, the authors synthesize embodied-reasoning VL data: (1) Gemini 2.5 Pro proposes diverse tabletop-layout text descriptions; (2) FLUX.1-dev renders these as images, with random fisheye distortion or pasted gripper for realism; (3) Gemini generates instructions (visual-grounding via spatial/semantic/attribute references, plus long-horizon plans) and the matching reasoning content. **16,000** samples total.
+To get generalization beyond the small set of robot demonstrations, the authors synthesize embodied-reasoning VL data: (1) Gemini 2.5 Pro proposes diverse tabletop-layout text descriptions; (2) FLUX.1-dev renders these as images, with random fisheye distortion or pasted gripper for realism; (3) Gemini generates instructions (visual-grounding via spatial/semantic/attribute references, plus long-horizon plans) and the matching reasoning content. **16,000** images total — 6,000 used for visual-grounding tasks and 10,000 for long-horizon planning tasks.
 
 ### Model instantiation
 Base VLA is **π0** (Black et al., 2024). The PaliGemma-style VLM auto-regressively emits reasoning text supervised by cross-entropy. The action expert is the same as π0 and trained with **flow-matching loss**. Two input modifications: include reference image I_ref alongside current I_t, and stack proprioceptive states from t-0.05 s and t-0.25 s for smoother action prediction.
@@ -57,16 +57,16 @@ Base VLA is **π0** (Black et al., 2024). The PaliGemma-style VLM auto-regressiv
 ### Training & deployment
 - **Hardware/training:** 30,000 steps per task on 8×H100 GPUs, ~10 hours. π0 hyperparameters are inherited.
 - **Robot platforms:** primary single-arm 7-DoF Franka with parallel-jaw gripper and wrist-mounted GoPro fisheye; dual-arm setup uses two 6-DoF ARX arms with two wrist + one base camera.
-- **Inference:** temporal-ensemble action decoding (action chunks regenerated every 0.2 s, exponentially weighted); on a 4090 GPU, acting-mode forward pass is ≤ 0.2 s; reasoning-mode latency varies with output length (Table 14 of paper: 0.853 s for 20 output tokens, 2.346 s for 100, 4.361 s for 200).
+- **Inference:** temporal-ensemble action decoding (action chunks regenerated every 0.2 s, exponentially weighted); on a 4090 GPU with two image inputs, acting-mode forward pass is ≤ 0.2 s (π0 0.082 s; OneTwoVLA-Act ≈ 0.102–0.104 s); reasoning-mode latency varies with output length (Table 14 of paper: 0.853 s for 20 output tokens, 2.346 s for 100, 4.361 s for 200).
 
 ## Comprehensive Results
 
 ### Long-horizon manipulation (20 trials per task per method)
 | Task | π0 (flat VLA) | Dual-System (Hi-Robot-style, Gemini 2.5 Pro) | OneTwoVLA |
 |---|---|---|---|
-| Tomato-Egg | 65% | 50% | **95%** |
-| Hotpot | 70% | 55% | **85%** |
-| Cocktail | 50% | 70% | **80%** |
+| Tomato-Egg | 70% | 55% | **85%** |
+| Hotpot | 50% | 70% | **80%** |
+| Cocktail | 50% | 65% | **95%** |
 | **Average** | 57% | 63% | **87%** |
 
 OneTwoVLA outperforms π0 by **+30%** and the dual-system baseline by **+24%** average.

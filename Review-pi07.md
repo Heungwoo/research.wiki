@@ -1,9 +1,9 @@
 # In-Depth Review — π0.7: A Steerable Generalist Robotic Foundation Model
 
 > **Paper:** π0.7: A Steerable Generalist Robotic Foundation Model with Emergent Capabilities · Physical Intelligence · April 16, 2026
-> **Related summary:** [[π0.7|ICLR-2026-pi07]]
+> **Related summary:** [[π0.7|PI-pi07]]
 
-This page is the long-form, numbers-heavy companion to the [[π0.7 summary|ICLR-2026-pi07]]. Everything here is sourced from the paper at https://www.pi.website/download/pi07.pdf (and the blog at https://www.pi.website/blog/pi07).
+This page is the long-form, numbers-heavy companion to the [[π0.7 summary|PI-pi07]]. Everything here is sourced from the paper at https://www.pi.website/download/pi07.pdf (and the blog at https://www.pi.website/blog/pi07).
 
 ## 📎 π series context — read alongside this review
 
@@ -13,9 +13,9 @@ This page is the long-form, numbers-heavy companion to the [[π0.7 summary|ICLR-
 |---|---|---|---|
 | **π0** | Oct 2024 (RSS 2025) | — | First cross-embodiment flow-matching VLA; the architectural ancestor |
 | **π0.5** | Apr 2025 (CoRL 2025 Oral) | [[π0.5\|CoRL-2025-pi05]] | Hierarchical subtask head + co-training — the recipe π0.7 still inherits |
-| **π0.6** | Nov 2025 | [[π0.6\|ICLR-2026-pi06]] | Gemma3-4B backbone + Knowledge Insulation + optional metadata |
-| **π*0.6 + RECAP** | Nov 2025 | [[π*0.6 + RECAP\|ICLR-2026-RECAP]] | RL-from-experience specialists; **π0.7 distills these back into a generalist** |
-| **π0.7** | Apr 2026 | *this review* / [[summary\|ICLR-2026-pi07]] | MEM history + subgoal-image world model + metadata prompting |
+| **π0.6** | Nov 2025 | [[π0.6\|PI-pi06]] | Gemma3-4B backbone + Knowledge Insulation + optional metadata |
+| **π*0.6 + RECAP** | Nov 2025 | [[π*0.6 + RECAP\|PI-RECAP]] | RL-from-experience specialists; **π0.7 distills these back into a generalist** |
+| **π0.7** | Apr 2026 | *this review* / [[summary\|PI-pi07]] | MEM history + subgoal-image world model + metadata prompting |
 | **(meta)** | — | **[[π series evolution\|pi-series-evolution]]** | 📊 **Side-by-side comparison table** of model / data / training across π0 → π0.7 |
 
 If you're reading this without the series context, start with **[[π series evolution|pi-series-evolution]]** first — it takes 5 minutes and makes every section below more useful.
@@ -84,7 +84,7 @@ Orange boxes = changes relative to π0.6. The VLM backbone + flow-matching actio
 
 ### 4.1 Architecture
 - **VLM backbone.** Gemma3-4B (same as π0.6), including a 400M SigLIP vision encoder.
-- **History encoder (NEW).** MEM-style video encoder. Takes up to **4 cameras** (base + 2 wrist + optional rear) × **up to 6 history frames** at **448×448**; compresses spatially and temporally to a single frame's worth of tokens regardless of # frames. History stride = 1 s; full history dropped with p = 0.3, rear view dropped with p = 0.3.
+- **History encoder (NEW).** MEM-style video encoder. Takes up to **4 cameras** (base + 2 wrist + optional rear) × **up to 6 history frames** at **448×448**, plus **up to 3 subgoal images** (rear view omitted) processed through the same encoder; compresses spatially and temporally to a single frame's worth of tokens regardless of # frames. History stride = 1 s; full history dropped with p = 0.3, rear view dropped with p = 0.3.
 - **Proprioception (NEW).** Unlike π0.6 which used discretized text tokens, π0.7 embeds the robot state via a **linear projection** to the backbone dimension; each history-state gets its own token.
 - **Action expert.** 860M flow-matching transformer, **50-token** chunk. Uses adaptive RMSNorm for timestep injection. Action tokens attend bidirectionally among themselves and can attend all VLM activations.
 - **Attention (conditional, per Appendix B).** π0.7 uses *different* attention patterns depending on what's in the prompt:
@@ -222,7 +222,7 @@ Human subject study for context: 10 expert teleoperators, mean **375 hours** of 
 - **Unloading an air fryer**
 - **Toasting a bagel**
 
-Authors walk the robot through step-by-step ("grasp the air fryer handle", "pick up the sweet potato", "open the air fryer", …). Prior models fail these because they don't follow coaching; π0.7 succeeds. Air-fryer dataset archaeology: the paper notes only **two** tangentially-related episodes (one where a *different* robot pushed the air fryer, one open-source episode where yet *another* robot placed a bottle inside) — the rest was web pretraining priors.
+Authors walk the robot through step-by-step ("grasp the air fryer handle", "pick up the sweet potato", "open the air fryer", …). Prior models fail these because they don't follow coaching; π0.7 succeeds. The paper states the robot data contained **no training episodes for these tasks**, "although similar appliances were seen in different contexts in human data and external datasets" — i.e., the capability comes from remixing related skills plus web-pretraining priors rather than task-specific demonstrations.
 
 **Coaching → autonomous policy**:
 Use the coaching episodes as data to train the **high-level subtask policy**; π0.7 then performs the full task autonomously. Tested on 5 tasks:
@@ -307,10 +307,10 @@ End-effector control does *not* give noticeable gains over joint control with pr
 - **Paper PDF:** https://www.pi.website/download/pi07.pdf
 - **Blog / project page:** https://www.pi.website/blog/pi07
 - **π series evolution (this wiki):** [[pi-series-evolution]]
-- **Summary page (this wiki):** [[ICLR-2026-pi07]]
-- **Predecessor:** [[π0.6|ICLR-2026-pi06]] (Nov 2025), [[π*0.6 + RECAP|ICLR-2026-RECAP]] (Nov 2025)
+- **Summary page (this wiki):** [[PI-pi07]]
+- **Predecessor:** [[π0.6|PI-pi06]] (Nov 2025), [[π*0.6 + RECAP|PI-RECAP]] (Nov 2025)
 - **Ancestor at CoRL 2025:** [[π0.5|CoRL-2025-pi05]]
 - **TechCrunch coverage (Apr 16, 2026):** https://techcrunch.com/2026/04/16/physical-intelligence-a-hot-robotics-startup-says-its-new-robot-brain-can-figure-out-tasks-it-was-never-taught/
 - **OpenPi (π0/π0.5 reference implementation):** https://github.com/Physical-Intelligence/openpi
 
-← Back to [[ICLR-2026-pi07]] · [[ICLR-2026]] · [[Home]]
+← Back to [[PI-pi07]] · [[ICLR-2026]] · [[Home]]

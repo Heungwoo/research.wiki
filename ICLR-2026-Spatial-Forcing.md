@@ -1,4 +1,4 @@
-# Spatial Forcing — Implicit 3D Alignment for VLAs
+# Spatial Forcing — Implicit Spatial Representation Alignment for VLAs
 
 > **Venue:** ICLR 2026 / **Category:** VLA Architecture — Spatial grounding / **Trend tag:** Spatial / 3D for VLA
 > **Affiliation:** HKUST (Guangzhou) · Tsinghua University · Westlake University · Zhejiang University · South China University of Technology
@@ -83,9 +83,9 @@ Numbers reported in figure form. Key claim: SF gets the highest average SR over 
 | Task | w/o SF → w/ SF (SR%) |
 |---|---|
 | Stack glass cups (light variation, deceptive reflections) | 15 → 62.5 (**+47.5**) |
-| Grasp right-side vegetable (target object variation) | 10 → 67.5 |
-| Place green block (height variation) | 30 → 85 |
-| Lift pot (dual-arm, balance) | 42.5 → (higher in figure; numerical not stated for direct comparison) |
+| Grasp right-side vegetable (target object variation) | 10 → 47.5 |
+| Place green block (height variation) | 67.5 → 85 |
+| Lift pot (dual-arm, balance) | 30 → 42.5 |
 
 The transparent-cups task is the most striking: SF captures underlying spatial relationships rather than overfitting to lighting reflections.
 

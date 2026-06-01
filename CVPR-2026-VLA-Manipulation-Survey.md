@@ -95,7 +95,7 @@ The fastest-growing CVPR cluster — four papers, up from one at CVPR 2025. **VI
 | Paper | Novelty |
 |---|---|
 | **[[VIRAL\|CVPR-2026-VIRAL]]** (NVIDIA + Berkeley + CMU + CUHK) | Visual sim-to-real at scale for humanoid loco-manip — privileged-state RL teacher + tiled-rendering student; **54 zero-shot cycles** on Unitree G1 |
-| **[[Open-Sim-to-Real\|CVPR-2026-Open-Sim-to-Real]]** (same labs) | Staged-reset exploration + GRPO fine-tune for **articulated-object loco-manipulation from pure RGB**; **+31.7 %** over human teleop |
+| **[[Open-Sim-to-Real\|CVPR-2026-Open-Sim-to-Real]]** (same labs) | Staged-reset exploration + GRPO fine-tune for **articulated-object loco-manipulation from pure RGB**; exceeds human teleop (83 % vs 80 % expert success) and completes interactions **23.1–31.7 % faster** |
 | **[[Humanoid-GPT\|CVPR-2026-Humanoid-GPT]]** (Tsinghua + PKU EPIC + Galbot) | Causal-attention GPT on **2 B-frame mocap corpus**; closes agility-vs-generalization gap for zero-shot motion tracking |
 | **[[Gallant\|CVPR-2026-Gallant]]** (Shanghai AI Lab) | **Voxelized LiDAR + z-grouped 2D CNN**; end-to-end humanoid locomotion across overhead and lateral 3D constrained terrains |
 

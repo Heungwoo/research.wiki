@@ -144,6 +144,7 @@ flowchart TB
 - **S2:** Internet-pretrained VLM (~7B params), runs at **7–9 Hz** asynchronously. Handles scene + language understanding; emits a *latent communication vector* into shared memory between the two systems.
 - **S1:** **80M-parameter** reactive visuomotor transformer at **200 Hz**. Consumes the S2 latent (projected into S1's token space and concatenated with vision-backbone features) plus current observation. Outputs continuous upper-body actions for a 35-DoF humanoid. Gradients flow back from S1 into S2 through the latent during joint training — the two networks are trained end-to-end despite running asynchronously.
 - **No System 0** in v1; the low-level servo / balance loop is hand-engineered C/C++.
+- **Training:** ~500 hours of teleoperated demonstrations total, in a single training stage with a single set of weights (no separate action heads or per-task fine-tuning).
 - **Source:** https://www.figure.ai/news/helix
 
 **Helix-02 (Jan 2026)** — adds an explicit **System 0** tier; this is the *first* public industry stack with all three.
@@ -190,7 +191,7 @@ NVIDIA uses the S1/S2 vocabulary openly but **does not claim a System 0** in any
 
 ### 5.5 Physical Intelligence (π-series) — hierarchical without the labels
 
-The π-series ([[π0.5|CoRL-2025-pi05]] / [[π0.6|ICLR-2026-pi06]] / [[π0.7|ICLR-2026-pi07]]) and **Hi Robot** ([arXiv 2502.19417](https://arxiv.org/abs/2502.19417)) instantiate a clean hierarchical pattern:
+The π-series ([[π0.5|CoRL-2025-pi05]] / [[π0.6|PI-pi06]] / [[π0.7|PI-pi07]]) and **Hi Robot** ([arXiv 2502.19417](https://arxiv.org/abs/2502.19417)) instantiate a clean hierarchical pattern:
 - **High-level** semantic subtask predictor (the "inner voice" — emits text like "pick up the cup")
 - **Low-level** flow-matching action expert (decodes a 50-step continuous chunk per call)
 

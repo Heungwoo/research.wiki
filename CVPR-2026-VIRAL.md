@@ -3,7 +3,7 @@
 > **Venue:** CVPR 2026
 > **Category:** Humanoid Loco-Manipulation / Sim-to-Real
 > **Trend tag:** Trend 2 (humanoid sub-cluster)
-> **Affiliations:** NVIDIA + UC Berkeley + CMU + UT Austin + CUHK
+> **Affiliations:** NVIDIA + CMU + UC Berkeley + CUHK
 
 ## Approach diagram
 
@@ -24,9 +24,12 @@ Humanoid loco-manipulation in the real world is bottlenecked by the **sim-to-rea
 
 Standard teacher-student with two scaling refinements:
 
-- **Privileged-state RL teacher** — trained in simulation with full state access; produces strong reference rollouts.
-- **Tiled-rendering student** — visual student policy trained on a tile-rendered version of the simulator at scale, which lets training run with high throughput and high diversity.
+- **Privileged-state RL teacher** — trained in simulation with full state access, using a **delta action space** and **reference state initialization (RSI)** to learn long-horizon loco-manipulation; produces strong reference rollouts.
+- **Tiled-rendering student** — RGB-based student policy distilled from the teacher via large-scale tiled-rendering simulation, trained with a mixture of **online DAgger and behavior cloning**, which lets training run with high throughput and high diversity.
+- **Sim-to-real transfer** combines large-scale **visual domain randomization** (lighting, materials, camera parameters, image quality, sensor delays) with **real-to-sim alignment** of the dexterous hands and cameras.
 - The student is the only model deployed; the teacher exists only to provide rollouts.
+
+A central empirical finding is that **compute scale is decisive**: scaling simulation to tens of GPUs (up to 64) makes teacher and student training reliable, while low-compute regimes often fail.
 
 ## Results
 

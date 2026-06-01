@@ -246,7 +246,7 @@ flowchart TB
 - **Pros:** State-of-the-art production system; one model ≈ RL specialists; compositional generalization signal (unseen air fryer from 2 tangential episodes + web priors); discovers **new grasp strategies** on UR5e not present in training.
 - **Cons:** Requires PI-scale data + metadata labeling; weights are proprietary; no head-to-head with ICLR 2026 discrete-diffusion VLAs.
 - **Pipeline locus:** **Prompt + data mix**, zero architectural cross-embodiment magic. The UR5e result is arguably the strongest 2026 evidence that **scale + prompting solves cross-embodiment for in-class morphologies**.
-- See: [[π0.7|ICLR-2026-pi07]], [[Review-pi07]], [[π series evolution|pi-series-evolution]].
+- See: [[π0.7|PI-pi07]], [[Review-pi07]], [[π series evolution|pi-series-evolution]].
 
 ---
 
@@ -383,7 +383,7 @@ If you're shipping a cross-embodiment VLA and wondering where to spend a quarter
 
 ## 10. Links & wiki cross-refs
 
-- **π series:** [[π0.5|CoRL-2025-pi05]] · [[π0.6|ICLR-2026-pi06]] · [[π0.7|ICLR-2026-pi07]] · [[π series evolution|pi-series-evolution]] · [[Review-pi07]]
+- **π series:** [[π0.5|CoRL-2025-pi05]] · [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]] · [[π series evolution|pi-series-evolution]] · [[Review-pi07]]
 - **ICLR 2026 cross-embodiment cluster:** [[X-VLA|ICLR-2026-X-VLA]] · [[XR-1|ICLR-2026-XR-1]] · [[UniVLA|ICLR-2026-UniVLA]] · [[Cosmos Policy|ICLR-2026-Cosmos-Policy]] · [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] · [[Ctrl-World|ICLR-2026-Ctrl-World]]
 - **CoRL 2025 cross-embodiment cluster:** [[X-Sim|CoRL-2025-X-Sim]] · [[DexUMI|CoRL-2025-DexUMI]] · [[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]] · [[DreamGen|CoRL-2025-DreamGen]]
 - **Data pages:** [[EgoDex|ICLR-2026-EgoDex]] · [[RoboCasa365|ICLR-2026-RoboCasa365]]

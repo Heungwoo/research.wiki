@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 ## Problem
-Pre-trained VLAs ([[π₀|ICLR-2026-pi06]], RDT-1B, Diffusion Policy) face a **distribution mismatch** when fine-tuned on a new embodiment or task: degrees-of-freedom, end-effector representation, joint torques and chunk length all change between pre-training data (typically single-arm 6-DoF from Open X-Embodiment / DROID) and adaptation data (e.g., dual-arm 7-DoF RealMan with single-DoF grippers). Direct fine-tuning either overfits the small target set or drifts away from the pre-training visuomotor prior. Methods that operate at the parameter level (LoRA, dynamic layer activation) or use kinematics retargeting do not directly close the **action distribution** gap, and diffusion/flow-based VLAs are especially sensitive because their output is a distribution over action chunks, not a point estimate.
+Pre-trained VLAs ([[π₀|PI-pi06]], RDT-1B, Diffusion Policy) face a **distribution mismatch** when fine-tuned on a new embodiment or task: degrees-of-freedom, end-effector representation, joint torques and chunk length all change between pre-training data (typically single-arm 6-DoF from Open X-Embodiment / DROID) and adaptation data (e.g., dual-arm 7-DoF RealMan with single-DoF grippers). Direct fine-tuning either overfits the small target set or drifts away from the pre-training visuomotor prior. Methods that operate at the parameter level (LoRA, dynamic layer activation) or use kinematics retargeting do not directly close the **action distribution** gap, and diffusion/flow-based VLAs are especially sensitive because their output is a distribution over action chunks, not a point estimate.
 
 ## Method (detailed)
 
@@ -179,7 +179,7 @@ ATE regularises adaptation **in action-distribution space** rather than weight s
 - **[[Robust Parameter Merging|ICLR-2026-Robust-Param-Merging]]** — weight-space interpolation; complementary.
 - **[[UniVLA|ICLR-2026-UniVLA]] / GR00T N1** — shared latent action *space* (VQ-VAE / discrete latents), used as an intermediate representation. ATE instead learns a *probability prior* over actions and uses it as a classifier-guidance signal.
 - **Latent Action Diffusion (Bauer et al. 2025)** — separate VAEs + contrastive learning; ATE replaces contrastive alignment with the more principled reverse-KL mode-seeking mechanism.
-- **[[π₀ FAST|ICLR-2026-pi06]]** / OpenVLA fine-tuning — depend on data scale; ATE is most effective in the **low-data, cross-embodiment** regime where direct fine-tuning collapses.
+- **[[π₀ FAST|PI-pi06]]** / OpenVLA fine-tuning — depend on data scale; ATE is most effective in the **low-data, cross-embodiment** regime where direct fine-tuning collapses.
 - **Test-time steering (DynaGuide):** ATE bakes guidance into training, paying zero inference cost (vs. DynaGuide's iterative gradient steps), echoing the inference-efficiency arguments in [[SP-VLA|ICLR-2026-SP-VLA]] and [[Action-aware Dynamic Pruning|ICLR-2026-Action-Aware-Pruning]].
 
 Conceptually closest in spirit to classifier-guided diffusion (Dhariwal & Nichol 2021) and motion-planning diffusion (Carvalho et al. 2023), repurposed for the VLA adaptation problem. Plug-and-play across DP, RDT-1B and π₀ is the central practical claim.
@@ -192,7 +192,7 @@ Conceptually closest in spirit to classifier-guided diffusion (Dhariwal & Nichol
 - [[Robust Parameter Merging|ICLR-2026-Robust-Param-Merging]] — weight-space alternative
 - [[UniVLA|ICLR-2026-UniVLA]] — task-centric latent action space
 - [[X-VLA|ICLR-2026-X-VLA]]
-- [[π0.6|ICLR-2026-pi06]]
+- [[π0.6|PI-pi06]]
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
 
 ← Back to [[ICLR-2026]]

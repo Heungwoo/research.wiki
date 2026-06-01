@@ -153,6 +153,9 @@ Replacing ArUco markers with FoundationPose: success rates of **16.7, 13.3, 93.3
 
 Robust up to σ = 0.1 (sensor noise + TaFo-Net prediction errors). Attributed to (i) noisy training tactile signals, (ii) random dropout during training.
 
+### Downstream applications (§5.5)
+The learned policy generalizes to **language-conditioned, long-horizon tasks** — one of the paper's three stated significance pillars. Three demonstrated scenarios: (i) **structured sorting** ("move box A to region 1"); (ii) **language-driven human–machine collaboration**, where a VLM (**SoFar**, Qi et al. 2025) converts a natural-language command (e.g., "put the grip of the electric drill into a person's hand") into a 3-DoF target pose fed to the policy for a non-prehensile handover; (iii) **desktop tidying**, relocating each item to an assigned position from a predefined layout.
+
 ## Ablation Studies (Table 3, success rate % across 6 objects)
 
 | Method | LEGO | Mouse | Book | Keyboard | Large Can | Small Can |
@@ -189,6 +192,8 @@ DexMove opens the **non-prehensile regime for multi-fingered hands** by:
 1. Treating wrist and fingers as a **coupled control problem** rather than two separate stages — the wrist-motion regulariser in IK biases trajectories toward finger-driven manipulation.
 2. Bringing real tactile data into the loop via the **isomorphic wearable** with R-Tac sensors, sidestepping the layout mismatch of tactile gloves.
 3. Using **flow matching** (faster than diffusion policy) for both the contact policy and the trajectory policy, with **ReFlow** compression to 10 inference steps.
+
+The skill also plugs into **language-conditioned, long-horizon pipelines** (object sorting, VLM-driven handover via SoFar, desktop tidying — §5.5), showing the non-prehensile primitive composes into higher-level task planning.
 
 Versus related work:
 - **CORN (Cho et al. 2024) & DyWA (Lyu et al. 2025):** gripper-based non-prehensile baselines that lose accuracy on cylindrical objects (single contact point). DexMove leverages distributed multi-finger contacts.

@@ -1,6 +1,6 @@
 # In-Depth Review — Goal-Image-Conditioned VLAs vs. π0.7's Subgoal-Image Approach
 
-> Compiled April 2026 · Focus: **every 2023–2026 VLA / foundation-model robot policy that feeds a goal or subgoal image into the low-level controller**, compared axis-by-axis against the [[π0.7|ICLR-2026-pi07]] recipe.
+> Compiled April 2026 · Focus: **every 2023–2026 VLA / foundation-model robot policy that feeds a goal or subgoal image into the low-level controller**, compared axis-by-axis against the [[π0.7|PI-pi07]] recipe.
 
 Companion reviews: [[Review-VLA-Architecture]] · [[Review-VLM-Action-Connection]] · [[Review-pi07]] · [[ML-Attention]].
 
@@ -10,7 +10,7 @@ Companion reviews: [[Review-VLA-Architecture]] · [[Review-VLM-Action-Connection
 
 Conditioning a policy on **a picture of where things should end up** is a much stronger signal than conditioning on **a text description of where things should end up**. The reason is concrete: a goal image pins down object identity, 3D layout, occlusion, and grasp geometry at a pixel level that no sentence can match. NeurIPS 2025's [[VLA-OS|NeurIPS-2025-VLA-OS]] did the controlled ablation and found, unsurprisingly, that **visual-grounded planning beats language-grounded planning** across data efficiency and quality.
 
-The question is no longer "should we use goal images?" — it's "**where does the goal image come from, how does it enter the policy, and how often is it refreshed?**" There are now at least **15 published answers**, spanning from SuSIE (ICLR 2024, InstructPix2Pix editing) to [[π0.7|ICLR-2026-pi07]] (Apr 2026, BAGEL-14B world model + dropout + CFG).
+The question is no longer "should we use goal images?" — it's "**where does the goal image come from, how does it enter the policy, and how often is it refreshed?**" There are now at least **15 published answers**, spanning from SuSIE (ICLR 2024, InstructPix2Pix editing) to [[π0.7|PI-pi07]] (Apr 2026, BAGEL-14B world model + dropout + CFG).
 
 This page lays out that axis, clusters the papers by mechanism, and shows where π0.7's specific design decisions sit relative to every other option.
 
@@ -50,7 +50,7 @@ flowchart TB
   A4 --> F2["Per subtask<br/>Gen2Act, HiP"]
   A4 --> F3["Fixed step interval<br/>SuSIE every 20 steps"]
   A4 --> F4["Receding horizon / MPC<br/>VLP, RoboDreamer"]
-  A4 --> F5["Async background thread<br/>π0.7 every 4 seconds"]
+  A4 --> F5["Async background thread<br/>π0.7 every ≤4 seconds"]
   A4 --> F6["Inline every action<br/>CoT-VLA, dVLA"]
 ```
 
@@ -64,7 +64,7 @@ flowchart TB
 
 | # | Paper | Venue / year | Cluster | Goal source | Consumption |
 |---|---|---|---|---|---|
-| 1 | **[[π0.7\|ICLR-2026-pi07]]** | Apr 2026 | **Foundation world-model prompt** | **BAGEL-14B** world model | **Prompt tokens + dropout + CFG + block-causal attention** |
+| 1 | **[[π0.7\|PI-pi07]]** | Apr 2026 | **Foundation world-model prompt** | **BAGEL-14B** world model | **Prompt tokens + dropout + CFG + block-causal attention** |
 | 2 | SuSIE | ICLR 2024 | Editing-diffusion subgoal | InstructPix2Pix fine-tuned on video+robot | Channel-wise concat to obs → diffusion policy |
 | 3 | GR-MG | 2024 (Aug) | Editing-diffusion subgoal | InstructPix2Pix + progress-percentage text | MAE-tokenized, prepended to token stream |
 | 4 | UniPi | NeurIPS 2023 | Text-to-video + inverse dynamics | Text-to-video diffusion (cascaded) | Inverse-dynamics MLP on frame pairs |
@@ -144,11 +144,11 @@ Same transformer produces **both frames and actions**. Inline autoregressive (Co
 
 - **Pro:** One network, one loss, no alignment drift between frame generator and action head.
 - **Con:** Cannot reuse a foundation video model without re-training everything together. Cannot dropout subgoals at inference because they're entangled with actions. Inference latency of frame generation is **on** the critical path per step (CoT-VLA, partially mitigated by dVLA's parallel diffusion).
-- **π0.7 departure:** π0.7 is the **architectural opposite**. BAGEL runs **asynchronously every 4 s** on a separate GPU, and the policy accepts `subgoal = dropped_out` as a valid training mode. This is what makes inference latency acceptable despite a 14B auxiliary model.
+- **π0.7 departure:** π0.7 is the **architectural opposite**. BAGEL runs **asynchronously in a separate thread**, refreshed whenever the semantic intent changes or after Δ = 4 s, and the policy accepts `subgoal = dropped_out` as a valid training mode. This is what makes inference latency acceptable despite a 14B auxiliary model.
 
 ### 4.E Foundation world model as prompt (π0.7 + BAGEL-14B)
 
-π0.7's home cluster. A **separate, web-pretrained, generative** world model produces subgoals; the policy ingests them as **prompt tokens** alongside subtask text and episode metadata; each of these context components has its own **dropout schedule** at training time so any subset is valid at test time; **CFG** is applied on the metadata component to steer style; attention is **block-causal** so the prefix (obs + subgoal) can be KV-cached across denoising steps.
+π0.7's home cluster. A **separate, web-pretrained, generative** world model produces subgoals; the policy ingests them as **prompt tokens** alongside subtask text and episode metadata; each of these context components has its own **dropout schedule** at training time so any subset is valid at test time; **CFG** is applied on the metadata component to steer style; attention is **block-causal** so the fixed prefix (obs + subgoal) is shared across the 5 denoising steps.
 
 This cluster currently has **exactly one member**. §6 spells out why each of its six design choices is a clean departure from every other cluster.
 
@@ -240,12 +240,12 @@ All rows below are grounded in the [[π0.7 long-form review|Review-pi07]]. The r
 | **Pretraining scope** | **Web-scale natural images** → generalizes to unseen appliances (air fryer, bagel toaster, French press) | Robot+video data only (SuSIE, GR-MG); web video (Gen2Act, UniPi); robot only (unified-diffusion cluster) |
 | **Train-time presence** | **Subgoal images in 25 % of training examples**; of those, **30 % also drop the subtask text** so subgoal alone substitutes | Always present (SuSIE, GR-MG, Gen2Act); never present during training (VLMPC); shared across all steps (CoT-VLA, dVLA) |
 | **Consumption path** | **Prompt tokens concatenated with subtask text, episode metadata, and control-mode tokens** | Channel-wise concat (SuSIE); prepended MAE tokens (GR-MG); Flamingo cross-attention (Gen2Act); inverse dynamics, never consumed by policy (UniPi, HiP); same attention as actions (unified-diffusion cluster) |
-| **Attention mask** | **Block-causal**: obs and subgoal tokens bidirectional within themselves; subgoal attends obs; text causal after; action tokens bidirectional. Enables **prefix-KV caching across 5 Euler denoising steps** | Standard causal (most); special per-paper (dVLA adapts ordering; Unified Diffusion uses its own block masks) |
+| **Attention mask** | **Block-causal**: obs and subgoal tokens bidirectional within themselves; subgoal attends obs; text causal after; action tokens bidirectional. The fixed prefix (obs + subgoal) lets the policy reuse that context across the **5 denoising steps** used to generate the 50-step action chunk | Standard causal (most); special per-paper (dVLA adapts ordering; Unified Diffusion uses its own block masks) |
 | **Inference-time optionality** | **Any subset of (subtask, subgoal, metadata, control-mode) can be dropped at test time** because every component has its own training dropout | SuSIE/GR-MG require the subgoal (no dropout); unified-diffusion methods cannot drop the frame branch; CoT-VLA can skip CoT but at quality cost |
 | **Guidance** | **Classifier-Free Guidance with β ∈ {1.3, 1.7, 2.2}** applied on the metadata component | No CFG in any other goal-image-conditioned VLA in this review |
-| **Regeneration cadence** | **Async every 4 s** on a separate GPU, refreshed when subtask changes | Once per episode (UniPi); per-subtask (Gen2Act, HiP); every 20 steps (SuSIE); receding horizon (VLP, RoboDreamer); inline per-action (CoT-VLA, dVLA, VideoVLA) |
+| **Regeneration cadence** | **Async in a separate thread**, refreshed when semantic intent changes or after Δ = 4 s | Once per episode (UniPi); per-subtask (Gen2Act, HiP); every 20 steps (SuSIE); receding horizon (VLP, RoboDreamer); inline per-action (CoT-VLA, dVLA, VideoVLA) |
 | **Producer runs on critical path?** | **No** — async refresh hides the 14B cost | Yes for inline methods (CoT-VLA, dVLA, co-gen cluster); yes-but-rarely for episode-level methods (UniPi) |
-| **Producer parameter budget** | **14 B** (BAGEL) — 3× policy size — but off critical path | 200 M–1 B for InstructPix2Pix-based (SuSIE, GR-MG); 1–7 B for text-to-video cascades; same-network overhead for unified-diffusion cluster |
+| **Producer parameter budget** | **14 B** (BAGEL) — ~2.8× the 5 B policy — but off critical path | 200 M–1 B for InstructPix2Pix-based (SuSIE, GR-MG); 1–7 B for text-to-video cascades; same-network overhead for unified-diffusion cluster |
 | **Number of subgoal views** | **Multi-view** (each camera that the policy sees at inference can get its own generated subgoal) | Single view (all others); implicit-only for GR-1/2, co-gen cluster |
 | **Empirical support** | **Reverse-fridge-microwave — subgoals are critical** when language alone is not enough. Referential instructions ("the fruit on the largest plate") improve with subgoal conditioning. Performance ≈ equal with language-only vs. generated-subgoal prompting on most short tasks → subgoals are a **capability lever for hard cases**, not a latency-free lunch | Per-paper numbers vary; no other 2026 VLA has published ablations on this many dimensions |
 
@@ -257,7 +257,7 @@ flowchart LR
     OBS1["current obs"] --> POL1["policy — Gemma3-4B + flow action expert"]
     SUBT1["subtask text"] --> POL1
     META1["metadata — quality, speed, mistake"] --> POL1
-    BAGEL["BAGEL-14B world model<br/>async every 4 s"] --> SG1["subgoal images<br/>multi-view"]
+    BAGEL["BAGEL-14B world model<br/>async thread, refresh ≤4 s"] --> SG1["subgoal images<br/>multi-view"]
     SG1 --> POL1
     POL1 --> ACT1["action chunk"]
     note1["all four context channels<br/>can be independently dropped<br/>CFG on metadata"]
@@ -299,7 +299,7 @@ flowchart LR
 
 - **Goal images should be train-time optional.** Without per-component dropout you cannot ship a policy that gracefully degrades when the generator is unavailable or slow. This is an operational point, not a benchmark point — it matters in deployment.
 - **Web-pretrained generators generalize further than robot-pretrained editors.** Reverse-fridge-microwave is the smoking gun: InstructPix2Pix-class methods cannot synthesize "a microwave with nothing inside" as a target state from robot data alone.
-- **Async refresh sidesteps the generator-on-critical-path problem** that has plagued CoT-VLA-style inline methods. A 14 B model becomes tolerable when you run it every 4 s on a side GPU.
+- **Async refresh sidesteps the generator-on-critical-path problem** that has plagued CoT-VLA-style inline methods. A 14 B model becomes tolerable when you run it in a separate async thread, refreshed only on semantic-intent change or after Δ = 4 s.
 
 ### 7.2 Does not imply
 
@@ -311,7 +311,7 @@ flowchart LR
 
 ## 8. Open questions
 
-1. **Can you make the world model smaller?** BAGEL-14B is 3× policy size. Would a web-pretrained 2 B image-editing diffusion model capture the "unseen-appliance" generalization that is the single biggest delta vs. SuSIE / GR-MG?
+1. **Can you make the world model smaller?** BAGEL-14B is ~2.8× the 5 B policy size. Would a web-pretrained 2 B image-editing diffusion model capture the "unseen-appliance" generalization that is the single biggest delta vs. SuSIE / GR-MG?
 2. **Is there a "SuSIE with web-pretrained editor" sweet spot?** InstructPix2Pix is already web-pretrained on natural edits. Finetuning it more gently (LoRA on robot data, rather than full fine-tune) might recover much of π0.7's capability without a separate 14 B model.
 3. **Can the unified-diffusion cluster achieve dropoutability?** dVLA and Unified Diffusion VLA bake the frame branch into the same diffusion step as actions. A variant that trains both co-generation *and* goal-dropped modes via stochastic masking could match π0.7's inference flexibility while keeping tight coupling.
 4. **Is terminal-only (Chain-of-Action) competitive on long horizons?** Chain-of-Action predicts one goal keyframe and unrolls backward. Against π0.7's sequence of intermediate multi-view subgoals, which wins on 10+ minute tasks like laundry folding?

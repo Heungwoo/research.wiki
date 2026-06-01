@@ -89,7 +89,7 @@ Three different scaling factors for indoor / UAV / cars. For wheeled/car: a<sub>
 | ↳ Object Goal (HM3D ObjNav)  | 1.02 M   |
 | ↳ Active Visual Tracking (EVT-Bench) | 0.897 M |
 | ↳ Autonomous Driving (nuScenes + OpenScene) | 0.681 M |
-| ↳ Web-video navigation (Sekai) | (filling rest) |
+| ↳ Web-video navigation (Sekai, ~182K YouTube videos) | 2.03 M |
 | Image QA                     | 3.15 M   |
 | Video QA                     | 1.61 M   |
 | **Total**                    | **12.74 M** |
@@ -104,7 +104,7 @@ Embodiments: quadrupeds, drones, wheeled robots, cars. Camera configs: 1, 4, 6, 
 
 ### Real-world deployment
 
-Remote server with **single RTX 4090** + 1600 token budget → **19.1 GB GPU mem**, **5 Hz inference** (≈218 ms per trajectory prediction).
+Remote server with **single RTX 4090** + 1600 token budget → **at most 0.5 s to generate an 8-waypoint trajectory** (paper's stated figure; ≈2 Hz worst case). The server communicates with client robots (quadruped, humanoid, drone, wheeled) over the Internet. *(Note: Appendix A.4 / Fig. 15 instead labels the deployment server a GeForce RTX 5090; the main text says RTX 4090. The paper does not report a GPU-memory figure or a 5 Hz / 218 ms latency.)*
 
 ## Comprehensive Results
 
@@ -133,7 +133,7 @@ NavFoM is **zero-shot** (not trained on HM3D-OVON):
 | **NavFoM* Single view**         | 37.7        | 25.5         | 43.3                 | 29.9 | 43.6          | 31.3 |
 | **NavFoM* Four views**          | **40.1**    | **27.1**     | **45.4**             | **32.6** | **45.2** | **31.9** |
 
-**Zero-shot 4-view 45.2 SR** beats the best fine-tuned baseline (43.6 from MTU3D). The SPL gap is even bigger (31.9 vs 12.1).
+**Zero-shot 4-view 45.2 SR (Val Unseen)** beats the best prior baseline MTU3D (40.8 SR); even NavFoM single-view (43.6) already exceeds it. The SPL gap is even bigger (31.9 vs 12.1).
 
 ### EVT-Bench active visual tracking (Table 3)
 
@@ -163,7 +163,7 @@ NavFoM on 8-view rig competitive with task-specific autonomous driving baselines
 ### Summary across the 7 public benchmarks (Figure 1)
 
 NavFoM SOTA or highly competitive:
-- HM3D-OVON: **45.2** vs runner-up 43.6
+- HM3D-OVON (Val Unseen SR): **45.2** (4-view) / 43.6 (single-view) vs best prior baseline MTU3D 40.8
 - RxR Single-View: **57.4** vs 51.8/49.3
 - RxR Multi-View: **64.4** vs 56.3
 - EVT-Bench DT: **62.0** vs 57.6

@@ -26,15 +26,24 @@ flowchart LR
 
 ## Method
 
-Use a pretrained **video-VAE** to factorize clips into **structure latents** (appearance) and **motion latents** (dynamics). The VLA "thinks" by predicting a **chain of motion latents** culminating in a **terminal latent frame** — i.e., a sequence of latent subgoals rather than pixel-space subgoals. The policy conditions on the predicted latent chain.
+Use a pretrained **video-VAE** (**VidTwin**, from Microsoft, fine-tuned on ~237k robot-manipulation videos) to factorize clips into **structure latents** (appearance) and **motion latents** (dynamics). The VLA "thinks" by predicting a **chain of motion latents** culminating in a **terminal latent frame** — i.e., a sequence of latent subgoals rather than pixel-space subgoals. The backbone is an **8.5 B-parameter Emu3** autoregressive VLM: during pre-training it infers a continuous latent motion chain + terminal frame from an instruction and initial frame; during co-fine-tuning the latent dynamics are aligned with discrete action prediction by jointly modeling sparse keyframes and action sequences in a **unified autoregressive decoder**.
 
 ## Results
 
-Reports gains over pixel-space subgoal baselines (CoT-VLA, π0.7-style) at a fraction of the generator cost. Details on project page.
+On robotic simulation benchmarks CoWVLA outperforms world-model (UniVLA, FlowVLA, CoT-VLA, WorldVLA), latent-action (LAPA, villa-X, TLA) and standard VLA (OpenVLA, π₀, GR00T-N1) baselines:
+
+| Benchmark | Result |
+|---|---|
+| LIBERO (avg of 4 suites) | **95.6%** (Spatial 97.2 / Object 97.8 / Goal 94.6 / Long 92.8) |
+| SimplerEnv-WidowX (avg of 4) | **76.0%** |
+| SimplerEnv-Google Robot (avg) | **60.9%** |
+| CALVIN ABCD→D / ABC→D (avg success length) | **4.473 / 4.211** |
+
+The paper claims "moderate computational efficiency" — slower/heavier than latent-action methods like LAPA but cheaper than world-model methods like UniVLA. Real-robot validation is limited: cup-grasping on a Realman RM75B (127 episodes) across lighting conditions.
 
 ## Significance
 
-CoWVLA is the **latent-space dual** of [[π0.7|Review-pi07]]'s pixel-space subgoals. Both bet that future-state prediction helps action prediction; CoWVLA bets it can be done without the 14 B pixel-space generator. Sits cleanly in cluster E of the [[Goal-Image Conditioning review|Review-Goal-Image-Conditioning]] (foundation-model-as-prompt) but routes the "prompt" through a latent space.
+CoWVLA is the **latent-space dual** of [[π0.7|Review-pi07]]'s pixel-space subgoals. Both bet that future-state prediction helps action prediction; CoWVLA bets the "thinking" can be done in a compact disentangled video-VAE latent (structure vs. motion) rather than full pixel space, avoiding capacity wasted on background reconstruction. Sits cleanly in cluster E of the [[Goal-Image Conditioning review|Review-Goal-Image-Conditioning]] (foundation-model-as-prompt) but routes the "prompt" through a latent space.
 
 ## Links
 

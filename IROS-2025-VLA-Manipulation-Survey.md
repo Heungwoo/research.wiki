@@ -11,7 +11,7 @@ Five distinctive trends compared to the ML venues (CoRL/NeurIPS/ICLR):
 1. **VLAs become vertical-domain products** — RoboNurse-VLA (surgical scrub nurse), CapsDT (capsule endoscopy), VLIN-RL (task planning), RoboDexVLM (dexterous manipulator task planning). IROS is the venue where VLA meets a real application domain with hardware.
 2. **Real-robot systems integration, not architecture theory** — HACTS (bilateral teleoperation hardware), Bunny-VisionPro (Vision Pro bimanual), MoMa-Teleop (zero-added-cost whole-body teleop), iDP3-humanoid (25-DoF cart-mounted humanoid). Every paper has a hardware demo.
 3. **VLA acceleration and deployment** — PD-VLA parallel decoding (2.52× faster), TinyVLA (<1B params), ReBot (real-to-sim-to-real for VLA adaptation), Refined Policy Distillation (VLA → compact RL expert). The "how do we actually ship this" papers.
-4. **Dataset & platform papers at industrial scale** — AgiBot World Colosseo (1M+ trajectories, 217 tasks, 100 robots, 5 domains) — Best Paper Finalist and the largest public manipulation dataset to date.
+4. **Dataset & platform papers at industrial scale** — [[AgiBot World Colosseo|IROS-2025-AgiBot-World]] (1M+ trajectories, 217 tasks, 100 robots, 5 domains) — Best Paper Finalist and the largest public manipulation dataset to date.
 5. **Tactile-first manipulation is a whole track** — VTAO-BiManip (visuo-tactile-action pretraining), Tactile-VLA workshop best paper, Adaptive Visuo-Tactile Fusion, RoTipBot. IROS is where tactile research concentrates.
 
 **IROS 2025 is the deployment-and-hardware companion to the ML-venue trio of CoRL 2025 / NeurIPS 2025 / ICLR 2026.** Most IROS 2025 papers had arXiv preprints from late 2024 / early 2025 and target RA-L acceptance (presented at IROS by policy); the ML venues rarely cite them directly, but the hardware interfaces (HACTS, Bunny-VisionPro, iDP3-humanoid) and datasets (AgiBot World) are the substrate that ML work is built on.
@@ -27,7 +27,7 @@ flowchart LR
   GO1 --> Scale[Predictable scaling<br/>with data volume]
 ```
 
-**[[AgiBot World Colosseo|IROS-2025-AgiBot-World]]** (OpenDriveLab + AgiBot, **Best Paper Award Finalist**, arXiv 2503.06669 → RA-L → IROS 2025, also TRO 2026) is the IROS 2025 flagship for this wiki's purposes. It dwarfs every previous manipulation dataset (Open X-Embodiment, DROID, BridgeData V2) by an order of magnitude — **1M+ trajectories from 100 real bimanual robots across 217 real-world tasks in 5 deployment domains**. The paper introduces Genie Operator-1 (GO-1), a latent-action generalist policy, and demonstrates predictable performance scaling with data. Downstream, AgiBot World is the reference training corpus for several 2026 papers on scaling laws and cross-embodiment generalization.
+**AgiBot World Colosseo** (OpenDriveLab + AgiBot, **Best Paper Award Finalist**, arXiv 2503.06669 → RA-L → IROS 2025, also TRO 2026) is the IROS 2025 flagship for this wiki's purposes. It dwarfs every previous manipulation dataset (Open X-Embodiment, DROID, BridgeData V2) by an order of magnitude — **1M+ trajectories from 100 real bimanual robots across 217 real-world tasks in 5 deployment domains**. The paper introduces Genie Operator-1 (GO-1), a latent-action generalist policy, and demonstrates predictable performance scaling with data — policies pre-trained on AgiBot World average **+30% over Open X-Embodiment pretraining** on the same downstream tasks. Downstream, AgiBot World is the reference training corpus for several 2026 papers on scaling laws and cross-embodiment generalization.
 
 ## Section index
 
@@ -121,7 +121,7 @@ Mobile manipulation is where IROS 2025 has the clearest hardware-first identity 
 
 | Paper | Primary Affiliation | arXiv | Scale / Focus |
 |---|---|---|---|
-| **AgiBot World Colosseo** *(flagship)* | AgiBot + OpenDriveLab | [2503.06669](https://arxiv.org/abs/2503.06669) | **Best Paper Award Finalist**. 1M+ trajectories, 217 tasks, 100 bimanual robots, 5 domains. GO-1 generalist policy. |
+| **AgiBot World Colosseo** *(flagship)* | AgiBot + OpenDriveLab | [2503.06669](https://arxiv.org/abs/2503.06669) | **Best Paper Award Finalist** (also IEEE T-RO 2026). 1M+ trajectories, 217 tasks, 100+ bimanual robots, 5 domains. GO-1 latent-action generalist policy; +30% over Open X-Embodiment pretraining. |
 | **λ (Lambda)** | — | — | Benchmark for **data-efficiency** in long-horizon indoor mobile manipulation. |
 | **Benchmarking Long-Horizon Mobile Manipulation in Multi-Room Dynamic Environments** | Tsinghua (Ma) | — | Multi-room + dynamic-object benchmark. |
 | **DG16M** | — | — | 16M-grasp dataset for **dual-arm** grasping with force-optimized labels. |

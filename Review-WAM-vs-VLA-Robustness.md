@@ -6,7 +6,7 @@
 > **arXiv:** [2603.22078](https://arxiv.org/abs/2603.22078) · v3, April 30, 2026
 > **Code / benchmark:** RoboTwin 2.0-Plus benchmark introduced in the paper (not yet publicly released as of the v3 PDF)
 
-This page sits in the [[Review-VLA-Architecture|VLA architectures review]] as the **controlled empirical comparison between Category-E world-action-model architectures and the rest of the VLA tree** — the WAM-side counterpart to TRI's data-side study [[LBM Co-training|Review-LBM-Cotraining]] and to the VLA-only robustness sibling [[RobustVLA|ICLR-2026-VLA-Robustness]].
+This page sits in the [[VLA architectures review|Review-VLA-Architecture]] as the **controlled empirical comparison between Category-E world-action-model architectures and the rest of the VLA tree** — the WAM-side counterpart to TRI's data-side study [[LBM Co-training|Review-LBM-Cotraining]] and to the VLA-only robustness sibling [[RobustVLA|ICLR-2026-VLA-Robustness]].
 
 ---
 
@@ -45,7 +45,7 @@ Each individual WAM paper claimed strong generalization or robustness wins on **
 | WAMs don't need embodied pre-training (Fast-WAM thesis) | ⚠️ true on RoboTwin (with domain-randomized training data); false on LIBERO (with clean-only data) |
 | VLAs need lots of diverse data to match WAMs | ✅ π0.5 confirms (web + mobile + cross-embodiment + post-train), smaller VLAs collapse |
 
-This is the controlled study the [[Review-VLA-Architecture|architecture review]] §5 Category E section had flagged as missing — the architectural-family-level empirical reference that the VAM (E4) and auxiliary-world-model (E1) sub-patterns can now both be evaluated against.
+This is the controlled study the [[architecture review|Review-VLA-Architecture]] §5 Category E section had flagged as missing — the architectural-family-level empirical reference that the VAM (E4) and auxiliary-world-model (E1) sub-patterns can now both be evaluated against.
 
 ---
 
@@ -237,7 +237,7 @@ Fast-WAM collapses on LIBERO-Plus (51.5%) — see RQ 2 below.
 
 *Fast-WAM latency reported by Yuan et al. on their hardware, not re-measured by the authors.
 
-**Why the variance:** number of denoising steps for state and action dominates the runtime. LingBot-VA uses 3 state + 5 action steps in real-world deployment vs 25 + 50 in RoboTwin — the 17× ratio between those two configurations on the same model is striking. GE-Act uses 1 state + 10 action denoising steps (the lightest). Cosmos-Policy uses 5 + 5.
+**Why the variance:** number of denoising steps for state and action dominates the runtime, with state denoising typically dominating action denoising. LingBot-VA uses 3 state + 5 action steps in real-world deployment vs 25 + 50 in RoboTwin — the ~11× wall-clock gap (480 ms → 5230 ms) between those two configurations on the same model is striking. GE-Act uses 1 state + 10 action denoising steps (the lightest); Cosmos-Policy uses 5 + 5; MOTUS uses 10 + 10.
 
 By **omitting visual state generation entirely at test time**, Fast-WAM achieves the lowest WAM latency in the comparison (190 ms) — but it is still 3× slower than π0.5 (63 ms).
 
@@ -251,14 +251,14 @@ This is the OBJECTIVE balanced summary requested. Numbers are all from this pape
 |---|---|---|---|---|---|
 | **In-distribution success (clean)** | High (π0.5: 96.9% LIBERO, 78.4% RT) | Mixed (π0-FAST 85.5%, UniVLA 95.2%, OpenVLA-OFT 97.6% LIBERO; collapses on RoboTwin if not trained on RT 2.0) | High (MOTUS 87.0% RT, VLA-JEPA 97.2% LIB) | Very high (LingBot-VA 92.1% RT, Cosmos-Policy 98.5% LIB, GE-Act 94.4% LIB) | High (Fast-WAM 91.2% RT, 97.6% LIB) |
 | **OOD generalization (avg under perturbations)** | π0.5 best in study (85.7% LIB · 58.6% RT). Smaller VLAs collapse badly. | Bottom-tier under perturbation (UniVLA 42.9%, π0-FAST 61.6%, OpenVLA-OFT 67.9% on LIB) | Strong (MOTUS 71.5% RT, VLA-JEPA 77.9% LIB) — between VLA and WAM | Best on visual perturbations (Cosmos-Policy 82.2% LIB, LingBot-VA 74.2% RT) | Highly dependent on training data: 72.7% RT (with domain randomization) vs 51.5% LIB (clean only) |
-| **Robustness to action perturbations** | Not tested directly (this paper). See [[ICLR-2026-VLA-Robustness\|RobustVLA]] for action-noise eval — π0 wins there. | Not tested. | Not tested. | Not tested. | Not tested. |
+| **Robustness to action perturbations** | Not tested directly (this paper). See [[RobustVLA\|ICLR-2026-VLA-Robustness]] for action-noise eval — π0 wins there. | Not tested. | Not tested. | Not tested. | Not tested. |
 | **Robustness to observation perturbations (noise / lighting)** | π0.5 strong (96.9% light, 89.7% noise on LIB) | Variable; UniVLA collapses on noise (21.2%) | MOTUS weak on noise (43.1% RT); VLA-JEPA mid (65.8% noise LIB) | **Strongest** (Cosmos-Policy 92.7%, GE-Act 90.9% on LIB noise; LingBot-VA 80.9% on RT noise) | Strong with diverse data (76.4% RT noise) / weak without (37.7% LIB noise) |
 | **Robustness to language perturbations** | π0.5 best on LIB (85.6%); decent on RT (74.4%) | Mid (60–80%) | VLA-JEPA strong on LIB (88.1%), MOTUS strong on RT (83.2%) | Mid (LingBot-VA 87.3% RT, Cosmos-Policy 81.7% LIB) | Variable (Fast-WAM 86.7% RT, 68.9% LIB) |
 | **Robustness to environment perturbations (BG / layout)** | π0.5 strong (94.6% BG, 85.7% layout LIB; 71.7%, 56.8% on RT) | OpenVLA-OFT weak on layout (68.7% LIB) | MOTUS strong on RT (84.4% BG, 82.8% layout) | **Strongest** on layout (LingBot-VA 87.9%, Cosmos-Policy 82.2%, GE-Act 80.2%) | Variable (53.7% LIB BG when clean-only training) |
 | **Robustness to camera viewpoint** | π0.5 best in study (75.4% LIB, 45.6% RT) | Mostly collapse (UniVLA 1.8%, X-VLA 23.4–24.5% on LIB) | Strong (VLA-JEPA 64.2% LIB) | **Weak**: Cosmos-Policy 75.8% on LIB (only this one comparable to π0.5), GE-Act 60.7%, LingBot-VA 28.9% on RT | Very weak (16.4% LIB) |
 | **Robustness to robot init state** | π0.5 strong on LIB (77.5%), weak on RT (27.6%) | UniVLA 46.2%, π0 6.0%, OpenVLA-OFT 21.7% on LIB | MOTUS strongest on RT (85.0%), VLA-JEPA strong on LIB (67.7%) | **Weak**: Cosmos-Policy 63.3%, GE-Act 77.0%, LingBot-VA 36.2% (RT) | Weak (44.5% LIB, 53.2% RT) |
 | **Sample efficiency (embodied pre-training requirement)** | High requirement (π0.5: web data + 400h mobile manip + cross-embodiment + post-train) | Moderate (e.g. OpenVLA: 970k cross-embodiment) | Moderate (VLA-JEPA: 220k human ego + 76k single-emb; MOTUS: 231k human ego + 781k cross-emb + 1k task-agnostic) | Moderate-to-Low (Cosmos-Policy: only **185 task-specific trajectories**; GE-Act: 3k h single-embodiment + 1 h task-specific; LingBot-VA: 16k h cross-embodiment + 50 trajectories) | **Lowest** — Fast-WAM requires **no embodied pre-training**, only 60 h task-specific demos |
-| **Inference latency** | **Fastest** (π0.5 63 ms) | π0-FAST 100s of ms; X-VLA 195 ms | MOTUS 1175 ms (slowest hybrid); VLA-JEPA not measured but flow-matching small | **Slowest** (GE-Act 300 ms, Cosmos-Policy 390 ms, LingBot-VA 480 ms RW / 5230 ms RT) | Lightest WAM (190 ms = 3× π0.5) |
+| **Inference latency** | **Fastest** (π0.5 63 ms) | X-VLA 195 ms | MOTUS 1175 ms (slowest hybrid); VLA-JEPA not measured | **Slowest** (GE-Act 300 ms, Cosmos-Policy 390 ms, LingBot-VA 480 ms RW / 5230 ms RT) | Lightest WAM (190 ms = 3× π0.5) |
 | **Backbone parameters** | π0.5 ~4B class | OpenVLA 7B; smaller models <1B | 2B (VLA-JEPA Qwen3-VL-2B) – 5B (MOTUS Wan2.2-5B + extra VLM expert) | 2B–14B (Cosmos-Predict2-2B = 2B; Wan2.2-5B = 5.3B; Wan2.1-14B = 14B) | ~6B (Wan2.2-5B + decoder) |
 | **Cross-embodiment readiness** | π0.5 designed for it; cross-embodiment in pre-training | X-VLA designed for it (soft prompts) | MOTUS uses optical-flow latent action space — cross-embodiment friendly | Latent-frame / absolute-EEF / quaternion+joint representations are not natively cross-embodiment | Unknown — small literature |
 | **Causal coupling style** | Pure VLA mapping h_t → a_t | Pure VLA | VLA + WM (VLA-JEPA: future state alignment loss; MOTUS: separate video + VLM expert via MoT) | Variable: LingBot-VA (state-then-action causal, IDM-style), Cosmos-Policy (jointly denoise), GigaWorld-Policy (action-then-state) | Joint state+action denoising; skip state at test |
@@ -327,21 +327,21 @@ or for IDM-style WAMs:
 
 $$p_\phi(h_{t+1} \mid h_t) \cdot g_\psi(a_t \mid h_t, h_{t+1})$$
 
-The video pretraining objective trains the $p_\phi(h_{t+1} \mid h_t)$ part directly. Embodied pre-training is then mostly about training $g_\psi$, which is easier given $h_{t+1}$ as an additional conditioning signal. The authors cite Richens et al. (2025) — "General agents contain world models" — for the claim that agents capable of multi-step goal-directed generalization must learn predictive environment structure.
+The video pretraining objective trains the $p_\phi(h_{t+1} \mid h_t)$ part directly. Embodied pre-training is then mostly about training $g_\psi$, which is easier given $h_{t+1}$ as an additional conditioning signal. The authors cite Richens et al. (2025) — "General agents contain world models" (arXiv:2506.01622) — for the claim that agents capable of multi-step goal-directed generalization must effectively learn predictive structure in the environment. (The $p_\phi \cdot g_\psi$ vs. joint-denoising distinction mirrors the paper's own contrast — LingBot-VA conditions action on a predicted visual state, whereas Cosmos-Policy and DreamZero jointly denoise both modalities — but the equation form is the reviewer's formalization, not verbatim from the paper.)
 
 ### 7.4 RQ 4 — How does WAM runtime compare?
 
 **Verdict: WAMs are 4.8× to 83× slower than π0.5; even the lightest WAM (Fast-WAM, 190 ms) is 3× slower.**
 
-Key drivers:
-- **Number of denoising steps** for state and action dominates runtime.
+Key drivers (per the paper's §4.4):
+- **Number of denoising steps** for state and action dominates runtime — the dominant cost is the future-state diffusion process.
 - **State denoising** typically dominates over action denoising.
-- **Backbone size** (2B → 14B) is a secondary driver.
+- **Backbone size** (2B → 5.3B) is a secondary driver.
 - **Generation strategy** (joint vs separate action decoding, AR vs single-shot) matters.
 
 The two WAM acceleration strategies in the literature:
 
-1. **Reduce denoising steps** (Cosmos-Policy: 5+5; LingBot-VA real-world: 3+5; GE-Act: 1+10). Workable for inference, but training-time still expensive.
+1. **Reduce denoising steps** (Cosmos-Policy: 5+5; LingBot-VA real-world: 3+5; GE-Act: 1+10; MOTUS: 10+10). Workable for inference, but training-time still expensive.
 2. **Skip future-state generation at test time** (Fast-WAM: jointly trains video + action but omits video at deployment; GigaWorld-Policy: conditions video on action so video can be skipped). Best WAM latency to date (190 ms — Fast-WAM), but still well behind π0.5 (63 ms).
 
 LingBot-VA at the RoboTwin denoising setting (25 state + 50 action steps) is **5.2 seconds per chunk** — well beyond any plausible deployment frequency.
@@ -420,7 +420,7 @@ flowchart TB
   class ROBUST,LBM,ARCH,GR00T,COSMOS,GENIE rel
 ```
 
-### vs. [[Review-GR00T-Series|GR00T N1 → N1.7]] (NVIDIA's evolving WAM-influenced VLA)
+### vs. [[GR00T N1 → N1.7|Review-GR00T-Series]] (NVIDIA's evolving WAM-influenced VLA)
 
 GR00T is **not classified as a WAM** in this paper's vocabulary — GR00T retains an Eagle-class VLM backbone with a separate DiT action expert (Category C/F in the architecture review). However, NVIDIA's broader Cosmos / DreamGen / GR00T-Dreams ecosystem is the place where the WAM thread is most actively being integrated *into* a VLA. This paper provides the cleanest empirical answer to "should N1.x flip to a video-generation backbone?": **the WAM perturbation advantage is real on noise/light/layout, but lost on camera/robot-state, and latency is currently a deal-breaker for humanoid control rates.** GR00T N1.7's current trajectory (Qwen3-VL backbone + EgoScale data + 32-layer DiT) is more consistent with the data-diverse VLA strategy that paid off for π0.5 in this study than with the pure WAM strategy of Cosmos-Policy.
 
@@ -493,12 +493,12 @@ The 2026 architectural meta-question — *will video-generation backbones replac
 
 ## 13. Pointers to related pages
 
-- [[Review-VLA-Architecture|VLA Architectures review]] — §5 Category E (world-model / VAM sub-patterns E1–E5) — this paper is the empirical reference for E4.
-- [[Review-GR00T-Series|GR00T N1 → N1.7]] — NVIDIA's evolving humanoid VLA; uses Cosmos backbone + DreamGen data but keeps VLM-style architecture rather than going full WAM.
-- [[ICLR-2026-VLA-Robustness|RobustVLA]] — VLA-only robustness sibling.
-- [[Review-LBM-Cotraining|LBM Co-training Study]] — data-side empirical companion (TRI).
-- [[ICLR-2026-Cosmos-Policy|Cosmos-Policy]] — the strongest WAM on LIBERO-Plus in this paper.
-- [[ICLR-2026-Genie-Envisioner|Genie-Envisioner / GE-Act]] — the LTX-Video-2B-backed WAM (80.3% LIBERO-Plus).
+- [[VLA Architectures review|Review-VLA-Architecture]] — §5 Category E (world-model / VAM sub-patterns E1–E5) — this paper is the empirical reference for E4.
+- [[GR00T N1 → N1.7|Review-GR00T-Series]] — NVIDIA's evolving humanoid VLA; uses Cosmos backbone + DreamGen data but keeps VLM-style architecture rather than going full WAM.
+- [[RobustVLA|ICLR-2026-VLA-Robustness]] — VLA-only robustness sibling.
+- [[LBM Co-training Study|Review-LBM-Cotraining]] — data-side empirical companion (TRI).
+- [[Cosmos-Policy|ICLR-2026-Cosmos-Policy]] — the strongest WAM on LIBERO-Plus in this paper.
+- [[Genie-Envisioner / GE-Act|ICLR-2026-Genie-Envisioner]] — the LTX-Video-2B-backed WAM (80.3% LIBERO-Plus).
 - [[Review-VLA-Attention]] — for the attention-architecture details of LingBot-VA's released unified-transformer variant.
 - [[CVPR-2026-LIBERO-Plus]] — the LIBERO-Plus benchmark paper (Fei et al. 2025) that this paper extends to RoboTwin 2.0.
 

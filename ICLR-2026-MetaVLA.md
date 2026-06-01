@@ -1,7 +1,7 @@
 # MetaVLA — Unified Meta Co-Training for Efficient Embodied Adaptation
 
 > **Venue:** ICLR 2026
-> **Authors:** CMU + Meta Reality Labs (Chen Li, Zhantao Yang, Han Zhang, Fangyi Chen, Chenchen Zhu, Anudeepsekhar Bolimera, Marios Saavides) — note: ByteDance affiliation referenced in task brief but the paper lists CMU + Meta Reality Labs
+> **Authors:** Chen Li, Zhantao Yang, Han Zhang, Fangyi Chen, Anudeepsekhar Bolimera, Marios Savvides (Carnegie Mellon University); Chenchen Zhu (Meta Reality Labs, USA)
 > **Category:** VLA Training — Post-training / adaptation
 > **Trend tag:** Efficient adaptation · meta-learning · context-aware co-training
 
@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 ## Problem
-Mainstream VLA post-training fine-tunes **one model per task** (OpenVLA: 4 separate 240K-step runs across LIBERO-Goal/Spatial/Object/Long). Naively switching to multi-task SFT helps a little; naively adding **diverse auxiliary tasks** (different camera views, different DoF, bimanual) **degrades performance** due to optimization instability from heterogeneous distributions. MetaVLA's question: can meta-learning extract benefit from auxiliary tasks without destabilizing in-domain training?
+Mainstream VLA post-training fine-tunes **one model per task** ([[OpenVLA|CoRL-2024-OpenVLA]]: 4 separate 240K-step runs across LIBERO-Goal/Spatial/Object/Long). Naively switching to multi-task SFT helps a little; naively adding **diverse auxiliary tasks** (different camera views, different DoF, bimanual) **degrades performance** due to optimization instability from heterogeneous distributions. MetaVLA's question: can meta-learning extract benefit from auxiliary tasks without destabilizing in-domain training?
 
 ## Detailed Method
 
@@ -51,7 +51,7 @@ This is intentionally less curated than CoT-VLA's tightly-aligned auxiliary pick
 - **Context batch size b_C = 32** examples per context task.
 - Per-task SFT cross-entropy loss on action tokens.
 - Trained for **75K steps total** vs OpenVLA's 240K.
-- Hardware: **8× A100 80GB GPUs, ~24 hours** (vs OpenVLA ~100 hours per suite × 4 suites).
+- Hardware: **8× A100 80GB GPUs, ~24 hours** total vs OpenVLA's ~100 hours total across the four suites — a **~76% GPU-time reduction** (paper's headline figure).
 - Eval: one 24GB RTX-4090 GPU.
 - Backbone: OpenVLA-7B (Llama2-7B + ViT) primary; ablation on **NORA-Long 3B (Qwen2.5-VL-based)** for backbone-agnostic claim.
 
@@ -128,7 +128,7 @@ Action-ANP alone (no co-training) already beats OpenVLA at every checkpoint; per
 
 ## Significance & Positioning
 
-**Vs OpenVLA / OpenVLA-OFT.** OpenVLA fine-tunes per task (4 × 240K = ~960K total optimizer steps for 4 LIBERO suites). MetaVLA matches with one model in 75K (-92% total compute) and beats avg by 4.4 pts. OpenVLA-OFT (Kim '25) optimizes inference speed but still needs 150K-500K SFT per task; MetaVLA is orthogonal — could in principle be stacked.
+**Vs OpenVLA / OpenVLA-OFT.** OpenVLA fine-tunes each LIBERO suite as a *separate* Hugging Face model, totaling **~240K steps across the four suites** (Table 1; per-suite breakdown 60K/50K/50K/80K in Table 3). MetaVLA collapses these into **one unified model in 75K steps** (-68.75% steps) and beats avg by 4.4 pts. OpenVLA-OFT (Kim '25) optimizes inference speed but per the paper's intro still demands ~150K–500K SFT steps (incl. diffusion + non-diffusion parts); MetaVLA is orthogonal — could in principle be stacked.
 
 **Vs π₀ / π₀.₅ / π₀.₆ / π₀.₇.** π₀-class models invest heavily in **pretraining** (large robotics corpus + flow matching). MetaVLA is purely **post-training**: π₀.₅ scores 96.9 avg LIBERO via massive pretraining; MetaVLA+aux 79.3 with much cheaper compute. Different points on the cost/performance frontier.
 
@@ -148,6 +148,6 @@ The deeper claim is structural: post-training is an under-explored axis vs the d
 - [[FASTER|ICLR-2026-FASTER]]
 - [[Hybrid Training|ICLR-2026-Hybrid-Training]]
 - [[LBM Cotraining|ICLR-2026-LBM-Cotraining]]
-- [[OpenVLA|CoRL-2024-OpenVLA]]
+- OpenVLA
 
 ← Back to [[ICLR-2026]]

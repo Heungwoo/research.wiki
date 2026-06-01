@@ -21,7 +21,7 @@ flowchart LR
 
 ## Problem
 
-Generalist VLAs ([[π0|ICLR-2026-pi06]], OpenVLA, GR00T, Gemini Robotics) trained on large multi-task corpora generalise impressively out of the box, but practical deployments still fine-tune them on **~50-100 demonstrations** for new tasks. In this low-data regime two failure modes appear simultaneously:
+Generalist VLAs ([[π0|PI-pi06]], OpenVLA, GR00T, Gemini Robotics) trained on large multi-task corpora generalise impressively out of the box, but practical deployments still fine-tune them on **~50-100 demonstrations** for new tasks. In this low-data regime two failure modes appear simultaneously:
 
 1. **Forgetting:** the fine-tuned policy degrades on the *generalist* tasks it could solve before fine-tuning.
 2. **Over-fitting:** even on the *target* task, the policy fails on small variations not seen in the fine-tuning dataset (new object instances, lighting, distractors, viewpoints).
@@ -79,7 +79,7 @@ OOD tests vary backgrounds, object instances, camera angles. Each policy is eval
 Reported trends (paper plots, Figure 7):
 - Baselines (Task-FT, Co-FT, LoRA, FreezeFT) reach **70-80 %** ID success but **only 30-50 %** OOD success.
 - **RETAIN-task-FT and RETAIN-co-FT** reach >60 % on plates OOD and **~80 %** on whiteboard OOD — comparable to ID performance, indicating the policy generalised the new skill rather than memorising it.
-- On generalist evaluations (44 distinct DROID tasks across 9 scenes / 17 instructions), RETAIN matches the pretrained π0-FAST-DROID baseline; Task-FT and LoRA degrade noticeably.
+- On generalist evaluations (44 distinct real-world DROID tasks distributed across 9 scenes and 17 different language instructions, per Tables 3-5 / App. A.6.7; LIBERO uses 20 random pretraining tasks, 5 from each of object/spatial/goal/90), RETAIN matches the pretrained π0-FAST-DROID baseline; Task-FT and LoRA degrade noticeably.
 
 The paper's headline number: **RETAIN finetuned policies achieve ~40 % higher OOD success on average than the best prior fine-tuning method** on real DROID.
 
@@ -137,11 +137,11 @@ Implicit limitations from the paper:
 
 ## Significance & Positioning
 
-RETAIN is the **first systematic application of model-merging to VLA policies**. The paper makes three contributions:
+RETAIN is, in the authors' words, **the first work to investigate and analyze parameter merging for robot policies**. The paper makes three contributions:
 
 1. **Empirical:** ~40 % absolute OOD improvement on real-robot DROID tasks at zero additional training or inference cost. This is the kind of "free lunch" the field has been looking for in the small-demo fine-tuning regime that dominates practical VLA deployments.
 2. **Methodological:** modality-specific merging analysis identifies the language-model backbone as the load-bearing parameter group — concrete guidance for memory-constrained deployments.
-3. **Conceptual:** weight merging scales with the *generality of the base model* (Figure 9). This connects directly to the [[π0.6|ICLR-2026-pi06]] / [[π0.7|ICLR-2026-pi07]] / [[GR00T Series|Review-GR00T-Series]] story: as pretraining data and base-model generality grow, RETAIN gets *more* effective. It is not in tension with continued scale-up; it is a multiplier on top.
+3. **Conceptual:** weight merging scales with the *generality of the base model* (Figure 9). This connects directly to the [[π0.6|PI-pi06]] / [[π0.7|PI-pi07]] / [[GR00T Series|Review-GR00T-Series]] story: as pretraining data and base-model generality grow, RETAIN gets *more* effective. It is not in tension with continued scale-up; it is a multiplier on top.
 
 Within the 2026 robust-fine-tuning cluster:
 - [[Align-Then-Steer|ICLR-2026-Align-Then-Steer]] adapts in **distribution space** (steering output statistics) while RETAIN adapts in **parameter space**. Both target the same problem with orthogonal mechanisms; combining them is unexplored.
@@ -160,7 +160,7 @@ The paper's clearest implication for the field: **the next round of VLA system d
 - [[Align-Then-Steer|ICLR-2026-Align-Then-Steer]] — distribution-space adaptation
 - [[VLA Robustness|ICLR-2026-VLA-Robustness]]
 - [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]
-- [[π0.6|ICLR-2026-pi06]] · [[π0.7|ICLR-2026-pi07]]
+- [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]]
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
 
 ← Back to [[ICLR-2026]]

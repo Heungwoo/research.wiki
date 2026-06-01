@@ -9,11 +9,11 @@
 
 ```mermaid
 flowchart LR
-  EGO["egocentric human video"] --> POSE["wrist + hand pose<br/>extraction"]
-  POSE --> ACT_SPACE["unified action space<br/>human ∪ robot"]
-  ACT_SPACE --> PRE["pretrain VLA"]
+  EGO["egocentric human video"] --> POSE["wrist pose + MANO<br/>hand parameters"]
+  POSE --> PRE["pretrain NVILA-2B VLA"]
   PRE --> FT["robot fine-tune"]
-  FT --> POL["deployable VLA"]
+  FT --> RETARGET["IK + hand retargeting<br/>to humanoid"]
+  RETARGET --> POL["deployable VLA"]
 ```
 
 ## Problem
@@ -22,14 +22,13 @@ Human ego video is abundant; robot teleop is not. But the gap between "what a hu
 
 ## Method
 
-- Extract **wrist + hand pose** from egocentric human video using a pose estimator.
-- Define a **unified action space** in which human wrist+hand poses and robot end-effector trajectories live together.
-- **Pretrain** a VLA on human ego data in this unified action space.
-- **Fine-tune** on robot demonstrations.
+- Backbone is **NVILA-2B** (compact VLM), chosen for vision-language understanding at small size.
+- Pretrain on egocentric human video to predict future **wrist pose + MANO hand parameters** — a unified human action space — from images, language, and proprioception. Pretraining uses ~500K image-action pairs from **HOI4D, HOT3D, HoloAssist, and TACO**.
+- **Fine-tune** on robot demonstrations; at deployment, human wrist+hand actions are mapped to the robot via **inverse kinematics + hand retargeting** rather than a single shared action space.
 
 ## Results
 
-Improvements over from-scratch VLA training, especially in **low-robot-data regimes**. (Full numbers on the project page.)
+Evaluated on the authors' **Isaac Humanoid Manipulation Benchmark** (NVIDIA Isaac Lab; Unitree H1 humanoid with two 12-DoF Inspire dexterous hands, 12 bimanual tasks: 7 short-horizon atomic + 5 long-horizon multi-stage). On seen backgrounds EgoVLA reaches **77.78% short-horizon** vs 24.87% for the ACT baseline, and **45.93% long-horizon** vs 2.22% for ACT. Human-video pretraining helps most on long-horizon and fine-grained tasks and on generalization to unseen backgrounds. Ablation: greater human-data diversity consistently improves generalization, but zero-shot deployment without robot fine-tuning yields 0% success.
 
 ## Significance
 

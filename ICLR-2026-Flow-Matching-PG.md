@@ -139,12 +139,14 @@ Designed to probe multimodality. FPO learns a bimodal action distribution at sad
 
 ## Limitations
 
-The authors do not include a separate "Limitations" section, but the Discussion / Related Work surfaces:
-- **No real-robot deployment** — all experiments are in simulation (MuJoCo Playground, Isaac Gym, GridWorld). Sim-to-real on humanoid control is flagged as future work.
-- **VLA fine-tuning untested.** The authors note they have not yet applied FPO to fine-tuning large pretrained diffusion VLAs (π0, GR00T-N1) — this is the natural next step.
-- **One-step / few-step distillation untouched.** FPO is shown with 10 sampling steps; pairing with mean-flow / one-step methods is suggested but not evaluated.
-- **MC-bias trade-off.** Single-sample r̂ is upward-biased; gradients are directionally unbiased but variance is higher. The authors recommend N_mc = 8 as the practical default.
-- **No comparison to off-policy diffusion RL** (Q-Score Matching, IDQL).
+The authors do not include a separate "Limitations" section, but the Discussion surfaces:
+- **Compute cost.** "The training and deployment of flow-based policies is generally more computationally intensive than for corresponding Gaussian policies" (explicit Discussion statement).
+- **Missing PPO machinery.** FPO "lacks established machinery such as KL divergence estimation for adaptive learning rates and entropy regularization" — features standard PPO tooling provides for Gaussian policies.
+- **No real-robot deployment** — all experiments are in simulation (MuJoCo Playground, Isaac Gym, GridWorld). The rough-terrain locomotion result is described as showing "potential for sim-to-real transfer," but no hardware results are reported.
+- **Image-diffusion fine-tuning unstable.** The authors explored applying FPO to fine-tune a pretrained image diffusion model with RL and "found this setting to be unstable in practice," attributing the instability to the broader difficulty of RL on image generation rather than to FPO itself. (The paper does **not** evaluate or name large diffusion VLAs such as π0 or GR00T-N1.)
+- **MC-bias trade-off.** Single-sample r̂ is upward-biased; gradients are directionally unbiased but variance is higher. The authors use N_mc = 8 as the main-experiment default.
+
+The paper's stated future direction is applying FPO where flow-based policies are **already pretrained** — e.g. behavior-cloned diffusion policies in robotics — where its PPO-clip compatibility and simplicity may help fine-tuning with task reward.
 
 ## Significance & Positioning
 

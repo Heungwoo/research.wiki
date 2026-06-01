@@ -1,10 +1,10 @@
 # ICLR 2026 — VLA & Manipulation Survey
 
-> Compiled April 2026 · **Rebuilt May 2026** against the official accepted-paper list at <https://iclr.cc/virtual/2026/papers.html> (5,691 accepted; ~211 VLA / robot-manipulation related).
+> Compiled April 2026 · **Rebuilt May 2026** against the official accepted-paper list at <https://iclr.cc/virtual/2026/papers.html> (5,355 accepted; ~211 VLA / robot-manipulation related).
 
 ## TL;DR
 
-ICLR 2026 accepted **5,691 papers (5,244 posters + 447 orals; ≈ 32% acceptance)**. By keyword filter on the official list, **~211 papers** are VLA / robot-manipulation / embodied-AI / dexterous / humanoid / navigation related — the largest VLA cohort in ICLR history. Five threads stand out:
+ICLR 2026 accepted **5,355 papers out of 19,525 submissions (27.4% acceptance — the lowest in three years)**. By keyword filter on the official list, **~211 papers** are VLA / robot-manipulation / embodied-AI / dexterous / humanoid / navigation related — the largest VLA cohort in ICLR history. Five threads stand out:
 
 1. **VLA architecture proliferates beyond π-style flow matching** — unified diffusion (Unified Diffusion VLA), AR + diffusion hybrids (HybridVLA), adaptive-reasoning unified models (OneTwoVLA), reasoning-augmented (Vlaser), latent-action (villa-X), bimanual specialists (TwinVLA), pixel-grounded (PixelVLA), efficient-meta-cotraining (MetaVLA).
 2. **Spatial / 3D grounding becomes a first-class lever**: Spatial Forcing aligns implicit 3D representations, *From Spatial to Actions* uses spatial-foundation priors, *Spatially Guided Training* injects 3D supervision, *Seeing Across Views* benchmarks the gap.
@@ -36,7 +36,7 @@ flowchart LR
   AE -- 5 Euler steps --> A[Action Chunk<br/>~63 ms on H100]
 ```
 
-The current production reference is **[[π0.6|ICLR-2026-pi06]]** (Physical Intelligence, Nov 2025): hierarchical VLA, Gemma3-4B backbone, ~860M flow-matching action expert, 5 denoising steps, 63 ms / chunk on H100. Successor **[[π*0.6 + RECAP|ICLR-2026-RECAP]]** adds RL-from-experience via positive/negative outcome conditioning. **[[π0.7|ICLR-2026-pi07]]** (Apr 2026) adds steerable multi-modal prompting.
+The current production reference is **[[π0.6|PI-pi06]]** (Physical Intelligence, Nov 2025): hierarchical VLA, Gemma3-4B backbone, ~860M flow-matching action expert, 5 denoising steps, 63 ms / chunk on H100. Successor **[[π*0.6 + RECAP|PI-RECAP]]** adds RL-from-experience via positive/negative outcome conditioning. **[[π0.7|PI-pi07]]** (Apr 2026) adds steerable multi-modal prompting.
 
 These are PI technical reports — not ICLR 2026 papers — but most ICLR 2026 papers position themselves relative to this lineage.
 
@@ -228,7 +228,7 @@ See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of al
 | *What Matters for Batch Online Reinforcement Learning in Robotics?* (page pending) | Empirical study | Batch online RL recipe analysis |
 | *When a Robot is More Capable than a Human: Learning from Constrained Demonstrators* (page pending) | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
 
-**Companion (PI technical reports — not at ICLR 2026):** [[π*0.6 + RECAP|ICLR-2026-RECAP]] (positive/negative outcome conditioning for flow-matching), [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]] (compact RL-token interface, 3× contact-rich speedup).
+**Companion (PI technical reports — not at ICLR 2026):** [[π*0.6 + RECAP|PI-RECAP]] (positive/negative outcome conditioning for flow-matching), [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]] (compact RL-token interface, 3× contact-rich speedup).
 
 ---
 

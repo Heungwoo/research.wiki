@@ -13,8 +13,8 @@ flowchart LR
   EGO --> KIN["kinematics<br/>extraction"]
   SEG --> ARTIC["articulated-part decomposition"]
   KIN --> ARTIC
-  ARTIC --> TWIN["functional 3D digital twin<br/>simulation-ready"]
-  TWIN --> POL["mobile-manipulator policy"]
+  ARTIC --> TWIN["functional 3D digital twin<br/>simulation-ready (URDF/USD)"]
+  TWIN --> POL["robot interaction<br/>(Spot mobile manipulator)"]
 ```
 
 ## Problem
@@ -23,15 +23,17 @@ A digital twin for manipulation must include **articulation** (which parts move,
 
 ## Method
 
-FunREC reconstructs **simulation-ready functional 3D scenes** with articulated parts and kinematics from egocentric RGB-D video. The system observes a human interacting with the scene, infers which parts move and how, and outputs a digital twin that can be directly imported into a simulator and trained against.
+FunREC reconstructs **simulation-ready functional 3D scenes** with articulated parts and kinematics from egocentric RGB-D video. Operating on in-the-wild human interaction sequences (no controlled multi-state capture or CAD priors), the system automatically identifies articulated components, estimates their kinematic parameters along with per-timestep poses, and jointly reconstructs the static scene and each movable part (including interiors) in canonical space. Output is exported to **URDF/USD** for simulation.
 
 ## Results
 
-Demonstrates direct transfer of policies trained in the reconstructed digital twins to a real mobile manipulator. (Full table on project page.)
+Across two new benchmarks — **RealFun4D** (351 human–scene interactions across 60 real apartments, captured with a head-mounted Azure Kinect DK) and **OmniFun4D** (127 photorealistic simulated interactions) — FunREC surpasses prior articulated-reconstruction work by a large margin: up to **+50 mIoU** in part segmentation, **5–10× lower** articulation and pose errors, and substantially higher reconstruction accuracy.
+
+For robotics, the reconstructed twins support URDF/USD export, hand-guided affordance mapping, and transfer of the human-demonstrated interaction to a **Boston Dynamics Spot** mobile manipulator using the inferred contact points and articulation parameters (demonstration-to-execution transfer, not a simulation-trained policy).
 
 ## Significance
 
-FunREC is the cleanest "**digital twin from interaction**" pipeline for manipulation to date. Closes a long-standing loop: ego video → digital twin → simulator-trained policy → real robot. Closest predecessors: [[GenManip|CVPR-2025-VLA-Manipulation-Survey]] (LLM-driven scene graph sim) and [[RoboCasa365|ICLR-2026-RoboCasa365]] (procedural assets at scale); FunREC's distinguishing feature is **articulated-part inference from a single ego pass**.
+FunREC is the cleanest "**digital twin from interaction**" pipeline for manipulation to date. Closes a long-standing loop: ego video → articulated, simulation-ready digital twin (URDF/USD) → real-robot interaction. Note the robot result is demonstration-to-execution transfer on a Spot manipulator, not a closed-loop policy trained in the reconstructed sim. Closest predecessors: [[GenManip|CVPR-2025-VLA-Manipulation-Survey]] (LLM-driven scene graph sim) and [[RoboCasa365|ICLR-2026-RoboCasa365]] (procedural assets at scale); FunREC's distinguishing feature is **articulated-part inference from a single ego pass**.
 
 ## Links
 

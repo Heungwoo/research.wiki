@@ -1,4 +1,4 @@
-# VER — Vision Expert Transformer with Foundation Distillation and Dynamic Routing
+# VER — Vision Expert Transformer for Robot Learning via Foundation Distillation and Dynamic Routing
 
 > **Venue:** ICLR 2026
 > **Authors:** UC Berkeley + CMU + HKU + PKU + Stony Brook + UNC-Chapel Hill (Yixiao Wang, Mingxiao Huo, Zhixuan Liang, Yushi Du, Lingfeng Sun, Haotian Lin, Jinghuan Shang, Chensheng Peng, Mohit Bansal, Mingyu Ding, Masayoshi Tomizuka)

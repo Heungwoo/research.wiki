@@ -1,6 +1,6 @@
 # Latent Policy Barrier (LPB) — Robust Visuomotor Policies by Staying In-Distribution
 
-> **Venue:** NeurIPS 2025 **(Spotlight)** · **Authors:** Stanford (Sun & Song) · **arXiv:** [2508.05941](https://arxiv.org/abs/2508.05941)
+> **Venue:** NeurIPS 2025 **(Spotlight)** · **Authors:** Zhanyi Sun & Shuran Song (Stanford, REAL Lab) · **arXiv:** [2508.05941](https://arxiv.org/abs/2508.05941)
 > **Category:** Safety / Robustness / Diffusion
 
 ## Approach diagram
@@ -21,17 +21,20 @@ Imitation-learning policies work on **in-distribution** states but **fail catast
 
 ## Method
 **Use expert latent embeddings as an implicit control barrier:**
-- At training, collect latent embeddings from expert trajectories → defines an **implicit expert manifold** in latent space.
-- At inference, use a **learned dynamics model** to predict future latents.
-- **Optimize** the action to steer future latents **back toward the expert manifold** whenever they drift off it.
-- Formally: treat distance-from-expert-manifold as a Control Barrier Function.
+- Train a **base diffusion policy on expert data only**, and **separately** train a **latent dynamics model** on a mix of **expert + suboptimal policy rollout data** (unlabeled — no rewards, no human corrections).
+- The expert-demonstration latents define an **implicit barrier/manifold** in latent space.
+- At inference, the dynamics model predicts future latents and **steers the policy in latent space by minimizing the distance between predicted future latents and their nearest neighbors among expert-demonstration latents** — pulling execution back in-distribution.
+- Formally inspired by Control Barrier Functions: treat distance-from-expert-manifold as the barrier.
 
 This **decouples imitation (primary task) from OOD recovery (safety)** — the two can be trained separately and combined at inference.
 
 ## Results
-- Superior OOD robustness vs. plain imitation + data augmentation.
+**Baselines:** Expert BC (diffusion policy on expert data only), Mixed BC, Filtered BC, CQL (offline RL), and CCIL.
+
+- **Simulation (limited-demo, 20% of full data):** LPB matches or exceeds every baseline on all four simulated tasks. Reported success rates include Transport **0.85** (vs. 0.68 Expert BC), Tool-Hang **0.39** (vs. 0.27 Expert BC), Square **0.65**.
+- **Real robot:** Belt assembly (NIST board) improves to **0.75** success vs. **0.55** for the base policy; cup arrangement substantially outperforms the base policy on out-of-distribution initial poses while matching it on in-distribution poses.
 - Maintains on-distribution performance (doesn't over-conservatively block normal actions).
-- Works on pretrained diffusion / flow-matching policies without retraining them.
+- Augments a pretrained diffusion policy at inference time without retraining it.
 
 ## Significance
 **NeurIPS 2025 Spotlight.** Along with [[SafeVLA|NeurIPS-2025-SafeVLA]] (training-time safety) and **SAFE** (detection-time), LPB is the **inference-time** pillar of VLA safety that emerges at NeurIPS 2025.

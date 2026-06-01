@@ -23,11 +23,13 @@ Reasoning VLAs that emit text CoT are not human-readable in the same sense that 
 
 ## Method
 
-The **See–Think–Sketch–Act** loop. A VLM observes, reasons, and emits a **human-readable sketch** on the image — points, arrows, and boxes annotating the next goal. The low-level policy is conditioned on the sketch. A human-in-the-loop variant lets the operator *edit the sketch* before execution, correcting the policy's intent without retraining.
+The **See–Think–Sketch–Act** loop. A VLM observes, reasons, and emits a **human-readable Visual Sketch** on the image — points, boxes, arrows, and **typed relations** annotating the next subtask. The framework is **model-agnostic** (it can wrap any VLA), and is instantiated with **π0** as the base low-level policy (SigLIP-SO400M vision + Gemma backbone + flow-matching action head). An event-driven loop summarizes the next subtask, emits the compact sketch, then synthesizes an action chunk conditioned on the sketch and robot state, with mode-switching between reasoning and acting handled by `<BOR>`/`<BOA>` gating tokens. A human-in-the-loop variant lets the operator *edit the sketch* before execution, correcting the policy's intent without retraining.
 
 ## Results
 
-Reports gains over text-CoT and frame-CoT baselines on long-horizon manipulation tasks. The human-in-the-loop sketch correction is the headline qualitative result.
+Evaluated on **LIBERO** (96.9% avg success, vs. 97.1% OpenVLA-OFT and 96.8% π0.5 — roughly on par on this short-horizon suite), **RoboTwin 2.0** simulation, and **real-world long-horizon tasks** (Tidy Table 52.0%, Pour Tea 27.6%, Pick & Place 67.0%). The largest gains appear on long-horizon and spatially cluttered tasks. Ablations show the Visual Sketch is load-bearing: removing it collapses success to ~9.8%, and keypoints are the most critical sketch primitive.
+
+The headline result is **human-in-the-loop sketch correction**: editing the sketch before execution lifts real-world success substantially (e.g., Tidy Table 52.0% → ~75%, reported as +23.0%; Pour Tea +16.4%; Pick & Place +18.5%).
 
 ## Significance
 

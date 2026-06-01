@@ -105,7 +105,7 @@ Cross-attention is catastrophic on Scan2Cap (-50 points). Soft gating consistent
 
 ### TAGR activation per semantic category (Figure 4)
 
-3D activation rate by prompt cluster: Shape **76.4%**, Action/Activity 50.4%, Visibility/Occlusion 33.0%, Direction/Orientation 30.5%, Identification 27.5%, Color 24.2%, Comparison 21.4%, Material/Texture 19.4%, Arrangement Pattern 13.6%, Counting 9.0%, State Condition 5.6%. The router cleanly learns that geometric and dynamic prompts need 3D, while descriptive/numerical ones don't.
+3D activation rate by prompt cluster: Shape **76.9%**, Action/Activity 50.9%, Visibility/Occlusion 33.0%, Direction/Orientation 30.5%, Identification 27.5%, Color 24.2%, Comparison 21.4%, Material/Texture 19.4%, Arrangement Pattern 13.6%, Counting 9.0%, State Condition 6.3%. The router cleanly learns that geometric and dynamic prompts need 3D, while descriptive/numerical ones don't.
 
 ### 2D + in-house benchmarks (Table 2)
 

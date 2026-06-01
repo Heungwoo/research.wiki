@@ -1,6 +1,6 @@
 # In-Depth Review — Discrete Diffusion VLA
 
-> **Paper:** Discrete Diffusion VLA: Bringing Discrete Diffusion to Action Decoding in Vision-Language-Action Policies · Liang, Li, Yang, Wu, Mao, Nian, Pei, Zhou, Yang, Pang, Ma, Luo · **ICLR 2026** · arXiv [2508.20072](https://arxiv.org/abs/2508.20072)
+> **Paper:** Discrete Diffusion VLA: Bringing Discrete Diffusion to Action Decoding in Vision-Language-Action Policies · Liang, Li, Yang, Wu, Mao, Nian, Pei, Zhou, Yang, Pang, Mu, Luo · **ICLR 2026** · arXiv [2508.20072](https://arxiv.org/abs/2508.20072)
 > **Code:** https://github.com/Liang-ZX/DiscreteDiffusionVLA
 > **Related summary:** [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
 
@@ -12,7 +12,7 @@ Discrete Diffusion VLA (**DDVLA**) is the **flagship ICLR 2026 paper for the "un
 
 | Family | Interface | Objective | Exemplar |
 |---|---|---|---|
-| **Same-stack MoE + prefix KV** (Cat B) | Action expert as separate weights, same transformer stack, matched head-dim | Flow matching (continuous) | [[π0.6\|ICLR-2026-pi06]] · [[π0.7\|ICLR-2026-pi07]] |
+| **Same-stack MoE + prefix KV** (Cat B) | Action expert as separate weights, same transformer stack, matched head-dim | Flow matching (continuous) | [[π0.6\|PI-pi06]] · [[π0.7\|PI-pi07]] |
 | **Unified token stream** (Cat D) | No interface — actions are masked tokens in the VLM's own vocab | Cross-entropy (discrete) | **DDVLA** · [[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]] · [[dVLA\|ICLR-2026-dVLA]] · DIVA/Fast-dVLA |
 | **Embedded dual-system** (Cat F) | S1 is last N blocks of S2 | Diffusion MSE + AR CE | [[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]] |
 
@@ -136,9 +136,9 @@ where $\tilde{a}_t$ is the corrupted action chunk, $c$ is the context (vision+la
 | Object | **98.6%** | 98.2% | — | — |
 | Goal | **97.4%** | 95.6% | — | — |
 | Long | **92.0%** | 92.0% | — | — |
-| **Average** | **96.3%** | 95.4% | 94.2% | 72.4% |
+| **Average** | **96.3%** | 95.5% | 94.2% | 72.4% |
 
-- **+0.9% over OpenVLA-OFT** (same tokenization, different decoder) — isolates the discrete-diffusion mechanism from tokenization
+- **+0.8% over OpenVLA-OFT** (same tokenization, different decoder) — isolates the discrete-diffusion mechanism from tokenization
 - **+2.1% over π0** (flow matching)
 - **+23.9% over vanilla Diffusion Policy**
 
@@ -158,8 +158,8 @@ Per-task visual matching: **Pick Coke 85.4%, Move Near 67.5%, Drawer 60.6%**.
 |---|---|---|---|
 | Overall average | **54.2%** | 48.3% | 40.1% |
 
-- **+6.4% over π0-FAST**, **+14.1% over π0**
-- Put-eggplant grasp rate: **91.7%** · success: 70.8%
+- **+5.9% over π0-FAST**, **+14.1% over π0**
+- Put-eggplant grasp rate: **20.8%** · success: 70.8%
 
 ### 6.4 Categorical comparisons
 DDVLA is evaluated against all four decoder families:
@@ -249,7 +249,7 @@ The paper does not have a dedicated limitations section. Concerns worth flagging
 1. **No head-to-head with π0.6 or π0.7.** The paper compares to π0 and π0-FAST (2024–25 era) but not the Nov 2025 π0.6 (Knowledge Insulation + Gemma3-4B) or Apr 2026 π0.7. The π-series has moved on; the numerical comparison isn't current.
 2. **No real-robot deployment.** All results are sim (LIBERO + SimplerEnv). π0.6/π0.7 claim production-grade real-robot performance; DDVLA hasn't demonstrated that yet.
 3. **Chunk-size hyperparameter leakage.** H=8 for LIBERO/Fractal, H=3 for Bridge — this is a per-benchmark tuning that's not always transparent.
-4. **The accuracy wins are small (+0.9% over OpenVLA-OFT with matched tokenization).** Most of the gain over π0 comes from tokenization + backbone differences, not from the discrete-diffusion mechanism itself.
+4. **The accuracy wins are small (+0.8% over OpenVLA-OFT with matched tokenization).** Most of the gain over π0 comes from tokenization + backbone differences, not from the discrete-diffusion mechanism itself.
 5. **Closed-weights competitors (π0.6, π0.7) have better real-world evidence.** Open code ≠ winning in production.
 6. **Fixed denoising schedule.** T=12 and linear temperature decay are not adaptive to task difficulty — DexterityGen-style task-adaptive inference is absent.
 
@@ -274,7 +274,7 @@ The paper does not have a dedicated limitations section. Concerns worth flagging
 
 - **Summary page:** [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
 - **Architecture family siblings:** [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]] (+ future-frame co-denoising), [[dVLA|ICLR-2026-dVLA]] (+ text CoT), [[DIVA & Fast-dVLA|ICLR-2026-DIVA-Fast-dVLA]] (latency optimizations)
-- **The competing paradigm:** [[π0.6|ICLR-2026-pi06]] · [[π0.7|ICLR-2026-pi07]] — separate flow-matching action expert with [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]
+- **The competing paradigm:** [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]] — separate flow-matching action expert with [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]
 - **Per-paper reviews:** [[Review-pi06]] · [[Review-pi07]] · [[Review-Fast-in-Slow]] · [[Review-VLM4VLA]]
 - **Cross-paper reviews:** [[Review-VLA-Architecture]] §5.D (Unified token stream) · [[Review-VLM-Action-Connection]] §4 (Unified token stream mechanism)
 
@@ -284,6 +284,6 @@ The paper does not have a dedicated limitations section. Concerns worth flagging
 - OpenReview: https://openreview.net/forum?id=YWeNCMxdhM
 - Hugging Face paper: https://huggingface.co/papers/2508.20072
 - Code: https://github.com/Liang-ZX/DiscreteDiffusionVLA/tree/libero
-- Authors: Liang (SJTU + HKU), Li, Yang, Wu, Mao, Nian, Pei, Zhou, Yang, Pang, Ma (Huawei Cloud), Luo
+- Authors: Liang, Li, Yang, Wu, Mao, Nian, Pei, Zhou, Yang, Pang, Mu, Luo · Affiliations: HKU, Shanghai AI Laboratory, Shanghai Jiao Tong University, Huawei Cloud
 
 ← Back to [[ICLR-2026-Discrete-Diffusion-VLA]] · [[ICLR-2026]] · [[Home]]

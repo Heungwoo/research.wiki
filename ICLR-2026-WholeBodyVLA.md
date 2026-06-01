@@ -1,6 +1,7 @@
-# WholeBodyVLA — Unified Latent VLA for Whole-Body Loco-Manipulation
+# WholeBodyVLA — Towards Unified Latent VLA for Whole-Body Loco-Manipulation Control
 
-> **Venue:** ICLR 2026 · **GitHub:** [OpenDriveLab/WholebodyVLA](https://github.com/OpenDriveLab/WholebodyVLA)
+> **Venue:** ICLR 2026 · **arXiv:** [2512.11047](https://arxiv.org/abs/2512.11047) · **GitHub:** [OpenDriveLab/WholebodyVLA](https://github.com/OpenDriveLab/WholebodyVLA) · **Project:** [opendrivelab.com/wholebodyvla](https://opendrivelab.com/wholebodyvla)
+> **Authors:** Haoran Jiang, Jin Chen, Qingwen Bu, Li Chen, Modi Shi, Yanjie Zhang, Delong Li, Chuanzhe Suo, Chuang Wang, Zhihui Peng, Hongyang Li (Fudan University; OpenDriveLab & MMLab, HKU; AgiBot; SII)
 > **Category:** VLA Architecture — Humanoid
 > **Trend tag:** Trend 6
 
@@ -8,32 +9,38 @@
 
 ```mermaid
 flowchart LR
-  V[Vision] --> VLA[VLA backbone]
+  Vid[Action-free<br/>egocentric video] --> LAM[Latent Action Model<br/>unified latent actions]
+  V[Egocentric image] --> VLA[VLA backbone]
   L[Language instruction] --> VLA
-  VLA --> Z[Unified latent<br/>captures loco↔manip correlation]
-  Z --> Base[Base posture]
-  Z --> Legs[Leg trajectories]
-  Z --> Arms[Arm motions]
-  Z --> Hands[Hand grasps]
-  Base --> Coord[Coordinated whole-body action]
-  Legs --> Coord
-  Arms --> Coord
-  Hands --> Coord
+  LAM -. supervises .-> VLA
+  VLA --> Z[Latent action tokens]
+  Z --> Arms[Dual-arm joint actions]
+  Z --> Loco[Locomotion commands<br/>advance / turn / squat]
+  Loco --> LMO[LMO RL low-level policy]
+  Arms --> Coord[Coordinated whole-body<br/>loco-manipulation]
+  LMO --> Coord
 ```
 
 ## Problem
-Humanoid robots must coordinate **locomotion (legs)** and **manipulation (arms)** simultaneously. Bending to pick up an object requires concurrent base posture, leg balance, and hand trajectory control. Tabletop-only manipulation VLAs assume a fixed base and cannot directly handle this.
+Humanoid robots need precise locomotion *and* dexterous manipulation to perform challenging loco-manipulation tasks. Existing approaches (modular or end-to-end) are **deficient in manipulation-aware locomotion**, which confines the robot to a limited workspace and prevents **large-space** loco-manipulation. The paper attributes this to (1) scarcity of humanoid teleoperation data for acquiring loco-manipulation knowledge, and (2) the limited precision/stability of existing RL controllers when executing locomotion commands.
 
 ## Method
-A **unified latent space** that covers the full humanoid body — base, legs, arms, hands — all decoded from a single VLA-produced latent. The latent is designed to capture **correlations between locomotion and manipulation** (e.g., forward lean for reaching ↔ specific leg configurations). Trained on paired loco-manipulation data.
+WholeBodyVLA is a **unified latent learning framework** built from three components:
+
+- **Latent Action Model (LAM):** learns **unified latent actions from low-cost action-free egocentric videos**, letting the VLA acquire loco-manipulation knowledge without large teleoperation datasets. An efficient human data-collection pipeline augments the dataset to scale the benefit.
+- **VLA backbone:** encodes egocentric images + language instructions into **latent action tokens**, which are decoded via a dual-stream head into **dual-arm joint actions** and **locomotion commands** (not separate base/leg/hand decoders).
+- **Loco-manipulation-oriented (LMO) RL policy:** a low-level controller specifically tailored for accurate, stable core loco-manipulation movements — **advancing, turning, and squatting** — that faithfully executes the high-level locomotion commands.
 
 ## Results
-Successfully executes coordinated whole-body tasks (reaching low, stepping while manipulating, bimanual loco-manipulation) on humanoid platforms.
+Verified via comprehensive experiments on the **AgiBot X2 humanoid**, WholeBodyVLA **outperforms the prior baseline by 21.3%** and demonstrates strong generalization and high extensibility across a broad range of tasks. The authors describe it as, to their knowledge, "one of its kind" enabling large-space humanoid loco-manipulation.
 
 ## Significance
-Extends the generalist-VLA recipe to whole-body humanoid control — historically a separate sub-field. Strongest signal that humanoid loco-manipulation can be tackled with the same VLA toolkit as tabletop manipulation, not a separate methodology.
+Extends the generalist-VLA recipe to whole-body humanoid control — historically a separate sub-field. Its distinctive move is decoupling concerns: a LAM that mines loco-manipulation priors from cheap action-free video, plus a dedicated LMO RL controller for reliable low-level execution, so the VLA can target *large-space* (not fixed-base) operation.
 
 ## Links
+- arXiv: https://arxiv.org/abs/2512.11047
+- OpenReview: https://openreview.net/forum?id=OCJmVjyzN7
+- Project page: https://opendrivelab.com/wholebodyvla
 - GitHub: https://github.com/OpenDriveLab/WholebodyVLA
 
 ## Related pages

@@ -1,7 +1,7 @@
 # MG-Select — Verifier-free Test-Time Sampling for VLA
 
 > **Venue:** ICLR 2026
-> **Authors:** Suhyeok Jang, Dongyoung Kim, Changyeon Kim (KAIST); Youngsuk Kim (SNU); Jinwoo Shin (KAIST / RLWRLD)
+> **Authors:** Suhyeok Jang (KAIST), Dongyoung Kim (KAIST / RLWRLD), Changyeon Kim (KAIST); Youngsuk Kim (SNU); Jinwoo Shin (KAIST / RLWRLD)
 > **Category:** VLA Inference / Test-time scaling
 > **Trend tag:** Self-confidence / classifier-free-guidance-style sampling
 
@@ -65,16 +65,16 @@ At 30 demos PnP: 5.3 → 14.2 is a **168% relative** gain. Test-time-only MG-Sel
 
 | Model | Spatial | Object | Goal | Long | Avg |
 |---|---|---|---|---|---|
-| OpenVLA† | 85.0 | 63.4 | 75.6 | 52.2 | 69.1 |
-| + MG-Select* | 84.8 | 72.3 | 74.9 | 54.7 | 71.7 |
+| OpenVLA† | 85.2 | 63.7 | 75.5 | 52.5 | 69.2 |
+| + MG-Select* | 81.7 | 72.5 | 73.6 | 55.4 | 70.8 |
 | π0-FAST† | 97.4 | 95.4 | 95.6 | 79.6 | 92.0 |
 | + MG-Select* | 97.2 | 98.0 | 94.5 | 82.7 | 93.1 |
 
 Largest gains on the lowest-base-rate suites (LIBERO-Object for OpenVLA; LIBERO-Long for π0-FAST), confirming the precision-critical hypothesis.
 
-**Real-world DROID (Franka Research 3).** 60 demos / task, 24 trials each.
+**Real-world DROID (Franka Research 3).** 60 demos / task (4 objects × 15). ID: 24 trials/task (Table 4). OOD: 16 trials/task (Table 3). Note: ID rows use MG-Select* (joint-trained); OOD rows use plain MG-Select (no joint training).
 
-| Setting | π0-FAST-DROID | + MG-Select* | Δ |
+| Setting | π0-FAST-DROID | + MG-Select | Δ |
 |---|---|---|---|
 | ID Box-to-Bowl | 41.7 | 58.3 | +16.6 |
 | ID Box-to-Plate | 37.5 | 54.2 | +16.7 |
@@ -91,7 +91,7 @@ All on RoboCasa, 100 demos, τ_sampling = 0.5 (Table 5):
 
 **(a) Inference strategy.** Greedy 28.5 / Sampling 27.6 / Uniform-KL (Kang et al. 2025) 30.0 / Likelihood 30.5 / **MG-Select 31.0**. Likelihood selection alone helps modestly; KL against a non-task-aware uniform helps similarly; condition-masking KL is best.
 
-**(b) Number of candidates N.** PnP SR rises 27.6 → 30.0 (N=2) → 31.0 (N=4) → plateau → 33.3 at N=64. Authors fix N=4 as the cost-effective point.
+**(b) Number of candidates N.** PnP SR rises 27.6 (N=1) → 30.0 (N=2) → **31.0 (N=4)** → 30.0 (N=8) → 30.7 (N=16); N=4 is the peak and authors fix it as the cost-effective point. (Table 5b only sweeps N up to 16.)
 
 **(c) Masking variant.** On RoboCasa (24-task): text-masking 31.0 / state-masking 30.1 / both 29.7. Text-masking wins on multi-task benches because task identity is the salient signal.
 
@@ -99,7 +99,7 @@ All on RoboCasa, 100 demos, τ_sampling = 0.5 (Table 5):
 
 **(e) Reference temperature.** Naive τ_ref = 1.0 (the trained masked distribution as-is): only 28.8. The masked distribution is too "peaked"; flattening to τ_ref = 4.0 gives 31.0. Going further to τ_ref = 8.0 drops to 30.0.
 
-**(f) Aggregation strategy.** Sum 26.1, Avg 24.7, First-1 25.5, First-3 27.1, **First-5 31.0**, First-7 29.2, First-10 26.6. Truncating to early FAST tokens is critical — late high-frequency tokens introduce noise into the confidence score.
+**(f) Aggregation strategy.** Sum 26.1, Avg 24.7, **First-5 31.0**, First-10 26.6 (the only four entries in Table 5f). Truncating to early FAST tokens is critical — naive summation over all tokens performs worst, as late high-frequency tokens introduce noise into the confidence score.
 
 **Inference latency (Fig. 3, LIBERO-Object).** Vanilla MG-Select N=4 is ~3× slower than single-action inference; single-prefill MG-Select N=4 has ~45% lower latency and remains comparable to single-action inference across N.
 

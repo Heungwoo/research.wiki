@@ -39,7 +39,7 @@ The VLM (Gemini-2.5-pro is used in the main results) is prompted to write down (
 **Action representation.** Discrete waypoints — chosen *intentionally* to demonstrate that a smarter tool reduces the need for sophisticated policies. The framework supports force-vector or wrench actions if needed.
 
 ### 2. Joint tool-action candidate sampling
-The VLM proposes `n_tool` tool designs **and** `m = n_action` action plans per tool **in a single inference pass**, totaling `n_tool × n_action` tool-action pairs per iteration per agent. Authors emphasize this is "a kind of crude VLM-guided policy optimization" — far cheaper than RL — exploiting the insight that good tools simplify required action plans. They report empirically that visual feedback (passing the last frame back to the VLM) **slightly hurts** average reward (0.55 → 0.52 across 3 tasks; Table 6), because VLMs struggle to ground fine-grained physical progress from raw frames.
+The VLM proposes `n_tool` tool designs **and** `m = n_action` action plans per tool **in a single inference pass**, totaling `n_tool × n_action` tool-action pairs per iteration per agent. Authors emphasize this is "a kind of crude VLM-guided policy optimization" — far cheaper than RL — exploiting the insight that good tools simplify required action plans. They report empirically that visual feedback (passing the last frame back to the VLM) **slightly hurts** average reward (0.557 → 0.523; Table 5), because VLMs struggle to ground fine-grained physical progress from raw frames.
 
 ### 3. Evolutionary loop (Algorithm 1)
 ```
@@ -54,8 +54,8 @@ return D* = arg max F(D) across all iterations
 The evolution prompt instructs the VLM:
 > "Your design decision is part of a genetic algorithm for tool creation, where each new design is produced either by mutation—changing exactly one aspect (e.g., adjusting a component's dimension or adding/removing a component)—or by crossover, combining elements from two existing designs. All resulting mutations and crossovers should plausibly enhance task success while preserving design diversity."
 
-### 4. Hyperparameters (Appendix A.3.6)
-Per-task hyperparameters live in Table 2 of the appendix; the relevant knobs are:
+### 4. Hyperparameters (Appendix)
+Per-task hyperparameters live in an appendix table; the relevant knobs are:
 - `n_agent` — parallel evolutionary agents (multiple agents avoid local minima and improve runtime).
 - `n_tool`, `n_action` — per-iteration sample counts (total samples per iter per agent = `n_tool × n_action`).
 - `k_top`, `reward_save` — top-k cutoff plus a minimum-reward threshold for retention.
@@ -64,7 +64,7 @@ Per-task hyperparameters live in Table 2 of the appendix; the relevant knobs are
 - VLM: gemini-2.5-pro-preview-03-25 throughout main experiments.
 - Compute: AMD Ryzen 7 9800X3D 8-core, 64 GB RAM. **One run on one task ≈ 30 minutes.**
 
-The main experiment uses **4 evolution iterations × ~2000 samples each = 8000-sample budget**.
+The main experiment uses **4 evolution iterations × 2000 samples each = 8000-sample budget** (Table 1).
 
 ## RoboToolBench (the contributed benchmark)
 
@@ -99,9 +99,9 @@ Across all 12 tasks, VLMgineer's average and best-run reward exceed all baseline
 | Human Prompts (LLM expert) | Graduate student prompts the VLM | Lower mean & higher variance |
 | Human Prompts (Layperson) | Undergrad prompts the VLM | Lower mean & higher variance |
 | RLBench Tools | Original tool meshes from RLBench | Lower than VLMgineer on all 4 RLBench tasks |
-| **VLMgineer** | Full pipeline | Highest mean and best reward on all 12 tasks |
+| VLMgineer | Full pipeline | Highest mean and best reward on all 12 tasks |
 
-Headline normalized improvements (text in Sec. 1 / 6.1):
+Headline normalized improvements (abstract / Sec. 1):
 - **+64.7% average normalized improvement over VLM-from-human-spec baselines.**
 - **+24.3% average normalized improvement over human-crafted RLBench tools.**
 
@@ -112,12 +112,14 @@ Equal sample budget = 8000 samples. VLMgineer = 4 iterations × 2000 samples; ba
 
 | Method | ElevatePlate | RetrieveHigh | CleanTable | Average |
 |--------|--------------|--------------|------------|---------|
-| **VLMgineer (Evolution)** | 0.925 ± 0.007 | 1.000 ± 0.000 | 0.888 ± 0.018 | **0.938** |
+| **VLMgineer (Evolution)** | 0.925 ± 0.007 | 1.000 ± 0.000 | 0.888 ± 0.018 | **0.938 (+119.2%)** |
 | VLM Sampling (Baseline) | 0.317 ± 0.254 | 0.501 ± 0.705 | 0.466 ± 0.124 | 0.428 |
 
-Evolution beats brute-force by **+119.2%** on average — the iterative refinement is the load-bearing piece, not just sampling many candidates.
+Evolution beats brute-force by **+119.2%** on average — the iterative refinement is the load-bearing piece, not just sampling many candidates. (Values verbatim from the paper's Table 1.)
 
 ### Ablation: VLM choice (Tables 4 & 5)
+Table 4 compares Gemini-2.5-pro vs GPT-o3; Table 5 compares the Gemini family:
+
 | Model | Avg Reward | Top Reward |
 |-------|-----------|-----------|
 | Gemini-2.5-pro | **0.6054** | **0.8222** |
@@ -128,7 +130,7 @@ Evolution beats brute-force by **+119.2%** on average — the iterative refineme
 Gemini-2.5-pro is dramatically better than GPT-o3 and prior Gemini generations.
 
 ### Ablation: image feedback (Table 6)
-Tested on 3 tasks at 500 samples × 3 iterations:
+Tested on 3 tasks at 500 samples:
 
 | Method | ElevatePlate | GatherSpheres | MoveBall | Avg |
 |--------|--------------|---------------|----------|-----|
@@ -138,15 +140,7 @@ Tested on 3 tasks at 500 samples × 3 iterations:
 Adding image feedback drops average reward by **5.4%**; VLMs hallucinate progress from raw frames.
 
 ### Sim-to-Real on a Franka Panda
-3 tasks selected for ease of real-world replication. Best-of-simulation tool is 3D-printed (Bambu Lab P1S, supports added then removed), mounted via screws to a custom Franka end-effector mount, and the cached action waypoints are replayed by a position controller. 5 runs per task:
-
-| Task | Real-world avg normalized reward |
-|------|----------------------------------|
-| MoveBall | **0.959** |
-| ElevatePlate | **0.761** |
-| GatherSpheres | **0.713** |
-
-Zero-shot transfer with no real-world fine-tuning.
+3 tasks selected for ease of real-world replication. Best-of-simulation tool is 3D-printed (Bambu Lab P1S, supports added then removed), mounted via screws to a custom Franka end-effector mount, and the cached action waypoints are replayed by a position controller. 5 runs per task. Real-world average normalized rewards: **MoveBall 0.959**, **ElevatePlate 0.761**, **GatherSpheres 0.713**. Zero-shot transfer with no real-world fine-tuning.
 
 ### Qualitative findings
 - **GatherSpheres**: evolution adds guardrails to an open scoop (after-evolution screenshot) — preventing spheres from bouncing out.
@@ -181,6 +175,7 @@ The broader claim is that **foundation models contain useful priors over physica
 ## Links
 - OpenReview: <https://openreview.net/forum?id=nESyz4PvJL>
 - PDF: <https://openreview.net/pdf?id=nESyz4PvJL>
+- arXiv: <https://arxiv.org/abs/2507.12644>
 - Project page: <https://vlmgineer.github.io>
 
 ## Related pages

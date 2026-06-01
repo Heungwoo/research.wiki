@@ -29,6 +29,12 @@
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
 
+### 📌 Foundational / referenced works
+- [[OpenVLA|CoRL-2024-OpenVLA]]
+- [[ReKep|CoRL-2024-ReKep]]
+- [[AgiBot World Colosseo|IROS-2025-AgiBot-World]]
+- [[RoboBrain 2.0|RoboBrain-2]]
+
 ### Conferences
 - [[ICLR]]
   - [[ICLR 2026|ICLR-2026]]
@@ -45,10 +51,10 @@
 
 ### ICLR 2026
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
-- Baselines
-  - [[π0.7|ICLR-2026-pi07]] 🆕
-  - [[π0.6|ICLR-2026-pi06]]
-  - [[π*0.6 + RECAP|ICLR-2026-RECAP]]
+- PI technical reports *(companion baselines — not ICLR 2026 papers)*
+  - [[π0.7|PI-pi07]] 🆕
+  - [[π0.6|PI-pi06]]
+  - [[π*0.6 + RECAP|PI-RECAP]]
   - [[π series evolution|pi-series-evolution]] 📊
 - Architecture (Discrete Diffusion)
   - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]

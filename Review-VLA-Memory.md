@@ -79,7 +79,7 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 - **Pros:** 15-min horizons (full kitchen cleanup); addresses causal confusion head-on; long-term text memory is inspectable; drops into the π series architecture cleanly.
 - **Cons:** Two encoders to tune; text summarization discards non-verbal cues (fine-grained contact, audio); cold-start on unseen task distributions.
 - **Pipeline location:** Short-term = encoder-level (visual tokens fed to VLM); long-term = prompt-level (text appended to instruction).
-- **Seen in the wild:** [[π0.6-MEM|ICLR-2026-pi06]] (the MEM variant) → [[π0.7|ICLR-2026-pi07]] (inherits the MEM video-history encoder).
+- **Seen in the wild:** [[π0.6-MEM|PI-pi06]] (the MEM variant) → [[π0.7|PI-pi07]] (inherits the MEM video-history encoder).
 
 ### 4.2 MemoryVLA — Perceptual + Cognitive Banks (ICLR 2026)
 - **arXiv:** [2508.19236](https://arxiv.org/abs/2508.19236) · **Project:** https://shihao1895.github.io/MemoryVLA/
@@ -223,7 +223,7 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 
 ### Category A — Compressed video tokens (temporal encoders)
 - **Mechanism:** Pass past frames through a dedicated video/temporal encoder → fixed-size latent tokens prepended to the VLM.
-- **Exemplars:** [[MEM]] (short-term side), **ContextVLA**, **CronusVLA**, **TraceVLA** (pixel-space variant).
+- **Exemplars:** **MEM** (short-term side), **ContextVLA**, **CronusVLA**, **TraceVLA** (pixel-space variant).
 - **Pros:** ✅ Cheap at inference · ✅ backbone unchanged · ✅ strong on seconds-to-minutes.
 - **Cons:** ❌ Hard capacity ceiling · ❌ no explicit event retention · ❌ opaque.
 - **Pick when:** You want a few seconds of history and don't want to retrain the VLM.
@@ -244,7 +244,7 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 
 ### Category D — Retrieval-based / episodic stores
 - **Mechanism:** External store of past embeddings / keyframes / demos; retrieve at inference or adaptation time.
-- **Exemplars:** **MemER**, **MAP-VLA**, **ExpReS-VLA**, **Keyframe-Chaining VLA**, **EchoVLA** (episodic traces).
+- **Exemplars:** **MemER**, **MAP-VLA**, **ExpReS-VLA**, **Keyframe-Chaining VLA**, **EchoVLA** (episodic traces). *Navigation-side precedent:* **ReMEmbR** ([arXiv 2409.13682](https://arxiv.org/abs/2409.13682), NVIDIA/USC) — VILA captions in a Milvus vector DB with LLM-agent retrieval over a robot's spatio-temporal history (NaVQA benchmark); retrieval-memory done right, but for nav-QA rather than manipulation control.
 - **Pros:** ✅ Unbounded memory · ✅ supports lifelong learning · ✅ amortizes fine-tuning via retrieval.
 - **Cons:** ❌ Retrieval-quality bottleneck · ❌ two-stage inference · ❌ index management at scale.
 - **Pick when:** Long-horizon *or* distribution shifts over deployment — anywhere an LLM would call for RAG.
@@ -289,7 +289,7 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 
 4. **Retrieval is eating robotic memory, just as it ate LLM context.** MemER, MAP-VLA, ExpReS-VLA, Keyframe-Chaining, EchoVLA — all use retrieval. The VLA world is reinventing RAG with embodied keys (poses, keyframes, trajectories).
 
-5. **Prompt expansion as the integration surface.** [[π0.7|ICLR-2026-pi07]] is the clearest instance: instead of new memory hardware, dump subtask text, subgoal images, episode metadata, and MEM summaries into the prompt. Classifier-free guidance does the rest. Expect 2026–2027 to push this harder — **multimodal prompt = multimodal memory**.
+5. **Prompt expansion as the integration surface.** [[π0.7|PI-pi07]] is the clearest instance: instead of new memory hardware, dump subtask text, subgoal images, episode metadata, and MEM summaries into the prompt. Classifier-free guidance does the rest. Expect 2026–2027 to push this harder — **multimodal prompt = multimodal memory**.
 
 ---
 
@@ -322,7 +322,7 @@ If you're shipping a VLA and wondering where to spend a week:
 ## 10. Sources
 
 Individual arXiv links are inline in the table (§3). Wiki cross-links:
-- [[π0.6|ICLR-2026-pi06]] · [[π0.7|ICLR-2026-pi07]] · [[π series evolution|pi-series-evolution]]
+- [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]] · [[π series evolution|pi-series-evolution]]
 - [[MemoryVLA|ICLR-2026-MemoryVLA]] · [[HAMLET|ICLR-2026-HAMLET]] · [[Ctrl-World|ICLR-2026-Ctrl-World]]
 - [[Review-pi07]] (long-form π0.7 review — MEM integration discussed there)
 - [[Survey: VLA & Manipulation (ICLR 2026)|ICLR-2026-VLA-Manipulation-Survey]]

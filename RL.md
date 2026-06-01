@@ -4,7 +4,7 @@
 
 ## Why a separate RL section
 
-2026 is the year RL stops being a side note for VLA work and becomes the main lever for closing the gap left by SFT. The literature now clusters into **seven recipes** that attack different blockers — each is large enough to be its own subsection.
+2026 is the year RL stops being a side note for VLA work and becomes the main lever for closing the gap left by SFT. The literature now clusters into several distinct **recipes** that attack different blockers — each is large enough to be its own subsection. The decision tree below sketches the main branches (frozen-backbone vs. full-policy); the numbered sections that follow expand these into the full set of recipes plus empirical studies and infrastructure.
 
 ```mermaid
 flowchart TB
@@ -45,11 +45,11 @@ Sidesteps the standard policy-gradient requirement of action log-probabilities �
 
 | Paper | Trick | Headline result |
 |---|---|---|
-| **[[π*0.6 + RECAP\|ICLR-2026-RECAP]]** *(PI tech report, Nov 2025)* | Label actions positive/negative by outcome; train both; condition on positive at deployment | Real-robot improvement from experience without explicit log-probs |
+| **[[π*0.6 + RECAP\|PI-RECAP]]** *(PI tech report, Nov 2025)* | Label actions positive/negative by outcome; train both; condition on positive at deployment | Real-robot improvement from experience without explicit log-probs |
 
 ## 3a. Making flow-matching policies RL-trainable (log-prob-exact)
 
-An alternative to the outcome-conditioned workaround: *modify the flow-matching formulation itself* so that it exposes exact action log-probabilities, allowing standard PPO/GRPO.
+An alternative to the outcome-conditioned workaround: *modify the flow-matching formulation itself* so that it exposes exact action log-probabilities, allowing a standard PPO-style policy gradient.
 
 | Paper | Mechanism | Headline result |
 |---|---|---|
@@ -125,7 +125,7 @@ RL papers depend critically on having benchmarks that don't saturate. Two ICLR 2
 
 ## Cross-cutting open questions
 
-1. **Composability of recipes** — can residual RL ([[PLD|ICLR-2026-PLD]] / [[RL Tokens|ICLR-2026-RL-Tokens]]) be combined with world-model RFT ([[VLA-RFT|ICLR-2026-VLA-RFT]]) and outcome conditioning ([[RECAP|ICLR-2026-RECAP]]) in a single pipeline?
+1. **Composability of recipes** — can residual RL ([[PLD|ICLR-2026-PLD]] / [[RL Tokens|ICLR-2026-RL-Tokens]]) be combined with world-model RFT ([[VLA-RFT|ICLR-2026-VLA-RFT]]) and outcome conditioning ([[RECAP|PI-RECAP]]) in a single pipeline?
 2. **Sim-to-real transfer** — do world-model-trained policies transfer to real robots as well as PLD's residual RL or RLT's online RL do?
 3. **Scaling laws** — [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] is the first real attempt to study how RL gains scale with backbone size, demo count, env diversity. We need more.
 4. **Architecture interaction** — discrete-diffusion VLAs ([[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]) expose token log-probs natively. Do they make RECAP-style workarounds unnecessary, and do they make residual RL more or less effective?
@@ -136,7 +136,7 @@ RL papers depend critically on having benchmarks that don't saturate. Two ICLR 2
 
 ## Reading order for someone new to VLA RL in 2026
 
-1. Read [[π0.6|ICLR-2026-pi06]] first (the production baseline).
+1. Read [[π0.6|PI-pi06]] first (the production baseline).
 2. Read **[[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]** — empirical "which RL algorithm?" answer (PPO).
 3. Read [[PLD|ICLR-2026-PLD]] — the cleanest residual-RL story at benchmark level.
 4. Read [[RL Tokens|ICLR-2026-RL-Tokens]] — the same idea engineered for real-robot deployment.
@@ -144,7 +144,7 @@ RL papers depend critically on having benchmarks that don't saturate. Two ICLR 2
 6. Read **[[ThinkAct|NeurIPS-2025-ThinkAct]]** — RL for reasoning plans, not raw actions.
 7. Read [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] — scaling + the pushcut finding.
 8. Read [[VLA-RFT|ICLR-2026-VLA-RFT]] — the world-model alternative.
-9. Read [[RECAP|ICLR-2026-RECAP]] — outcome-conditioned alternative to exact log-probs.
+9. Read [[RECAP|PI-RECAP]] — outcome-conditioned alternative to exact log-probs.
 10. Then dive into the rest as needed.
 
 ---

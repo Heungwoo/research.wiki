@@ -10,7 +10,7 @@ A side-by-side comparison of Physical Intelligence's VLA releases through **mode
 | **π0-FAST** | Jan 2025 | FAST tokenizer (RSS 2025) | 5× faster autoregressive variant via action tokenization |
 | **π0.5** | Apr 2025 (CoRL 2025) | [2504.16054](https://arxiv.org/abs/2504.16054) | Open-world generalization in *unseen* homes via co-training |
 | **π0.6** | Nov 2025 | [Model card](https://website.pi-asset.com/pi06star/PI06_model_card.pdf) | Out-of-the-box dexterity — no post-training needed |
-| **π*0.6 + RECAP** | Nov 2025 | [2511.14759](https://arxiv.org/abs/2511.14759) | RL-from-experience for flow-matching VLAs |
+| **π*0.6 + RECAP** | Nov 2025 | [2511.14759](https://arxiv.org/abs/2511.14759) (*"π*0.6: a VLA That Learns From Experience"*) | RL-from-experience for flow-matching VLAs (RECAP = RL with Experience & Corrections via Advantage-conditioned Policies) |
 | **π0.7** | Apr 2026 | [pi.website/pi07](https://www.pi.website/blog/pi07) | Steerable generalist with compositional generalization |
 
 ## Model architecture deltas
@@ -79,16 +79,16 @@ flowchart TB
 ### Training axis
 - **π0 → π0.5**: Two-stage FAST→flow-matching; co-training on VQA/detection/subtask text.
 - **π0.5 → π0.6**: Knowledge Insulation (one-stage joint training with gradient-insulated VLM).
-- **π0.6 → π*0.6**: Advantage-conditioned RL (**RECAP**) — no log-prob RL needed; label positive/negative rollouts and condition.
+- **π0.6 → π*0.6**: Advantage-conditioned RL (**RECAP**) — no log-prob RL needed (flow-matching policies give no action log-probs, so PPO/SAC are inapplicable). A multi-task distributional value function $V^{\pi_{ref}}(o_t,\ell)$ is trained on all data (demos + autonomous rollouts + teleoperated interventions); the policy then conditions on a **binarized advantage indicator as a text token** ("Advantage: positive/negative"), and at inference is run on the positive branch. Trained end-to-end with Knowledge Insulation. On the hardest tasks (laundry folding, box assembly, espresso) RECAP **more than doubles task throughput and roughly halves the failure rate** vs the base policy.
 - **π0.6 → π0.7**: Rich prompt conditioning + per-component dropout + CFG, **distilling π*0.6 RL behavior into a generalist** without RL at post-train time.
 
 ## Key takeaway
-The π series is evolving along a consistent thesis: **push more capability into pre-training so post-training becomes optional**. π0 needed per-task finetuning; π0.5 reduced it; π0.6 removed it for many tasks; π0.7 removes it even for tasks previously only solvable by RL specialists — **and** delivers the first strong claim of compositional (not just in-distribution) generalization in the series.
+The π series is evolving along a consistent thesis: **push more capability into pre-training so post-training becomes optional**. π0 needed per-task finetuning; π0.5 reduced it; π0.6 removed it for many tasks; π0.7 removes it even for tasks previously only solvable by RL specialists — **and** shows the **first signs of compositional** (not just in-distribution) generalization in the series (the π0.7 blog phrases it as "the first signs of compositional generalization," recombining skills across tasks).
 
 ## Links
-- [[π0.6|ICLR-2026-pi06]]
-- [[π0.7|ICLR-2026-pi07]] 🆕
-- [[π*0.6 + RECAP|ICLR-2026-RECAP]]
+- [[π0.6|PI-pi06]]
+- [[π0.7|PI-pi07]] 🆕
+- [[π*0.6 + RECAP|PI-RECAP]]
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
 
 ← Back to [[Home]]

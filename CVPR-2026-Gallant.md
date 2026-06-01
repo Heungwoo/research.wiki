@@ -1,9 +1,9 @@
-# Gallant — Voxel-Grid-based Humanoid Locomotion across 3-D Constrained Terrains
+# Gallant — Voxel-Grid-based Humanoid Locomotion and Local-Navigation across 3-D Constrained Terrains
 
 > **Venue:** CVPR 2026 (Poster #37444)
 > **Category:** Humanoid Locomotion
 > **Trend tag:** Trend 2
-> **Affiliations:** Shanghai AI Lab + InternRobotics
+> **Affiliations:** Shanghai AI Lab · CUHK · USTC · University of Tokyo · SJTU
 
 ## Approach diagram
 
@@ -28,7 +28,7 @@ Existing humanoid locomotion policies mostly assume flat or moderately uneven gr
 
 ## Results
 
-Demonstrates locomotion across terrain with overhead and lateral 3D constraints — the first end-to-end policy of this kind for humanoids. (Full results on project page.)
+A single unified policy handles diverse terrain — lateral obstacles, overhead constraints, multi-level structures, and narrow passages — overcoming prior methods restricted to ground-level hazards. Reports near-100% success rates in challenging scenarios such as stair climbing and stepping onto elevated platforms (real-world deployment, Fig. 3), with ablations on terrain-traversal success and collision impulse (Fig. 2). Trained with a high-fidelity LiDAR simulation that generates realistic observations on the fly for sim-to-real transfer.
 
 ## Significance
 

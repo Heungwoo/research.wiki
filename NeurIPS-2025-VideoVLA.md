@@ -18,15 +18,17 @@ flowchart LR
 A VLA that predicts *only* actions throws away a huge signal: **what the world should look like after successful execution**. Prior video-prediction + policy work (e.g., DreamGen) trains them separately or uses video as an auxiliary task. VideoVLA asks: **can we use a pretrained video generator directly as the VLA backbone?**
 
 ## Method
-**Multimodal DiT** (Diffusion Transformer) that jointly predicts:
+**Multimodal DiT** (Diffusion Transformer), built on the pretrained **CogVideoX-5B** video generator adapted into a *Video-Action Diffusion Transformer* by adding actions as a new output modality. It jointly predicts:
 - **Action chunk** (tokenized continuous actions)
 - **Future video** (frames conditioned on the chosen action)
 
-Both are generated in the same diffusion process, conditioned on current observation + language. Crucially, the video backbone is **pretrained on web-scale video** before the action head is added — the claim is that video generation priors transfer to manipulation.
+Both are generated in the same diffusion process (**DDPM loss** with synchronous noise scheduling on video latents and action tokens), conditioned on current observation + language. Crucially, the video backbone is **pretrained on web-scale video** before the action head is added — the claim is that video generation priors transfer to manipulation. There is **no separate VLM**; the video generator itself supplies the vision-language priors.
 
 ## Results
-- **Generalizes to new embodiments and novel objects** beyond the training distribution.
-- Imagined futures have strong correlation with task success — a free interpretability signal.
+Evaluated on **SIMPLER** (Google Robot, WidowX) and a real-world **Realman** 7-DoF arm, against OpenVLA, RT-1/2-X, Octo, SpatialVLA, π₀, and CogACT.
+- **SIMPLER Google Robot (Visual Matching):** 80.4% average — vs **12.6%** when training CogVideoX from scratch, underscoring the importance of the pretrained video prior.
+- **Generalizes to new embodiments and novel objects:** SIMPLER novel-object 65.2%, cross-embodiment transfer 48.6%; real-robot in-domain 64.6%, novel-object 50.6%, cross-embodiment 58.0%.
+- Imagined futures have strong correlation with task success — a free interpretability signal (human eval: imagined-future success 84.0% vs 65.2% actual execution on novel objects).
 - Competitive with specialized VLAs on manipulation benchmarks despite no VLM in the pipeline.
 
 ## Significance

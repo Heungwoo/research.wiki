@@ -157,7 +157,7 @@ Pre-2025 VLAs were gripper-only. The 2025–26 wave adds dex action heads — bu
 | **[[UniHM\|ICLR-2026-UniHM]]** | Universal humanoid manipulation (RL + imitation) | Humanoid hands |
 | **[[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]]** | Full-body VLA including dex actuation | Humanoid |
 | **[[RFS — Residual Flow Steering\|ICLR-2026-RFS]]** | **RL-trained residual** flow on top of a frozen flow-matching base | Shadow / Allegro |
-| **[[π*0.6 + RECAP\|ICLR-2026-RECAP]]** | **Outcome-conditioned RL** on π0.6 base; fold laundry in real homes, make espresso | Mixed |
+| **[[π*0.6 + RECAP\|PI-RECAP]]** | **Outcome-conditioned RL** on π0.6 base; fold laundry in real homes, make espresso | Mixed |
 | **Gemini Robotics** (DeepMind, 2025) | VLA adapted to bi-arm Franka + Apollo humanoid; 7 dex manip tasks (zipping lunchbox, origami, salad) | — |
 | **Gemini Robotics On-Device** | Edge variant | — |
 | **[[RoboDexVLM\|IROS-2025]]** | Dex manipulation task planning with VLM | — |
@@ -276,8 +276,8 @@ The deployment frontier moved in 2024–25 from "lab demo" to "long-horizon auto
 |---|---|---|
 | **Figure Helix / Helix-02** | 2025, [figure.ai](https://www.figure.ai) | **4-minute autonomous dishwasher loading on a humanoid** — longest-horizon real-world dex demo shipped in 2025 |
 | **[[π0.5\|CoRL-2025-pi05]]** (PI) | CoRL 2025 | Cleans real kitchens and bedrooms in **entirely new homes** — first end-to-end learning system doing so |
-| **[[π0.7\|ICLR-2026-pi07]]** (PI) | Apr 2026 | Zero-shot UR5e laundry folding at expert-teleoperator quality |
-| **[[π*0.6 + RECAP\|ICLR-2026-RECAP]]** (PI) | Nov 2025 | RL-specialist-level on laundry / box assembly / espresso |
+| **[[π0.7\|PI-pi07]]** (PI) | Apr 2026 | Zero-shot UR5e laundry folding at expert-teleoperator quality |
+| **[[π*0.6 + RECAP\|PI-RECAP]]** (PI) | Nov 2025 | RL-specialist-level on laundry / box assembly / espresso |
 | **Gemini Robotics** (DeepMind) | 2025, [2503.20020](https://arxiv.org/abs/2503.20020) | VLA on bi-arm Franka + Apollo humanoid; 7 dex manip tasks (zipping lunchbox, origami, salad dressing) |
 | **Gemini Robotics On-Device** | Jun 2025 | Edge variant |
 | **1X NEO Gamma** | 2025 | Home humanoid launch |

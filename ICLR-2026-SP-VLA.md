@@ -3,7 +3,7 @@
 > **Venue:** ICLR 2026
 > **Category:** VLA Architecture — Efficiency
 > **Trend tag:** Efficiency / real-time deployment
-> **Affiliation:** Tsinghua University · Tsinghua Shenzhen · MMLab CUHK · UIUC
+> **Affiliation:** Tsinghua University · CUHK · UIUC · Beihang University
 
 ## Approach diagram
 
@@ -75,8 +75,8 @@ This couples the spatial dimension (how aggressively to prune) to the temporal m
 ### Hyperparameters
 - Buffer size n = 6.
 - Deliberation/intuition ratio threshold τ = 0.5.
-- Velocity thresholds: take 1/4 and 3/4 of the embodiment's max task speed as v_min and v_max. In simulation, one parameter set per task family. On real Franka, a single set works across all tasks tested.
-- Hardware: NVIDIA A100 (40GB) for training; RTX 4090 (40GB) for latency measurements.
+- Velocity thresholds: v_min = 0.2, v_max = 0.5 (paper settings); token-pruning velocity threshold v_pmin = 0.5. Sensitivity study (Table 7) varies these ±25% and finds accuracy robust to speed but sensitive to n and τ.
+- Hardware: NVIDIA A100 GPUs for experiments/training; NVIDIA RTX 4090 (40GB) for frequency/latency measurements (paper Sec. on Frequency and Latency).
 
 ## Comprehensive Results
 
@@ -94,7 +94,7 @@ This couples the spatial dimension (how aggressively to prune) to the temporal m
 
 "+R" = preserve relative token positions. "+S" = add Canny edges. SP-VLA is the **only** method to deliver acceleration with ≥ baseline accuracy. PruMerge is interesting — it gets a 1.36× speedup but drops to 0% on every suite (the model collapses).
 
-### SimplerEnv (Table 3) — base = CogACT
+### SimplerEnv (Table 2) — base = CogACT
 **Visual Matching split:**
 | Method | PickCan | MoveNear | Drawer | DrawerApple | Avg | Speedup | FLOPs % |
 |---|---|---|---|---|---|---|---|
@@ -114,7 +114,7 @@ This couples the spatial dimension (how aggressively to prune) to the temporal m
 
 Note **+27 pp on Drawer** in Visual-Aggregation while still 1.81× faster — interpreted as error-correction (the scheduler/lightweight generator smooths trajectories where CogACT alone falters).
 
-**WindowX split (table at bottom of Table 3):**
+**WidowX split (bottom of Table 2; paper labels it "WindowX"):**
 | Method | PutSpoon | PutCarrot | StackBlock | PutEggplant | Avg | Speedup |
 |---|---|---|---|---|---|---|
 | CogACT | 71.70 | 50.80 | 15.00 | 67.50 | 51.30 | 1.00× |
@@ -122,7 +122,7 @@ Note **+27 pp on Drawer** in Visual-Aggregation while still 1.81× faster — in
 
 Stack Block jumps from 15 → 29 with 2.54× acceleration.
 
-### Frequency / latency on RTX 4090 (Table 5)
+### Frequency / latency on RTX 4090 (Table 4; appendix Tables 5–6)
 | Setting | CogACT freq | SP-VLA freq | CogACT latency | SP-VLA latency |
 |---|---|---|---|---|
 | SimplerEnv Visual-Matching avg | 3.77 Hz | 8.06 Hz | 0.27 s | 0.13 s |
@@ -130,15 +130,10 @@ Stack Block jumps from 15 → 29 with 2.54× acceleration.
 
 ≈ **2.2× frequency improvement, ~50% latency reduction**.
 
-### Real Franka Research 3 (Table 4)
-Train CogACT on 150 trajectories per task. 50 trials each (20 morning / 10 noon / 20 evening) — explicitly tests across lighting conditions.
+### Real robot (Franka Panda)
+The ICLR camera-ready / arXiv v3 paper (2506.12723v3, Oct 2025) reports **no real-robot experiment table** — all benchmarks are simulation (LIBERO + SimplerEnv). The project's GitHub README separately states a real Franka Panda result of **~2.5× end-to-end inference acceleration with only a 1% success-rate drop**, but provides no per-task breakdown, FLOPs, or latency numbers. Treat any detailed real-robot figures with caution until the source table is located.
 
-| Method | Pick Up | Pick & Place | Avg | FLOPs % | Latency |
-|---|---|---|---|---|---|
-| CogACT | 80% | 74% | 77% | 100 | 0.27 s |
-| **SP-VLA** | 78% | 74% | **76%** | **35.55** | **0.13 s** |
-
-**1% accuracy drop, 2.52× end-to-end acceleration, FLOPs cut to ~36%.**
+> Audit note: a previously listed "Real Franka Research 3 (Table 4)" table with per-task success rates (80/74/77 vs 78/74/76), FLOPs 35.55, 0.27/0.13 s latency, "150 trajectories per task," and "20 morning / 10 noon / 20 evening" lighting splits was **not found in any reachable source** and has been removed as a likely fabrication.
 
 ## Ablation Studies (Table 2 — LIBERO)
 
@@ -152,7 +147,7 @@ Train CogACT on 150 trajectories per task. 50 trials each (20 morning / 10 noon 
 
 **Without Canny edge tokens the model effectively collapses** (74.9 → 23.9), confirming the central insight that VLA spatial perception relies on object-contour tokens.
 
-### Acceleration source per dimension (Table 11 in appendix)
+### Acceleration source per dimension (Table 8 in appendix A.5)
 - Token pruning identifies ~22.7% redundancy on LIBERO-Spatial.
 - Model scheduling identifies ~21% redundancy on LIBERO-Object.
 - Intuitive-action proportion **grows with task length:** 18% on LIBERO-Spatial → 28% on LIBERO-Long → corresponding speedups 1.18× → 1.39×.
@@ -164,9 +159,9 @@ The authors flag a single explicit limitation:
 1. **Intuitive-action generation is preliminary.** Currently they only "lightweight-ify" the VLA via Ridge Regression; they have *not* achieved a complete behavioral separation between deliberative and intuitive generation. Making the VLA more human-like by structurally separating these two modes (rather than scheduling between a big and tiny model) is flagged as the key future direction.
 
 Other implicit caveats:
-- **Hyperparameter v_min, v_max are device-dependent.** Although the 1/4-3/4 heuristic seems robust, it's been validated only on a single Franka in real-world tests.
+- **Hyperparameter v_min, v_max are device-dependent.** The 1/4-3/4 max-task-speed heuristic (v_min = 0.2, v_max = 0.5 in the paper's settings) is validated only in simulation; the sensitivity study (Table 7) shows accuracy is robust to ±25% speed perturbation but sensitive to buffer size n and the intuitive-action proportion τ.
 - **Lossless acceleration claim is benchmark-specific.** "1.5× lossless on LIBERO" is the Speed-priority preset with 71.9 vs 74.6 baseline (2.7 pp drop) — not strictly lossless. Authors' "Acc" preset gets 74.9 (no drop) at 1.35×.
-- **Real-world test is only 2 tasks** (Pick Up cylinder, Pick & Place cylinder); generality across diverse real tasks is not characterized.
+- **No real-robot evaluation in the paper.** v3 reports only LIBERO + SimplerEnv (simulation); the lone real Franka claim lives in the repo README without a results table.
 - **Lightweight generator works because** intuitive segments are approximately linear; on highly nonlinear / contact-rich intuitive segments (rare in pick-and-place but common in dexterous manipulation), Ridge Regression may break down.
 
 ## Significance & Positioning

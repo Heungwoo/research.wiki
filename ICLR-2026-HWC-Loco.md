@@ -1,7 +1,7 @@
 # HWC-Loco — Hierarchical Whole-Body Control for Robust Humanoid Locomotion
 
 > **Venue:** ICLR 2026
-> **Authors:** Sixu Lin, Guanren Qiao, Yunxin Tai, Ang Li, Kui Jia, Guiliang Liu (CUHK Shenzhen; DexForce; Shenzhen Loop Area Institute)
+> **Authors:** Sixu Lin, Guanren Qiao, Yunxin Tai, Ang Li, Kui Jia, Guiliang Liu (CUHK Shenzhen; Harbin Institute of Technology; DexForce Technology; Southeast University — corresponding: Guiliang Liu)
 > **Category:** Humanoid Control — Locomotion
 > **Trend tag:** Robust RL / safety-critical recovery
 
@@ -50,15 +50,15 @@ Reinforcement-learning humanoid locomotion policies trained in simulation suffer
 
 The headline number: on high-speed stairs (the only setting where Goal-tracking-only fails substantially), adding the safety-recovery hierarchy lifts SR from 72.60% → 84.34%.
 
-**Robustness — disturbances** (Table 2, success rate / ZMP deviation, lower ZMP is better):
+**Robustness — disturbances** (Table 2, success rate %; all entries are SR, higher is better. The paper's Table 2 reports success rate only — it has no ZMP-deviation column):
 
-| Policy | Const Ext F SR | Const Ext F ZMP | High Impulse SR | High Impulse ZMP | High Payload SR | High Payload ZMP |
+| Policy | Ext F Low-freq | Ext F Constant | Impulse Low | Impulse High | Payload Low (0–5 kg) | Payload High (0–10 kg) |
 |---|---|---|---|---|---|---|
-| DreamWaQ | 51.31 | 7.71 | 45.34 | 8.97 | 55.04 | 18.67 |
-| AHL | 60.72 | 7.96 | 62.94 | 8.99 | 59.16 | 17.74 |
-| Goal-tracking | 61.20 | 8.60 | 58.13 | 10.17 | 61.44 | 10.81 |
-| HWC-Loco-l | 68.60 | 6.62 | 77.09 | 8.18 | 63.96 | 10.68 |
-| **HWC-Loco** | **75.95** | **6.61** | **81.27** | **7.90** | **69.86** | **9.69** |
+| DreamWaQ | 85.92 | 51.31 | 85.24 | 45.34 | 67.63 | 55.04 |
+| AHL | 87.15 | 60.72 | 85.87 | 62.94 | 79.29 | 59.16 |
+| Goal-tracking | 90.00 | 61.20 | 88.90 | 58.13 | 78.34 | 61.44 |
+| HWC-Loco-l | 92.69 | 68.60 | 92.79 | 77.09 | 84.11 | 63.96 |
+| **HWC-Loco** | **95.88** | **75.95** | **94.84** | **81.27** | **87.43** | **69.86** |
 
 **Scalability.** Cross-embodiment Unitree G1 (Table 3) actually *outperforms* the H1 platform: 98.14% vs. 97.13% SR. Expressive motion tracking (Table 4) under impulse disturbance: Punching 94.01% / Dancing 86.44% / Expressive Walking 94.53% — beats a domain-randomized motion-tracking baseline by ~4 pts each.
 

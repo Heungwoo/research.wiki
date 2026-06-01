@@ -6,7 +6,7 @@ Surveys and per-paper notes for ICLR, organized by year.
 
 | Year | Surveys | Notes |
 |---|---|---|
-| **[[2026|ICLR-2026]]** | [[VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]] | **5,691 papers accepted** (5,244 posters + 447 orals; ≈ 32% acceptance); **~211 VLA / robot-manipulation papers** by keyword filter on the official accepted list — the largest VLA cohort in ICLR history. |
+| **[[2026|ICLR-2026]]** | [[VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]] | **5,355 papers accepted** out of 19,525 valid submissions (**27.4% acceptance**; ~225 orals, ~223 spotlights, remainder posters); **~211 VLA / robot-manipulation papers** by keyword filter on the official accepted list — the largest VLA cohort in ICLR history. |
 | 2025 | — | placeholder |
 | 2024 | — | placeholder |
 

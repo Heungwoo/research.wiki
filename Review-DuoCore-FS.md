@@ -6,7 +6,7 @@
 > **arXiv:** [2512.20188](https://arxiv.org/abs/2512.20188) · v1, Dec 23 2025
 > **Code / weights:** None public. Abstract states implementation "provided to commercial users by Astribot as part of the Astribot robotic platform."
 
-This page sits inside the [[Review-VLA-Architecture|VLA architectures review]] §5 Category F (hierarchical / dual-system / MoE) as the **whole-body** instance of the parallel-async fast-slow pattern, and pairs with [[Review-Fast-in-Slow|Fast-in-Slow]] (intra-stack via shared parameters), [[Review-AsyncVLA|AsyncVLA]] (inter-system cloud-edge), [[NeurIPS-2025-Real-Time-Chunking|RTC]] (intra-model chunk-boundary), and [[Review-pi07|π0.7]] (subgoal-image async refresh) on the broader async-VLA axis.
+This page sits inside the [[VLA architectures review|Review-VLA-Architecture]] §5 Category F (hierarchical / dual-system / MoE) as the **whole-body** instance of the parallel-async fast-slow pattern, and pairs with [[Fast-in-Slow|Review-Fast-in-Slow]] (intra-stack via shared parameters), [[AsyncVLA|Review-AsyncVLA]] (inter-system cloud-edge), [[RTC|NeurIPS-2025-Real-Time-Chunking]] (intra-model chunk-boundary), and [[π0.7|Review-pi07]] (subgoal-image async refresh) on the broader async-VLA axis.
 
 ---
 
@@ -39,6 +39,7 @@ In the synchronous dual-system pattern (DP-VLA, HiRT, RoboDual, G0-VLA, π0.5 as
 |---|---|
 | **FiS-VLA / OpenHelix** | Not truly parallel — fixed scheduling ratio (e.g., 1:4) couples fast to slow's discrete update cycle. |
 | **Helix (Figure AI)** | Closest in spirit to parallel fast-slow, but not open-sourced; public materials describe only latent representations from slow, no published mechanism for reasoning or action-token generation at inference. |
+| **LCB** (Shentu et al., IROS 2024) | Also "conceptually closer to fully parallel" per the paper's §2.2, but no open-source implementation; its slow subsystem is primarily a conversational/language-guidance interface and the paper reports no real-world robot evaluation. |
 | **Hume** | Cascaded slow-fast, not end-to-end trainable; cascading prevents joint optimization of high-level reasoning and real-time control. |
 
 DuoCore-FS positions itself as: **parallel like Helix, end-to-end-trained like FiS, action-aware on the slow side like Hume, but without any of the three's individual limitation.**
@@ -340,7 +341,7 @@ Reading the numbers:
 
 - **The slow-side alone (3.27 Hz, autoregressive RVQ-VAE token prediction) underperforms π0** on fine-grained subtasks (scoop the popcorn, grab the scoop). The paper attributes this to RVQ-VAE tokens being a "lossy abstraction of continuous actions" — discretization hurts on alignment-heavy operations like grabbing the scoop handle.
 - **The full DuoCore-FS matches or slightly exceeds π0 in absolute success** (90% vs 85%) while running at **2.6× the inference frequency** (32.3 Hz vs 12.5 Hz).
-- The headline "3× faster" claim from the abstract is the geometric mean of the ratio against synchronous Pi0-class baselines; the specific number against π0 here is 2.6×.
+- The headline "3× faster" claim is the abstract's rounding of the single π0 ratio (32.3/12.5 = 2.58×) to "approximately three times as fast as prior VLA models with comparable model sizes"; the conclusion phrases it as "over three times the inference frequency of prior VLA models [π0, π0.5]." It is not a geometric mean over multiple baselines — only π0 is timed head-to-head.
 
 ### 6.4 Out-of-distribution results (Table 2)
 
@@ -398,7 +399,7 @@ So:
 - The slow pathway updates the bridge buffer **every ~306 ms** (≈3× the fast period × 3, since one slow forward takes ~9 fast-loop steps' worth of wall-clock).
 - The system-level chunk rate of 32.3 Hz is governed entirely by the fast pathway in steady state — the slow pathway runs in parallel and refreshes the buffer asynchronously.
 
-This is "**3× faster than prior VLA models with comparable parameter sizes**" (abstract), where the specific peer is π0 (12.5 Hz). Geometric ratio: 32.3 / 12.5 = 2.58×.
+This is "**approximately three times as fast as prior VLA models with comparable model sizes**" (abstract; the conclusion says "over three times … [π0, π0.5]"), where the specific timed peer is π0 (12.5 Hz). Ratio: 32.3 / 12.5 = 2.58×.
 
 The paper does **not** report:
 - Action chunk denoising-step count (number of Euler steps for the flow-matching head).
@@ -537,7 +538,7 @@ Each async-VLA paper attacks a distinct sub-problem. DuoCore-FS's contribution i
 
 ### 9.6 Position in the System 0 / 1 / 2 framing
 
-Mapping DuoCore-FS onto the [[Review-System-0-1-2|S0/S1/S2]] taxonomy:
+Mapping DuoCore-FS onto the [[S0/S1/S2|Review-System-0-1-2]] taxonomy:
 
 - **System 2 (slow, deliberative, 1–3 Hz):** the π0-FAST 3B VLM with multi-faceted reasoning outputs (CoT, bbox, subtask indicator, RVQ action tokens) and fusion-query embeddings.
 - **System 1 (fast, intuitive, 25–30 Hz):** the Pi0-small-style flow-matching diffusion-policy decoder, emitting 32-step whole-body action chunks at 30 Hz.
@@ -618,7 +619,7 @@ For the field, the most actionable contribution is the **whole-body RVQ-VAE acti
 - [[GR00T series (N1 → N1.7)|Review-GR00T-Series]] — NVIDIA cascaded dual-system humanoid lineage
 - [[System 0 / 1 / 2 for Humanoids|Review-System-0-1-2]] — the cognitive-trichotomy framing
 - [[VLA Architectures|Review-VLA-Architecture]] §5 Category F — hierarchical / dual-system / MoE family
-- [[CoRL-2025-pi05|π0.5]] — hierarchical subtask interface (NL subtask string as S2/S1 interface)
+- [[π0.5|CoRL-2025-pi05]] — hierarchical subtask interface (NL subtask string as S2/S1 interface)
 - [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] — the gradient-routing alternative for VLM preservation under action training
 
 ← Back to [[Home]] · [[Review-VLA-Architecture]] · [[Review-System-0-1-2]]

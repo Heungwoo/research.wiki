@@ -1,6 +1,6 @@
 # In-Depth Review — Fast-in-Slow: A Dual-System Foundation Model
 
-> **Paper:** Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning · Chen, Liu, Gu, Liu, Zhang, Liu, He, Guo, Fu, Zhang, Heng · **NeurIPS 2025** · arXiv [2506.01953](https://arxiv.org/abs/2506.01953)
+> **Paper:** Fast-in-Slow: A Dual-System Foundation Model Unifying Fast Manipulation within Slow Reasoning · Chen, Liu, Gu, Liu, Zhang, Li, He, Guo, Fu, Zhang, Heng · **NeurIPS 2025** · arXiv [2506.01953](https://arxiv.org/abs/2506.01953)
 > **Project:** https://fast-in-slow.github.io
 > **Related summary:** [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]
 
@@ -78,7 +78,7 @@ Blue box = **shared parameters**. S2 and S1 are the *same 2 transformer blocks* 
 ## 4. Method — full recipe
 
 ### 4.1 "Embedded S1-in-S2" via partial parameter sharing
-- Backbone: a pretrained VLM (LLaVA-class) with **32 transformer blocks** in the LLM.
+- Backbone: a pretrained **Prismatic VLM** (SigLIP + DINOv2 vision encoders, **LLaMA2-7B** LLM) with **32 transformer blocks** in the LLM.
 - **System 2 = full 32-block forward pass** on language + 2D images at low frequency.
 - **System 1 = last 2 blocks only** (blocks 31–32) re-run at high frequency with heterogeneous high-freq inputs.
 - **S1 and S2 share parameters in those 2 blocks** — no separate "action network."
@@ -112,6 +112,7 @@ $$\mathcal{L}_{\text{FiS-VLA}} = \mathcal{L}_{\text{fast}} + \mathcal{L}_{\text{
 - **117.7 Hz** control frequency on NVIDIA 4090 with action chunk = 8.
 - Simulation: **21.9 Hz** with chunk=1 (compared to CogACT's 9.8 Hz).
 - 7-DoF single-arm (Franka) and 14-DoF / 16-DoF dual-arm (AgileX, AlphaBot) setups tested.
+- **Pretraining corpus:** ~860K+ trajectories across 37 open-source datasets (Open X-Embodiment, DROID, RoboMIND, …), then fine-tuned with 100 demos/task per real-world platform.
 
 ---
 
@@ -172,7 +173,7 @@ Motivation for the 2-block choice: cheapest S1 forward pass that doesn't bottlen
 - 2D images alone are insufficient for the hardest contact-rich tasks.
 
 ### 6.5 Generalization probe
-Under **object / background / lighting variations**, FiS-VLA drops **19–29%** — indicating meaningful room for improvement on OOD robustness.
+Under **object / background / lighting variations**, FiS-VLA drops roughly **19–31%** — indicating meaningful room for improvement on OOD robustness. Crucially, FiS-VLA degrades **less than π₀** on every axis (π₀ drops ~27–46%), so the robustness gap is the takeaway, not the absolute drop.
 
 ---
 
@@ -186,9 +187,9 @@ Under **object / background / lighting variations**, FiS-VLA drops **19–29%** 
 ### 7.2 Reviewer's concerns
 - **No head-to-head with π0.6 or π0.7.** FiS-VLA's real-world baselines are CogACT and π₀ (not π0.5 / π0.6). The π0.6 + Knowledge Insulation recipe (same NeurIPS 2025!) is arguably a stronger baseline for the "same VLM handles both reasoning and action" thesis.
 - **No LIBERO numbers.** Standard benchmark is conspicuously absent — only RLBench. Makes comparison with ICLR 2026 VLAs (which report LIBERO heavily) awkward.
-- **Fixed sharing depth raises transferability questions.** "Last 2 blocks are S1" works for LLaVA-class 32-layer LLMs. What about Gemma3-4B (π-series) or different architectures? Untested.
+- **Fixed sharing depth raises transferability questions.** "Last 2 blocks are S1" works for the Prismatic / LLaMA2-7B 32-layer LLM. What about Gemma3-4B (π-series) or different architectures? Untested.
 - **Reasoning-preservation claim is tested only on action-task performance.** The paper shows ℒ_slow helps action accuracy, but doesn't show S2's *reasoning* outputs remain as good as the un-finetuned VLM on language-only benchmarks (e.g., MMMU, MMBench). [[VLM4VLA|Review-VLM4VLA]]-style analysis would strengthen the case.
-- **Closed weights** — no public release at time of paper, limiting reproducibility (though [fast-in-slow.github.io](https://fast-in-slow.github.io) exists as project page).
+- **Open weights — released post-publication (correction to earlier "closed" claim).** Training/inference code is public ([github.com/CHEN-H01/Fast-in-Slow](https://github.com/CHEN-H01/Fast-in-Slow), MIT) and a pretrained large-scale checkpoint was released on HuggingFace (`haosad/fisvla`) on 2025-07-08, so reproducibility is no longer the limitation it was at submission (project page: [fast-in-slow.github.io](https://fast-in-slow.github.io)).
 
 ---
 
@@ -214,7 +215,7 @@ FiS-VLA's dense-sharing approach may generalize better to small-backbone regimes
 - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] — MoE-routed sibling (NeurIPS 2025)
 - [[ThinkAct|NeurIPS-2025-ThinkAct]] — RL-visual-plan sibling (NeurIPS 2025)
 - [[Review: VLA Architectures|Review-VLA-Architecture]] §5.F — dual-system / MoE category
-- [[π0.6|ICLR-2026-pi06]] / [[Review-pi06]] — the flow-matching baseline arguably doing "same VLM, different role" via Knowledge Insulation
+- [[π0.6|PI-pi06]] / [[Review-pi06]] — the flow-matching baseline arguably doing "same VLM, different role" via Knowledge Insulation
 - [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] — orthogonal mechanism for reasoning/action reconciliation (gradient-insulation rather than parameter-sharing)
 - [[NeurIPS 2025 survey|NeurIPS-2025-VLA-Manipulation-Survey]]
 

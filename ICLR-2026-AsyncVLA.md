@@ -65,12 +65,12 @@ Vizbot ground robot. Two task families. Strong dynamic-obstacle setting (pedestr
 
 | | AsyncVLA | OmniVLA (8.26 B remote, 5 Hz) | OmniVLA-edge (108 M onboard, 6 Hz) |
 |---|---|---|---|
-| **Success rate** | **85%** | 45% | 60% |
-| Static collisions | **0.10** | 0.70 | 0.60 |
+| **Success rate** | **85%** | 45% | 25% |
+| Static collisions | **0.10** | 0.30 | 0.60 |
 | Dynamic collisions | **0.10** | 1.05 | 1.00 |
-| Time to goal (s) | **59.18** | 89.79 | 80.07 |
+| Time to goal (s) | **59.18** | 70.73 | 80.07 |
 
-→ **+40 pp success** vs. SOTA baselines, **>10× fewer dynamic collisions**, **~25–35% faster** goal-reaching. Holds with WiFi latency injected up to **6 seconds**.
+→ **+40 pp success** vs. SOTA baselines (85% vs. 45% for remote OmniVLA, 25% for OmniVLA-edge), **>10× fewer dynamic collisions** (0.10 vs. ~1.0–1.05), **faster** goal-reaching (59.18 s vs. 70.73–80.07 s). Holds with WiFi latency injected up to **6 seconds**. Note: the strong "Ours (workstation)" ablation (no edge, 89.79 s, 0.50 static / 0.67 dynamic collisions) underperforms the full async system — the edge adapter is what delivers the reactive gains.
 
 Robust to:
 - 2D-pose-conditioned navigation (12–30 m, 10 environments).
@@ -88,7 +88,7 @@ Two structural ideas are new:
 Compared to neighboring 2025–2026 latency work:
 
 - [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]] — handles **chunk-boundary** latency *within* one model via async inpainting. AsyncVLA handles **inter-system** latency between two models. Complementary, not overlapping.
-- [[π0.7|ICLR-2026-pi07]] — uses async subgoal-image refresh (every ~4 s) but the action expert and VLM are co-located. AsyncVLA is the WiFi-separated cousin.
+- [[π0.7|PI-pi07]] — uses async subgoal-image refresh (every ~4 s) but the action expert and VLM are co-located. AsyncVLA is the WiFi-separated cousin.
 - [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] — ms-scale embedded dual-system. AsyncVLA is the s-scale **physically separated** dual-system.
 - [[Steerable Policies|Review-Steerable-Policies]] — adds a richer S2→S1 vocabulary; AsyncVLA decouples *where* S2 and S1 run.
 
@@ -106,7 +106,7 @@ Cross-domain note: this is a **navigation** paper, not manipulation. But the arc
 - **In-depth review:** [[AsyncVLA (long-form)|Review-AsyncVLA]]
 - [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]] — intra-model async inpainting
 - [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] — embedded ms-scale dual-system
-- [[π0.7|ICLR-2026-pi07]] — async subgoal-image refresh
+- [[π0.7|PI-pi07]] — async subgoal-image refresh
 - [[Steerable Policies|Review-Steerable-Policies]] — richer S2→S1 vocabulary
 - [[VLA Architectures Review|Review-VLA-Architecture]] — dual-system category
 - [[System 0/1/2 Review|Review-System-0-1-2]] — hierarchical-control taxonomy

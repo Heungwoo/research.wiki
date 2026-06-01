@@ -1,9 +1,9 @@
 # In-Depth Review — π0.6: A VLA Model for General Robot Control
 
 > **Paper:** π0.6 Model Card · Physical Intelligence · November 17, 2025
-> **Related summary:** [[π0.6|ICLR-2026-pi06]]
+> **Related summary:** [[π0.6|PI-pi06]]
 
-This page is the long-form companion to the [[π0.6 summary|ICLR-2026-pi06]]. Everything is sourced from the π0.6 model card at [website.pi-asset.com/pi06star/PI06_model_card.pdf](https://website.pi-asset.com/pi06star/PI06_model_card.pdf).
+This page is the long-form companion to the [[π0.6 summary|PI-pi06]]. Everything is sourced from the π0.6 model card at [website.pi-asset.com/pi06star/PI06_model_card.pdf](https://website.pi-asset.com/pi06star/PI06_model_card.pdf).
 
 ## 📎 π series context
 
@@ -12,9 +12,9 @@ This page is the long-form companion to the [[π0.6 summary|ICLR-2026-pi06]]. Ev
 | **π0** | Oct 2024 (RSS 2025) | — | Flow-matching VLA foundation |
 | **π0.5** | Apr 2025 (CoRL 2025 Oral) | [[π0.5\|CoRL-2025-pi05]] | Hierarchical + co-training |
 | **π0.5-KI** | Dec 2025 | [[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]] | The training recipe π0.6 adopts |
-| **π0.6** | **Nov 2025** | *this review* / [[summary\|ICLR-2026-pi06]] | **Gemma3-4B backbone + KI + metadata prompting** |
-| **π*0.6 + RECAP** | Nov 2025 | [[π*0.6 + RECAP\|ICLR-2026-RECAP]] | RL-from-experience on π0.6 base |
-| **π0.7** | Apr 2026 | [[π0.7\|ICLR-2026-pi07]] / [[long-form\|Review-pi07]] | MEM + world-model subgoals + metadata CFG |
+| **π0.6** | **Nov 2025** | *this review* / [[summary\|PI-pi06]] | **Gemma3-4B backbone + KI + metadata prompting** |
+| **π*0.6 + RECAP** | Nov 2025 | [[π*0.6 + RECAP\|PI-RECAP]] | RL-from-experience on π0.6 base |
+| **π0.7** | Apr 2026 | [[π0.7\|PI-pi07]] / [[long-form\|Review-pi07]] | MEM + world-model subgoals + metadata CFG |
 | **(meta)** | — | [[π series evolution\|pi-series-evolution]] | Side-by-side of all releases |
 
 π0.6 is the **production baseline for 2026**. It's the model every ICLR 2026 VLA paper compares against; it's the base for π*0.6's RL specialists; and it's the architectural template π0.7 inherits verbatim (same Gemma3-4B + 860M action expert, same Knowledge Insulation).
@@ -23,7 +23,7 @@ This page is the long-form companion to the [[π0.6 summary|ICLR-2026-pi06]]. Ev
 
 ## 1. TL;DR
 
-π0.6 is Physical Intelligence's **November 2025** VLA that upgrades [[π0.5|CoRL-2025-pi05]] along three axes — **backbone** (PaliGemma → Gemma3-4B), **training** (joint → Knowledge-Insulation two-path), and **prompt** (task-only → task + optional metadata) — while keeping the hierarchical design. Result: **first π-series release that achieves strong out-of-the-box performance without task-specific post-training**. Laundry (T-shirts + shorts) goes from ~0% (π0.5 needed fine-tuning) to ~65% success; box assembly goes from 0% to ~20% full assembly out-of-the-box; shirt folding, table bussing, and mobile tasks all see 2-3× throughput gains. **63 ms per action chunk** on a single H100 with 3 cameras. π0.6 is the **base model for [[π*0.6 + RECAP|ICLR-2026-RECAP]]** (RL-from-experience specialists) and the **architectural template for [[π0.7|ICLR-2026-pi07]]** (which inherits the backbone + action expert verbatim).
+π0.6 is Physical Intelligence's **November 2025** VLA that upgrades [[π0.5|CoRL-2025-pi05]] along three axes — **backbone** (PaliGemma → Gemma3-4B), **training** (joint → Knowledge-Insulation two-path), and **prompt** (task-only → task + optional metadata) — while keeping the hierarchical design. Result: **first π-series release that achieves strong out-of-the-box performance without task-specific post-training**. Laundry (T-shirts + shorts) goes from ~0% (π0.5 needed fine-tuning) to "folds reliably" out-of-the-box (the card gives no laundry %); box assembly goes from 0% to **20% full assembly** out-of-the-box (the one hard static-task number in the card); shirt folding, table bussing, and mobile tasks see consistent **throughput/speed** gains (exact multipliers are bar-chart estimates, not quoted). **63 ms per action chunk** on a single H100 with 3 cameras. π0.6 is the **base model for [[π*0.6 + RECAP|PI-RECAP]]** (RL-from-experience specialists) and the **architectural template for [[π0.7|PI-pi07]]** (which inherits the backbone + action expert verbatim).
 
 ## 2. Motivation — what π0.5 left on the table
 
@@ -50,7 +50,7 @@ This page is the long-form companion to the [[π0.6 summary|ICLR-2026-pi06]]. Ev
 
 ![π0.6 static-task results (Figure 2 from Physical Intelligence, Nov 2025)](assets/pi06_fig2_static.png)
 
-*Figure 2 of the model card. Out-of-the-box (no task-specific fine-tuning) comparison of π0.5 vs. π0.6 on four static-robot tasks. Top row: success rate. Bottom row: throughput (successes per hour). **π0.6's biggest wins are on laundry folding (0 → ~65%) and box assembly (0 → ~20%)** — previously these required fine-tuning with curated data.*
+*Figure 2 of the model card. Out-of-the-box (no task-specific fine-tuning) comparison of π0.5 vs. π0.6 on four static-robot tasks. Top row: success rate. Bottom row: throughput (successes per hour). **π0.6's biggest wins are on laundry folding (now folds reliably out-of-the-box vs. ~0% before) and box assembly (0 → 20% full assembly, the one number quoted in the card text)** — previously both required fine-tuning with curated data.*
 
 ### Our reconstruction as mermaid
 
@@ -80,7 +80,7 @@ flowchart TB
 ## 4. Method — what changed vs. π0.5
 
 ### 4.1 Backbone: PaliGemma → **Gemma3-4B**
-π0.5 used PaliGemma (SigLIP vision + Gemma language). π0.6 swaps in **Gemma3-4B** (with a 400M SigLIP vision encoder) — a later-generation VLM with stronger multimodal pretraining. This is a ~1-generation upgrade and is kept unchanged in [[π0.7|ICLR-2026-pi07]].
+π0.5 used PaliGemma (SigLIP vision + Gemma language). π0.6 swaps in **Gemma3-4B** (with a 400M SigLIP vision encoder) — a later-generation VLM with stronger multimodal pretraining. This is a ~1-generation upgrade and is kept unchanged in [[π0.7|PI-pi07]].
 
 ### 4.2 Action expert: ~860M parameters, **same layer count as backbone**
 The action expert:
@@ -104,7 +104,7 @@ The VLM and action expert are trained *simultaneously* but **with no gradient fl
 - Action expert learns continuous actions via flow matching, **attending to VLM activations**.
 - Gradients from the action-expert flow-matching loss are **blocked** from propagating into the VLM's parameters.
 
-This is the [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] recipe (NeurIPS 2025 Spotlight — Driess et al.) — formalized at NeurIPS in December 2025 but already deployed in π0.6 (November 2025). The recipe then propagates unchanged into [[π0.7|ICLR-2026-pi07]].
+This is the [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] recipe (NeurIPS 2025 Spotlight — Driess et al.) — formalized at NeurIPS in December 2025 but already deployed in π0.6 (November 2025). The recipe then propagates unchanged into [[π0.7|PI-pi07]].
 
 ### 4.5 Optional metadata in the prompt
 π0.6 **optionally** accepts **conditioning metadata** alongside the language command — a small prompt knob that biases how the task is performed. The space of metadata is not fully documented in the model card but is expanded considerably in π0.7 (speed / quality / mistake / control mode, each with independent dropout and CFG).
@@ -125,16 +125,20 @@ Notable non-inclusion (vs. π0.7): **no autonomous rollouts / failures / RL trac
 
 All results are **out-of-the-box** (no task-specific fine-tuning for either model). π0.6 is compared against the **Knowledge-Insulation-trained π0.5** (which is itself an improvement over CoRL 2025 π0.5 — open-sourced at [openpi](https://github.com/Physical-Intelligence/openpi)).
 
-### 5.1 Static tasks (Figure 2) — approximate from model-card bars
+### 5.1 Static tasks (Figure 2)
+
+> **Caveat (verified against the model card):** The model card's *text* reports only **two** hard quantitative statements for the static tasks — that π0.6 can "fully assemble the box **20% of the time**" out-of-the-box, and that it "can out-of-the-box fold laundry **reliably/consistently**" (no percentage given). All other figures below are **approximate values read off the Figure 2 bar charts** — they are not stated numerically anywhere in the card text, nor in the RECAP report. The reads were cross-checked against the actual Figure 2 image (each task panel has its own y-axis scale, with standard-error bars), and the throughput bars match the table values within reading precision: Shirt ≈21→≈50, Laundry 0→≈19, Box 0→≈5 (very large error bar), Table bussing ≈28→≈45 succ/hr. Treat all such values as approximate chart reads, not quoted numbers.
 
 | Task | π0.5 success | π0.6 success | π0.5 throughput (succ/hr) | π0.6 throughput |
 |---|---|---|---|---|
-| Shirt folding (flat start) | ~85% | ~87% | ~20 | **~50** (2.5×) |
-| **Laundry folding** (T-shirts + shorts from basket) | **~0%** | **~65%** | 0 | **~20** |
-| **Box assembly** | **~0%** | **~20%** (full), more partial | 0 | ~5 |
-| Table bussing | ~80% | **~100%** | ~28 | **~45** (1.6×) |
+| Shirt folding (flat start) | ~85%* | ~87%* | ~20* | ~50* |
+| **Laundry folding** (T-shirts + shorts from basket) | **~0%** (needed fine-tuning) | "folds reliably" (~65%*) | 0 | ~20* |
+| **Box assembly** | **~0%** (needed fine-tuning) | **20%** full assembly (card text) | 0 | ~5* |
+| Table bussing | ~80%* | ~100%* | ~28* | ~45* |
 
-**Biggest wins:** laundry folding (needed fine-tuning before, now out-of-the-box) and box assembly (0 → 20% full assembly). Success rates on already-solved tasks are flat-to-slight up; **throughput is the consistent story** — π0.6 is substantially faster across all four.
+`*` = approximate value read off the Figure 2 bar chart (cross-checked against the figure image), not a number stated in the card text or RECAP report.
+
+**Card text says:** "Across tasks, π0.6 shows significant improvement over π0.5 in **speed** and often success rates. The biggest differences lie in laundry folding and box assembly — previously these two tasks require fine-tuning with high-quality data to achieve non-zero success rates." So: success on already-solved tasks is roughly flat; the **consistently improved axis is throughput/speed**, and the headline new capability is non-zero performance on laundry folding and box assembly without fine-tuning.
 
 ### 5.2 Mobile tasks (Figure 3) — four tasks from the π0.5 paper
 Picking up laundry → basket · Tidying bed · Putting dishes in sink · Putting items in drawer.
@@ -149,7 +153,7 @@ Mixed static + mobile tasks requiring either:
 Most language instructions and objects are **not seen in training**. π0.6 shows "healthy improvements over π0.5 across all settings." Mobile settings are generally harder (longer horizon, more distractors).
 
 ### 5.4 Latency headline
-**63 ms per action chunk** on a single H100 GPU with 3 camera inputs, using 5 denoising steps. This is the production-deployment number the π-series carries forward — [[π0.7|ICLR-2026-pi07]] keeps the same 5-step inference budget.
+**63 ms per action chunk** on a single H100 GPU with 3 camera inputs, using 5 denoising steps. This is the production-deployment number the π-series carries forward — [[π0.7|PI-pi07]] keeps the same 5-step inference budget.
 
 ---
 
@@ -177,7 +181,7 @@ The π0.6 model card is a **production release document, not a research paper** 
 ### 7.2 Reviewer's concerns
 - **No head-to-head vs. discrete-diffusion VLAs.** The ICLR 2026 alternative family ([[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA|ICLR-2026-dVLA]]) directly challenges the π-series' separate-action-expert design — π0.6 doesn't engage with this.
 - **No open weights.** Like every PI tech report, π0.6 is not an independently reproducible artifact; the reference open implementation is π0.5-KI (openpi), not π0.6.
-- **Dexterous tasks still fail ~35% of the time.** Laundry at 65% is a huge jump from 0%, but it's not production-ready — hence the immediate follow-up with [[π*0.6 + RECAP|ICLR-2026-RECAP]] RL specialists.
+- **Dexterous tasks still fail ~35% of the time.** Laundry at 65% is a huge jump from 0%, but it's not production-ready — hence the immediate follow-up with [[π*0.6 + RECAP|PI-RECAP]] RL specialists.
 - **Box assembly at 20% full assembly** is more a "proof of feasibility" than a deployable capability.
 - **The metadata space is under-documented.** What metadata fields exist? What's their distribution at train time? How are they prompted at test time? π0.7 fills most of this in retroactively; π0.6 leaves it opaque.
 
@@ -187,8 +191,8 @@ The π0.6 model card is a **production release document, not a research paper** 
 
 π0.6 is the single most-compared-against VLA of 2026. Concretely:
 - **~All ICLR 2026 VLA papers** benchmark against π0.6 or π0.5-KI.
-- **[[π*0.6 + RECAP|ICLR-2026-RECAP]]** uses π0.6 as the base model for RL-from-experience — specialist policies for laundry, box, espresso that are then **distilled back into π0.7 via metadata conditioning**.
-- **[[π0.7|ICLR-2026-pi07]]** inherits the Gemma3-4B + 860M action expert + Knowledge Insulation stack **unchanged**. The π0.7 delta is entirely new prompt modalities + MEM history.
+- **[[π*0.6 + RECAP|PI-RECAP]]** uses π0.6 as the base model for RL-from-experience — specialist policies for laundry, box, espresso that are then **distilled back into π0.7 via metadata conditioning**.
+- **[[π0.7|PI-pi07]]** inherits the Gemma3-4B + 860M action expert + Knowledge Insulation stack **unchanged**. The π0.7 delta is entirely new prompt modalities + MEM history.
 - **Architectural legacy:** π0.6 cements the "VLM backbone + separate flow-matching action expert" pattern that every flow-matching VLA at CoRL 2025 and ICLR 2026 follows. It's the pattern that [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]] / [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]] explicitly challenge by *unifying* action generation back into the VLM transformer.
 
 **Category placement** (see [[Review-VLA-Architecture]] §5.B): π0.6 is the canonical exemplar of Category B (Flow-matching action expert) — the one other VLA architectures are compared against.
@@ -217,14 +221,14 @@ A one-screen summary for readers jumping through the lineage:
 ## 10. Links
 
 - **Model card (primary source):** https://website.pi-asset.com/pi06star/PI06_model_card.pdf
-- **π0.6 summary page (this wiki):** [[ICLR-2026-pi06]]
+- **π0.6 summary page (this wiki):** [[PI-pi06]]
 - **Knowledge Insulation (NeurIPS 2025 Spotlight):** [[NeurIPS-2025-Knowledge-Insulation]] · https://arxiv.org/abs/2505.23705
 - **Predecessor (π0.5):** [[CoRL-2025-pi05]] · https://arxiv.org/abs/2504.16054
-- **RL successor (π*0.6 + RECAP):** [[ICLR-2026-RECAP]] · https://arxiv.org/abs/2511.14759
-- **Architectural successor (π0.7):** [[ICLR-2026-pi07]] / [[Review-pi07]] · https://www.pi.website/blog/pi07
+- **RL successor (π*0.6 + RECAP):** [[PI-RECAP]] · https://arxiv.org/abs/2511.14759
+- **Architectural successor (π0.7):** [[PI-pi07]] / [[Review-pi07]] · https://www.pi.website/blog/pi07
 - **π series side-by-side:** [[pi-series-evolution]]
 - **OpenPi (π0.5-KI reference implementation):** https://github.com/Physical-Intelligence/openpi
 - **Gemma3 technical report:** https://arxiv.org/abs/2503.19786
 - **FAST action tokenizer:** https://arxiv.org/abs/2501.09747
 
-← Back to [[ICLR-2026-pi06]] · [[ICLR-2026]] · [[Home]]
+← Back to [[PI-pi06]] · [[ICLR-2026]] · [[Home]]

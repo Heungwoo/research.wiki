@@ -87,7 +87,7 @@ $$\mathcal{L} = \frac{1}{|\mathcal B|} \sum_{\mathcal B} \left(\|a^{\text{pos}} 
 | **Libero-Long (Libero-10)** | 10 long-horizon tasks; 50 trials each | 50k | Success rate |
 
 ### 4.5 VLMs tested
-9 open-source VLMs spanning 1.7B–31B parameters:
+The abstract frames the study as evaluating **"24 different VLMs that are either zero-shot or fine-tuned"** — i.e. the 9 distinct base backbones below *plus* their auxiliary-task fine-tuned variants (§6.2). The main Calvin/SimplerEnv/Libero comparison uses these 9 open-source base backbones spanning 1.7B–31B parameters:
 
 | Model | Params |
 |---|---|
@@ -262,7 +262,7 @@ Raising input resolution from 224 → 512 → 768 doesn't improve Calvin scores 
 - **[[VLM4VLA summary|ICLR-2026-VLM4VLA]]** — short version of this page
 - **[[ManipBench|CoRL-2025-ManipBench]]** — the earlier CoRL 2025 paper arguing the same thing via a VLM benchmark on low-level manipulation reasoning
 - **[[UniVLA|ICLR-2026-UniVLA]]** — action-as-first-class-modality direction, a possible answer
-- **[[π0.6|ICLR-2026-pi06]]** — uses Gemma3-4B (not in VLM4VLA's comparison set); informative reference point for production VLAs
+- **[[π0.6|PI-pi06]]** — uses Gemma3-4B (not in VLM4VLA's comparison set); informative reference point for production VLAs
 - **[[Survey: VLA & Manipulation (ICLR 2026)|ICLR-2026-VLA-Manipulation-Survey]]** — where VLM4VLA is flagged as the "surprising finding" (Trend 7)
 
 ---

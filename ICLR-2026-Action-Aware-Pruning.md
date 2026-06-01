@@ -21,12 +21,14 @@ Static token pruning ignores that **visual redundancy varies across manipulation
 ## Method
 ADP combines two signals:
 - **Text-driven token selection** filters visual tokens by relevance to the language instruction.
-- **Action-aware trajectory gating** uses recent motion history to dynamically tune the keep ratio — pruning aggressively during coarse motion, retaining detail during precise operations.
+- **Action-aware trajectory gating** uses recent motion history to dynamically tune the keep ratio — pruning aggressively during coarse motion, retaining detail during precise operations. The gating signal is a **windowed trajectory distance computed from end-effector pose changes**.
 
-The result is a phase-adaptive pruning schedule layered onto an existing VLA without retraining the backbone.
+The result is a phase-adaptive pruning schedule that is **training-free / plug-and-play**, layered onto an existing VLA without retraining the backbone.
 
 ## Results
-- **1.35× speedup** on OpenVLA-OFT.
+- **1.35× speedup** on OpenVLA-OFT (at a 30% visual-token keep ratio, FLOPs ↓ to 5.85).
+- LIBERO per-suite success at 30% keep ratio on OpenVLA-OFT: **Spatial 97.6 / Object 98.4 / Goal 97.4 / Long 84.2** (≈94.4% average), competitive with the unpruned baseline.
+- **+25.8% success-rate improvement with OpenVLA** vs. its baseline, in addition to the latency/FLOPs savings.
 - Reduces FLOPs and action-inference latency while maintaining competitive success rate vs. baselines on LIBERO suites and real-world tasks.
 
 ## Significance
@@ -34,6 +36,8 @@ Reframes token pruning as a **task-phase-conditioned** problem rather than a sta
 
 ## Links
 - OpenReview: https://openreview.net/forum?id=ea6j8k8Rnw
+- arXiv: https://arxiv.org/abs/2509.22093
+- Code: https://github.com/chen7086/VLA-ADP
 
 ## Related pages
 - [[SP-VLA|ICLR-2026-SP-VLA]] — joint scheduling + pruning

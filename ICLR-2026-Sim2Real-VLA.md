@@ -80,7 +80,7 @@ The effect is dramatic on the bimanual task: decoupling more than doubles real s
 
 **Training efficiency (Fig. 9).** Converges in ~4 hours wall-clock; π0 needs >10 hours. FLOPs estimated via FlashVLA formula; both metrics confirm Sim2Real-VLA is more efficient.
 
-**Segmentation Sim2Real transfer (Tables 10–11).** Mean IoU vs. SAM masks on real images: 0.70–0.82 across tasks. Even when transferred to an out-of-distribution camera setup (different placement, single-arm pouring), IoU vs. SAM = 0.78 — the segmentation module generalizes purely from DR.
+**Segmentation Sim2Real transfer (Tables 10–11).** Mean IoU vs. SAM masks on real images: 0.69–0.82 across tasks (lowest on Pan Open and Place). Even when transferred to an out-of-distribution camera setup (different placement, single-arm pouring), IoU vs. SAM = 0.78 — the segmentation module generalizes purely from DR.
 
 ## Limitations stated by authors
 The paper does not include a dedicated Limitations section. The Conclusion implicitly identifies extensions:

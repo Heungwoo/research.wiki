@@ -7,31 +7,33 @@
 
 ```mermaid
 flowchart LR
-  V[Obs + language] --> VLM[VLA backbone]
-  VLM --> F[Forecast heads]
-  F --> DR[Dynamic region mask]
-  F --> D[Depth]
-  F --> G[Geometry]
-  F --> S[Semantics / Seg]
-  DR & D & G & S --> IDM[Inverse-dynamics loop]
-  IDM --> A[Actions]
+  V[Obs + language] --> VLM[VLA backbone Seer-based]
+  VLM --> BA[Block-wise structured attention<br/>masks cross-cue attention]
+  BA --> DR[Dynamic region]
+  BA --> D[Depth / spatial]
+  BA --> S[Semantic features<br/>DINOv2 + SAM]
+  DR & D & S --> IDM[Inverse-dynamics loop]
+  IDM --> DiT[Diffusion transformer action head]
+  DiT --> A[Actions]
 ```
 
 ## Problem
 Predicting just the next action gives a weak supervision signal — the model doesn't explicitly learn "what's about to change in the scene." Prior world-model-augmented VLAs (DreamGen, WorldVLA) predict future RGB frames, but RGB is expensive and noisy. What the policy actually needs is **structured world knowledge**: what moves, how far, what's behind it.
 
 ## Method
-**Forecast multi-modal world-knowledge cues** as auxiliary losses alongside action prediction:
-- **Dynamic region mask** — where in the scene will motion happen?
-- **Depth** — how far?
-- **Geometric / segmentation cues** — what are the objects and their shapes?
-- **Semantics** — what categories?
+Rather than generating full future RGB frames, DreamVLA introduces **world embeddings** that forecast three compact **world-knowledge cues** — dynamic, spatial, and semantic — as auxiliary supervision alongside action prediction:
+- **Dynamic region** — where in the scene will motion happen? (dynamic-region-guided prediction is the organizing cue.)
+- **Depth** — spatial/geometric structure: how far?
+- **High-level semantic features** — distilled from **DINOv2 and SAM** foundation-model features (not raw segmentation labels).
 
-Each forecast is conditioned on current observation + language; the policy head consumes these as an **inverse-dynamics loop** — given current state and forecast future state, infer the action that produces it.
+To stop these heterogeneous cues from interfering during training, DreamVLA uses a **block-wise structured attention mechanism** that *masks mutual attention* between the dynamic, spatial, and semantic representations, keeping each one clean and disentangled — a core contribution.
+
+Each forecast is conditioned on current observation + language; the model then closes a perception-prediction-action loop via **inverse-dynamics modeling** — given current state and forecast future state, infer the action. Actions are produced by a **diffusion-based transformer** that disentangles action representations from the shared latent features. The implementation builds on the **Seer** codebase.
 
 ## Results
-- **76.7% real-robot success** on manipulation tasks.
-- **4.44 average task length** on CALVIN ABC-D (competitive with SOTA).
+- **76.7% real-robot success** on manipulation tasks (Franka), vs. baselines such as Diffusion Policy, Octo-Base, and OpenVLA.
+- **4.44 average task length** on CALVIN ABC-D — above prior methods reported in the paper (e.g., VPP 4.29, Seer 4.28).
+- **92.6% average** on LIBERO (Spatial / Object / Goal / Long).
 - Generalizes across held-out scenes better than RGB-only world-model baselines.
 
 ## Significance

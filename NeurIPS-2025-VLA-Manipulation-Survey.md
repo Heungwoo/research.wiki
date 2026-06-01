@@ -28,7 +28,7 @@ flowchart LR
   note[Same VLM learns from<br/>discrete action tokens AND<br/>is conditioned by continuous head —<br/>but gradients are insulated]
 ```
 
-**[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** (Driess et al., PI — **Spotlight**) is the published training formalism that turned π0.5 into π0.5-KI, which became the template for [[π0.6|ICLR-2026-pi06]] and [[π0.7|ICLR-2026-pi07]]. The key insight: use the VLM's own FAST-tokenized action targets to train its representations while letting a *separate* continuous action expert learn continuous control — but **don't back-propagate the action-expert gradient into the VLM**. That gradient insulation is what keeps the VLM's language-grounded knowledge intact while also enabling fast continuous control.
+**[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** (Driess et al., PI — **Spotlight**) is the published training formalism that turned π0.5 into π0.5-KI, which became the template for [[π0.6|PI-pi06]] and [[π0.7|PI-pi07]]. The key insight: use the VLM's own FAST-tokenized action targets to train its representations while letting a *separate* continuous action expert learn continuous control — but **don't back-propagate the action-expert gradient into the VLM**. That gradient insulation is what keeps the VLM's language-grounded knowledge intact while also enabling fast continuous control.
 
 ## Section index
 
@@ -114,7 +114,7 @@ This cluster is **new at NeurIPS 2025** — VLA-specific safety had not formed a
 
 | Paper | Novelty |
 |---|---|
-| **[[SafeVLA|NeurIPS-2025-SafeVLA]]** *(Spotlight, PKU-Alignment)* | Constrained-learning safety alignment via CMDPs + Interior Safety Algorithm. −83.58% violations, +3.85% task success. OOD-robust. |
+| **[[SafeVLA|NeurIPS-2025-SafeVLA]]** *(Spotlight, PKU-Alignment)* | Constrained-learning safety alignment via CMDPs (Integrated Safety Approach, ISA). −83.58% violations, +3.85% task success. OOD-robust. |
 | **SAFE** | Task-generic failure detector from VLA internal features; tested on OpenVLA, π0, π0-FAST. Conformal prediction trade-off. |
 | **[[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]** *(Spotlight, Stanford — Sun & Song)* | Expert latent embeddings as implicit barrier; dynamics model optimizes future latents to stay on-manifold. Decouples imitation from OOD recovery. |
 
@@ -186,7 +186,7 @@ NeurIPS 2025 sits chronologically between CoRL 2025 (Sept) and ICLR 2026 (Apr). 
 
 | NeurIPS 2025 seed | ICLR 2026 descendant |
 |---|---|
-| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** | [[π0.6|ICLR-2026-pi06]] → [[π*0.6 + RECAP|ICLR-2026-RECAP]] → [[π0.7|ICLR-2026-pi07]] |
+| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** | [[π0.6|PI-pi06]] → [[π*0.6 + RECAP|PI-RECAP]] → [[π0.7|PI-pi07]] |
 | **[[ThinkAct|NeurIPS-2025-ThinkAct]]** / **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** / **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** | [[HAMLET|ICLR-2026-HAMLET]], [[InstructVLA|ICLR-2026-InstructVLA]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] |
 | **[[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]** + **Robot-R1** + **[[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]** | [[Embodied-R1|ICLR-2026-Embodied-R1]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]], [[RL Tokens|ICLR-2026-RL-Tokens]] |
 | **[[DreamVLA|NeurIPS-2025-DreamVLA]]** + **[[VideoVLA|NeurIPS-2025-VideoVLA]]** + **SAMPO** | [[Ctrl-World|ICLR-2026-Ctrl-World]], [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[WorldGym|ICLR-2026-WorldGym]] |

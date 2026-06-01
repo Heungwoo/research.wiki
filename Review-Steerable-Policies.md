@@ -6,7 +6,7 @@
 > **arXiv:** [2602.13193](https://arxiv.org/abs/2602.13193) · Feb 13, 2026
 > **Project page:** https://steerable-policies.github.io/
 
-This page sits in the [[Review-VLA-Architecture|VLA architectures review]] as a **Category F (hierarchical / dual-system) + Category G (reasoning-augmented)** instance, and complements [[Review-System-0-1-2|System 0/1/2 review]] as a concrete realization of explicit S2 steering on top of S1.
+This page sits in the [[VLA architectures review|Review-VLA-Architecture]] as a **Category F (hierarchical / dual-system) + Category G (reasoning-augmented)** instance, and complements [[System 0/1/2 review|Review-System-0-1-2]] as a concrete realization of explicit S2 steering on top of S1.
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
 
   subgraph New[Steerable Policies — multi-level command interface]
     direction LR
-    S2B[High-level VLM<br/>or Gemini ICL] --> CMD[Steering command at<br/>any of 5 levels]
+    S2B[High-level VLM<br/>or Gemini ICL] --> CMD[Steering command at<br/>any of 6 categories]
     CMD --> S1B[Steerable low-level policy<br/>OpenVLA / π0.5]
   end
 
@@ -107,7 +107,7 @@ flowchart TB
     R2[Variant B: Gemini API in-context learning<br/>off-the-shelf, no fine-tune]
   end
 
-  S2 --> CMD[Steering command<br/>any of 5 levels — subtask / motion / point / trace / hybrid]
+  S2 --> CMD[Steering command<br/>any of 6 categories — task / subtask / motion / point / trace / hybrid]
 
   subgraph S1[System 1 — Steerable low-level policy]
     direction TB
@@ -131,7 +131,7 @@ flowchart TB
 
 ## 5. Method — automated multi-level annotation pipeline
 
-The training data isn't human-labeled at multiple levels — that would not scale. Instead, a **four-stage foundation-model pipeline** re-labels Bridge V2 demonstrations. Crucially, this is not just Gemini — it's a stack of specialist vision models feeding Gemini grounded features:
+The training data isn't human-labeled at multiple levels — that would not scale. Instead, a **four-stage foundation-model pipeline** re-labels Bridge V2 demonstrations. Crucially, this is not just Gemini — it's a stack of specialist vision models feeding Gemini (2.0) grounded features:
 
 ```mermaid
 flowchart TB
@@ -310,7 +310,7 @@ The single biggest missing experiment: a **clean ablation isolating interface ri
 |---|---|---|---|---|---|---|
 | New architecture? | ✗ (backbone-agnostic) | ✗ (same as π0.6) | ✓ (vl_self_attention) | ✗ | ✗ | ✓ (Molmo + pointing) |
 | Hierarchy | Explicit S2/S1 | Explicit S2/S1 | Explicit S2/S1 | Implicit (single model) | Implicit | Implicit |
-| Steering interface | **5-level multi-modal commands** | task + subtask + subgoal img + metadata + ctrl | NL subtask + image | NL CoT trace | NL motion vocabulary | Pointing as action |
+| Steering interface | **6-category multi-modal commands** | task + subtask + subgoal img + metadata + ctrl | NL subtask + image | NL CoT trace | NL motion vocabulary | Pointing as action |
 | Reasoning style | CoT + grounded primitives | metadata-conditioned | Cosmos-Reason CoT | Pure text CoT | Motion vocab | Reasoning in 3D |
 | Backbone | OpenVLA / π0.5 | Gemma3-4B + 860M expert | Qwen3-VL-2B + DiT | OpenVLA | RT-2 family | Molmo |
 | Data | Bridge V2 + Gemini auto-labels | π0.5/0.6 mix + autonomous + RL | thousand-h teleop + EgoScale 20kh | Bridge | Multi-task | Molmo training |
@@ -332,7 +332,7 @@ The interesting positioning vs. **π0.7**: both papers use the word "steerable,"
 1. **No comparison to π0.7 or GR00T N1.7** in the headline tables — both are concurrent (Apr 2026) so this is understandable, but the positioning vs. them is left to the reader.
 2. **No ablation isolating "interface richness" from "reasoning quality"** — Steerable + non-reasoning, or non-Steerable + Gemini ICL would help disentangle.
 3. **Bridge V2 evaluation is the standard but limited** — generalizing to mobile, bimanual, or long-horizon home tasks (where π0.5/0.7 operate) is the natural next test.
-4. **The 5-level vocabulary is hand-designed.** Would the recipe scale to 10 or 20 levels? Or would diminishing returns kick in?
+4. **The 6-category vocabulary is hand-designed.** Would the recipe scale to 10 or 20 categories? Or would diminishing returns kick in?
 5. **No reported latency** — adding multi-level steering to OpenVLA's AR stream presumably increases sequence length; impact on inference time is unreported.
 
 ---

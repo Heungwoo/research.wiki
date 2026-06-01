@@ -3,7 +3,8 @@
 > **Venue:** CVPR 2026
 > **Category:** Reasoning / CoT VLA (action-space reasoning)
 > **Trend tag:** Trend 4
-> **Affiliations:** AgiBot + BUAA
+> **Affiliations:** AgiBot + Beihang University (BUAA)
+> **Authors:** Linqing Zhong, Yi Liu, Yifei Wei, Ziyu Xiong, Maoqing Yao, Si Liu, Guanghui Ren (Si Liu, Guanghui Ren = corresponding)
 
 ## Approach diagram
 
@@ -26,14 +27,19 @@ Chain-of-thought has been bolted onto VLAs by emitting **text** (CoT-VLA, ECoT) 
 
 Two reasoners side-by-side:
 
-- **Explicit Action Reasoner (EAR)** — emits a coarse trajectory intent in the action space (e.g., approximate end-effector waypoints).
-- **Implicit Action Reasoner (IAR)** — extracts latent action patterns (e.g., motion primitives learned across the dataset).
+- **Explicit Action Reasoner (EAR)** — a light-weight transformer that synthesizes coarse **reference action trajectories** as explicit reasoning steps, using self-attention over noisy action sequences plus cross-attention with the VLM's key-value cache.
+- **Implicit Action Reasoner (IAR)** — extracts latent action priors via cross-attention with learnable query matrices over downsampled VLM representations from each VLM layer, aggregated by average pooling and an MLP projection.
 
-Both reasoners' outputs are fused and used to condition the final action head, which emits a fine-grained action chunk. Reasoning never leaves the action manifold.
+Both reasoners' outputs undergo dual cross-attention with the noisy action query, are concatenated and passed through self-attention fusion, then condition the final action head, which emits a fine-grained action chunk. Reasoning never leaves the action manifold.
 
 ## Results
 
-Improvements over standard VLA baselines on AgiBot internal evaluations and standard suites. (Full numbers on project page.)
+- **LIBERO:** 98.5% average success (Spatial 99.4 / Object 99.6 / Goal 98.8 / Long 96.0), first across all four suites; baseline 96.9%.
+- **LIBERO-Plus:** 86.6% zero-shot transfer, 88.0% under SFT.
+- **VLABench:** 63.5% Intention Score, 47.4% Progress Score across five tracks (+12.6% in unseen-texture conditions).
+- **Real-world (AgiBot G1):** 66.7% average over three tasks (Wipe Stain, Pour Water, Open-set Pick), beating baselines by ~5–30 pts.
+
+Compared against 30+ methods including Diffusion Policy, Octo, CoT-VLA, WorldVLA, DreamVLA, OpenVLA, π0, π0.5, SpatialVLA, UniVLA, GR00T-N1. Ablation: EAR alone +1.4%, IAR alone +1.2%, combined +1.6% over baseline on LIBERO.
 
 ## Significance
 

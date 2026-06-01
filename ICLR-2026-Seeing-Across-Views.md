@@ -27,7 +27,7 @@ VLM spatial-reasoning benchmarks are mostly single-view (EmbSpatial-Bench, RoboS
 
 **Stage 1 — Data Collection.** Source from AgiWorld (single-arm + dual-arm) and BridgeV2 (single-arm). Rule-based filtering for temporal separation, scene diversity, visual clarity. GPT-4.1 triages candidate image pairs against the 8 task definitions. Final human verification.
 
-**Stage 2 — QA Generation.** Trained annotators write 5-choice MCQs from task-specific templates. GPT-4.1 is **never used to generate QA content** — only auxiliary triage. Distractors must be plausible but clearly distinguishable. About 3,000 items collected initially.
+**Stage 2 — QA Generation.** Trained annotators write 5-choice MCQs from task-specific templates. GPT-4.1 is **never used to generate QA content** — only auxiliary triage. Distractors must be plausible but clearly distinguishable. After automatic sampling and manual inspection, **more than 3,000 high-quality image pairs** were retained as the foundation pool (Appendix F).
 
 **Stage 3 — Human-in-the-loop Quality Review.** Iterative review checks alignment, sentence structure, image-pair quality, distractor balance, and answer-distribution randomization. Final pool: **1,708 QA items** from **980 episodes**.
 
@@ -103,7 +103,7 @@ VLM spatial-reasoning benchmarks are mostly single-view (EmbSpatial-Bench, RoboS
 - Best non-reasoning proprietary: **GPT-4.1 (30.90)**. Best open-source dense: **Qwen2.5-vl-72B (24.29)**. Best open-source MoE: **Llama-4-Maverick (26.11)**.
 - **3D Spatial Consistency** is the most discriminating subtask: non-reasoning models cluster near random (~6–14%) while reasoning models jump to **49–82%**. GPT-5 hits 82.35 here.
 - All models trail badly on **Affordance Recognition** (best non-human is GPT-5 at 39.23 vs human 89.05).
-- **Single-view ablation (Appendix G):** removing the multi-view input drops GPT-5's Distance Judgement by ~19% — confirming the benchmark genuinely tests multi-view fusion.
+- **Single-view ablation (Appendix G, Table 7):** restricting to the most informative third-person view (AgiWorld head camera / BridgeV2 view1) on the four degradable subtasks drops GPT-5's **Distance Judgement by 18.90 points** (multi-view 36.32 here, ∆ +18.90), and GPT-4.1 by +10.44 — confirming the benchmark genuinely tests multi-view fusion. Gains correlate with model capability: smaller models (Qwen2.5-vl-7B/32B) show negligible or negative ∆.
 
 ### CoT-inspired enhancements (Table 3, Δ vs each model's baseline)
 
@@ -153,6 +153,8 @@ The benchmark's main empirical result — that reasoning-optimized models (o4-mi
 ## Links
 - OpenReview: <https://openreview.net/forum?id=jXDZJAfRZB>
 - PDF: <https://openreview.net/pdf?id=jXDZJAfRZB>
+- arXiv: <https://arxiv.org/abs/2510.19400>
+- Code/data: <https://github.com/microsoft/MV-RoboBench>
 
 ## Related pages
 - [[Spatial Forcing|ICLR-2026-Spatial-Forcing]]

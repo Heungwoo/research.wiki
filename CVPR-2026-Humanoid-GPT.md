@@ -1,19 +1,20 @@
-# Humanoid-GPT — Humanoid Generative Pre-Training for Zero-Shot Motion Tracker
+# Humanoid-GPT — Humanoid Generative Pre-Training for Zero-Shot Motion Tracking
 
 > **Venue:** CVPR 2026 (Poster #39399)
 > **Category:** Humanoid Motion / Pretraining
 > **Trend tag:** Trend 2
-> **Affiliations:** Tsinghua + PKU EPIC + Galbot
+> **Affiliations:** Tsinghua University · Galbot · Beihang University · Shanghai Jiao Tong University · Peking University · Shanghai Qi Zhi Institute
 
 ## Approach diagram
 
 ```mermaid
 flowchart LR
-  MOCAP["2B-frame mocap corpus"] --> GPT["causal-attention GPT<br/>humanoid motion tokens"]
-  GPT --> PRE["pretrained motion prior"]
-  PRE --> TRACK["zero-shot motion tracker"]
-  TARGET["target trajectory"] --> TRACK
-  TRACK --> ACT["humanoid action sequence"]
+  MOCAP["2B-frame retargeted mocap corpus<br/>AMASS · LAFAN1 · Motion-X++ · PHUMA · MotionMillion + in-house"] --> HME["HME diversity clustering"]
+  HME --> EXP["per-cluster RL motion experts"]
+  EXP --> DAGGER["DAgger distillation"]
+  DAGGER --> GPT["single causal-attention GPT<br/>generalist tracker"]
+  TARGET["target trajectory"] --> GPT
+  GPT --> ACT["zero-shot humanoid action sequence"]
 ```
 
 ## Problem
@@ -22,20 +23,30 @@ Humanoid motion-tracking policies have always been **task-specialist**: train pe
 
 ## Method
 
-A causal-attention **GPT-style decoder** trained on a **2 B-frame mocap corpus** — enormous by humanoid standards. The model learns a motion prior; at deployment, conditioning on a target trajectory yields a zero-shot motion tracker.
+Humanoid-GPT is **not** a single GPT trained directly on raw mocap. The pipeline is **expert-distillation**:
+
+1. **Corpus + diversity metric.** A **2 B-frame retargeted corpus** unifies all major mocap datasets (AMASS, LAFAN1, Motion-X++, PHUMA, MotionMillion) with large-scale in-house recordings — ~4–5× larger log-volume than AMASS under the authors' **Harmonic Motion Embedding (HME)**, a novel metric that quantifies and categorizes motion diversity directly from motion data.
+2. **Per-cluster RL experts.** Motion experts are trained via reinforcement learning on HME-clustered data.
+3. **DAgger distillation.** A **GPT-style Transformer with causal temporal attention** is trained via DAgger to consolidate all expert controllers into one generalist tracker.
+
+At deployment, conditioning on a target trajectory yields a zero-shot motion tracker that runs on a Unitree G1.
 
 ## Results
 
-Demonstrates **zero-shot motion tracking** across the diversity of the mocap corpus, narrowing the agility-vs-generalization gap that defined prior humanoid work. (Full numbers on project page.)
+- **Zero-shot generalization** to unseen motions and control tasks (e.g., unseen dance sequences) while still tracking highly dynamic in-domain motions — directly attacking the agility-vs-generalization trade-off.
+- **Clear scaling laws:** enlarging both corpus and model capacity yields consistent gains in tracking accuracy and stability.
+- **Latency:** end-to-end inference **under 1.5 ms** on a single NVIDIA RTX 4090 (ONNX + TensorRT), ~5× faster than TWIST.
 
 ## Significance
 
-Humanoid-GPT is the cleanest "scale your way out" result for humanoid motion. Sister bet to language-modeling: when the dataset is large enough, a generic causal model with the right architecture beats per-task specialists. Closest predecessor: the **WBVLA** style of [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] but specialized for motion tracking rather than manipulation.
+Humanoid-GPT shows that a single causal Transformer, **distilled from many per-cluster RL experts** over a billion-scale, diversity-balanced corpus, can beat per-task specialist trackers and generalize zero-shot. The contribution is two-fold: (i) the HME-driven data pipeline that makes "scale" meaningful by measuring and balancing motion diversity, and (ii) the DAgger distillation that turns a fleet of RL experts into one generalist. Its lineage is the whole-body motion-tracking line (it benchmarks against **TWIST**), not VLA manipulation.
 
 ## Links
 
-- CVPR Poster: #39399
-- (arXiv ID not yet on project page at write-time)
+- Project page: https://qizekun.github.io/humanoid-gpt/
+- Code: https://github.com/qizekun/Humanoid-GPT
+- CVPR Poster: #39399 (ExHall F, Sat Jun 6 2026)
+- Authors: Zekun Qi, Xuchuan Chen, Jilong Wang, Chenghuai Lin, Yunrui Lian, Zhikai Zhang, Yu Guan, Wenyao Zhang, Xinqiang Yu, He Wang, Li Yi
 
 ## Related pages
 

@@ -1,7 +1,7 @@
 # RobustVLA — VLA Robustness Against Multi-Modal Perturbations
 
 > **Venue:** ICLR 2026
-> **Affiliation:** Beihang · PKU (Psibot Lab) · CUHK · Tsinghua · Zhongguancun Lab
+> **Affiliation:** Beihang · PKU (Psibot Lab) · CUHK · Tsinghua · Zhongguancun Lab · Hefei Comprehensive National Science Center
 > **Category:** VLA Training — Robustness / safety
 > **Trend tag:** Multi-modal robustness · adversarial training · UCB bandit
 
@@ -175,11 +175,11 @@ Four tasks at four perturbation modes, 10 trials each (omitting external force f
 3. Place bread on plate.
 4. Place green cup next to green plate.
 
-With **25 demos** per task: π₀ ≈ 27%, **RobustVLA ≈ 92.5%** (+65.6%).
-With 50 demos: π₀ = 60%, RobustVLA = 92.5%.
-With 100 demos: π₀ = 65%, RobustVLA = **95%** (+30%).
+Aggregated over the 4 tasks under perturbations with **25 demos** (Fig. 5), RobustVLA surpasses the **best baseline by +65.6%** in success rate — its strength is concentrated in the low-data regime.
 
-π₀'s real-world robustness plateaus around 65% even with more data; RobustVLA's gains do not saturate.
+Demonstration-scaling study on Task 1 under perturbations (Fig. 6): π₀ rises from **37.5%** (25 demos) → 60.0% (50) → 65.0% (100), while RobustVLA holds **92.5% → 92.5% → 95.0%**, a +30% gain over π₀ even at 100 demos.
+
+π₀'s real-world robustness plateaus around 65% even with more data; RobustVLA is already highly robust with only 25 demos and its gains do not saturate.
 
 ## Ablation Studies
 
@@ -206,11 +206,11 @@ This paper reframes VLA robustness as a **four-modality** problem and identifies
 - **BYOVLA:** purely visual, slow (50.6× inference overhead), only addresses observation perturbations. RobustVLA is faster, broader, and gets +10.4% over it on the same backbone.
 - **GEVRM:** purely visual, model-based planning, requires VLM-scale planner.
 - **Robust offline RL (e.g., Yang et al. 2022; Shen et al. 2020):** treats only state perturbations, not actions. RobustVLA extends robust offline-RL techniques to VLAs by combining TRADES, PGD adversarial training, and a UCB scheduler.
-- **[[π₀ / π₀.6|ICLR-2026-pi06]] / [[GR00T-N1|ICLR-2026-GR00T-N1]]:** RobustVLA is a fine-tuning recipe orthogonal to these backbones — it can wrap π₀, π₀-FAST, OpenVLA, or any flow/diffusion/autoregressive VLA.
+- **[[π₀ / π₀.6|PI-pi06]] / [[GR00T-N1|Review-GR00T-Series]]:** RobustVLA is a fine-tuning recipe orthogonal to these backbones — it can wrap π₀, π₀-FAST, OpenVLA, or any flow/diffusion/autoregressive VLA.
 - **[[SP-VLA|ICLR-2026-SP-VLA]] / [[Action-aware Dynamic Pruning|ICLR-2026-Action-Aware-Pruning]]:** RobustVLA preserves the inference-speed wins of the underlying VLA (50× faster than BYOVLA).
 - **[[Robust Parameter Merging|ICLR-2026-Robust-Param-Merging]]:** alternative robustness recipe in **weight space**; RobustVLA operates in **input/output distribution** space.
 
-The 17-perturbation benchmark itself is a contribution. The finding that the **diffusion head is intrinsically more robust** than autoregressive token prediction is an architectural argument for flow/diffusion-based VLAs that complements [[π₀.6|ICLR-2026-pi06]].
+The 17-perturbation benchmark itself is a contribution. The finding that the **diffusion head is intrinsically more robust** than autoregressive token prediction is an architectural argument for flow/diffusion-based VLAs that complements [[π₀.6|PI-pi06]].
 
 ## Links
 - OpenReview: <https://openreview.net/forum?id=cS6xizdYD5>
@@ -218,7 +218,7 @@ The 17-perturbation benchmark itself is a contribution. The finding that the **d
 
 ## Related pages
 - [[Robust Parameter Merging|ICLR-2026-Robust-Param-Merging]] — weight-space robustness
-- [[π0.6|ICLR-2026-pi06]]
+- [[π0.6|PI-pi06]]
 - [[SP-VLA|ICLR-2026-SP-VLA]]
 - [[Action-aware Dynamic Pruning|ICLR-2026-Action-Aware-Pruning]]
 - [[Align-Then-Steer|ICLR-2026-Align-Then-Steer]] — adjacent flow-VLA fine-tuning recipe

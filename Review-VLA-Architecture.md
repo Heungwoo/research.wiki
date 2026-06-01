@@ -71,8 +71,8 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **RT-2** | CoRL 2023 | A+G | Web-VLM → robot via co-fine-tune |
 | **π0** | RSS 2025 | B | First flow-matching action expert bolted onto a VLM |
 | **[[π0.5\|CoRL-2025-pi05]]** | CoRL 2025 Oral | B+F | Hierarchical subtask head + flow-matching expert |
-| **[[π0.6\|ICLR-2026-pi06]]** | Nov 2025 | B | Gemma3-4B + Knowledge Insulation + optional metadata |
-| **[[π0.7\|ICLR-2026-pi07]]** | Apr 2026 | B+F+G | MEM history + subgoal-image world model + metadata CFG |
+| **[[π0.6\|PI-pi06]]** | Nov 2025 | B | Gemma3-4B + Knowledge Insulation + optional metadata |
+| **[[π0.7\|PI-pi07]]** | Apr 2026 | B+F+G | MEM history + subgoal-image world model + metadata CFG |
 | **[[RFS\|ICLR-2026-RFS]]** | ICLR 2026 | B | **R**esidual **F**low **S**teering — residual flow head on frozen base |
 | **FLOWER** | [2509.04996](https://arxiv.org/abs/2509.04996) / CoRL 2025 | B+I | 950M flow-matching VLA, 200 H100-hr pretrain |
 | **[[Genesis AI GENE-26.5\|Review-Genesis-GENE]]** | [genesis.ai blog](https://www.genesis.ai/blog/gene-26-5-advancing-robotic-manipulation-to-human-level) / May 2026 | B+J | Flow-matching unified VLA · 200,000+ h glove+ego+teleop+web · 3 ms / 500 Hz · closed weights · no arXiv |
@@ -100,7 +100,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **mimic-video (VAM)** | [2512.15692](https://arxiv.org/abs/2512.15692) / 2025 | E4 | **Replaces** VLM with pretrained video-generation model; order-of-magnitude better sample efficiency |
 | **DiT4DiT** | [2603.10448](https://arxiv.org/abs/2603.10448) / 2026 | E4 | Dual-DiT video-action model; no VLM autoregressive backbone |
 | **S-VAM** | [2603.16195](https://arxiv.org/abs/2603.16195) / 2026 | E4 | Shortcut VAM via self-distilling foresight |
-| **Avi** | [2510.21746](https://arxiv.org/abs/2510.21746) / ICLR 2026 | E5+J | **Predicts future point cloud**, extracts action via IK — skips action tokens entirely (geometry-first) |
+| **Avi** | [2510.21746](https://arxiv.org/abs/2510.21746) / NeurIPS 2025 Workshop (Embodied World Models) | E5+J | **Predicts future point cloud**, extracts action via IK — skips action tokens entirely (geometry-first) |
 | **GR00T N1 / N1.5 / N1.6** | [2503.14734](https://arxiv.org/abs/2503.14734) / 2025 | F | Dual-system: Eagle-2 VLM + DiT; open humanoid foundation |
 | **Hi-Robot** | 2025 | F | Hierarchical planner + low-level controller |
 | **[[HiMoE-VLA\|ICLR-2026-HiMoE-VLA]]** | ICLR 2026 | F | Hierarchical MoE routing |
@@ -118,7 +118,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **ACoT-VLA** | [2601.11404](https://arxiv.org/abs/2601.11404) / CVPR 2026 | G | Action-CoT with Explicit + Implicit Reasoners |
 | **VLA-R1** | [2510.01623](https://arxiv.org/abs/2510.01623) / 2025 | G | R1-style RL over reasoning + execution |
 | **[[Steerable Policies\|Review-Steerable-Policies]]** | [2602.13193](https://arxiv.org/abs/2602.13193) / Feb 2026 | F+G | **5-level steering vocabulary** (subtask + atomic motion + point + trace + hybrid) replaces NL-only S2/S1 interface; backbone-agnostic on OpenVLA + π0.5; off-the-shelf Gemini ICL drives the policy without high-level fine-tune |
-| **[[TraceVLA\|(ICLR-2025)]]** | [2412.10345](https://arxiv.org/abs/2412.10345) | G | Visual trace prompting |
+| **TraceVLA (ICLR-2025)** | [2412.10345](https://arxiv.org/abs/2412.10345) | G | Visual trace prompting |
 | **[[Embodied-R1\|ICLR-2026-Embodied-R1]]** | ICLR 2026 | G | R1 RL on pointing primitives |
 | **[[InstructVLA\|ICLR-2026-InstructVLA]]** | ICLR 2026 | G | VLA instruction tuning; VLA-IT 650K |
 | **[[FASTER\|ICLR-2026-FASTER]]** | ICLR 2026 | H | RVQ + DCT loss action tokens |
@@ -326,14 +326,14 @@ This category covers **every architectural pattern where a generative model of f
 #### E4 — VAM: video-generation model *replaces* the VLM backbone
 - **Mechanism:** Skip the VLM entirely. The backbone is a pretrained video-generation model (Cosmos, LTX-Video, DynamiCrafter); a small action decoder rides on top. Argument: web-video pretraining beats web-image+text pretraining for embodied tasks.
 - **Exemplars:** mimic-video (Dec 2025 — "VAM" position piece), DiT4DiT (dual-DiT video-action, 2603.10448), S-VAM (shortcut VAM via self-distilling foresight, 2603.16195), [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] (GE-Act: 160M action decoder block-aligned with LTX-Video 2B features, 5 Hz video + 30 Hz action async), **Cosmos-Policy** ([[ICLR-2026-Cosmos-Policy]]), **LingBot-VA** (Wan2.2-5B), **Fast-WAM** (Wan2.2-5B, joint-denoise + skip-video-at-test), DreamZero (Wan2.1-14B), GigaWorld-Policy (action-conditioned video).
-- **Pros:** ✅ Exploits true internet-scale video data · ✅ video features encode dynamics natively · ✅ "scale beats architecture" empirical bet · ✅ **strong visual-perturbation robustness** (noise/light/layout) per [[Review-WAM-vs-VLA-Robustness|the Huawei robustness study]] — Cosmos-Policy 82.2% LIBERO-Plus, LingBot-VA 74.2% RoboTwin 2.0-Plus.
+- **Pros:** ✅ Exploits true internet-scale video data · ✅ video features encode dynamics natively · ✅ "scale beats architecture" empirical bet · ✅ **strong visual-perturbation robustness** (noise/light/layout) per [[the Huawei robustness study|Review-WAM-vs-VLA-Robustness]] — Cosmos-Policy 82.2% LIBERO-Plus, LingBot-VA 74.2% RoboTwin 2.0-Plus.
 - **Cons:** ❌ Loses language-grounding flexibility — verb generalization unclear · ❌ video backbones are 1–3B params with high latency · ❌ data is even larger than VLM-style · ❌ **weak on geometric perturbations** (camera viewpoint, robot init state) — video priors don't transfer to scene geometry; latency 4.8×–83× π0.5 even with denoising-step reductions ([[Review-WAM-vs-VLA-Robustness]]).
-- **Open empirical reference:** [[Review-WAM-vs-VLA-Robustness|"Do WAMs Generalize Better than VLAs?" Huawei Mar 2026]] — the controlled benchmark across 7 VLAs + 2 hybrids + 4 WAMs on LIBERO-Plus + RoboTwin 2.0-Plus.
+- **Open empirical reference:** [["Do WAMs Generalize Better than VLAs?" Huawei Mar 2026|Review-WAM-vs-VLA-Robustness]] — the controlled benchmark across 7 VLAs + 2 hybrids + 4 WAMs on LIBERO-Plus + RoboTwin 2.0-Plus.
 - **Pick when:** You believe web-video pretraining is the right prior, you have the compute, you can tolerate the latency, and visual-perturbation robustness matters more than camera-geometry robustness.
 
 #### E5 — Geometry-first: predict 4D / point cloud → IK
 - **Mechanism:** Predict future point cloud, 4D Gaussian field, or scene geometry; derive action via inverse kinematics / contact search. Skip action token generation entirely.
-- **Exemplars:** Avi (2510.21746, ICLR 2026 — predict future point cloud → IK; sidesteps cross-embodiment action-vocabulary problem), [[Geometry-aware 4D Video|ICLR-2026-Geometry-4D-Video]] (E1 + E5 hybrid — predicts video *and* geometry for the action policy), [[PA3FF|ICLR-2026-PA3FF]] (part-aware 3D feature field — could be either L or E5 depending on use).
+- **Exemplars:** Avi (2510.21746, NeurIPS 2025 Workshop — predict future point cloud → IK; sidesteps cross-embodiment action-vocabulary problem), [[Geometry-aware 4D Video|ICLR-2026-Geometry-4D-Video]] (E1 + E5 hybrid — predicts video *and* geometry for the action policy), [[PA3FF|ICLR-2026-PA3FF]] (part-aware 3D feature field — could be either L or E5 depending on use).
 - **Pros:** ✅ No action-vocabulary commitment · ✅ naturally cross-embodiment · ✅ explicit physical grounding.
 - **Cons:** ❌ Generating future geometry is harder than future frames · ❌ IK adds a second optimization at inference · ❌ contact-rich manipulation requires physics-aware planning, not just IK.
 - **Pick when:** Cross-embodiment is the primary axis and contact dynamics are tractable.
@@ -351,7 +351,7 @@ This category covers **every architectural pattern where a generative model of f
 > 📖 Deeper treatment of the **cognitive framing** (Kahneman → Bengio → Chiriatti, Figure Helix-02, Sharpa CraftNet, ~26 dual/triple-system papers): see [[Review: System 0 / 1 / 2 for Humanoids|Review-System-0-1-2]].
 
 - **Mechanism:** Decompose the policy into asynchronous components: slow System 2 VLM for planning + fast System 1 for control, optionally with sparse mixture-of-experts in either.
-- **Exemplars:** **GR00T N1/N1.5/N1.6**, **Hi-Robot**, **[[π0.5|CoRL-2025-pi05]]** / **[[π0.7|ICLR-2026-pi07]]** (subtask + action expert), **[[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]**, **[[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]**, **AdaMoE**, **RoboDual**, **OpenHelix**, **VITA-VLA** (reverse distillation), **[[Steerable Policies|Review-Steerable-Policies]]** (Feb 2026 — replaces NL S2/S1 interface with a 5-level multi-modal command vocabulary), **[[DuoCore-FS|Review-DuoCore-FS]]** (Dec 2025 — Astribot's truly-parallel fast-slow with a written-and-read latent buffer + whole-body 3-stream RVQ-VAE tokenizer; 32.3 Hz on 25-DoF mobile dual-arm with 3B PaliGemma slow side). **NeurIPS 2025 additions:** **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** (S1 *embedded inside* S2 via shared parameters, not cascaded), **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** (Dynamic MoE that routes reasoning vs. action), **[[ThinkAct|NeurIPS-2025-ThinkAct]]** (NVIDIA — MLLM plans rewarded via RL, compressed to visual latent for action head), **[[VLA-OS|NeurIPS-2025-VLA-OS]]** (controlled study that validates Hierarchical > Integrated > Action-Only).
+- **Exemplars:** **GR00T N1/N1.5/N1.6**, **Hi-Robot**, **[[π0.5|CoRL-2025-pi05]]** / **[[π0.7|PI-pi07]]** (subtask + action expert), **[[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]**, **[[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]**, **AdaMoE**, **RoboDual**, **OpenHelix**, **VITA-VLA** (reverse distillation), **[[Steerable Policies|Review-Steerable-Policies]]** (Feb 2026 — replaces NL S2/S1 interface with a 5-level multi-modal command vocabulary), **[[DuoCore-FS|Review-DuoCore-FS]]** (Dec 2025 — Astribot's truly-parallel fast-slow with a written-and-read latent buffer + whole-body 3-stream RVQ-VAE tokenizer; 32.3 Hz on 25-DoF mobile dual-arm with 3B PaliGemma slow side). **NeurIPS 2025 additions:** **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** (S1 *embedded inside* S2 via shared parameters, not cascaded), **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** (Dynamic MoE that routes reasoning vs. action), **[[ThinkAct|NeurIPS-2025-ThinkAct]]** (NVIDIA — MLLM plans rewarded via RL, compressed to visual latent for action head), **[[VLA-OS|NeurIPS-2025-VLA-OS]]** (controlled study that validates Hierarchical > Integrated > Action-Only).
 - **Pros:** ✅ Decouples control frequency from reasoning frequency · ✅ capacity scaling via sparse experts · ✅ best empirical results on long-horizon tasks.
 - **Cons:** ❌ Coordination between systems is finicky · ❌ sparsity training is unstable · ❌ MoE memory footprint · ❌ hand-designed inter-tier interface.
 - **Pick when:** Long-horizon / multi-embodiment / you can afford the coordination complexity.
@@ -441,7 +441,7 @@ This category covers **every architectural pattern where a generative model of f
 | Lowest inference latency | **π0.6 / π0.7** (B) — 63 ms on H100; **Fast-dVLA** (D+H) — catching up |
 | Most accurate on LIBERO | **Discrete Diffusion VLA** (D) — 96.3%; **VLA-0** (A) — competitive |
 | Strongest zero-shot cross-embodiment | **π0.7** (B+F+G) — UR5e laundry ≈ expert teleop |
-| Best long-horizon | **[[π0.7|ICLR-2026-pi07]]** / **GR00T N1.6** (F+G) · air-fryer compositional generalization |
+| Best long-horizon | **[[π0.7|PI-pi07]]** / **GR00T N1.6** (F+G) · air-fryer compositional generalization |
 | Best interpretability | **dVLA** (D+G) — text CoT + future frames + action in one pass |
 | Best contact-rich | **Tactile-VLA** / **TaF-VLA** (J) · **[[RFS|ICLR-2026-RFS]]** (B residual) |
 | Lowest training cost | **FLOWER** (B+I) — 200 H100-hr pretrain |
@@ -502,8 +502,8 @@ This category covers **every architectural pattern where a generative model of f
 If you're shipping a VLA and wondering which family to pick:
 
 1. **Just need a strong baseline fast?** → **VLA-0** (A) or **OpenVLA** (A). Don't overthink it.
-2. **Production latency budget (<100 ms)?** → **[[π0.6|ICLR-2026-pi06]] / [[π0.7|ICLR-2026-pi07]]** (B) or **Fast-dVLA** (D+H).
-3. **Long-horizon tasks or compositional generalization?** → **[[π0.7|ICLR-2026-pi07]]** (B+F+G) or **GR00T N1.6** (F).
+2. **Production latency budget (<100 ms)?** → **[[π0.6|PI-pi06]] / [[π0.7|PI-pi07]]** (B) or **Fast-dVLA** (D+H).
+3. **Long-horizon tasks or compositional generalization?** → **[[π0.7|PI-pi07]]** (B+F+G) or **GR00T N1.6** (F).
 4. **Want interpretability + few-shot adaptation?** → **[[dVLA|ICLR-2026-dVLA]]** (D+G) — discrete diffusion + text CoT in one transformer.
 5. **Edge deployment / consumer hardware?** → **SmolVLA** (I), **RoboMamba** (I), **FLOWER** (B+I).
 6. **No real robot data for the target?** → **E2** ([[DreamGen|CoRL-2025-DreamGen]] / [[ViPRA|ICLR-2026-ViPRA]] / [[Genie Envisioner|ICLR-2026-Genie-Envisioner]] data factory), **E3** ([[WMPO|ICLR-2026-WMPO]] world model as RL environment), **E4** (mimic-video / VAM-as-backbone), or **E5** (Avi geometry-first).

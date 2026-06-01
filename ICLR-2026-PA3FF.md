@@ -102,7 +102,7 @@ PADP wins every column, with the biggest gap on **novel object categories** (Tes
 | Press dispenser | 0/0 | 1/1 | 2/1 | **4/3** |
 | **Mean test (unseen)** | 1.1/10 | 2.6/10 | 3.5/10 | **5.4/10** |
 
-PADP achieves **58.75%** mean unseen-object SR vs **35%** highest baseline — a +23.75 absolute jump (paper reports as +18.75% increment over GenDP averaged differently).
+PADP achieves the highest mean unseen-object SR vs **35%** for the best baseline (GenDP). Note a paper-internal inconsistency: the text claims a **58.75%** PADP mean (→ +23.75 over 35%), but the per-task Table 2 test column sums to 43/80 = **53.75%**, matching the separately stated **+18.75% increment** over the best baseline. The 53.75% figure is the one consistent with the per-task table.
 
 ### Generalization (Open Bottle task, 10 trials)
 | Method | Original | Spatial Disturbance | Object Disturbance | Environment Disturbance |
@@ -137,7 +137,7 @@ DP collapses with background changes (image-only encoder); DP3 resists color but
 | Sonata + DP3 | 39 | 50 | 44 |
 | DP3 (baseline) | 37 | 47 | 39 |
 
-Reading: Sonata + DP3 alone is only +2 over DP3 (39 vs 37) — direct combination doesn't work. The stacked-transformer surgery adds +7 (46→? actually +7 over Sonata+DP3 to 46). The semantic loss is the **biggest single contributor** (−16 absolute when removed: 62 → 46), confirming that grounding 3D features in part-name text is what gives PA3FF its part awareness.
+Reading: Sonata + DP3 alone is only +2 over DP3 (39 vs 37) — direct combination doesn't work. Adding the stacked-transformer surgery (but no contrastive refinement) reaches 46%, +7 over Sonata+DP3. Of the two contrastive losses, removing the **semantic loss** hurts most (62 → 46, −16) versus removing the geometric loss (62 → 54, −8), confirming that grounding 3D features in part-name text is what gives PA3FF its part awareness. (The paper's prose frames the full 62 → 46 drop as removing "feature refinement," i.e. the whole contrastive stage, rather than the semantic loss alone.)
 
 ## Comparison with other foundation features (Table 4)
 | Feature | Part-Aware | 3D Native | Dense | Semantic |

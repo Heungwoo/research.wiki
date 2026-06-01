@@ -1,36 +1,36 @@
-# GigaBrain-0.5M — a VLA That Learns From World-Model-Based RL
+# GigaBrain-0.5M* — a VLA That Learns From World-Model-Based RL
 
 > **Venue:** CVPR 2026
 > **Category:** World-Model / RL-augmented VLA
 > **Trend tag:** Trend 3
+> **Team:** GigaAI (GigaBrain Team)
 
 ## Approach diagram
 
 ```mermaid
 flowchart TB
-  WM["learned world model"] --> ROLL["imagined rollouts"]
-  ROLL --> VAL["value predictions<br/>future-state predictions"]
-  VLA["VLA"] --> ACT_INIT["initial action"]
-  VAL --> COND["condition VLA on<br/>value + future state"]
-  COND --> VLA
-  VLA --> ACT["RAMP-conditioned action"]
+  WM["pretrained video world model<br/>(future + value prediction)"] --> COND["condition policy on<br/>predicted futures + value estimates"]
+  COND --> FT["fine-tune VLA policy"]
+  FT --> DEPLOY["deploy with human intervention<br/>collect trajectories"]
+  DEPLOY --> REFINE["jointly refine policy + world model<br/>on curated rollouts"]
+  REFINE --> WM
 ```
 
 ## Problem
 
-RL-augmented VLAs ([[VLA-RFT|ICLR-2026-VLA-RFT]], [[RECAP|ICLR-2026-RECAP]]) treat reward as a scalar signal. But a learned world model contains far richer information: **value over future states, future-state predictions, dynamics consistency**. Standard RL pipelines do not exploit this.
+RL-augmented VLAs ([[VLA-RFT|ICLR-2026-VLA-RFT]], [[RECAP|PI-RECAP]]) treat reward as a scalar signal. But a learned world model contains far richer information: **value over future states, future-state predictions, dynamics consistency**. Standard RL pipelines do not exploit this.
 
 ## Method
 
-**RAMP** (Reward-Augmented Model-based Pipeline) — instead of using the world model only for imagined rollouts (DreamGen-style training environment), use it to **condition the VLA at inference**: surface the world model's value predictions and short-horizon future-state predictions as additional context to the policy. The VLA learns to use these as a refinement signal during deployment.
+**RAMP** (Reinforcement leArning via world Model-conditioned Policy) — a four-stage iterative **training** paradigm built on the GigaBrain-0.5 base model (pretrained on 10,000+ hours of robotic manipulation data; ~61% synthesized by GigaWorld, ~39% real-robot). Rather than reducing the world model to a scalar reward (as in sparse-advantage RL) or to a DreamGen-style imagination buffer, RAMP conditions the policy on the world model's **rich predicted futures and value estimates** during policy fine-tuning. The loop: (1) pretrain a video world model on manipulation data; (2) fine-tune the policy with actions conditioned on predicted futures + value estimates; (3) deploy in the physical environment with human intervention to collect trajectories; (4) jointly refine policy and world model on curated rollout data, then iterate. The conditioning is part of the RL training loop, not an inference-time planner.
 
 ## Results
 
-**+~30 %** over RECAP-style targets on the GigaBrain manipulation suite. (Full table on project page.)
+**~30 %** improvement over the RECAP baseline on challenging long-horizon tasks — **Laundry Folding, Box Packing, Espresso Preparation** — with reliable long-horizon execution. The base GigaBrain-0.5 intermediate model also ranks first on the international RoboChallenge benchmark.
 
 ## Significance
 
-GigaBrain-0.5M is one of the first VLAs that uses the world model **at inference time as a planner aid**, not only as a training-time imagination buffer. Sits adjacent to [[Ctrl-World|ICLR-2026-Ctrl-World]] (controllable world model as RL substrate) and [[DreamGen|CoRL-2025-DreamGen]] (world model as training environment). RAMP is the inference-time complement.
+GigaBrain-0.5M*'s contribution is using the world model's **dense conditioning signal (predicted futures + value estimates)** to drive RL, rather than collapsing it to a sparse scalar advantage. It descends from GigaBrain-0 (world-model-generated data for VLA pretraining) and the GigaWorld data engine, and sits adjacent to [[Ctrl-World|ICLR-2026-Ctrl-World]] (controllable world model as RL substrate) and [[DreamGen|CoRL-2025-DreamGen]] (world model as training environment). RAMP is the model-conditioned-RL complement.
 
 ## Links
 
@@ -39,7 +39,7 @@ GigaBrain-0.5M is one of the first VLAs that uses the world model **at inference
 ## Related pages
 
 - [[RL for VLA|RL]] · [[Goal-Image Conditioning review|Review-Goal-Image-Conditioning]]
-- [[VLA-RFT|ICLR-2026-VLA-RFT]] · [[RECAP|ICLR-2026-RECAP]] · [[DreamGen|CoRL-2025-DreamGen]]
+- [[VLA-RFT|ICLR-2026-VLA-RFT]] · [[RECAP|PI-RECAP]] · [[DreamGen|CoRL-2025-DreamGen]]
 - [[CVPR 2026 survey|CVPR-2026-VLA-Manipulation-Survey]]
 
 ← Back to [[CVPR-2026]]

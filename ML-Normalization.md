@@ -179,7 +179,7 @@ flowchart LR
   GATE --> OUT["out"]
 ```
 
-**AdaLN-Zero** (DiT-XL) initializes α to zero, so the block is the identity at init; this dramatically stabilizes training because the conditioning path has to earn its weight.
+**AdaLN-Zero** (the DiT block design used across all DiT sizes, including the flagship DiT-XL/2) initializes α to zero, so the block is the identity at init; this dramatically stabilizes training because the conditioning path has to earn its weight.
 
 ### 6.1 Adaptive RMSNorm — π0.7's variant
 

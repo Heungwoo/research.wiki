@@ -3,7 +3,7 @@
 > **Venue:** ICLR 2026
 > **Category:** Embodied reasoning · Failure detection
 > **Trend tag:** Self-refinement · Heterogeneous supervision · VLM monitor
-> **Affiliations:** UT Austin, Amazon Robotics, CMU, Tsinghua (Qi, Wang, Yong, Sheng, Mao, Srinivasan, Nambi, Zhang, Dattatreya)
+> **Affiliations:** UT Austin (Qi, Zhang), Amazon Robotics (Wang, Sheng, Mao, Srinivasan, Nambi, Dattatreya), CMU (Yong)
 
 ## Approach diagram
 
@@ -56,7 +56,7 @@ Detection is supervised on `D_sparse ∪ D_dense`; reasoning only on `D_dense`. 
 
 ### 3. Architecture (Appendix A.1)
 
-Backbone: **Qwen2.5-VL** (Bai et al., 2025), 7B variant for main results (32B variant tested in Sec. C.1).
+Backbone: **Qwen2.5-VL** (Bai et al., 2025), 7B variant for main results ("all open-source VLMs and ARMOR use 7B model variants" unless otherwise specified); a 32B variant is additionally tested in the model-scale ablation (Appendix C.1, Table 8).
 
 - **Detection head**: lightweight classifier. Mean-pools features from the **first 4 LM-decoder layers**, projects them, cross-attends with a learnable `[CLS]` token (8-head multi-head attention), MLP decoder → binary logits. Trained with **binary cross-entropy (BCE)**.
 - **Reasoning head**: original Qwen2.5-VL auto-regressive LM decoder. Trained with **next-token prediction (NTP)**.
@@ -93,7 +93,7 @@ Stop when C^(m*) ≥ C_min − ε                  # no longer reducing uncertai
 ### 6. Hyperparameters (Table 5)
 | Hyperparameter | Value |
 |----------------|-------|
-| Backbone | Qwen2.5-VL 7B (32B in scaling test) |
+| Backbone | Qwen2.5-VL 7B (32B in scaling test, App. C.1) |
 | Global batch size (videos: Sparrow, ARMBench) | 16 |
 | Global batch size (collaged images: RLBench, Maniskill) | 64 |
 | Offline epochs | 3 |
@@ -184,15 +184,15 @@ Takeaways:
 
 Variance shrinks across rounds (confirms convergence). One-round refinement already buys most of the gain.
 
-### Ablation: model scale (Table 8, Sparrow)
+### Ablation: model scale (Table 8, Sparrow; Appendix C.1)
 | Model | Detection / Reasoning |
 |-------|------------------------|
 | Qwen2.5-VL 7B | 0.453 / 0.240 |
 | Qwen2.5-VL 32B | 0.563 / 0.268 |
-| ARMOR 7B | 0.733 / 0.503 |
-| **ARMOR 32B** | **0.765 / 0.562** |
+| ARMOR 7B (ours) | 0.733 / 0.503 |
+| **ARMOR 32B (ours)** | **0.765 / 0.562** |
 
-Approach scales with backbone size; ARMOR-7B already beats Qwen2.5-VL-32B baseline by large margins.
+Approach scales with backbone size; ARMOR-7B already beats the Qwen2.5-VL-32B baseline by large margins, and ARMOR-32B improves further. (Paper: "We evaluated ARMOR using the 32B version of Qwen2.5-VL ... on Sparrow and observed consistent performance gains compared to the 7B version, as shown in Table 8.")
 
 ### Inference cost (Table 4, 8 × A100 40GB)
 | Round | Memory / GPU | Wall Clock |
@@ -213,7 +213,7 @@ Approach scales with backbone size; ARMOR-7B already beats Qwen2.5-VL-32B baseli
 1. **No external reward model used** — leaves open whether reward shaping (task rewards, human preferences) could push reasoning quality further. Future work calls this out explicitly.
 2. **Reasoning drift in refinement.** When initial reasoning is wrong, refinement sometimes drifts to an alternative wrong explanation (collision → misplacement) rather than the true root cause. Structured failure attributes ("collision," "misplacement," "damage") as intermediate supervision proposed as fix.
 3. **Modality scope.** Vision + language only — no force-torque, proprioception, or audio. Authors call out integrating these as future work.
-4. **Inference cost.** Multi-trajectory refinement with M samples in parallel adds memory but not wall-clock — design choice. The +1 s/round is non-trivial for closed-loop monitoring at high rate.
+4. **Inference cost.** Each refinement round adds both memory (3.48 → 6.31 GB/GPU over 3 rounds) and wall-clock time (≈ +1 s/round; Table 4). Authors frame this as minimal overhead over the base model, but +1 s/round is non-trivial for closed-loop monitoring at high rate.
 5. **Broader-impact / safety.** Authors caution against over-relying on imperfect reasoning models in safety-critical settings; ARMOR is meant to **complement**, not replace, human oversight and rigorous monitoring.
 
 ## Significance & Positioning

@@ -1,7 +1,7 @@
 # BFM-Zero — Promptable Behavioral Foundation Model for Humanoids
 
 > **Venue:** ICLR 2026
-> **Authors:** CMU + Meta FAIR + Tsinghua IIIS (Yitang Li, Zhengyi Luo, Tonghe Zhang, Cunxi Dai, Andrea Tirinzoni, Anssi Kanervisto, Haoyang Weng, Kris Kitani, Mateusz Guzek, Ahmed Touati, Alessandro Lazaric, Matteo Pirotta, Guanya Shi)
+> **Authors:** Carnegie Mellon University + Meta (Yitang Li, Zhengyi Luo, Tonghe Zhang, Cunxi Dai, Andrea Tirinzoni, Anssi Kanervisto, Haoyang Weng, Kris Kitani, Mateusz Guzek, Ahmed Touati, Alessandro Lazaric, Matteo Pirotta, Guanya Shi). Two authors (Yitang Li, Haoyang Weng) interned at CMU and are now with Tsinghua University.
 > **Category:** Humanoid Control — Behavioral Foundation Model
 > **Trend tag:** Unsupervised RL · Forward-Backward representations · sim-to-real
 
@@ -57,7 +57,7 @@ Combined actor loss:
 L(π) = -E[F(o,s,a,z)^T z + λ_D Q_D(o,s,a,z) + λ_R Q_R(o,s,a,z)]
 with λ_D (αD) = 0.05, λ_R (αR) = 0.02.
 
-### Network architecture (Table 3, ~440M total params)
+### Network architecture (Table 2, ~440M total params)
 - **Critics F, Q_D, Q_R**: 4 embedding residual blocks + 6 residual blocks (2048 hidden, Mish), feed-forward 2048×1, 2 parallel networks. F has output dim d=256, Q_D/Q_R output 1.
 - **Actor π**: 4+6 residual blocks, 2048 hidden, output 29 (PD targets).
 - **Discriminator D**: 2-layer FF, 1024 hidden, ReLU.
@@ -105,27 +105,26 @@ All from a single trained model:
 - **Single-pose** with 4 kg attached payload: zero-shot prompt z_init collides within 5 s; CEM-optimized z* keeps single-leg balance > 15 s.
 - **Trajectory** (leaping under altered ground friction): dual-annealing in latent space reduces tracking error by **~29.1%**.
 
-## Ablation Studies (Appendix F)
+## Ablation Studies (Appendix D)
 
-### Latent dimension d_z (Fig. 17, table 7)
-Tested d_z ∈ {32, 64, 128, 256, 384, 512, 1024}. **d_z ≥ 256** plateaus and is similar; smaller d_z hurts. Default 256 chosen.
+The paper's quantitative ablations cover **data size and model size** (Fig. 13, Table 3) and **reward-inference data source** (Fig. 14). There is no latent-dimension or auxiliary-reward on/off ablation in the paper; d_z = 256 and the six regularization rewards are fixed design choices (Table 1 / Fig. 11).
 
-### Network architecture (Table 6)
-| Model | F params | Critic params |
-|---|---|---|
-| MLP 2L 1024d | 4.4M | 10.7M |
-| MLP 2L 2048d | 15.1M | 34.0M |
-| MLP 4L 1024d | 6.5M | 14.9M |
-| MLP 4L 2048d | 23.5M | 50.8M |
-| ResNet (chosen) | 135.8M (F) | 134.8M (Q_D/Q_R) |
+### Data size & model size (Fig. 13, Table 3)
+Trained on LAFAN1 alone, plus LAFAN1+AMASS (CMU & BMLHandball subsets) mixes at X% ∈ {12.5, 25, 50, 75, 100}, across ResNet (3/6/9 blocks, 1024/2048 dim) and MLP (2/4 layers, 1024/2048 dim). Tracking improves with total model capacity for almost all training mocaps (LAFAN1 saturates early, being close to the held-out CMU/BMLHandball test motions). Residual architectures outperform MLPs and scale to larger sizes; MLPs become unstable when scaled up. Total params for the configurations span 40.1M → 679.9M; the chosen ResNet⋆ (6-block, 2048 dim) is 440.5M.
 
-ResNet scales reliably; MLPs unstable / diverge at larger sizes.
-
-### Auxiliary rewards on/off (Fig. 15)
-Removing aux rewards: tracking 0.9806 → 0.9572 ↓ (looks better in sim) but causes major real-world instability (action rate, feet orientation diverge during training). Sim metrics deceptively improve while real performance collapses — paper notes this as a research-iteration trap.
+Per-component params for the ablated configurations (Table 3; F / Q_R columns):
+| Model | π | Q_R | F | Total |
+|---|---|---|---|---|
+| MLP 2-layer 1024d | 4.4M | 10.7M | 11.2M | 40.1M |
+| MLP 2-layer 2048d | 15.1M | 34.0M | 35.0M | 121.2M |
+| MLP 4-layer 1024d | 6.5M | 14.9M | 15.4M | 54.8M |
+| MLP 4-layer 2048d | 23.5M | 50.8M | 51.8M | 179.9M |
+| ResNet 3-block 2048d | 19.3M | 59.2M | 60.3M | 201.1M |
+| **ResNet⋆ 6-block 2048d (chosen)** | **31.9M** | **134.8M** | **135.9M** | **440.5M** |
+| ResNet 9-block 2048d | 44.5M | 210.4M | 211.5M | 679.9M |
 
 ### Reward inference data source (Fig. 14)
-LAFAN1 motions vs replay-buffer-derived inference: replay buffer covers a wider behavior set; some sparse rewards (e.g. move-ego-0.0) show occasional collapse repetitions due to subsampling.
+Reward inference using the online replay buffer vs the training motion set: both lower average reward-inference performance vs the default (400k replay-buffer subsample), with the larger drop when using the full training buffer — attributed to buffer samples being collected under domain randomization while the motion set is not. Some sparse rewards (e.g. move-ego-0.0) show occasional collapse/repetition under subsampling.
 
 ## Limitations (as stated by authors)
 1. **Scope tied to motion dataset.** Behaviors are bounded by the diversity of LAFAN1; no scaling-law study yet linking dataset size / sim data / architecture / model performance.
@@ -145,8 +144,10 @@ LAFAN1 motions vs replay-buffer-derived inference: replay buffer covers a wider 
 A counterweight to the "scale teleop data" hypothesis in humanoid VLAs: shows that purely-physical pretraining + unsupervised RL gives you most of the prompt-ability for free. SLERP interpolation between latents produces meaningful intermediate skills with zero retraining.
 
 ## Links
+- arXiv: https://arxiv.org/abs/2511.04131 (submitted 2025-11-06)
 - OpenReview: https://openreview.net/forum?id=jkhl2oI0g5
 - Project page: https://lecar-lab.github.io/BFM-Zero/
+- Code: https://github.com/LeCAR-Lab/BFM-Zero
 
 ## Related pages
 - [[HWC-Loco|ICLR-2026-HWC-Loco]]

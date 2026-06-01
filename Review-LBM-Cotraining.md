@@ -7,7 +7,7 @@
 > **arXiv:** [2602.01067](https://arxiv.org/abs/2602.01067) · Feb 1, 2026
 > **Code / data:** internal TRI; no public release announced as of Feb 2026
 
-This page sits in the [[Review-VLA-Architecture|VLA architectures review]] as a *training-recipe* contribution and pairs with [[NeurIPS-2025-Knowledge-Insulation|Knowledge Insulation]] (the canonical "how to protect the VLM during action training" result) as the *what data should you co-train on* companion.
+This page sits in the [[VLA architectures review|Review-VLA-Architecture]] as a *training-recipe* contribution and pairs with [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] (the canonical "how to protect the VLM during action training" result) as the *what data should you co-train on* companion.
 
 ---
 
@@ -19,7 +19,7 @@ Three findings overturn folk wisdom that had been propagating through 2025:
 
 1. **Web vision-language data and cross-embodiment robot data dominate** — they account for almost all of the +36 pp simulation gain and +45 pp real-world language-following gain.
 2. **Discrete action tokens (FAST, VQ-VAE) and latent video tokens do not help** at LBM scale — possibly hurt — despite being widely adopted in 2025 VLAs.
-3. **Explicit chain-of-thought conditioning at inference is harmful** for direct perception-to-action tasks; the gain people attributed to CoT is from training-time supervision, not inference-time conditioning. This empirically corroborates from a different angle the [[ICLR-2026-Hybrid-Training|Hybrid Training]] thesis.
+3. **Explicit chain-of-thought conditioning at inference is harmful** for direct perception-to-action tasks; the gain people attributed to CoT is from training-time supervision, not inference-time conditioning. This empirically corroborates from a different angle the [[Hybrid Training|ICLR-2026-Hybrid-Training]] thesis.
 
 Two further findings refine the recipe:
 
@@ -58,7 +58,7 @@ flowchart LR
   IMG[Multi-camera observation] --> VLM
   LANG[Language instruction] --> VLM
   STATE[Proprio state] --> VLM
-  VLM[PaliGemma2-3B-PT VLM<br/>frozen during action training]
+  VLM[PaliGemma2-3B-PT VLM<br/>trained jointly with action expert]
   VLM -- single observation token,<br/>extracted from last 4 layers --> COND[adaLN conditioning]
   COND --> AFT[ActionFT — 8-layer flow-matching transformer]
   AFT --> ACT[Action chunk: 16 steps<br/>relative EE pose + gripper width]
@@ -73,12 +73,14 @@ flowchart LR
   class AUX aux
 ```
 
-- **Backbone:** PaliGemma2-3B-PT (frozen during action training).
+- **Backbone:** PaliGemma2-3B-PT, **trained jointly** with the action expert (not frozen) — the VLM "can optionally be trained to generate text or discrete action tokens." This is essential to the paper's catastrophic-forgetting result: only because the VLM weights move can robot-only training erode its MMBench/GQA scores and VL co-training restore them.
 - **Action expert:** *ActionFT*, an 8-layer flow-matching transformer, conditioned via adaLN on a single observation token built from the last 4 layers of the VLM.
 - **Action representation:** continuous flow-matching for the primary head; auxiliary discrete heads added under specific co-training settings.
 - **Action horizon:** 16-step chunks.
 
 Loss = flow-matching MSE on continuous actions + cross-entropy on auxiliary token / language streams when present, weighted by computed masks.
+
+> **Note (correction):** an earlier version of this page described the VLM as "frozen during action training." The source describes a jointly-trained end-to-end system; the VLM is not frozen.
 
 This architecture is deliberately **close to the public PaliGemma-3B + flow-matching recipe** so the conclusions transfer to other LBM-class systems built on the same template (π0.5 / π0.6 / Steerable-π0.5, GR00T-N1.x family modulo backbone size).
 
@@ -129,7 +131,7 @@ Color coding: green = the paper's "effective" verdict, red = "no significant ben
 
 ### 4.2 Modality 2 — Dense language annotations of robot trajectories
 
-- **Source:** TRI-Ramen (~523 h of TRI's in-house manipulation demos).
+- **Source:** TRI-Ramen (~523 h of TRI's in-house manipulation demos — 403 tasks, 53,411 demonstrations on the dual-Franka platform).
 - **Two caption variants:**
   - *Scripted heuristics* — derive end-effector motion descriptions from action stream ("gripper moves left and down 5 cm, closes").
   - *GPT-5 captions* — vision-language model emits rich semantic captions for short trajectory segments at ~1–2 second intervals.
@@ -308,7 +310,7 @@ This is the paper's most direct dialogue with the broader 2026 reasoning-augment
 
 - **[[Hybrid Training|ICLR-2026-Hybrid-Training]]** had argued: the ECoT generalization gain is from training-time supervision; drop the reasoning at inference. TRI's controlled experiment **empirically validates** that thesis for the LBM-scale setting.
 - **[[Actions as Language|ICLR-2026-Actions-as-Language]]** had argued: subtask relabeling is the lever. TRI confirms: language captions of robot/human trajectories are the *most* valuable form of co-training, but only as **CE training targets**, not as **inference conditioning**.
-- **[[ICLR-2026-Embodied-R1|Embodied-R1]]** and **[[ICLR-2026-dVLA|dVLA]]** are the two papers that *do* make CoT-at-inference work — they pay either via RL (E-R1) or via parallel decoding (dVLA). TRI's paper sharpens their justification: vanilla CoT-at-inference doesn't pay off; you need a specific architectural or training reason to use it.
+- **[[Embodied-R1|ICLR-2026-Embodied-R1]]** and **[[dVLA|ICLR-2026-dVLA]]** are the two papers that *do* make CoT-at-inference work — they pay either via RL (E-R1) or via parallel decoding (dVLA). TRI's paper sharpens their justification: vanilla CoT-at-inference doesn't pay off; you need a specific architectural or training reason to use it.
 
 ---
 
@@ -322,7 +324,7 @@ The 2024–2025 consensus had been that discrete action tokens (FAST, BPE, VQ-VA
 2. Make actions look like language so that a frozen LM can be co-trained.
 3. Compress high-frequency action streams.
 
-[[NeurIPS-2025-Knowledge-Insulation|Knowledge Insulation]] — the foundation of π0.6/π0.7 — uses **FAST tokens specifically** as the CE training target for the VLM half, while the continuous flow-matching head remains the action head.
+[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] — the foundation of π0.6/π0.7 — uses **FAST tokens specifically** as the CE training target for the VLM half, while the continuous flow-matching head remains the action head.
 
 TRI's controlled experiment shows that, with this *exact* architecture (PaliGemma2 + flow-matching + auxiliary FAST CE head), **the FAST CE loss adds no measurable benefit and sometimes hurts unseen-task performance**.
 
@@ -351,7 +353,9 @@ Distilled from §III of the paper:
 
 ## 11. Full training recipe — hyperparameters, ratios & loss weights
 
-This section consolidates everything needed to reproduce the **Final Model** ("+Cross-Embodiment-Robot-Data" row in Table S1) — the recipe that achieved the best generalization in the paper. Numbers are pulled from Appendix 1B (Hyperparameter Ablation) and Appendix 2 (Training Details) of the paper.
+This section consolidates everything needed to reproduce the **Final Model** ("+Cross-Embodiment-Robot-Data" row in Table S1) — the recipe that achieved the best generalization in the paper. Numbers are pulled from Appendix 2 (Training Details), Table S1 (per-phase data ratios), Table S2 (shared hyperparameters), and Table S3 (human-video data composition).
+
+> **Note on "two-phase" vs "three-phase":** The paper's main text (Fig. 9) reports that the best *single-modality* policies are either **two-phase full co-training** (standard VL, human-video annotations) or **two-phase 1st-phase-only** (scripted/VLM robot annotations, cross-embodiment data). That statement is about *isolated* modalities. The **cumulative Final Model** (§III-C, "+Cross-Embodiment-Robot-Data") is a *separate* model that stacks all effective modalities, and in **Table S1 it has populated 1st-/2nd-/3rd-phase columns — i.e. it is genuinely three-phase**. The two are not in conflict: "two-phase" is the per-modality finding; "three-phase" is the stacked-recipe schedule. (Audit 2026-06: all numbers in this section were cross-checked against the arXiv HTML full text incl. appendix and confirmed — see report.)
 
 ### 11.1 Optimal data composition for the Final Model
 
@@ -458,7 +462,7 @@ where:
 
 If you only have a fixed budget and want the Final Model:
 
-1. **Architecture:** PaliGemma2-3B-PT (frozen) + 8-layer ActionFT flow-matching transformer, single observation token aggregated from last 4 VLM layers via adaLN.
+1. **Architecture:** PaliGemma2-3B-PT (`google/paligemma2-3b-pt-224`, trained jointly — not frozen) + 8-layer ActionFT flow-matching transformer, single observation token aggregated from last 4 VLM layers via adaLN.
 2. **Phase 1** (200k steps, BS=384, 16 H100 ≈ 64 h): VL : TRI-Ramen-LangAnno : Human-LangAnno = **1 : 1 : 1**. Pure CE — no continuous actions.
 3. **Phase 2** (200k steps, BS=256, ≈ 64 h): TRI-Ramen : VL : OXE-Ramen : Human-LangAnno = **4 : 1 : 4 : 1**. Introduce flow matching + keep CE.
 4. **Phase 3** (200k steps, BS=128, ≈ 64 h): TRI-Ramen : VL : Human-LangAnno = **9 : 0.5 : 0.5**. Drop OXE.
@@ -472,10 +476,10 @@ If you only have a fixed budget and want the Final Model:
 
 The paper is admirably explicit about its scope:
 
-- **One backbone (PaliGemma2-3B-PT, frozen).** The paper's verdicts may shift for an unfrozen backbone or a much larger one.
+- **One backbone (PaliGemma2-3B-PT, trained jointly).** The paper's verdicts may shift for a much larger backbone or a different VLM family.
 - **One action head (8-layer ActionFT, flow matching).** Does not test, e.g., discrete-diffusion action heads ([[ICLR-2026-Discrete-Diffusion-VLA]]) or AR action heads (OpenVLA-class).
 - **Eval is mostly bimanual Franka tabletop.** Mobile manipulation (π0.5), humanoid (GR00T), and dexterous-hand (UniHM) are not tested.
-- **VLM is frozen** — the co-training-vs-VLM-forgetting result is conditional on frozen weights. With unfrozen weights the picture may invert (and KI's specific gradient-routing argument would apply differently).
+- **VLM is trained jointly (not frozen)** — the co-training-vs-VLM-forgetting result is precisely an artifact of the VLM weights moving: robot-only training drifts them away from the pretrained VL optimum, and VL co-training pulls them back. KI's gradient-routing argument is the alternative design point (insulate the VLM from the continuous-action gradient) that this paper does not adopt.
 - **Caption-generator quality (GPT-5)** is the upper bound on the gain from caption-style modalities. Different vision-language captioners would change the absolute numbers.
 - **No long-horizon multi-step planning eval** at the level where CoT would actually be expected to pay. The CoT-doesn't-help conclusion is therefore a verdict for direct perception-to-action manipulation, not a universal claim. This is the single most likely place where follow-up work will find a counterexample.
 
@@ -496,8 +500,8 @@ What the field still needs:
 - [[Human-Video Pretraining|ICLR-2026-Human-Video-Pretraining]] — adjacent on human-video data
 - [[VLM4VLA|ICLR-2026-VLM4VLA]] — VLM-benchmark vs VLA-perf disambiguation
 - [[FASTER|ICLR-2026-FASTER]] — discrete-token tokenizer this paper finds unhelpful at LBM scale
-- [[Review-VLA-Architecture|VLA Architectures review]]
-- [[Review-VLM-Action-Connection|VLM↔Action Connection review]] — KI vs. cross-attention vs. shared-stack tradeoffs
-- [[Review-pi06|π0.6 long-form review]] · [[Review-pi07|π0.7 long-form review]] — the production baseline using KI
+- [[VLA Architectures review|Review-VLA-Architecture]]
+- [[VLM↔Action Connection review|Review-VLM-Action-Connection]] — KI vs. cross-attention vs. shared-stack tradeoffs
+- [[π0.6 long-form review|Review-pi06]] · [[π0.7 long-form review|Review-pi07]] — the production baseline using KI
 
 ← Back to [[Home]] · [[ICLR-2026]]

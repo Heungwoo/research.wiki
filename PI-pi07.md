@@ -2,7 +2,7 @@
 
 > **Venue:** Physical Intelligence (technical report) · **Date:** April 16, 2026
 > **Category:** Baseline (VLA Architecture + Data)
-> **Trend tag:** Baseline for Trend 1 (supersedes [[π0.6|ICLR-2026-pi06]])
+> **Trend tag:** Baseline for Trend 1 (supersedes [[π0.6|PI-pi06]])
 
 ## Approach diagram
 
@@ -44,18 +44,19 @@ Each component is **randomly dropped out** at train time (subgoal kept in 25%, s
 **Data:** the prompt-conditioning is what unlocks the real novelty — **heavy use of suboptimal data**: lower-quality demos, failure episodes, autonomous rollouts from π*0.6 RL training, human egocentric video, open-source robot data (DROID etc.), and web multimodal (VQA, detection, captioning). Metadata labels disambiguate each episode's quality so the model can *distill* RL-specialist behavior rather than average it away.
 
 ## Results
-On the four π*0.6 RL-specialist tasks (laundry, diverse laundry, box building, espresso), a **single general-purpose π0.7** matches or exceeds specialist success rate and throughput — **no task-specific post-training**. Also matches SFT specialists on shirt-inside-out, PB sandwich, drive-through-door, slice zucchini, peel, trash. **Zero-shot cross-embodiment:** π0.7 folds t-shirts on a UR5e (never trained for laundry on UR5e) at the level of expert teleoperators' first attempts. **Compositional generalization:** operates a never-seen air fryer from 2 tangentially-related training episodes + web priors. Ablations: removing metadata or eval-data both hurt — diverse data and detailed context are synergistic.
+On the four π*0.6 RL-specialist tasks (laundry, diverse laundry, box building, espresso), a **single general-purpose π0.7** matches or exceeds specialist success rate and throughput — **no task-specific post-training**. Also matches SFT specialists on shirt-inside-out, PB sandwich, drive-through-door, slice zucchini, peel, trash. **Zero-shot cross-embodiment:** π0.7 folds t-shirts on a UR5e (never trained for laundry on UR5e) at the level of expert teleoperators — **85.6% task progress / 80% success** vs. 10 experienced teleoperators' 90.9% / 80.6% — discovering embodiment-adapted strategies (e.g. single-arm or vertical grasps) rather than copying source behaviors. **Compositional generalization:** operates a never-seen air fryer (loading a sweet potato, unloading, toasting a bagel) with **zero air-fryer training episodes** in the robot data — only similar appliances seen in human and external datasets — by being coached through with step-by-step language. Ablations: removing metadata or eval-data both hurt — diverse data and detailed context are synergistic.
 
 ## Significance
 Shifts the frontier of the π series from "post-train per task" to "one prompt-steerable generalist." Three structural moves:
 1. **Prompt as the integration surface** — instead of changing architecture for new capabilities, package them as extra prompt modalities (à la LLM prompt expansion).
-2. **Suboptimal-data-as-a-feature** — RL rollouts and failures become *training signal* via metadata conditioning, sidestepping the [[π*0.6 + RECAP|ICLR-2026-RECAP]] detour for many tasks.
+2. **Suboptimal-data-as-a-feature** — RL rollouts and failures become *training signal* via metadata conditioning, sidestepping the [[π*0.6 + RECAP|PI-RECAP]] detour for many tasks.
 3. **World-model subgoal images** bring visual grounding into the prompt, complementing subtask text when language is ambiguous.
 Positions π0.7 as the new production baseline against which ICLR 2026's discrete-diffusion and memory VLAs will be compared, and gives the first π-series paper with strong claims of compositional (not just in-distribution) generalization.
 
 ## Links
 - Blog / project: https://www.pi.website/blog/pi07
 - Paper PDF: https://www.pi.website/download/pi07.pdf
+- arXiv (v1 Apr 16 2026, v2 Apr 24 2026): https://arxiv.org/abs/2604.15483
 - Project page: https://pi.website/pi07
 - π0.6 model card: https://website.pi-asset.com/pi06star/PI06_model_card.pdf
 - π*0.6 (RECAP) arXiv: https://arxiv.org/abs/2511.14759
@@ -69,8 +70,8 @@ For a long-form review with full results tables, all ablations, and limitations:
 
 ## Related pages
 - [[π series evolution|pi-series-evolution]] — side-by-side model/data/training comparison across π0 → π0.7
-- [[π0.6|ICLR-2026-pi06]] (direct predecessor)
-- [[π*0.6 + RECAP|ICLR-2026-RECAP]] (the RL sibling whose specialists π0.7 now distills)
+- [[π0.6|PI-pi06]] (direct predecessor)
+- [[π*0.6 + RECAP|PI-RECAP]] (the RL sibling whose specialists π0.7 now distills)
 - [[MemoryVLA|ICLR-2026-MemoryVLA]] (memory axis — π0.7 uses MEM-style history encoder)
 - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]] (the architectural alternative)
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]

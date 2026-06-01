@@ -3,7 +3,7 @@
 > **Venue:** CVPR 2026
 > **Category:** RL for VLA / Reward modeling
 > **Trend tag:** Trend 3
-> **Affiliations:** FlagOpen + BAAI + PKU
+> **Affiliations:** Peking University + BAAI + University of Sydney + CAS Institute of Automation (code released under the FlagOpen org)
 
 ## Approach diagram
 
@@ -12,9 +12,9 @@ flowchart LR
   INIT["initial state image"] --> PRM
   GOAL["goal state image"] --> PRM
   CURR["current state image"] --> PRM
-  PRM["General Process Reward Model<br/>VLM-based"] --> PROG["task progress estimate"]
-  PROG --> RWD["reward signal"]
-  RWD --> RL["VLA + RL fine-tune"]
+  GRM["General Reward Model (GRM)<br/>multi-view, step-aware"] --> PROG["step-wise progress estimate"]
+  PROG --> RWD["dense reward (Policy-Invariant Reward Shaping)"]
+  RWD --> RL["Dopamine-RL fine-tune"]
   RL --> POL["improved policy"]
 ```
 
@@ -24,11 +24,14 @@ RL fine-tuning of VLAs needs a **dense reward signal**. Designing reward functio
 
 ## Method
 
-**General Process Reward Model (PRM)** — a vision-language model that takes (initial state, goal state, current state) and predicts task progress as a scalar in [0, 1]. The PRM is **policy-invariant** (it scores states, not actions) and transfers across tasks within a domain. Used as the reward signal in standard RL fine-tuning of a base VLA policy.
+The method (**Dopamine-Reward**) learns a general-purpose, step-aware process reward model from **multi-view** inputs, motivated by two failures of prior PRMs: (1) lack of step-aware understanding plus reliance on single-view perception, and (2) theoretically-unsound reward shaping that induces a "semantic trap" misguiding policy optimization.
+
+- **General Reward Model (GRM)** — trained on a 3,400+ hour dataset. It ingests initial-state, goal-state, and before/after current-state images across multiple camera views plus the task text, and predicts relative progress/regress between state pairs. Two components: **Step-wise Reward Discretization** (structural understanding of manipulation steps) and **Multi-Perspective Reward Fusion** (overcomes single-view occlusion limits).
+- **Dopamine-RL** — a policy-learning framework using **Policy-Invariant Reward Shaping**: a theoretically-sound shaping that supplies dense rewards for efficient self-improvement *without altering the optimal policy*, thereby avoiding the semantic trap. (Note: "policy-invariant" here refers to optimal-policy-preserving shaping, not merely "scoring states.")
 
 ## Results
 
-Reports improvements on precision manipulation tasks where dense reward is hard to specify by hand. (Full numbers on project page.)
+Headline result: after one-shot adaptation of the GRM from a single expert trajectory, Dopamine-RL drives a policy from near-zero to **95% success with only ~150 online rollouts (≈1 hour of real-robot interaction)**, while retaining strong cross-task generalization. The GRM is reported to reach state-of-the-art accuracy in reward assessment.
 
 ## Significance
 

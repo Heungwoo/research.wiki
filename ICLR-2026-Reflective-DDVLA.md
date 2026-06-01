@@ -3,13 +3,13 @@
 > **Venue:** ICLR 2026
 > **Category:** VLA Architecture — Discrete diffusion / Autonomous driving
 > **Trend tag:** Diffusion · Reflective inference · Safety constraints
-> **Affiliations:** Li Auto, Tsinghua, HK PolyU, Microsoft (Li, Zheng, Wang, Wang, Zhao, Liu, Zhan, Zhan, Lang)
+> **Affiliations:** LiAuto, Tsinghua University (Li, Zheng, Wang, Wang, Zhao, Liu, Zhan, Zhan, Lang)
 
 ## Approach diagram
 
 ```mermaid
 flowchart LR
-  Obs[Multi-view cameras<br/>front, front-left, front-right<br/>+ ego state + nav instruction] --> Tok[Trajectory tokenizer<br/>2D codebook, Δg = 0.3 m]
+  Obs[Multi-view cameras<br/>front, front-left, front-right<br/>+ ego state + nav instruction] --> Tok[Trajectory tokenizer<br/>uniform 1D codebook per axis]
   Tok --> DLM[Discrete Diffusion LM<br/>LLaDA-V backbone, fine-tuned]
   DLM --> Goal[Goal-Conditioned Generation<br/>Top-K' goals, NMS dNMS = 0.9 m, K = 3]
   Goal --> Cand[K candidate trajectories]
@@ -31,7 +31,7 @@ End-to-end driving stacks struggle to encode physical / safety rules during trai
 
 ### 1. Trajectory discretization
 
-Each 2D waypoint `(x, y)` is quantized independently with a uniform 1D codebook over spatial range `[-M, M] = [-100, 100]` m at resolution `Δg = 0.3 m`, giving codebook size `|A| ≈ 667` per dimension. A trajectory of `N` waypoints is flattened into a length-`2N` token sequence
+Each 2D waypoint `(x, y)` is quantized independently with a uniform 1D codebook `A = {a₁, a₂, …}` over spatial range `[-M, M] = [-100, 100]` m (Table 4) at resolution `Δg`; the paper defines `Δg` symbolically but does not report a numeric value for it or the resulting codebook cardinality. A trajectory of `N` waypoints is flattened into a length-`2N` token sequence
 
 ```
 y = Q(τ) = (y1,x, y1,y, ..., yN,x, yN,y) ∈ A^{2N}
@@ -52,7 +52,7 @@ conditioned on context `c` = three camera views + ego state + language navigatio
 **Training hyperparameters (Table 4):**
 | Parameter | Value |
 |-----------|-------|
-| Dataset | NAVSIM `navtrain` split (80k samples) |
+| Dataset | NAVSIM training split (Table 4 does not name the split or sample count) |
 | Batch size | 16 |
 | Gradient accumulation | 1 |
 | Learning rate | 1 × 10⁻⁵ |
@@ -66,7 +66,7 @@ conditioned on context `c` = three camera views + ego state + language navigatio
 
 ### 3. Reflective Inference
 
-Three scoring functions (composition in Appendix E):
+Three scoring functions (implementation in Appendix C):
 - **Sglobal(τ):** overall trajectory quality including safety + coherence; returns 0 if any critical rule is violated.
 - **Ssafe(τ):** safety oracle that scores each waypoint by worst-violation-in-local-window.
 - **Slocal(ax, ay):** per-token-pair scorer used during local search.
@@ -79,7 +79,7 @@ Three scoring functions (composition in Appendix E):
 3. Diffusion inpainting regenerates the surrounding tokens conditioned on the safety anchors.
 4. Repeat until V is empty or budget = 10 iterations is hit; fall back to highest-Ssafe candidate otherwise.
 
-Empirically most violations are resolved in **1–3 iterations**, average 0.43.
+Empirically most violations are resolved in **1–3 iterations** (the paper does not report a numeric average).
 
 ## Comprehensive Results
 
@@ -115,34 +115,12 @@ Reflection improves over the no-RI baseline by **+3.9 DAC, +1.3 TTC, +0.8 NC, +7
 
 Goal-Conditioned generation primarily lifts EP (progress); Safety-Guided primarily lifts DAC and TTC. They are complementary.
 
-### Ablation: discretization granularity (Table 6)
-| Δg (m) | Codebook |A| | PDMS |
-|--------|--------------|------|
-| 0.1 | 2000 | 88.2 |
-| 0.2 | 1000 | 91.3 |
-| **0.3** | **667** | **91.1** |
-| 0.4 | 500 | 90.7 |
-| 0.5 | 400 | 91.2 |
-
-Excessively fine resolution hurts (large vocab → harder classification). 0.2–0.5 m is robust.
-
-### Inference latency (Table 5, single NVIDIA H20)
-
-| Component | Time (s) |
-|-----------|----------|
-| Stage 1 (Goal proposal + inpainting + scoring) | 6.82 |
-| Stage 2 (per iteration: safety check + search + scoring + regen) | 4.88 |
-| **Average total inference** | **~8.92 s** |
-
-Authors note this is a research prototype with no KV-caching, quantization, or C++ deployment; the search overhead (2.52 s) can be reduced to milliseconds with engineering work. Most safety violations are resolved within < 1 iteration on average, so worst-case 10-iteration latency is rarely hit.
-
 ### Other ablations
 - **Generation steps (Fig. 4a).** Non-monotonic: PDMS peaks at 5 steps, then declines.
 - **Goal candidates K and NMS dNMS (Fig. 4b).** Multi-modal goal generation gives a wider option set; scaling K beyond 3 yields diminishing returns.
 - **Exploration steps and max iterations (Fig. 4c).** PDMS scales positively with both → "inference-time scaling" exists for discrete-diffusion planners.
-- **Scorer-weight robustness (Table 7).** Setting `wEP = 0` causes minimal fluctuation; gains stem from reflection mechanism, not metric tuning.
 
-## Limitations (as stated by authors, Appendix G)
+## Limitations (as stated by authors, Appendix D)
 
 1. **Single-frame inputs.** Three-view images of the *current* frame only; velocity / motion of surrounding agents is unobserved. Future: incorporate history and predict obstacle trajectories jointly.
 2. **Reflection design.**
@@ -151,7 +129,7 @@ Authors note this is a research prototype with no KV-caching, quantization, or C
      - **Boundary oscillation** in narrow drivable space (discrete-token rounding error compounds).
      - **Navigation correctness** not encoded in the reward.
      - **Goal-point selection** is suboptimal in some scenarios; constrained search range can't recover.
-3. **Sample efficiency.** No engineering optimization yet (no KV cache, no C++); inference is far from real-time on this prototype.
+3. **Sample efficiency.** Limited engineering optimization so far; the authors note substantial room to improve inference efficiency (no concrete latency figures are reported in the paper).
 
 ## Significance & Positioning
 

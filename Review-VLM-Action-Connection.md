@@ -66,7 +66,7 @@ flowchart TB
 |---|---|---|
 | **OpenVLA** (CoRL 2024) | AR discrete tokens | 256 bins in extra vocab, AR next-token prediction via LLaMA-2 decoder |
 | **RT-2 / RT-X / π0-FAST** | AR with custom tokenizer | Same stream, FAST/DCT tokenizer compresses actions to fewer tokens |
-| **VLA-0** ([2510.13054](https://arxiv.org/abs/2510.13054)) | **Actions as plain text** | No new tokens at all — actions encoded as decimal numerals. Base VLM **untouched**. Beats π0.5-KI / OpenVLA-OFT / GR00T-N1 on LIBERO |
+| **VLA-0** ([2510.13054](https://arxiv.org/abs/2510.13054)) | **Actions as plain text** | No new tokens at all — actions encoded as decimal numerals; Qwen2.5-VL-3B backbone **untouched** (no action head/expert). **94.7% avg LIBERO** — beats all same-data methods (π0.5-KI, OpenVLA-OFT, SmolVLA) and, without large-scale robot pretraining, also beats large-data methods (π0, GR00T-N1, MolmoAct) |
 | **[[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]** ([2508.20072](https://arxiv.org/abs/2508.20072)) | Masked discrete diffusion | Action tokens in VLM vocab; parallel unmasking with adaptive order. 96.3% LIBERO |
 | **[[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]]** | Joint frame+action diffusion | Block-wise causal mask; action tokens attend to still-being-denoised future-image tokens |
 | **[[dVLA|ICLR-2026-dVLA]]** | Multimodal CoT in one stream | Discrete diffusion over future frames + text CoT + actions, all in parallel |
@@ -91,8 +91,8 @@ flowchart TB
 |---|---|---|
 | **π0** ([2410.24164](https://arxiv.org/abs/2410.24164)) | Smaller hidden/MLP, matched heads | Canonical π-style MoE action expert; the template every π-series release inherits |
 | **[[π0.5\|CoRL-2025-pi05]]** | Same | + autoregressive subtask text as prompt prefix; VLM re-forwards after subtask emission |
-| **[[π0.6\|ICLR-2026-pi06]]** | **860M, same layer count** | Backbone upgrade to Gemma3-4B; interface identical |
-| **[[π0.7\|ICLR-2026-pi07]]** | Same 860M | Interface *unchanged*; all deltas are prompt-side (subgoal images, metadata, CFG) |
+| **[[π0.6\|PI-pi06]]** | **860M, same layer count** | Backbone upgrade to Gemma3-4B; interface identical |
+| **[[π0.7\|PI-pi07]]** | Same 860M | Interface *unchanged*; all deltas are prompt-side (subgoal images, metadata, CFG) |
 | **FLOWER** ([2509.04996](https://arxiv.org/abs/2509.04996)) | ~950M | Efficient variant; prunes 50% LLM layers + Global-AdaLN; 200 H100-hr pretraining |
 | **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** | Same interface | **Gradient modifier, not a new interface.** Blocks flow-matching gradient from corrupting VLM weights |
 
@@ -159,7 +159,7 @@ flowchart TB
 **Exemplar:**
 
 - **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** ([2506.01953](https://arxiv.org/abs/2506.01953)) — the canonical example, and currently the only one.
-  - **Last 2 of 32 LLaVA-class LLM blocks = S1** (ablated optimum; performance saturates at 2)
+  - **Last 2 of 32 LLM blocks = S1** (Prismatic-VLM backbone: SigLIP+DINOv2 vision + LLaMA-2-7B LLM; ablated optimum — performance saturates at 2 of 32 shared blocks)
   - S2 = full 32 blocks at **1/4 the frequency** of S1 (1:4 ratio, ablated optimum)
   - S1 sees *extra modalities* S2 doesn't: 3D point clouds (lightweight tokenizer + shared encoder), robot state, noised actions
   - **117.7 Hz control** on NVIDIA 4090 with chunk=8
@@ -207,7 +207,7 @@ These don't define new interface patterns — they optimize existing ones:
 | Axis | Winner | Runner-up |
 |---|---|---|
 | **Lowest latency at production scale** | 2. Same-stack MoE (π0.6 @ 63 ms / chunk) | 6. Embedded (FiS @ 117.7 Hz control) |
-| **Best pretraining preservation** | 1. Unified stream VLA-0 (zero modification) | 2. Same-stack + KI |
+| **Best pretraining preservation** | 1. Unified stream VLA-0 (zero modification, 94.7% LIBERO) | 2. Same-stack + KI |
 | **Highest bandwidth VLM→action** | 3. Cross-attention | 1. Unified stream |
 | **Sharpest frequency decoupling** | 4. Latent condition (10 Hz S2 / 100 Hz S1) | 6. Embedded (1:4 ratio) |
 | **Most portable across VLM sizes** | 3. Cross-attention (VLM + expert can differ) | 7. Outside-the-VLM (plug-and-play) |
@@ -215,7 +215,7 @@ These don't define new interface patterns — they optimize existing ones:
 | **Best interpretability** | 4. Latent condition (inspectable summary) | 1. Unified stream (text CoT visible) |
 | **Cheapest to adapt to new task** | 7. Outside-the-VLM (RFS/PLD residual) | 5. FiLM adapters |
 | **Single unifying objective** | 1. Unified stream | — |
-| **Empirical best on LIBERO** | 1. VLA-0 (actions as text) beats π0.5-KI, OpenVLA-OFT, GR00T-N1 | 1. Discrete Diffusion VLA (96.3%) |
+| **Empirical best on LIBERO** | 1. Discrete Diffusion VLA (96.3%) | 1. VLA-0 (94.7%, actions as text) beats π0.5-KI/OpenVLA-OFT/SmolVLA (same data) and π0/GR00T-N1/MolmoAct (large data) |
 
 ---
 
@@ -225,7 +225,7 @@ These don't define new interface patterns — they optimize existing ones:
 
 2. **ICLR 2026 pulled the interface *back into* the VLM** via discrete diffusion ([[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA|ICLR-2026-dVLA]]). This collapses mechanisms 2 + 3 back to mechanism 1 by making the VLM *itself* generate actions through masked parallel denoising.
 
-3. **VLA-0's counter-swing**: the simplest mechanism (actions as text, zero architectural change) beats π0.5-KI / OpenVLA-OFT / GR00T-N1 on LIBERO. Suggests the "right" interface may be to **not have one**.
+3. **VLA-0's counter-swing**: the simplest mechanism (actions as text, zero architectural change) hits 94.7% avg LIBERO — beating same-data methods (π0.5-KI, OpenVLA-OFT, SmolVLA) and, with no large-scale robot pretraining, large-data methods (π0, GR00T-N1, MolmoAct). Suggests the "right" interface may be to **not have one**.
 
 4. **NeurIPS 2025 diversified dual-system interfaces into 3 distinct patterns at one conference**: cascaded latent ([[ThinkAct|NeurIPS-2025-ThinkAct]]), MoE-routed ([[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]), embedded-shared ([[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]). No consensus.
 

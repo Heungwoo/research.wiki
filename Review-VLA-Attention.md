@@ -165,7 +165,7 @@ flowchart LR
 
 *Legend: green `BIDIR` = bidirectional within block · green `✓` = attend to prior block · orange `CAUSAL` = causal within block · red `✗` = blocked.*
 
-Paper §II.B: *"We employ a block-causal masking scheme, such that the observation tokens and the subgoal image tokens use bidirectional attention within themselves, and goal-image tokens can additionally attend the observations. The following text tokens use causal attention. [...] The 50 [action] tokens attend bidirectionally to each other and can also attend to the VLM backbone activations."*
+Paper §VI.B (Model architecture): *"We employ a block-causal masking scheme, such that the observation tokens and the subgoal image tokens use bidirectional attention within themselves, and goal-image tokens can additionally attend the observations. The following text tokens use causal attention. [...] The 50 [action] tokens attend bidirectionally to each other and can also attend to the VLM backbone activations."*
 
 Why the switch?  When the prompt grew from `{task}` (π0/π0.5) to `{task, subtask, subgoal images, metadata, control mode}` (π0.7) with **independent dropout per component** + **CFG on metadata**, full bidirectional would let metadata leak into subtask, and CFG would have no defined "before/after". Causal text imposes an order that makes per-component dropout and CFG well-defined.
 
@@ -768,7 +768,7 @@ The reason every-layer image+text cross-attn was a problem: in a typical batch, 
 ## 8. Sources
 
 ### Primary papers (read directly)
-- **π0.7 paper** — https://www.pi.website/download/pi07.pdf · **§II.B (Model architecture) + Appendix B (Attention pattern)** are the authoritative sources for the conditional block-causal mask. Direct quote in §II.B: *"We employ a block-causal masking scheme..."*; Appendix B: *"in absence of image goals we use the same attention patterns as in π0.5, with global bidirectional attention between embeddings for all"*.
+- **π0.7 paper** — https://www.pi.website/download/pi07.pdf · **§VI.B (Model architecture) + Appendix B (Attention pattern, Fig. 19)** are the authoritative sources for the conditional block-causal mask. Direct quote in §VI.B: *"We employ a block-causal masking scheme..."*; Appendix B: *"in absence of image goals we use the same attention patterns as in π0.5, with global bidirectional attention between embeddings for all"*.
 - **GR00T N1 paper** — https://arxiv.org/abs/2503.14734 · §4 (architecture) for the original mid-layer cross-attn.
 - **GR00T N1.5/1.6/1.7** — research blog https://research.nvidia.com/labs/gear/ + code at https://github.com/NVIDIA/Isaac-GR00T (tags `n1.5-release`, `n1.6-release`, `n1.7-release`) — `gr00t/model/modules/dit.py`, `eagle_backbone.py`, `qwen3_backbone.py`.
 - **StarVLA** — https://arxiv.org/abs/2604.05014 · code https://github.com/starVLA/starVLA · StarVLA-α: https://arxiv.org/abs/2604.11757

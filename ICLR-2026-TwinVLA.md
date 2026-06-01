@@ -39,46 +39,34 @@ State-of-the-art bimanual VLAs (π0 with ~10,900 hours of proprietary bimanual d
 
 ## Comprehensive Results
 
-**Real-world (Anubis 6+6 DoF bimanual, 1 ego + 2 wrist cams; Fig. 5).** 5 tasks × 50 demos × 20 rollouts each:
+**Real-world (Anubis dual 6-DoF arms, parallel-jaw grippers, 1 ego + 2 wrist cams; Fig. 5, Table 6).** 3 long-horizon tasks × ~50 demos × 20 rollouts each. Per-task final-subtask completion rate (full task success):
 
-| Task | DP (271M) | RDT-1B (1.2B) | **TwinVLA (1.3B)** | π0 (3.3B, SOTA ref.) |
+| Task (final subtask) | DP (271M) | RDT-1B (1.2B) | **TwinVLA (1.3B)** | π0 (3.3B, SOTA ref.) |
 |---|---|---|---|---|
-| Fold towel | 0.0 | 30.0 | **45.0** | 90.0 |
-| Extract hexkey | 0.0 | 15.0 | **35.0** | 90.0 |
-| Carrot to bag | 45.0 | 35.0 | **80.0** | 80.0 |
-| Brush to dustpan | 45.0 | 40.0 | **80.0** | 80.0 |
-| Take towel off | 0.0 | 20.0 | **65.0** | 65.0 |
-| **Average** | 18.0 | 28.0 | **61.0** | 81.0 |
+| Carrot to bag (close bag) | 15.0 | 35.0 | **65.0** | 65.0 |
+| Brush to dustpan (put onto dustpan) | 35.0 | 40.0 | **80.0** | 80.0 |
+| Take towel off (entirely off) | 20.0 | 60.0 | **55.0** | 65.0 |
 
-TwinVLA matches or beats π0 on Carrot/Brush/Take towel off; matches at 80% on Brush; gap remains on the hardest precision tasks.
+TwinVLA significantly outperforms RDT-1B and DP on average and reaches comparable performance with the π0 skyline while trained only on target data. Per-task bottlenecks: carrot insertion (precise bag opening), brush insertion into dustpan, and the final towel unfolding that requires a successful arm-to-arm switch (where RDT-1B's 60% edges TwinVLA's 55%).
 
-**Simulation — RoboTwin 2.0 (50 tasks) and Tabletop-Sim (5 tasks).** Per Fig. 6 averages:
+**Simulation — RoboTwin 2.0 (50 tasks, Table 9) and Tabletop-Sim (4 single-tasks + language task, Table 8).** RoboTwin rows are the official 50-task averages; Tabletop-Sim rows average the 4 single-tasks (Dish drainer, Handover box, Lift box, Shoes table):
 
 | Suite | DP | RDT-1B | **TwinVLA** | π0 |
 |---|---|---|---|---|
-| RoboTwin Easy | 28.0 | 42.0 | **39.8** | 46.4 |
-| RoboTwin Hard | 8.9 | **24.9** | 21.4 | 16.4 |
-| Tabletop-Sim Easy | 0.6 | 13.7 | **75.8** | 72.5 |
-| Tabletop-Sim Hard | 18.7 | 39.8 | **42.9** | 45.6 |
-| **Overall avg** | 18.7 | 37.4 | **45.2** | 42.4 |
+| RoboTwin Easy | 28.0 | 34.5 | **42.0** | 46.4 |
+| RoboTwin Hard | 0.6 | **13.7** | 8.9 | 16.3 |
+| Tabletop-Sim Easy | 24.9 | 61.6 | **75.8** | 72.5 |
+| Tabletop-Sim Hard | 23.6 | 38.9 | **42.9** | 44.0 |
 
-TwinVLA actually outperforms π0 on Tabletop-Sim Easy (the harder coordination benchmark) and on the overall average across all four splits. RoboTwin Hard is the only suite where RDT-1B keeps pace.
+TwinVLA outperforms RDT-1B in most settings and even beats the π0 skyline on Tabletop-Sim Easy (the more coordination-heavy benchmark). RoboTwin Hard is the only suite where RDT-1B clearly keeps pace (TwinVLA 8.9 vs. RDT-1B 13.7).
 
 **Data efficiency (Fig. 7).** Tabletop-Sim Easy, varying demos per task: TwinVLA at 20 demos already approaches RDT-1B at 50 demos; at 50 demos, TwinVLA leads RDT-1B by a wide margin.
 
 **Compute (Fig. 2).** Total: TwinVLA needs **~800h single-arm + ~50 episodes bimanual + 25 H100-days**. RDT-1B: ~2,400h + ~1,440 H100-days. π0: ~10,900h + >1,000 H100-days.
 
-**Robustness (Table 1, Fold towel real-world):**
+**Robustness (Sec. 5.6).** Robustness is evaluated via the Tabletop-Sim *Hard* setting (unseen textures, object models, distractor objects) and RoboTwin's unseen evaluation language instructions. On Tabletop-Sim Hard, TwinVLA outperforms RDT-1B by **3.3%**, indicating retained robustness to unseen scenes despite no bimanual pretraining.
 
-| Model | Low light | Distractors |
-|---|---|---|
-| RDT-1B | 15.0 | 15.0 |
-| π0 | 40.0 | 60.0 |
-| TwinVLA | **45.0** | 25.0 |
-
-TwinVLA wins on illumination shift but underperforms π0 with distractors — likely a consequence of less diverse pretraining.
-
-**Language following ("Put X into pot", Fig. 8a):** TwinVLA 80.6 (sim) / 79.2 (real) beats RDT-1B (55.5 / 33.3) and even π0 (62.9 in real). Authors credit careful fine-tuning that preserves SingleVLA pretrained knowledge.
+**Language following ("Put X box into Y pot", 3 box × 2 pot = 6 instruction combos; Fig. 8a, Table 8 sim column):** TwinVLA **80.6** (Tabletop-Sim) beats RDT-1B (**55.5**) and even π0 (**79.2**). VLAs often disregard instructions after fine-tuning; authors credit careful fine-tuning that preserves SingleVLA pretrained knowledge.
 
 ## Ablation Studies
 
@@ -86,22 +74,21 @@ Sequential ablation (Fig. 8b) on real-world + Tabletop-Sim Easy, peeling compone
 
 | Variant | Sim ΔSR | Real ΔSR | Cumulative consequence |
 |---|---|---|---|
-| Full TwinVLA | — | — | 71.0 sim / 75.8 real (per Tabletop avg) |
-| w/o Attention re-weighting | −1.1 | −4.0 | +40% initial loss; modality importance shifts |
-| w/o MoE | additional −1.1 | additional −5.0 | +28% token length, +21% VRAM |
-| w/o Joint attention | additional −4.0 | additional **−27.0** | Catastrophic on real bimanual coordination |
-| Scratch (no OXE pretrain) | −4.6 vs. full | **−46.0** vs. full | Pretraining is the single biggest factor in real |
+| Full TwinVLA | — | — | baseline |
+| w/o Attention re-weighting | −1.1 | −1.2 | +40% initial fine-tuning loss; mitigates pretrain→finetune input distribution shift |
+| w/o MoE | additional −1.1 | — | +28% token length, +21% VRAM; MoE removes redundant shared-input processing |
+| w/o Joint attention | additional −4.0 | additional **−8.3** | Largest drop — confirms joint attention as the critical cross-arm coordination mechanism |
+| Scratch (no OXE pretrain) | −4.6 vs. full | **−32.9** vs. full | Single-arm pretraining is the single biggest factor in real |
 
-**Twin structure vs. monolithic.** TwinVLA beats RDT-1B (matched ~1.2-1.3B params) by 26.0% real, 5.0% sim, 21.8% language-following on average. The inductive bias of two-tower coordination outperforms monolithic learning at the same parameter budget.
+**Twin structure vs. monolithic.** TwinVLA beats RDT-1B (matched ~1.2-1.3B params) by **16.2% real, 5.0% sim, 25.1% language-following**. The inductive bias of two-tower coordination outperforms monolithic learning at the same parameter budget.
 
 ## Limitations stated by authors
-1. **Visual disparity between the two arms** differs from the single-arm pretraining distribution, limiting generalization. Future work: mechanisms that bridge this gap to allow integrating more diverse data and improve unseen-task generalization.
-2. **Absolute EEF action space** was chosen for embodiment-agnostic transfer, but absolute control accumulates drift and limits some control regimes; relative or shared action representations (Chi et al. 2024b) are flagged as future work.
+1. **Catastrophic forgetting of single-arm skills.** Because TwinVLA adapts a pretrained single-arm VLA's representations for bimanual tasks, the model forgets its single-arm manipulation skills after fine-tuning. Future work on mechanisms that prevent this forgetting could help integrate more diverse data, improve explainability, and improve unseen-task generalization.
+2. **Absolute EEF action space** was chosen for embodiment-agnostic transfer (joint positions are DOF-specific and unsuitable for transfer); relative or shared cross-embodiment action representations (Chi et al. 2024) are flagged as future work.
 
 Additionally observed in experiments (not formally framed as limitations):
-- TwinVLA underperforms π0 on the hardest real-world precision tasks (Fold towel, Extract hexkey: 45% / 35% vs. 90% / 90%).
-- Less robust to distractor objects than π0 (25% vs. 60% on Fold towel).
-- RoboTwin Hard is the only sim suite where TwinVLA loses to RDT-1B.
+- TwinVLA stays below the π0 skyline on the real-world tasks overall (π0 uses ~10,900h proprietary bimanual data and 3.3B params), and on the hardest precision step (Take towel "entirely off") RDT-1B's 60% even edges TwinVLA's 55%.
+- RoboTwin Hard is the only sim suite where TwinVLA loses to RDT-1B (8.9 vs. 13.7).
 
 ## Significance & Positioning
 TwinVLA is the most concrete "compose, don't scale" answer to the bimanual data scarcity problem. The contributions are:
@@ -112,7 +99,7 @@ TwinVLA is the most concrete "compose, don't scale" answer to the bimanual data 
 
 Compared to:
 - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]] — also modular but at the policy-ensemble level; TwinVLA composes *inside* the backbone via joint attention.
-- [[π0.6|ICLR-2026-pi06]] — the data-scale upper bound TwinVLA narrows the gap toward.
+- [[π0.6|PI-pi06]] — the data-scale upper bound TwinVLA narrows the gap toward.
 - [[X-VLA|ICLR-2026-X-VLA]] — cross-embodiment monolithic approach.
 - [[VLBiMan|ICLR-2026-VLBiMan]] — also tackles bimanual data scarcity, but via one-shot demo + VLM grounding rather than two pretrained policies.
 
@@ -124,7 +111,7 @@ The neuroscience analogy (SMA + corpus callosum coordinating arm-specific motor 
 
 ## Related pages
 - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]] — policy composition
-- [[π0.6|ICLR-2026-pi06]]
+- [[π0.6|PI-pi06]]
 - [[X-VLA|ICLR-2026-X-VLA]]
 - [[VLBiMan|ICLR-2026-VLBiMan]] — sibling bimanual data-efficient approach
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]

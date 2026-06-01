@@ -48,7 +48,7 @@ Concretely the paper attacks four open questions:
 
 ## Method
 
-**Backbone (LBM under study).** PaliGemma2-3B-PT VLM (frozen during action training) feeds an 8-layer **ActionFT** flow-matching transformer via adaLN conditioning. Action chunk = 16 steps of relative end-effector poses + gripper width. A small auxiliary discrete-token head is added when training with discrete-action losses (CE) alongside flow matching (FM).
+**Backbone (LBM under study).** PaliGemma2-3B-PT VLM (`google/paligemma2-3b-pt-224`, **fine-tuned** during co-training — its trainability is exactly what makes the MMBench/GQA preservation finding possible) feeds an 8-layer **ActionFT** flow-matching transformer. A single global conditioning token is extracted from the VLM's last four layers and injected into every ActionFT layer via an adaLN MLP (alongside the flow-matching timestep). Action chunk = 16 steps (~1.6 s at 10 Hz) of relative end-effector poses w.r.t. the station base frame + gripper widths. A small auxiliary discrete-token head is added when training with discrete-action losses (CE) alongside flow matching (FM).
 
 **Five co-training modalities studied:**
 
@@ -107,7 +107,7 @@ Distribution-shift robustness (lighting, textures, camera, backgrounds) climbs i
 This is the first **controlled** ablation of co-training modalities × training schedules at LBM scale, and it overturns three pieces of folk wisdom that had been propagating through 2025–2026:
 
 1. **"More data modalities are always better."** Wrong — discrete-action token modalities (FAST, VQ-VAE) and latent video tokens add noise without benefit at scale.
-2. **"Chain-of-thought is universally helpful."** Wrong for direct perception-to-action manipulation — CoT only helps when there is real multi-step planning to expose. This corroborates from a different angle the [[Hybrid Training|ICLR-2026-Hybrid-Training]] / [[ICLR-2026-Actions-as-Language|Actions as Language]] line that ECoT's gain comes from training-time supervision, not inference-time conditioning.
+2. **"Chain-of-thought is universally helpful."** Wrong for direct perception-to-action manipulation — CoT only helps when there is real multi-step planning to expose. This corroborates from a different angle the [[Hybrid Training|ICLR-2026-Hybrid-Training]] / [[Actions as Language|ICLR-2026-Actions-as-Language]] line that ECoT's gain comes from training-time supervision, not inference-time conditioning.
 3. **"Cross-embodiment data should be co-trained throughout."** Wrong — it pays off when used in phase 1 only, then dropped for phase-2 specialization. The opposite of what naïve "more data is more better" intuition predicts.
 
 It also gives the community three concrete recipes:

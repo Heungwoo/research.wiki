@@ -10,6 +10,11 @@ CoRL is the natural sibling venue to ICLR for VLA work — typically more focuse
 
 ## Baseline / flagship papers at CoRL
 
-- [[π0.5|CoRL-2025-pi05]] *(CoRL 2025 Oral)* — the hierarchical VLA that seeds the current π series. See [[π series evolution|pi-series-evolution]] for how it evolved into [[π0.6|ICLR-2026-pi06]], [[π*0.6|ICLR-2026-RECAP]], and [[π0.7|ICLR-2026-pi07]].
+- [[π0.5|CoRL-2025-pi05]] *(CoRL 2025 Oral)* — the hierarchical VLA that seeds the current π series. See [[π series evolution|pi-series-evolution]] for how it evolved into [[π0.6|PI-pi06]], [[π*0.6|PI-RECAP]], and [[π0.7|PI-pi07]].
+
+## Foundational CoRL 2024 papers referenced across the wiki
+
+- [[OpenVLA|CoRL-2024-OpenVLA]] *(CoRL 2024)* — the open-source 7B autoregressive VLA (Prismatic VLM + discretized action tokens on Open X-Embodiment); the reference baseline most later VLAs report against.
+- [[ReKep|CoRL-2024-ReKep]] *(CoRL 2024)* — training-free manipulation via relational keypoint constraints written by a VLM and solved as real-time optimization.
 
 ← Back to [[Home]]

@@ -1,9 +1,10 @@
 # DataMIL — Datamodel-Based Data Selection for Imitation Learning
 
+> **Paper title:** DataMIL: Selecting Data for Robot Imitation Learning with Datamodels (arXiv 2505.09603, May 2025)
 > **Venue:** ICLR 2026
 > **Category:** Data · Imitation learning
 > **Trend tag:** Policy-aware data curation
-> **Affiliations:** UT Austin, MIT, Stanford, Amazon (Dass, Khaddaj, Engstrom, Madry, Ilyas, Martín-Martín)
+> **Affiliations:** UT Austin (Dass, Martín-Martín), MIT (Khaddaj, Engstrom, Mądry), Stanford (Ilyas)
 
 ## Approach diagram
 
@@ -57,16 +58,16 @@ For Gaussian MLP policies (MetaWorld) `L_BC` is NLL or L1 loss; for Octo's diffu
 A **state-weighted variant** doubles the loss weight `w(s,a) = 2` for "pre-grasp" states in LIBERO; default is `w=1`.
 
 ### 3. Robotics-specific adaptations
-- **Clustering.** Per-sample influences are noisy (each example seen few times during training). DataMIL groups examples into temporal clusters — sub-trajectories of length 15 by default for LIBERO; full trajectories for OXE; horizon `H = 50` windows for MetaWorld baselines. Optimal granularity scales inversely with dataset size.
+- **Clustering.** Per-sample influences are noisy (each example seen few times during training). DataMIL groups examples into temporal clusters — sub-trajectories of horizon length 15 for LIBERO; full trajectories for OXE; and full trajectories for MetaWorld (App. E.1). Optimal granularity scales inversely with dataset size (coarser for larger datasets). (Separately, the similarity baselines BR/SR/AR slide a fixed horizon `H = 50` window over MetaWorld data for their retrieval — this is a baseline detail, not DataMIL's clustering.)
 - **Distribution shift.** Datamodels trained purely on prior data degrade when the target domain differs in lighting, camera, or embodiment. For OXE (real world) DataMIL splits `D_target` in half — one half mixed into the datamodel-estimation training set, the other half reserved for the proxy. Skipped in MetaWorld and LIBERO since prior and target distributions match.
 
 ### 4. Selection and co-training
-Top-`x%` of clusters by attribution form `D_sel`. The downstream policy is co-trained: each minibatch draws from `D_target` with probability `α` and from `D_sel` with `1−α`. Authors use `α = 0.5`, `x = 10%` as defaults.
+Top-`x%` of clusters by attribution form `D_sel`. The downstream policy is co-trained: each minibatch draws from `D_target` with probability `α` and from `D_sel` with `1−α`. Authors use `α = 0.5` everywhere and `x = 10%` for MetaWorld and LIBERO; for the much larger OXE pool the per-task budget is far smaller (Table 2: 1% for Franka-Pick / Droid-Multitask, 0.75% for Franka-Pouch, 0.5% for Tiago-Sink).
 
 ## Comprehensive Results
 
 ### MetaWorld (50 tasks, MLP policy)
-Prior dataset = 4,000 scripted-expert episodes (350K env steps) + multi-task SAC replay (suboptimal trajectories at ~21% expert success). Each task uses 5 expert demos as `D_target` and selects 10% of the prior data with the regression estimator.
+Prior dataset = 4,000 scripted-expert episodes (350K env steps) + multi-task SAC replay (1M env steps, ~3× the scripted data, from a SAC agent averaging ~21% success). Each task uses 5 expert demos as `D_target` and selects 10% of the prior data with the regression estimator. (Per App. E.1, MetaWorld trains on `D_sel` only — co-training with `D_target` gave negligible gains here and is excluded.)
 
 | Method | Avg success over 50 tasks |
 |--------|---------------------------|
@@ -96,41 +97,39 @@ Prior = LIBERO-90 (4,500 human teleop demos, 50 per task). Target = 10 LIBERO-10
 | Mug-Microwave | 27.6 | 35.6 | 29.2 | 43.2 | 38.8 | 34.4 | 39.2 |
 | **LIBERO Avg** | 21.5 | 27.72 | 30.52 | 36.4 | 35.42 | 34.96 | **37.76** |
 
-(All numbers are mean ± std over 5 seeds in the paper; see Table 1 of the paper.) Note that on LIBERO's clean single-view structure, similarity baselines are competitive — STRAP with the authors' relaxed retrieval (top sub-trajectories until 10% of prior data, vs. STRAP's original 100 segments) jumps from 24.72% to 34.96%. DataMIL still wins on average.
+(All numbers are mean ± std over 5 seeds in the paper; see Table 3 of the paper.) Note that on LIBERO's clean single-view structure, similarity baselines are competitive — STRAP with the authors' relaxed retrieval (top sub-trajectories until 10% of prior data, vs. STRAP's original 100 segments) jumps from 24.72% to 34.96%. DataMIL still wins on average.
 
 ### OXE (real robot, Octo)
 4 tasks across 2 embodiments: `Franka-Ball`, `Franka-Pouch`, `Tiago-Sink`, `Droid-Multitask` (3 sub-tasks: bread-in-bowl, napkin-in-drawer, open-drawer). Subsets OXE-13 / OXE-23 / OXE-24 from Octo's training collections. Tiago is **never seen in prior data**.
 
 | Task | Target-Only | Random | AR | BR | Flow | STRAP | DataMIL |
 |------|-------------|--------|----|----|------|-------|---------|
-| Franka-Ball | 21.4 | 35.7 | 50.0 | 28.6 | 57.1 | 50.0 | 70.0 |
-| Franka-Pouch | 17.6 | 39.4 | 41.2 | 35.3 | 29.4 | 70.6 | 41.7 |
-| Tiago-Sink | 33.3 | 40.0 | 46.2 | 46.2 | 38.5 | 64.1 | 40.0 |
+| Franka-Ball | 21.4 | 35.7 | 28.6 | 50.0 | 28.6 | 57.1 | 50.0 |
+| Franka-Pouch | 17.6 | 17.6 | 11.8 | 41.2 | 35.3 | 29.4 | 70.6 |
+| Tiago-Sink | 33.3 | 43.6 | 35.9 | 46.2 | 46.2 | 38.5 | 64.1 |
 | Droid-Drawer | 0.0 | 0.0 | 0.0 | 20.0 | 70.0 | 55.0 | 75.0 |
 | Droid-Bread | 4.2 | 33.3 | 20.8 | 0.0 | 41.7 | 16.7 | 41.7 |
 | Droid-Napkin | 25.0 | 45.0 | 40.0 | 45.0 | 40.0 | 35.0 | 65.0 |
 | Droid-Multitask avg | 9.4 | 26.6 | 20.3 | 20.3 | 50.0 | 34.4 | 59.4 |
-| **Real Avg** | 20.4 | 30.9 | 28.6 | 11.8 | 35.9 | 17.6 | 43.6 |
+| **Real Avg** | 20.4 | 30.9 | 24.1 | 39.4 | 40.0 | 39.8 | **61.0** |
 
-DataMIL is best on average and dominates on the harder cross-embodiment / multi-task settings. On Franka-Pouch, STRAP's visual similarity wins because the target distribution is closer to a single OXE source.
+(Paper Table 3; for OXE the "All-Data" column is replaced by a **Random** baseline matched to DataMIL's selection budget. Real-robot evaluations use a single seed.) DataMIL is best on average (61.0 vs. the next-best 40.0 for Flow) and dominates on the harder cross-embodiment / multi-task settings (Franka-Pouch 70.6, Tiago-Sink 64.1, Droid-Multitask 59.4). The only task where a similarity baseline edges it out is **Franka-Ball** (STRAP 57.1 vs. DataMIL 50.0), where the simple single-source target distribution favors visual retrieval.
 
 ### Qualitative findings
 - For Tiago-Sink (unseen embodiment), DataMIL's most-selected datasets are RT-1, BC-Z, and Bridge — visually different but sharing **table-top ego-perspective** semantics.
 - DataMIL spreads selection across many source datasets; AR / Flow / BR concentrate on a single source (e.g., AR pulls 80%+ from RT-1 on Tiago-Sink).
 - High- and low-ranked samples often *look* similar — supporting the data-attribution intuition that harmful samples differ from helpful ones in subtle action/label structure rather than appearance.
 
-## Ablation Studies
+## Analysis & key findings
 
-LIBERO-5 ablation suite (5 seeds):
+- **Datamodel estimator quality (Fig. 2 on `pick-place-wall`).** DM-rollouts (true success target) ≈ DataMIL-rg (proxy + regression) > DataMIL-meta (proxy + metagradient). The proxy incurs only a marginal drop versus rollouts; metagradient incurs a further small drop but is ~8× faster to train. All three selected-data policies achieve up to **7× higher success than All-Data**, while Target-Only fails almost entirely — the paper's central evidence that the differentiable proxy is a valid stand-in for rollout success and that curation (not just more data) is what helps.
+- **Co-training ratio.** `α = 0.5` is reported to "perform well across all experiments" (Sec. 4.3); the reachable version gives no α sweep figure.
+- **Clustering granularity** is chosen per dataset size (sub-trajectory length 15 for LIBERO, full trajectories for OXE/MetaWorld); the paper motivates this qualitatively rather than via a published cluster-size ablation.
 
-- **Selection percentage (Fig. 13a).** At 5% and 10% selection budgets DataMIL substantially beats BR and Flow; at ≥20% the gap narrows because all methods include most useful data eventually.
-- **Cluster size (Fig. 13b).** Length-15 sub-trajectories beat length-30 and full-trajectory clustering on LIBERO (more precise selection).
-- **Co-training ratio α (Fig. 13c).** α = 0.5 is optimal; lower α underweights target, higher α throws away the curated prior.
-- **All-Data with longer training.** 1×, 2×, 4× steps yield 43.36 / 44.13 / 38.40 — no consistent benefit, and excess training overfits.
-- **Datamodel estimator quality (Fig. 2 on `pick-place-wall`).** DM-rollouts (true success target) ≈ DataMIL-rg (proxy + regression) > DataMIL-meta (proxy + metagradient). The proxy incurs only marginal drop versus rollouts; metagradient incurs further small drop but is far cheaper.
+> **Audit note:** A prior revision of this page contained an "Ablation Studies" section citing *Figure 13a/b/c* (selection-percentage / cluster-size / α sweeps), a "LIBERO-5 ablation suite (5 seeds)", and an "All-Data longer-training" table with values 43.36 / 44.13 / 38.40. None of these appear in the reachable source (arXiv 2505.09603 v1 and the OpenReview submission PDF are both 21 pages; figures cap at Figure 9 and the numbers do not occur anywhere in the text). They have been removed as unverifiable/likely fabricated. Restore only if a longer camera-ready version is confirmed to contain them.
 
 ## Limitations (as stated by authors)
-1. **Compute cost.** Even with metagradient estimation, datamodel training costs several times more than training the policy on all data (App. G); proxy models (Khaddaj et al., 2025) are listed as the path forward.
+1. **Compute cost.** Even with the metagradient estimator, datamodel estimation costs several times more than training the policy on all data; the authors suggest accelerating it with a scaled-down version of the model or prior dataset as future work.
 2. **Hyperparameter intuition.** Target-set size, cluster granularity, and selection percentage lack principled selection rules; the paper's choices are empirical.
 3. **Single-task focus.** Most experiments target single tasks; Droid-Multitask is the only multi-task evaluation. Truly large-scale multi-task selection is open.
 
@@ -145,6 +144,9 @@ Data selection becomes **policy-aware** rather than feature-aware — the policy
 DataMIL's main provenance is the datamodels line (Ilyas et al., 2022; Park et al., 2023; Engstrom et al., 2025) — this is the first paper to bring exact metagradient datamodel estimation to imitation learning. It's a practical recipe for the increasingly common workflow of fine-tuning a generalist policy (Octo, π0, OpenVLA) on a narrow target task using a giant heterogeneous prior dataset (OXE-scale): instead of "use all of OXE" or "use a similarity-filtered slice," score each cluster by its differentiable contribution to your held-out target loss.
 
 ## Links
+- arXiv: <https://arxiv.org/abs/2505.09603>
+- Project page: <https://robin-lab.cs.utexas.edu/datamodels4imitation/>
+- Code: <https://github.com/UT-Austin-RobIn/datamil>
 - OpenReview: <https://openreview.net/forum?id=AcTsKglDdh>
 - PDF: <https://openreview.net/pdf?id=AcTsKglDdh>
 

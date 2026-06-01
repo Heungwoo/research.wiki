@@ -9,14 +9,14 @@
 
 ```mermaid
 flowchart LR
-  LIB["LIBERO base benchmark"] --> PERT["7-axis perturbation framework"]
-  PERT --> AX1["lighting"]
-  PERT --> AX2["camera pose"]
-  PERT --> AX3["object texture"]
-  PERT --> AX4["distractor objects"]
-  PERT --> AX5["language paraphrase"]
-  PERT --> AX6["scene clutter"]
-  PERT --> AX7["physics parameter"]
+  LIB["LIBERO base benchmark"] --> PERT["7-factor perturbation framework"]
+  PERT --> AX1["light conditions"]
+  PERT --> AX2["camera viewpoints"]
+  PERT --> AX3["background textures"]
+  PERT --> AX4["objects layout"]
+  PERT --> AX5["language instructions"]
+  PERT --> AX6["robot initial states"]
+  PERT --> AX7["sensor noise"]
   AX1 --> EVAL["evaluate top VLAs"]
   AX2 --> EVAL
   AX3 --> EVAL
@@ -33,11 +33,13 @@ Standard LIBERO numbers are at saturation — top VLAs all report **95 %+**. But
 
 ## Method
 
-An **automated 7-axis perturbation framework** that systematically varies lighting, camera pose, object texture, distractors, language paraphrasing, scene clutter, and physics parameters in LIBERO. Each axis can be scaled independently, producing a "**progressive robustness**" suite.
+An **automated 7-factor perturbation framework** that systematically varies **objects layout, camera viewpoints, robot initial states, language instructions, light conditions, background textures, and sensor noise** in LIBERO. Tasks are stratified into **five difficulty levels**, producing a "**progressive robustness**" suite of **10,030 tasks**.
 
 ## Results
 
-**Top VLAs drop from 95 %+ to under 30 %** under modest perturbations. The exact axes that hurt most vary by model.
+Across **nine models** (OpenVLA and its OFT variants, π₀ and π₀-fast, Nora, WorldVLA, UniVLA, RIPT-VLA), **top VLAs drop from 95 %+ to under 30 %** under modest perturbations. The most damaging factors are **camera viewpoints and robot initial states**, not the semantic/visual axes one might expect.
+
+A striking finding: models are **largely insensitive to language variations** — further experiments show the models **tend to ignore language instructions almost entirely**, relying instead on visual/spatial priors. This is arguably the paper's sharpest indictment of current VLAs as "vision-action" rather than true "vision-language-action" models.
 
 ## Significance
 
@@ -45,6 +47,9 @@ LIBERO-Plus is the **single most important benchmark paper at CVPR 2026** for th
 
 ## Links
 
+- arXiv: [2510.13626](https://arxiv.org/abs/2510.13626) (submitted Oct 2025, rev. Dec 2025)
+- Code: [github.com/sylvestf/LIBERO-plus](https://github.com/sylvestf/LIBERO-plus)
+- Project page: [sylvestf.github.io/LIBERO-plus](https://sylvestf.github.io/LIBERO-plus/)
 - CVPR Poster: #38735
 
 ## Related pages

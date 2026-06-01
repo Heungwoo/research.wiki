@@ -43,23 +43,23 @@ The framework natively supports both synchronous and asynchronous bimanual contr
 
 ## Comprehensive Results
 
-**Six basic bimanual tasks**, 25 trials each, success rates under "new placements + same objects" / "new placements + novel instances", with and without external interference (Table 1 of the paper).
+**Six basic bimanual tasks**, 20 trials each, success rates under "new placements + same objects" / "new placements + novel instances", with and without external interference (Table 1 of the paper).
 
 | Method | No-interf., same objs | No-interf., novel insts | With-interf., same objs | With-interf., novel insts |
 |--------|------------------------|--------------------------|--------------------------|----------------------------|
-| Mechanisms (Mao et al. 2023) | 26.7% | 12.7% | 13.3% | 4.0% |
-| MAGIC (Liu et al. 2025b) | 44.7% | 27.3% | 24.7% | 12.0% |
-| Robot-ABC (Ju et al. 2024) | 36.0% | 24.0% | 18.0% | 7.3% |
-| ReKep (Huang et al. 2024b) | 43.3% | 29.3% | 22.7% | 15.3% |
-| ReKep+ (oracle grasp) | 63.3% | 42.7% | 38.0% | 25.3% |
-| **VLBiMan** | **85.3%** | **78.0%** | **69.3%** | **59.3%** |
+| Mechanisms (Mao et al. 2023) | 28.3% | 12.5% | 13.3% | 3.3% |
+| MAGIC (Liu et al. 2025b) | 45.8% | 28.3% | 24.2% | 11.7% |
+| Robot-ABC (Ju et al. 2024) | 36.7% | 24.2% | 18.3% | 6.7% |
+| ReKep (Huang et al. 2024b) | 43.3% | 30.8% | 23.3% | 14.2% |
+| ReKep+ (oracle grasp) | 65.0% | 43.3% | 37.5% | 25.0% |
+| **VLBiMan** | **85.0%** | **78.3%** | **70.0%** | **59.2%** |
 
 **Four long-horizon multi-stage tasks** (Table 2): reorient+unscrew, unscrew+pouring, tool-use:spoon, tool-use:funnel. Composed tasks have *no additional one-shot demo* — they are inferred from constituent base skills.
 
 | Method | No-interf., same objs | No-interf., novel insts | With-interf., same objs | With-interf., novel insts |
 |--------|------------------------|--------------------------|--------------------------|----------------------------|
-| ReKep+ | 34.0% | 19.0% | 24.0% | 12.0% |
-| **VLBiMan** | **52.0%** | **41.0%** | **38.0%** | **24.0%** |
+| ReKep+ | 35.0% | 20.0% | 25.0% | 12.5% |
+| **VLBiMan** | **52.5%** | **41.3%** | **38.8%** | **25.0%** |
 
 **Cross-embodiment transfer:** VLBiMan executed on the humanoid Rokae platform (inserting, pouring, unscrew, reorient) **without retraining**, demonstrated qualitatively (Fig. 6 of the paper).
 
@@ -94,7 +94,7 @@ VLBiMan is a clean counter-example to the "scale teleop data" hypothesis for bim
 
 Compared to:
 - [[MoMaGen|ICLR-2026-MoMaGen]] and [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — VLBiMan does not learn a policy; it composes.
-- [[ReKep|CoRL-2024-ReKep]] — VLBiMan is demonstration-conditioned, avoiding the brittle prompt-engineering of pure zero-shot VLM pipelines.
+- ReKep — VLBiMan is demonstration-conditioned, avoiding the brittle prompt-engineering of pure zero-shot VLM pipelines.
 - [[TwinVLA|ICLR-2026-TwinVLA]] — both attack bimanual data scarcity, but TwinVLA composes two single-arm *policies* while VLBiMan composes *primitives* extracted from one demo.
 
 Aligned with the broader 2026 trend of using VLM priors as the adaptation layer rather than as the policy itself.

@@ -59,7 +59,7 @@ where M is a conditioning mask so supervision falls only on future frames.
 
 ### GE-Base pretraining (two stages)
 
-- **Data:** AgiBot-World-Beta — ~1M dual-arm manipulation episodes with three calibrated cameras and language annotations (Bu et al., 2025a). The paper cites "3,000 hours of paired video–language demonstrations."
+- **Data:** AgiBot-World-Beta — ~1M dual-arm manipulation episodes with three calibrated cameras and language annotations (Bu et al., 2025a). The abstract rounds this to "~3,000 hours"; §2.2 gives the precise figure of **2,967 hours** of paired video–language demonstrations.
 - **Stage I: Multi-Resolution Temporal Adaptation (GE-Base-MR).** 57-frame clips sampled at **3–30 Hz**, plus 4 sparse memory frames; clips compressed into an 8-frame latent space via a frozen video VAE. Trains spatiotemporal representations invariant to sampling rate. **Compute: 7 days × 32 GPUs.**
 - **Stage II: Low-Frequency Policy Alignment (GE-Base-LF).** Fine-tune on **9-frame clips at 5 Hz** with 4 memory frames; encoded to 2 latent frames; only generation components are updated. Aligns temporal abstraction with downstream control. **Compute: 3 days × 32 GPUs.**
 
@@ -76,7 +76,7 @@ This **block-wise alignment** is the paper's core architectural bet: instead of 
 **Training (3 stages, Figure 4 right).**
 1. **Action pre-training** on AgiBot-World-Beta: GE-Base-LF frozen; only the action decoder updates. Video generation disabled; 4 memory frames at 5 Hz; predict **54-step action chunks at 30 Hz**. **3 days × 16 GPUs.**
 2. **Stage 2: Task-specific video adaptation** — only video components updated on a composite of AgiBot-World + task-specific data. **12 hours × 8 GPUs.**
-3. **Stage 3: Task-specific action specialization** — full model fine-tuned. **24 hours × 8 GPUs.**
+3. **Stage 3: Task-specific action specialization** — full model fine-tuned. **~36 hours × 8 GPUs.**
 
 **Loss.** Velocity-matching identical in form to GE-Base:
 
@@ -92,9 +92,9 @@ GE-Act Fast supports a **54-step prediction window and 30 action steps within 20
 
 ## Comprehensive Results
 
-### EWMBench — embodied video generation (Figure 5)
+### EWMBench — embodied video generation (Figure 17)
 
-GE-Base vs seven SOTA video models in text-and-image-to-video setting. Aggregated table (b):
+GE-Base vs general video models in the unified text-and-image-to-video setting, evaluated on the EWMBench Scene / Motion / Semantics dimensions. The paper presents this as **Figure 17**, which combines a fine-grained radar plot (a) with an aggregated numeric table (b):
 
 | Model    | Scene  | Motion | Semantics | Score  |
 |----------|--------|--------|-----------|--------|
@@ -105,7 +105,9 @@ GE-Base vs seven SOTA video models in text-and-image-to-video setting. Aggregate
 | OpenSora | 0.9210 | 0.3442 | 1.8739    | 3.1392 |
 | LTX      | 0.9156 | 0.4002 | 1.6518    | 2.9676 |
 
-GE-Base dominates on Scene and Motion; Semantics is comparable to general video models — the paper attributes this to embodied-data pretraining capturing task-relevant spatiotemporal dynamics that generic video models lack.
+(Source: Figure 17(b) "Aggregated Evaluation Across Hierarchical Levels", arXiv:2508.05635 — values verified against the PDF.) GE-Base dominates on Scene and Motion; Semantics is comparable to general video models — the paper attributes this to embodied-data pretraining capturing task-relevant spatiotemporal dynamics that generic video models lack. The text (§6.3) states GE-Base "consistently outperforms the baselines across multiple evaluation dimensions," with notable strengths in temporal alignment and dynamic consistency. The accompanying human-preference study (Figure 18) shows EWMBench rankings concord with human judgments.
+
+> **Audit note (round 3, 2026-06-01):** a round-1 edit had removed this table, asserting the numbers were Table 2 (EnerVerse_FT) of the separate EWMBench benchmark paper ([arXiv:2505.09694](https://arxiv.org/abs/2505.09694)) and that no "GE-Base" row existed. That was a **WebFetch truncation false-positive**: the full PDF of the Genie Envisioner paper (arXiv:2508.05635) does contain this exact table as **Figure 17(b)**, with the **GE-Base** row at 0.9427 / 1.6676 / 2.0907 / 4.7010 and the Kling/Hailuo/COSMOS/OpenSora/LTX rows reproduced above verbatim. The table has been **restored**. (The original wiki heading had mislabeled it "Figure 5"; the correct figure number is 17.)
 
 ### AgiBot G1 in-domain manipulation (Figure 7)
 

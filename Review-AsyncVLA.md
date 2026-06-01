@@ -5,7 +5,7 @@
 > **Affiliations:** UC Berkeley (Hirose, Glossop, Levine) · Toyota Motor North America (Hirose) · Princeton (Shah)
 > **arXiv:** [2602.13476](https://arxiv.org/abs/2602.13476) · Feb 13, 2026
 
-This page sits alongside [[Review-System-0-1-2]] (hierarchical-control taxonomy) and [[Review-VLA-Architecture]] (dual-system category) as the **navigation** instance of cloud-edge VLA decomposition, and complements [[NeurIPS-2025-Real-Time-Chunking|RTC]] (intra-model latency) on the *inter-model* latency axis.
+This page sits alongside [[Review-System-0-1-2]] (hierarchical-control taxonomy) and [[Review-VLA-Architecture]] (dual-system category) as the **navigation** instance of cloud-edge VLA decomposition, and complements [[RTC|NeurIPS-2025-Real-Time-Chunking]] (intra-model latency) on the *inter-model* latency axis.
 
 ---
 
@@ -17,11 +17,11 @@ Hirose, Glossop, Shah, and Levine (Berkeley + Toyota + Princeton) build a **two-
 - A **76 M-parameter** Edge Adapter runs on the **robot** (Jetson Orin, 30 W) at 8 Hz.
 - The two communicate over **WiFi with up to 6 seconds of latency**.
 
-The Edge Adapter receives stale action-token embeddings from the cloud, **re-conditions them on the most recent observation plus the same delayed observation the cloud model used**, and emits a refined action chunk that the PD controller (10 Hz) executes.
+The Edge Adapter receives stale action-token embeddings from the cloud, **re-conditions them on the most recent observation plus the same delayed observation the cloud model used**, and emits a refined action chunk (8 steps at a 3 Hz control rate) that the PD controller (10 Hz velocity commands) executes.
 
 End-to-end fine-tuning teaches the cloud model to emit guidance that is **robust to being interpreted by the small edge model under delay**, and a trajectory-re-weighting strategy emphasizes the dynamic-interaction samples (collision avoidance, pedestrian yielding) where the async correction matters most.
 
-Result on a Vizbot ground robot in dynamic indoor + outdoor environments: **85% success vs. 45% (cloud-only) and 60% (edge-only)** — a **+40 pp** absolute improvement over SOTA navigation baselines, with **>10× fewer dynamic collisions** and **~30% faster** goal reaching.
+Result on a Vizbot ground robot in dynamic indoor + outdoor environments: **85% success vs. 45% (cloud-only) and 25% (edge-only)** — a **+40 pp** absolute improvement over the best single-system baseline (cloud-only, 45%), with **>10× fewer dynamic collisions** (0.10 vs. 1.05) and faster goal reaching (59.18 s vs. 70.73 s cloud-only / 80.07 s edge-only).
 
 The paper's headline contribution is **the first hierarchical VLA explicitly designed for *seconds*-scale latency** — every prior dual-system VLA (Fast-in-Slow, π0.5, Hi Robot, GR00T) assumes the S2↔S1 hand-off is < 300 ms because both systems live on the same machine.
 
@@ -106,6 +106,8 @@ That separation is exactly the System-2/System-1 division of labor — but distr
 
 Note that the Edge Adapter (**76 M**) is *smaller* than the OmniVLA-edge baseline (**108 M**) — the gain is not from a bigger edge model, but from the **decomposition** that lets the edge model focus on reactive correction while the cloud handles semantics.
 
+Architecturally the Edge Adapter is a lightweight **ViT** with a token projector that compresses the cloud's stale action-token embedding from **4×4096 → 1024** dimensions before fusing it with the edge observations.
+
 ---
 
 ## 4. Training pipeline
@@ -145,11 +147,11 @@ $$
 
 where $\mathcal{L}_\text{smooth}$ penalizes large step-to-step action changes (analogous to the smoothing terms in DSRL / Streaming Flow Policy).
 
-**Why stage 2 matters.** Without it, the cloud model is optimized only for "produce the correct action chunk if executed immediately" — but at deployment the chunk will be interpreted by a small edge model after up to 6 seconds of delay. Stage 2 bakes the asymmetric inference path into the cloud model's training distribution. This is a navigation-domain version of [[NeurIPS-2025-Knowledge-Insulation|Knowledge Insulation]]'s thesis that the deployment data path must be reflected in the training data path.
+**Why stage 2 matters.** Without it, the cloud model is optimized only for "produce the correct action chunk if executed immediately" — but at deployment the chunk will be interpreted by a small edge model after up to 6 seconds of delay. Stage 2 bakes the asymmetric inference path into the cloud model's training distribution. This is a navigation-domain version of [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]'s thesis that the deployment data path must be reflected in the training data path.
 
 ### 4.3 Training data
 
-GNM + LeLaN + SACSoN — the Levine-lab navigation dataset stack. Indoor + outdoor, language and pose goals, real human-co-presence trajectories.
+GNM (an aggregate of six public navigation datasets) + LeLaN + SACSoN (HuRoN, for pedestrian scenarios) — the Levine-lab navigation dataset stack. Indoor + outdoor, language and pose goals, real human-co-presence trajectories. Training used five H200 GPUs at an effective batch size of 180.
 
 ---
 
@@ -202,13 +204,19 @@ To stress-test, WiFi latency is varied from **0.28 seconds (clean lab)** to **6.
 
 | Method | Success rate | Static collisions | Dynamic collisions | Time to goal (s) |
 |---|---|---|---|---|
-| OmniVLA (8.26 B remote) | 45% | 0.70 | 1.05 | 89.79 |
-| OmniVLA-edge (108 M onboard) | 60% | 0.60 | 1.00 | 80.07 |
-| **AsyncVLA** | **85%** | **0.10** | **0.10** | **59.18** |
+| Method | SR↑ | Static col.↓ | Dynamic col.↓ | Time to goal (s)↓ | Lang. follow↑ |
+|---|---|---|---|---|---|
+| OmniVLA-edge (108 M onboard, 6 Hz) | 25% | 0.60 | 1.00 | 80.07 | 0.50 |
+| OmniVLA (8.26 B remote, 5 Hz) | 45% | 0.30 | 1.05 | 70.73 | 0.83 |
+| Ours w/o E2E (8.27 B + 76 M) | 25% | 0.60 | 1.05 | 82.78 | 0.75 |
+| Ours (workstation) (8.27 B + 76 M, WS only) | 30% | 0.70 | 0.50 | 89.79 | 0.67 |
+| **AsyncVLA** | **85%** | **0.10** | **0.10** | **59.18** | **0.75** |
 
-**+40 pp** absolute success gain over the best baseline.
-**>10× reduction** in both static and dynamic collisions.
-**~25–35% faster** goal reaching.
+**+40 pp** absolute success gain over the best single-system baseline (cloud-only, 45%).
+**~10× reduction** in dynamic collisions (0.10 vs. 1.00–1.05) and a 3–7× reduction in static collisions.
+Faster goal reaching (59.18 s vs. 70.73 s cloud-only).
+
+Note the striking ablation result: **neither the no-E2E variant (25% SR) nor the workstation-only variant (30% SR) comes close to the full system (85%)** — both the stage-2 joint fine-tuning and the actual cloud-edge asynchronous split are individually necessary. Removing either collapses success to baseline levels, even though those variants still have the same two-model architecture.
 
 ### 6.2 Robustness to WiFi latency
 
@@ -221,10 +229,10 @@ AsyncVLA's success curve is **flat at the 85% range** — the system is genuinel
 
 ### 6.3 Ablation reads
 
-- **Stage-2 end-to-end fine-tuning** — large gain (the cloud model needs to be trained to emit edge-friendly embeddings).
+- **Stage-2 end-to-end fine-tuning** — decisive: removing it (*Ours w/o E2E*) collapses SR from 85% to **25%**, the level of the edge-only baseline. The cloud model genuinely must be trained to emit edge-friendly embeddings.
 - **Both observations in the edge model** ($I_t$ + $I_{t-k}$) — required; ablating $I_{t-k}$ breaks the embedding interpretation.
 - **Trajectory re-weighting** — material on dynamic-obstacle subset, smaller on static.
-- **Cloud-edge vs. workstation-only** — the dual-architecture pattern itself is part of the win, not just having two heads on one machine. (This is a strong claim and worth more detail than the paper currently provides — see §10 limitations.)
+- **Cloud-edge vs. workstation-only** — *Ours (workstation)* (both halves co-located) reaches only **30%** SR, vs. 85% for the deployed async split. The asynchronous high-frequency edge refinement is itself part of the win, not just having two heads.
 
 ---
 
@@ -310,7 +318,7 @@ The paper is honest about its scope:
 - **5 Hz cloud + 8 Hz edge** — the choice is informed by Vizbot's dynamics. Manipulation would need higher rates.
 - **PD controller is the safety layer.** No formal safety analysis under cloud-edge delay; collision-free operation is *empirical*, not certified.
 - **Network model is WiFi-only.** No cellular, no Starlink, no mesh; jitter and packet-loss patterns differ across these.
-- **Cloud-vs-workstation ablation is thin.** The "ours (workstation)" baseline is reported but the breakdown of *why* moving to the cloud helps (when it does — distributed inference savings? specialization?) is not unpacked in detail.
+- **Cloud-vs-workstation ablation lacks mechanistic detail.** The "ours (workstation)" variant (30% SR) shows co-location underperforms the async split, but *why* the asynchronous high-frequency refinement helps so much — beyond reactive latency hiding — is not unpacked in detail.
 
 What the field still needs:
 
@@ -325,9 +333,9 @@ What the field still needs:
 ## 11. Pointers
 
 - **Per-paper page:** [[AsyncVLA|ICLR-2026-AsyncVLA]]
-- [[NeurIPS-2025-Real-Time-Chunking|RTC]] — intra-model latency complement
+- [[RTC|NeurIPS-2025-Real-Time-Chunking]] — intra-model latency complement
 - [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] — embedded ms-scale dual-system
-- [[π0.7|ICLR-2026-pi07]] — async subgoal-image refresh
+- [[π0.7|PI-pi07]] — async subgoal-image refresh
 - [[Steerable Policies|Review-Steerable-Policies]] — richer S2→S1 vocabulary
 - [[VLA Architectures|Review-VLA-Architecture]] — dual-system category
 - [[System 0/1/2 Review|Review-System-0-1-2]] — hierarchical-control taxonomy

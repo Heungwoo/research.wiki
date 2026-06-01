@@ -1,7 +1,7 @@
 # HinFlow — Translating Flow to Policy via Hindsight Online Imitation
 
 > **Venue:** ICLR 2026 · **OpenReview:** dQ6d5bgXtM
-> **Affiliation:** Tsinghua IIIS · Shanghai Qi Zhi · UCSD · WUSTL · SJTU · Moonshot AI (indirect)
+> **Affiliation:** Tsinghua IIIS · UCSD · WUSTL · Shanghai Qi Zhi · SJTU
 > **Category:** Imitation Learning — Hierarchical / pixel-flow planner / online self-imitation
 > **Trend tag:** Cross-embodiment video pretraining · hindsight relabeling · point-flow planners
 

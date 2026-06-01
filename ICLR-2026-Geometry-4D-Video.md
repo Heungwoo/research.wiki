@@ -1,6 +1,7 @@
 # Geometry-aware 4D Video Generation for Robot Manipulation
 
-> **Venue:** ICLR 2026
+> **Venue:** ICLR 2026 (Poster)
+> **Authors / affiliations:** Zeyi Liu, Shuang Li, Eric Cousineau, Siyuan Feng, Benjamin Burchfiel, Shuran Song — Stanford University + Toyota Research Institute
 > **Category:** World Model / Video-for-Actions
 > **Trend tag:** Trend 8 (geometry-aware video world models)
 
@@ -123,7 +124,7 @@ The model wins on every task on cross-view consistency and on most depth metrics
 | DP3 (3D point cloud) | 0.23 | 0.27 | 0.00 | 0.25 |
 | **OURS** | **0.73** | **0.67** | **0.53** | **0.64** |
 
-Average **>50 % absolute** above the next-best baseline.
+The paper's headline claim is **>50 % absolute** average gain over the video-generation baseline Dreamitate (0.64 vs 0.12). Over the strongest behaviour-cloning baseline DP3 (0.25) the margin is +0.39 absolute.
 
 ### Compute / parameter cost (Table 3)
 | Method | Inference | Train memory | Trainable params |
@@ -133,6 +134,9 @@ Average **>50 % absolute** above the next-best baseline.
 | 4D Gaussian | 2 s | 2.8 GB | 856 k |
 | SVD (Dreamitate) | 13.4 s | 45.8 GB | 1.54 B |
 | SVD w/ MV attn | 15.1 s | 46.3 GB | 2.4 B |
+
+### Scaling to more views (Table 4)
+Without retraining, the two-view model extends to a 3rd+ view at inference by running an extra forward pass between the reference view and each new view (cost grows ~linearly in #views). On StoreCerealBoxUnderShelf, generating three views jointly degrades only gracefully: View 2 (w/ View 1) mIoU 0.62 / FVD 566.86 / AbsRel 0.09 / δ₁ 0.95; View 3 (w/ View 1) mIoU 0.54 / FVD 662.83 / AbsRel 0.12 / δ₁ 0.89.
 
 ## Ablation Studies
 

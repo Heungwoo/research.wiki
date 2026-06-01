@@ -3,7 +3,7 @@
 > **Venue:** CVPR 2026
 > **Category:** Reasoning / CoT VLA
 > **Trend tag:** Trend 4 (action-CoT vs. sketch-CoT)
-> **Affiliations:** NVIDIA Research Taiwan
+> **Affiliations:** NVIDIA · National Taiwan University · UIUC (NVIDIA Research Taiwan group; authors incl. Chi-Pin Huang, Fu-En Yang, Min-Hung Chen, Zhiding Yu, Jan Kautz, Yu-Chiang Frank Wang)
 
 ## Approach diagram
 
@@ -24,11 +24,11 @@ Reasoning VLAs (CoT-VLA, [[ThinkAct|NeurIPS-2025-ThinkAct]], [[ECoT-Lite|CoRL-20
 
 ## Method
 
-Distill the explicit text CoT into a **verbalizable latent CoT** — a small set of latent tokens that compress the reasoning trace while remaining *decodable* (you can recover the text post-hoc for interpretability). The student VLA matches the teacher's action distribution while running with a fraction of the token budget.
+Distill the explicit text CoT into a **verbalizable latent CoT** — a small set of compact continuous latents that compress both the *linguistic* and *visual* planning trace while remaining *decodable*: a dedicated verbalizer module recovers the text reasoning post-hoc for interpretability. Training uses a **preference-guided distillation objective** that aligns the student's manipulation trajectories with the teacher's, so the student inherits both planning modalities rather than just imitating text tokens. The student VLA matches the teacher's action distribution while running with a fraction of the token budget.
 
 ## Results
 
-**89.3 % inference-latency reduction** vs. ThinkAct-style explicit CoT at matched task accuracy. The latent-CoT tokens remain decodable into approximately the same text reasoning that the teacher produced.
+**Up to 89.3 % inference-latency reduction (≈9.3× speedup)** over state-of-the-art reasoning VLAs while maintaining performance. Evaluated across manipulation (SimplerEnv, LIBERO, RoboTwin2.0 bimanual), embodied reasoning (EgoPlan-Bench2, RoboVQA, OpenEQA), 10-shot few-shot adaptation on RoboTwin2.0, and failure recovery (RoboFAC-Sim/Real). The latent-CoT tokens remain decodable via the verbalizer into compact reasoning text.
 
 ## Significance
 

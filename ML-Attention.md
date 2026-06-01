@@ -179,7 +179,7 @@ GR00T (all versions) uses cross-attention from its DiT into the frozen/tuned VLM
 
 **The problem.** When head_dim grows (128+) and training scales past ~10B parameters, the raw dot-product `Q·Kᵀ` produces extreme-magnitude logits. Softmax saturates, gradients vanish on inactive entries and spike on active ones, and loss diverges.
 
-**The fix.** Normalize Q and K *separately*, *per-head*, before the dot-product. Qwen3 uses RMSNorm; others use LayerNorm.
+**The fix.** Normalize Q and K *separately*, *per-head*, before the dot-product. Qwen3 uses RMSNorm; the original QK-Norm paper (Henry et al. 2020, arXiv:2010.04245) used L2 normalization along the head dim with a learnable scale; other implementations use LayerNorm.
 
 ```mermaid
 flowchart LR
@@ -224,11 +224,11 @@ Total cost is **O(N·d²)** — linear in sequence length. The price is that eac
 
 ### 4.1 DeltaNet / Gated DeltaNet
 
-DeltaNet (2024) introduced a **gated** update rule inspired by Widrow–Hoff:
+DeltaNet uses a **delta-rule** update inspired by Widrow–Hoff (the delta rule for linear transformers is due to Schlag et al. 2021; arXiv:2406.06484 is the hardware-efficient *parallelization* of it over sequence length):
 ```
 S_t = S_{t-1} (I − β_t k_t k_tᵀ) + β_t v_t k_tᵀ
 ```
-The forget-factor `β_t` is data-dependent; this lets the model **erase old key-value associations** rather than only adding new ones. Gated DeltaNet (Qwen) extends this with a gating vector that modulates the state.
+The write-strength `β_t` is data-dependent; this lets the model **replace old key-value associations** (erase-then-write) rather than only adding new ones — the source of DeltaNet's stronger associative recall vs. plain linear attention. Gated DeltaNet (Qwen) adds a separate scalar **decay/forget gate** `α_t` that multiplicatively shrinks the whole state `S_{t-1}` each step, combining delta-rule replacement with Mamba-2-style gated decay.
 
 ### 4.2 Gated Attention
 
@@ -393,7 +393,8 @@ The discrete-diffusion refinement needs every action token to see every other, b
 - **FlashAttention-2** — [arXiv:2307.08691](https://arxiv.org/abs/2307.08691)
 - **GQA** — [arXiv:2305.13245](https://arxiv.org/abs/2305.13245)
 - **QK-Norm** — [arXiv:2010.04245](https://arxiv.org/abs/2010.04245)
-- **DeltaNet** — [arXiv:2406.06484](https://arxiv.org/abs/2406.06484)
+- **DeltaNet (delta rule, parallelized over sequence length)** — [arXiv:2406.06484](https://arxiv.org/abs/2406.06484)
+- **QK-Norm (Query-Key Normalization for Transformers)** — [arXiv:2010.04245](https://arxiv.org/abs/2010.04245)
 - **FlashAttention kernel usage in HuggingFace** — `transformers/models/qwen3/modeling_qwen3.py`
 
 ## Related pages

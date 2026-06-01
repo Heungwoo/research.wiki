@@ -68,7 +68,7 @@ LIBERO setup (Sec. B.2): per-suite fine-tuning on **8× A100**, batch 128, actio
 | Vanilla VLA | – | – | – | – | 66.1 / 63.5 | 54.7 |
 | Vanilla co-train | 20.5 | 47.1 | 21.4 | 66.7 | 70.2 / 66.5 | 61.1 |
 | +Spatially Guided | 28.4 | 68.1 | 25.5 | 72.5 | 78.8 / 70.0 | 67.4 |
-| +Spatially Pretrained | **28.6** | **86.2** | **25.5** | **74.3** | **84.6 / 75.9** | **73.2** |
+| +Spatially Pretrained | **28.6** | **71.2** | **25.5** | **74.3** | **84.6 / 75.9** | **73.2** |
 
 The two stages are individually helpful but compound when stacked.
 
@@ -110,7 +110,7 @@ The two stages are individually helpful but compound when stacked.
 | Vanilla VLA | 56.6 | 63.3 | 27.0 | 71.8 | 54.7 |
 | **ST4VLA** | **80.2** | **79.2** | 35.4 | 98.0 | **73.2** |
 
-vs. previous SOTA (GR00T N1.5): **+9.8** on WidowX, **+5.9** on Google-VM, **+5.3** on Google-VA.
+vs. GR00T N1.5 (the closest dual-system baseline): **+11.3** on WidowX (73.2 vs 61.9). On Google Robot Visual Matching ST4VLA's 84.6 also tops the strongest prior reported here (CogACT 74.8). (The paper does not state explicit "+X vs previous-SOTA" margins for the Google splits.)
 
 ### LIBERO (per-suite, 500 trials each, 8× A100, ~30k steps, ~20h)
 | Model | Spatial | Object | Goal | Long | Avg |
@@ -182,7 +182,7 @@ Versus other spatial / 3D contemporaries:
 - **GR00T N1.5** (NVIDIA) — closest in dual-system spirit (high-level planner + low-level controller). SP-VLA's pretraining on point/box/trajectory QA gives it a measurable edge on SimplerEnv WidowX (+11.3) and on real-world unseen-orientation tasks (+32).
 - **π0/π0.5-KI** — flow-matching monolithic VLAs that dominate LIBERO. SP-VLA matches them on LIBERO Avg (95.9 vs 94.3) and exceeds on the LIBERO-Long suite (92.6 vs 85.8), suggesting spatial priors specifically help long-horizon decomposition.
 
-The paper's positioning quote: *"strategically separates where and what to act from how to act."* This is the core architectural philosophy now common across [[GR00T N1.5|ICLR-2026-AsyncVLA]], [[π0.5|ICLR-2026-pi06]], and [[OneTwoVLA|ICLR-2026-OneTwoVLA]] — SP-VLA's specific contribution is the spatial-prompting + querying-transformer recipe to make the planner-to-actor link spatially grounded rather than just symbolic.
+The paper's positioning quote: *"strategically separates where and what to act from how to act."* This is the core architectural philosophy now common across [[GR00T N1.5|ICLR-2026-AsyncVLA]], [[π0.5|PI-pi06]], and [[OneTwoVLA|ICLR-2026-OneTwoVLA]] — SP-VLA's specific contribution is the spatial-prompting + querying-transformer recipe to make the planner-to-actor link spatially grounded rather than just symbolic.
 
 ## Links
 - OpenReview: https://openreview.net/forum?id=eKhOrQWAVJ
@@ -194,7 +194,7 @@ The paper's positioning quote: *"strategically separates where and what to act f
 - [[FALCON|ICLR-2026-Spatial-to-Actions]] — action-head spatial-token approach
 - [[PA3FF|ICLR-2026-PA3FF]] — natively 3D part-aware features
 - [[GR00T N1.5|ICLR-2026-AsyncVLA]]
-- [[π0.6|ICLR-2026-pi06]]
+- [[π0.6|PI-pi06]]
 - [[MV-RoboBench|ICLR-2026-Seeing-Across-Views]]
 
 ← Back to [[ICLR-2026]]

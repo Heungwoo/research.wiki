@@ -1,4 +1,4 @@
-# MoMaGen — Constraint-Aware Demo Generation for Bimanual Mobile Manipulation
+# MoMaGen — Generating Demonstrations under Soft and Hard Constraints for Multi-Step Bimanual Mobile Manipulation
 
 > **Venue:** ICLR 2026
 > **Category:** Data Generation — Bimanual Mobile Manipulation
@@ -157,8 +157,9 @@ Generated **Pick Cup** demos for a TIAGo robot using only a single source demo f
 - **w/o soft visibility:** drops navigation visibility (Tidy Table D0: 0.86 → 0.63) and policy success.
 - **w/o hard visibility:** drops data-generation success on multi-step tasks (Clean Pan D0: 0.51 → 0.24) because torso/cam configuration is no longer optimised for reachability.
 - **w/o all visibility:** worst across the board; mid-cluttered scenes especially affected.
-- **Failure analysis (Figure 8):** simulation instabilities account for ~35 % of failures on average; arm-level motion planning for ~40 %; base-level for ~26 %. In D2, base-related failures (sampling/IK/TrajOpt) rise sharply because of floor obstacles in tight corridors.
-- **Compute-cost analysis (Figure 9-10):** simulation execution dominates (e.g. base motion planning takes ~18 s but executing the plan in sim takes ~100 s). Base sampling cost rises from D0 → D2 as feasible base pose density falls.
+- **Failure analysis (Figure 8).** Across all three randomization levels, **simulation instabilities** (controller inaccuracies / stochastic simulator effects) account for ~**35 %** of failures on average; **arm-level motion planning** is the largest planner-related failure source at ~**40 %** on average, exceeding **base-level planning** at ~**26 %**. In D2, navigation-related failures (base sampling, base IK, base TrajOpt) rise sharply because of floor obstacles in an already tight navigation space.
+- **Generation cost.** The paper reports that each successful demonstration takes **0.1–1.3 GPU-hours** to generate, ranging from the cheapest task (Pick Cup) to the most expensive (Put Dishes Away), on a single NVIDIA TITAN RTX. cuRobo-based GPU motion generation is the dominant cost.
+- **Compute-cost breakdown (Figures 9–10).** Simulation execution dominates total compute, greatly exceeding the corresponding planning durations — e.g. base motion planning averages ~**18 s**, whereas executing that motion in simulation takes ~**100 s**. Base sampling shows high variance (ring-shaped random sampling around the target) and becomes increasingly expensive from **D0 → D2** as scene complexity rises and feasible base poses become scarcer.
 
 ## Limitations
 
@@ -181,12 +182,15 @@ MoMaGen is the first general data-generation method to **simultaneously handle t
 Compared to neighbours in the 2026 wiki:
 - [[VLBiMan|ICLR-2026-VLBiMan]] tackles bimanual one-shot generalisation at *test time* via VLM grounding; MoMaGen tackles the same scarcity problem at *training time* via diverse synthetic data. The two are complementary.
 - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] focuses on whole-body humanoid VLA architecture; MoMaGen focuses on the data substrate that such policies need.
-- The π0-LoRA result (60 % real success after 1000 synthetic + 40 real demos) is direct evidence that **synthetic-data pretraining is now a load-bearing component** of generalist policy fine-tuning recipes alongside [[π0.5|ICLR-2026-pi06]], [[π0.6|ICLR-2026-pi06]] / [[π0.7|ICLR-2026-pi07]].
+- The π0-LoRA result (60 % real success after 1000 synthetic + 40 real demos) is direct evidence that **synthetic-data pretraining is now a load-bearing component** of generalist policy fine-tuning recipes alongside [[π0.5|PI-pi06]], [[π0.6|PI-pi06]] / [[π0.7|PI-pi07]].
 - Among CoRL-25 / NeurIPS-25 data-generation peers, MoMaGen is the first to enable **active perception** as a first-class constraint, anticipating the visibility-aware data-generation trend likely to continue at RSS / IROS 2026.
 
 ## Links
+- arXiv: https://arxiv.org/abs/2510.18316
 - OpenReview: https://openreview.net/forum?id=bGPDviEtZ1
 - Project: https://momagen.github.io
+
+**Authors / affiliations:** Chengshu Li, Mengdi Xu, Arpit Bahety, Hang Yin, Yunfan Jiang, Huang Huang, Josiah Wong, Sujay Garlanka, Cem Gokmen, Ruohan Zhang, Weiyu Liu, Jiajun Wu, Roberto Martín-Martín, Li Fei-Fei (Stanford University; UT Austin). ICLR 2026 Poster.
 
 ## Related pages
 - [[VLBiMan|ICLR-2026-VLBiMan]]

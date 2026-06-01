@@ -33,7 +33,7 @@ flowchart LR
 
 ## Problem
 
-The **plan-then-execute paradigm** (e.g., ECoT, π₀.5, ReKep, [[VLA-OS|generic-vla-os]]) requires fine-grained intermediate representations — sub-tasks, primitive skills, 2D traces, grasp poses, affordance boxes, object/gripper boxes, contact points — but existing datasets supply at most one or two of these. LLARVA has only auto-generated traces; ECoT has auto-generated CoT text and grounding; ShareRobot has human-verified data at only 51k videos; Robo2VLM samples frames and lacks temporal alignment with actions. None provide **per-frame dense annotations across all categories with temporally-aligned actions and second-camera views** at scale.
+The **plan-then-execute paradigm** (e.g., ECoT, π₀.5, ReKep, [[VLA-OS|NeurIPS-2025-VLA-OS]]) requires fine-grained intermediate representations — sub-tasks, primitive skills, 2D traces, grasp poses, affordance boxes, object/gripper boxes, contact points — but existing datasets supply at most one or two of these. LLARVA has only auto-generated traces; ECoT has auto-generated CoT text and grounding; ShareRobot has human-verified data at only 51k videos; Robo2VLM samples frames and lacks temporal alignment with actions. None provide **per-frame dense annotations across all categories with temporally-aligned actions and second-camera views** at scale.
 
 This data gap forces every plan-then-execute paper to invent its own ad-hoc IR labels, prevents pre-training planners at scale, and makes cross-paper comparisons impossible.
 
@@ -209,7 +209,7 @@ RoboInter elevates intermediate representations from per-paper ad-hoc labels to 
 - **[[From Seeing to Doing|ICLR-2026-From-Seeing-To-Doing]]** — spatial-CoT VLA that *implicitly* needs the kind of supervision RoboInter provides.
 - **[[Embodied-R1|ICLR-2026-Embodied-R1]]** — pointing-style supervision; RoboInter generalises this to 10+ representation types.
 - **[[OmniEVA|ICLR-2026-OmniEVA]]** — adjacent embodied-VLM effort.
-- **[[π₀.5|ICLR-2026-pi06]]** — uses VLM reasoning implicitly; RoboInter offers the explicit CoT data needed to reproduce or improve such systems.
+- **[[π0.6|PI-pi06]]** — uses VLM reasoning implicitly; RoboInter offers the explicit CoT data needed to reproduce or improve such systems.
 
 The empirical contribution of the three-variant comparison (**IC-E2E > Vanilla; EC-E2E generalises best to OOD; Modular bests ID under perfect IRs**) provides a methodological map for plan-then-execute VLA design choices that previously was anecdotal.
 
@@ -221,8 +221,8 @@ The empirical contribution of the three-variant comparison (**IC-E2E > Vanilla; 
 - [[From Seeing to Doing|ICLR-2026-From-Seeing-To-Doing]]
 - [[OmniEVA|ICLR-2026-OmniEVA]]
 - [[Embodied-R1|ICLR-2026-Embodied-R1]]
-- [[π0.6|ICLR-2026-pi06]]
-- [[RoboBrain 2.0|ICLR-2026-RoboBrain]]
+- [[π0.6|PI-pi06]]
+- [[RoboBrain 2.0|RoboBrain-2]]
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
 
 ← Back to [[ICLR-2026]]

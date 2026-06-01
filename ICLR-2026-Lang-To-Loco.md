@@ -3,7 +3,7 @@
 > **Venue:** ICLR 2026
 > **Category:** Humanoid Control — Language-Conditioned
 > **Trend tag:** Multimodal / motion latents
-> **Authors:** Zhe Li (project lead), Yangyang Wei, Boan Zhu (equal); corresponding Cheng Chi, Chang Xu, Shanghang Zhang. BAAI + HIT + HKUST + SJTU + PKU + U Sydney.
+> **Authors:** Zhe Li, Yangyang Wei, Boan Zhu, Yibo Peng, Tao Huang, et al. (equal contribution); Cheng Chi (project leader); corresponding Shanghang Zhang, Chang Xu. BAAI + HIT + HKUST + SJTU + PKU + U Sydney.
 
 ## Approach diagram
 

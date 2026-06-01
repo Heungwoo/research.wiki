@@ -46,7 +46,7 @@ flowchart LR
 | Paper | Novelty |
 |---|---|
 | **[Magma](https://arxiv.org/abs/2502.13130)** (Microsoft) | Unified agent foundation model across **GUI + robot manipulation** via Set-of-Mark / Trace-of-Mark pretraining on heterogeneous VL data |
-| **[UniAct](https://arxiv.org/abs/2501.10105)** (Tsinghua/SJTU) | **VQ codebook of universal actions** + per-embodiment decoder. 0.5B UniAct beats models 14× larger on cross-embodiment evals |
+| **[UniAct](https://arxiv.org/abs/2501.10105)** (Tsinghua AIR/SenseTime/PKU) | **VQ codebook of universal actions** + per-embodiment decoder. 0.5B UniAct beats models 14× larger on cross-embodiment evals |
 | **[MoManipVLA](https://arxiv.org/abs/2503.13446)** (BIT) | Adaptation framework to lift **fixed-base pretrained VLAs to mobile-base** settings; +4.2% vs prior mobile-manip SOTA |
 | **[RoboGround](https://arxiv.org/abs/2504.21530)** (Shanghai AI Lab) | **Grounding masks as intermediate modality** between VLM and low-level policy; auto-generated simulator corpus |
 | **[CrayonRobo](https://arxiv.org/abs/2505.02166)** (Tencent/THU) | 2D visual prompts (**arrows, points** overlaid on RGB) drive end-to-end SE(3) policy |

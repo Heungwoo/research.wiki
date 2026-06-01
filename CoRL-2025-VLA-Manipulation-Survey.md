@@ -4,9 +4,9 @@
 
 ## TL;DR
 
-CoRL 2025 (Seoul, Sept 27–30) accepted 263 papers (42 orals, 221 posters). From the VLA/manipulation perspective, six trends stand out:
+CoRL 2025 (Seoul, Sept 27–30) accepted 221 papers out of 263 submissions (84.03% acceptance), of which 42 were orals. From the VLA/manipulation perspective, six trends stand out:
 
-1. **Hierarchical VLAs** beat monolithic ones for open-world generalization — exemplified by **π0.5** (CoRL 2025 Oral), which sets up the entire π series that the field now benchmarks against.
+1. **Hierarchical VLAs** beat monolithic ones for open-world generalization — exemplified by **π0.5** (CoRL 2025 Oral + Best Paper Award Finalist), which sets up the entire π series that the field now benchmarks against.
 2. **Test-time scaling + trajectory streaming** — RoboMonkey (best-of-N with verifier), Streaming Flow Policy, DemoSpeedup, SAIL.
 3. **Human video as the default cross-embodiment data source** — DexUMI, Visual Imitation → Humanoid, UniSkill, ImMimic, X-Sim.
 4. **Diffusion / flow policies get RL-ified without log-probs** — DSRL (noise-latent RL), DiWA — the seed for ICLR 2026's explosion of RL-for-flow-matching.
@@ -26,7 +26,7 @@ flowchart LR
   WD[Web data<br/>+ detection<br/>+ subtask text] -. co-training .-> B
 ```
 
-**[[π0.5|CoRL-2025-pi05]]** (Physical Intelligence, CoRL 2025 Oral) is *the* flagship CoRL 2025 paper for this wiki's purposes. It adds a **high-level subtask predictor** on top of π0's flow-matching action expert, **co-trains on heterogeneous data** (multi-robot teleop + web VQA + detection + subtask semantic prediction), and is the first VLA to demonstrate long-horizon manipulation (cleaning kitchens, bathrooms) in **entirely unseen homes**.
+**[[π0.5|CoRL-2025-pi05]]** (Physical Intelligence, CoRL 2025 Oral + Best Paper Award Finalist) is *the* flagship CoRL 2025 paper for this wiki's purposes. It adds a **high-level subtask predictor** on top of π0's flow-matching action expert, **co-trains on heterogeneous data** (multi-robot teleop + web VQA + detection + subtask semantic prediction), and is the first VLA to demonstrate long-horizon manipulation (cleaning kitchens, bathrooms) in **entirely unseen homes**.
 
 Every subsequent π release builds on π0.5: π0.6 (Nov 2025, Gemma3-4B + Knowledge Insulation), π*0.6 + RECAP (Nov 2025, RL-from-experience), π0.7 (Apr 2026, MEM history + subgoal-image world model + metadata prompting). See **[[π series evolution|pi-series-evolution]]**.
 
@@ -49,7 +49,7 @@ Every subsequent π release builds on π0.5: π0.6 (Nov 2025, Gemma3-4B + Knowle
 
 | Paper | Novelty |
 |---|---|
-| **[[π0.5|CoRL-2025-pi05]]** *(Oral)* | Hierarchical VLA = language subtask head + flow-matching action expert; co-training on heterogeneous sources unlocks open-world generalization |
+| **[[π0.5|CoRL-2025-pi05]]** *(Oral + Best Paper Finalist)* | Hierarchical VLA = language subtask head + flow-matching action expert; co-training on heterogeneous sources unlocks open-world generalization |
 | **[[DexVLA|CoRL-2025-DexVLA]]** | ~1B-parameter *plug-in* diffusion action expert attached to a VLM backbone; cross-embodiment training across arms, dex hands, bimanual |
 | **[[TA-VLA|CoRL-2025-TA-VLA]]** | Single torque-history token injected in the decoder raises contact-rich success from ≤25% to 85–90% with no regression on non-contact tasks |
 | **[[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]]** *(Oral)* | Treats the action chunk as a single point on a *longer* flow trajectory — can be streamed and extended for low-latency rollout |
@@ -117,7 +117,7 @@ flowchart LR
 - **LatentToM** *(Oral)* — decentralized diffusion policy architecture for cooperative multi-robot.
 - **D-CODA** — diffusion-based data augmentation targeting bimanual coordination scarcity.
 
-This whole direction is the seed of ICLR 2026's explosion of RL-for-flow-matching: [[RECAP|ICLR-2026-RECAP]], [[RL Tokens|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]].
+This whole direction is the seed of ICLR 2026's explosion of RL-for-flow-matching: [[RECAP|PI-RECAP]], [[RL Tokens|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]].
 
 ---
 
@@ -159,8 +159,8 @@ Direct descendant threads (links go to ICLR 2026 pages):
 
 | CoRL 2025 seed | ICLR 2026 offspring |
 |---|---|
-| **[[π0.5|CoRL-2025-pi05]]** (Oral) | [[π0.6|ICLR-2026-pi06]] → [[π*0.6 + RECAP|ICLR-2026-RECAP]] → [[π0.7|ICLR-2026-pi07]]. See [[π series evolution|pi-series-evolution]]. |
-| **[[DSRL|CoRL-2025-DSRL]]** (noise-latent RL) | [[RECAP|ICLR-2026-RECAP]], [[RL Tokens|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]], [[VITA|ICLR-2026-VITA]] |
+| **[[π0.5|CoRL-2025-pi05]]** (Oral) | [[π0.6|PI-pi06]] → [[π*0.6 + RECAP|PI-RECAP]] → [[π0.7|PI-pi07]]. See [[π series evolution|pi-series-evolution]]. |
+| **[[DSRL|CoRL-2025-DSRL]]** (noise-latent RL) | [[RECAP|PI-RECAP]], [[RL Tokens|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]], [[VITA|ICLR-2026-VITA]] |
 | **[[DreamGen|CoRL-2025-DreamGen]]** / LaDi-WM / FLARE | [[Ctrl-World|ICLR-2026-Ctrl-World]], [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[WorldGym|ICLR-2026-WorldGym]] |
 | **[[ECoT-Lite|CoRL-2025-ECoT-Lite]]** | [[Embodied-R1|ICLR-2026-Embodied-R1]], [[Actions as Language|ICLR-2026-Actions-as-Language]], [[InstructVLA|ICLR-2026-InstructVLA]] |
 | **[[DexVLA|CoRL-2025-DexVLA]]** (plug-in diffusion expert) | Directly challenged by [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA|ICLR-2026-dVLA]] |

@@ -1,9 +1,9 @@
-# Vid2World — Crafting Video Diffusion Models into Interactive World Models
+# Vid2World — Crafting Video Diffusion Models to Interactive World Models
 
 > **Venue:** ICLR 2026
 > **Category:** World Model / Video Diffusion
 > **Trend tag:** Trend 8 (world models from internet-scale video)
-> **Affiliation:** Tsinghua IIIS · Tsinghua Software · Chongqing University
+> **Affiliation:** Tsinghua University · Chongqing University
 
 ## Approach diagram
 
@@ -39,7 +39,7 @@ The paper argues the right move is "model-level transfer" of internet-scale vide
 
    w'_j = 1[j≥-m] · w_j + 1[-p+1≤j≤0] · Σ γ_{i,-j} w_i,    b' = b + Σ w_i β_i.
 
-   Detailed math + error bounds in Appendix A.
+   Detailed derivation in Appendix A.2; error bound (Proposition 1) in Appendix A.3.
 
 **Training objective for causal generation: Diffusion Forcing.** Standard video diffusion uses a homogeneous noise level across frames (all frames share k). For causal autoregressive sampling, history frames must be clean (k=0) while the current frame is being denoised — a noise-level distribution the original training never sees. Vid2World adopts **Diffusion Forcing** (Chen et al., 2024): sample noise level **independently per frame** k_t ~ U(0,K). This exposes the model to all noise-level combinations and enables flexible causal rollouts.
 
@@ -55,7 +55,7 @@ This gives both ε_cond = ε_θ(…, [a_τ]_{τ<t}, …) (full action context) a
 
 ε_guided = (1+λ) · ε_cond − λ · ε_uncond.
 
-**Theorem 4.1 (proven in Appendix A.4):** this score composition is equivalent to sampling from a steered posterior p̃(x_t | a_{t-1}, H_t) ∝ p(x_t | H_t) · p(a_{t-1} | x_t, H_t)^ω, ω ∝ (1+λ). The guidance scale λ is a **knob** trading off action responsiveness vs generation fidelity.
+**Theorem 4.1 (Causal Action Guidance as Probability Steering; proven in Appendix A.4):** with H_t := ([x_τ]_{τ<t}, [a_τ]_{τ<t-1}) the history excluding the current action, this score composition is equivalent to sampling from a steered posterior p̃(x_t | a_{t-1}, H_t) ∝ p(x_t | H_t) · p(a_{t-1} | x_t, H_t)^ω with ω ∝ (1+λ) — a history-consistent prior times an action-alignment classifier term. The guidance scale λ ∈ ℝ⁺ is thus a **knob** trading off action responsiveness vs generation fidelity. (The appendix also contains **Proposition 1** in A.3, the Extrapolative Weight Transfer error bound.)
 
 ### Training resources
 On RT-1 robot manipulation: post-trained for **100k gradient steps, ~7 days on 4× A100 GPUs** (extrapolative-weight-transfer variant). Two inference modes:
@@ -70,14 +70,14 @@ Ablation models in Table 2 are trained for only **30k gradient steps** due to co
 
 | Model | FVD ↓ | FID ↓ | SSIM ↑ | LPIPS ↓ | PSNR ↑ | DreamSim ↓ |
 |---|---|---|---|---|---|---|
-| Pre-trained Base Model† | 237.6 | 5.432 | 0.712 | 0.228 | 20.6 | 0.048 |
+| Pre-trained Base Model† | 237.6 | 5.432 | 0.712 | 0.228 | 20.6 | — |
 | Classifier Guidance† | 213.1 | 6.005 | 0.683 | 0.250 | 19.8 | 0.054 |
 | ControlNet† | 27.1 | 3.248 | 0.836 | 0.148 | 24.5 | — |
 | Action-Conditioned† | 24.2 | 2.965 | 0.852 | 0.134 | 25.6 | — |
 | Language-Conditioned† | 33.7 | 3.511 | 0.812 | 0.177 | 22.1 | — |
 | AVID† | 39.3 | 3.436 | 0.842 | 0.142 | 25.3 | — |
-| **Vid2World-NAR†** | **18.7** | 5.871 | **0.856** | 0.140 | **25.8** | — |
-| **Vid2World*** | **18.5** | 5.806 | 0.842 | 0.152 | 24.6 | — |
+| **Vid2World-NAR†** | **18.7** | 5.871 | **0.856** | 0.140 | **25.8** | 0.048 |
+| **Vid2World*** | **18.5** | 5.806 | 0.842 | 0.152 | 24.6 | 0.054 |
 
 †non-autoregressive prediction; *autoregressive prediction. Vid2World wins **FVD** in both modes, often by large margins; SSIM/LPIPS/PSNR competitive with or matching the best baselines.
 
@@ -93,13 +93,13 @@ Relative gains over best DIAMOND configuration: **−71.1% FVD, −79.9% FID**.
 
 ### Open-World Navigation — RECON (1B-param NWM baseline; 3D x,y,yaw action)
 
-| Model | FID1 ↓ | LPIPS ↓ | DreamSim ↓ |
-|---|---|---|---|
-| NWM (1B)‡ single-step | 31.2 | 0.295 | 0.091 |
-| NWM + Ego4D (1B)‡ single-step | 41.0 | 0.368 | 0.138 |
-| **Vid2World*** autoregressive | 59.4 | 0.3236 | 0.108 |
+| Model | FVD ↓ | FID ↓ | SSIM ↑ | LPIPS ↓ | PSNR ↑ | DreamSim ↓ |
+|---|---|---|---|---|---|---|
+| NWM (1B)‡ single-step | 31.2 | 34.1 | 0.389 | 0.295 ± 0.002 | 15.343 ± 0.060 | 0.091 ± 0.001 |
+| NWM + Ego4D (1B)‡ single-step | 41.0 | 34.9 | 0.361 | 0.368 ± 0.003 | 14.072 ± 0.075 | 0.138 ± 0.002 |
+| **Vid2World*** autoregressive | 59.4 | 42.9 | **0.481** | 0.3236 | 16.10 | 0.108 |
 
-‡single-step prediction (NWM cheats by being conditioned on timestep t directly). Vid2World is autoregressive over 16 frames + 4 history (context length 20 > training horizon of 16, demonstrating temporal generalization), and still beats NWM+Ego4D on 4 of 6 metrics.
+‡single-step prediction (NWM is conditioned on the prediction timestep t directly, so it avoids autoregressive error accumulation). Vid2World is autoregressive over 16 frames + 4 history (context length 20 > training horizon of 16, demonstrating temporal generalization). On par with NWM and **surpasses NWM+Ego4D on 4 of the 6 metrics** (the paper's own claim), even under autoregressive error accumulation — it wins SSIM/LPIPS/PSNR/DreamSim (losing only FVD/FID) and posts the best SSIM in the block.
 
 ### Real2Sim policy evaluation
 Vid2World rolls out three RT-1 checkpoints (Begin / 15% / Converged) inside the world model on the close-drawer task. Human evaluators annotate trajectory success. The **success-rate ranking inside Vid2World matches the real-world ranking** — a direct demonstration that the world model is good enough to use as a SIMPLER-style evaluation environment (Algorithm 3 in paper).
@@ -133,7 +133,7 @@ PSNR / SSIM / LPIPS / DreamSim plotted as a function of λ ∈ [1.0, 4.0]. Perfo
 - **vs Genie 2, Cosmos, Wan as world models:** these are larger generic video models that could potentially be Vid2World-ized; the paper explicitly flags this as future work.
 - **vs [[Genie Envisioner|ICLR-2026-Genie-Envisioner]]:** GE trains a unified video+action stack from scratch on manipulation data. Vid2World takes the opposite path — preserve a pretrained video diffusion checkpoint, bolt on causality and action guidance. Different bets on where the training cost should be paid.
 - **vs [[Ctrl-World|ICLR-2026-Ctrl-World]] / [[WMPO|ICLR-2026-WMPO]]:** these use world models for RL / policy improvement; Vid2World provides the *substrate* their successors might use.
-- **First systematic study** of video-diffusion-to-world-model transfer — the three weight-transfer schemes and the formal CFG-as-probability-steering theorem are the lasting methodological contributions.
+- **First systematic study** of video-diffusion-to-world-model transfer — the three weight-transfer schemes (with the Extrapolative variant's error bound, Proposition 1 / Appendix A.3) and the causal action guidance mechanism (formalized as probability steering in Theorem 4.1 / Appendix A.4) are the lasting methodological contributions.
 
 ## Links
 - OpenReview: https://openreview.net/forum?id=pFyzqbUiF9

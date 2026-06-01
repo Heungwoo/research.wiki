@@ -44,13 +44,13 @@ Where Genesis sits architecturally is harder to pin down because the blog disclo
 - **Founded:** December 2024.
 - **Founders:**
   - **Zhou Xian** — CMU PhD in Robotics; led the academic Genesis simulator project across 18 universities; CEO.
-  - **Théophile Gervet** — CMU PhD in AI; previously research scientist at **Mistral**; co-founder.
+  - **Théophile Gervet** — CMU PhD in AI; previously research scientist at **Mistral**; co-founder & President.
 - **Seed round:** **$105 M** (announced July 2025; emerged from stealth).
 - **Lead investors:** **Eclipse Ventures**, **Khosla Ventures**.
 - **Other investors:** **Bpifrance**, **HSG**.
 - **Angels:** **Eric Schmidt**, **Xavier Niel**, **Daniela Rus** (MIT CSAIL director), **Vladlen Koltun** (Apple, ex-Intel Labs).
-- **Geography:** Two offices — **Silicon Valley** (HQ) + **Paris** (engineering). The Paris office plus Bpifrance backing makes Genesis the most prominent **EU-anchored** humanoid-foundation-model effort to date.
-- **Headcount:** 20+ researchers as of the seed round.
+- **Geography:** Three offices — **California** (HQ), **Paris**, and **London** (per TechCrunch, May 2026); team split roughly 40–45% Europe / 50–55% U.S. The Paris office plus Bpifrance backing makes Genesis the most prominent **EU-anchored** humanoid-foundation-model effort to date.
+- **Headcount:** 20+ researchers at the seed round (July 2025); ~60-person team by the GENE-26.5 launch (TechCrunch, May 2026).
 
 ### 2.2 The "full-stack" thesis
 
@@ -207,6 +207,7 @@ This is the **same data-collection design pattern** as **DexUMI** ([[CoRL-2025-D
 | **Driveability** | **Back-drivable** (compliant) |
 | **Size** | **1:1 with human hand** |
 | **Materials** | **Soft palm + soft fingertips** |
+| **Hardware partner** | Designed in partnership with **Wuji Tech** (China), per TechCrunch |
 | **Status** | "Next step in hardware roadmap" — current demos use **existing third-party hardware** |
 
 For comparison from the [[dexterous review|Review-Dexterous-Manipulation]]:
@@ -281,6 +282,7 @@ The most concretely-engineered claim in the blog is the **real-time control midd
 - **PREEMPT_RT Linux kernel** — real-time scheduling
 - **Isolated CPU cores** — affinity pinning for the control loop
 - **500 Hz** control loop on bimanual arms
+- **Tracking accuracy:** on a 15 cm circle-tracking task, mean tracking error drops from **~20 mm** (stock vendor controller) to **~2 mm** (Genesis middleware) — an order-of-magnitude improvement reported alongside the latency figures
 
 **Why this matters for the architecture.** Most VLAs report inference latency at the *chunk* level — π0.6 at 63 ms / 16-chunk, GR00T N1 at 63.9 ms / 16-chunk on L40, [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] at 117.7 Hz / 8-chunk on RTX 4090. **3 ms end-to-end** is at least an order of magnitude faster than any published VLA inference latency — which means **3 ms must be the actuator-write latency, not the policy-inference latency**. The 500 Hz "control" loop is presumably the underlying **PD / impedance / tracking controller** — i.e., what [[Review-System-0-1-2]] would call the **System 0 reflex tier**. The VLA inference itself runs higher in the stack, presumably in the 10–100 Hz range, with the 500 Hz S0 loop interpolating between policy chunks.
 
@@ -310,7 +312,7 @@ The demo videos linked from the blog comprise the main empirical claims. All cla
 - Tasks "excluded from pre-training" are evaluated for novel capability — but no held-out task list disclosed
 - Sim eval: **200 evaluation setups + 150 hours robot execution time** per data point
 
-**Caveats on the Rubik's Cube claim.** OpenAI's 2019 Dactyl demonstrated single-hand cube solving with extensive RL + domain randomisation. Recent dexterous works (Dex1B at RSS 2025, AnyRotate, RobustDexGrasp) have shown bimanual cube manipulation. The Genesis claim is "**general-purpose bimanual** robotic system" — i.e., not a single-task RL specialist. Whether this distinction holds depends on whether competing claims (ALOHA-class systems, π0.5 + dexterous hand integrations) have demonstrated end-to-end Rubik's Cube without per-task fine-tuning at scale. As of April 2026 (the date of this review), no public counter-claim exists in the literature reviewed in this wiki.
+**Caveats on the Rubik's Cube claim.** OpenAI's 2019 Dactyl demonstrated single-hand cube solving with extensive RL + domain randomisation. Recent dexterous works (Dex1B at RSS 2025, AnyRotate, RobustDexGrasp) have shown bimanual cube manipulation. The Genesis claim is "**general-purpose bimanual** robotic system" — i.e., not a single-task RL specialist. Whether this distinction holds depends on whether competing claims (ALOHA-class systems, π0.5 + dexterous hand integrations) have demonstrated end-to-end Rubik's Cube without per-task fine-tuning at scale. As of May 2026 (the date of this review), no public counter-claim exists in the literature reviewed in this wiki.
 
 ---
 

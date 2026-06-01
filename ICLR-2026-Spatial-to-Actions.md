@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 ## Problem
-Most VLAs ([[OpenVLA|ICLR-2026-OpenVLA]], π0, GR00T, CogACT) act in 3D but read the world through 2D encoders, leaving a **spatial reasoning gap** that limits generalization to new heights, scales, clutter, and viewpoints. Two existing remedies both have failure modes:
+Most VLAs ([[OpenVLA|CoRL-2024-OpenVLA]], π0, GR00T, CogACT) act in 3D but read the world through 2D encoders, leaving a **spatial reasoning gap** that limits generalization to new heights, scales, clutter, and viewpoints. Two existing remedies both have failure modes:
 1. **Explicit 3D inputs** (point clouds, depth) — PointVLA, GeoVLA, 3D-VLA — require special sensors and break when those inputs are missing or differ from training (poor *modality transferability*).
 2. **Weak 3D cues injected into the VLM** — pseudo-depth, learnable spatial embeddings (SpatialVLA, Evo-0) — disrupt the VLM's pretrained vision-language alignment and require costly re-tuning to recover language reasoning.
 
@@ -161,6 +161,6 @@ The Embodied Spatial Model is also a notable contribution beyond the VLA paradig
 - [[SP-VLA|ICLR-2026-Spatially-Guided]] — VLM-side pretraining approach
 - [[PA3FF|ICLR-2026-PA3FF]] — natively 3D part-aware features
 - [[GR00T N1.5|ICLR-2026-AsyncVLA]]
-- [[π0.6|ICLR-2026-pi06]]
+- [[π0.6|PI-pi06]]
 
 ← Back to [[ICLR-2026]]

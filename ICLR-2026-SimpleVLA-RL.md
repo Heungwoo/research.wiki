@@ -1,7 +1,7 @@
 # SimpleVLA-RL — Scaling VLA Training via Reinforcement Learning
 
 > **Venue:** ICLR 2026 · **arXiv:** 2509.09674 · **OpenReview:** TQhSodCM4r
-> **Authors:** Haozhan Li et al. (PRIME-RL)
+> **Authors:** Haozhan Li, Yuxin Zuo, … Bowen Zhou, Ning Ding et al. (PRIME-RL) — Tsinghua University, Shanghai AI Lab, Shanghai Jiao Tong University, Peking University, The University of Hong Kong
 > **Code:** [github.com/PRIME-RL/SimpleVLA-RL](https://github.com/PRIME-RL/SimpleVLA-RL)
 > **Category:** RL for VLA (scaling)
 > **Trend tag:** Trend 3
@@ -38,20 +38,21 @@ SimpleVLA-RL is an efficient RL framework **tailored for VLA models**. It builds
 - **Multi-environment rendering** — efficient batched rendering for sim envs
 - **Optimized loss computation** — VLA-aware advantage estimation and gradient updates
 
-The framework is applied on top of **OpenVLA-OFT** (an open-VLA descendant) and trained with carefully tuned **exploration-enhancing strategies** that are necessary to avoid mode-collapse on robot tasks.
+The online RL optimizer is **GRPO** (Group Relative Policy Optimization, Shao et al. 2024 — normalizes advantages within trajectory groups with PPO-style clipping), with VLA-specific modifications and a sparse 0/1 task-success reward. The framework is applied on top of **OpenVLA-OFT** (it also supports vanilla OpenVLA) and trained with carefully tuned **exploration-enhancing strategies** that are necessary to avoid mode-collapse on robot tasks.
 
 ## Results
-- **State-of-the-art on LIBERO** when applied to OpenVLA-OFT.
-- **Outperforms π0 on RoboTwin 1.0 and 2.0** with the exploration-enhancing strategies — a notable comparison, since π0's flow-matching head is the production reference point.
-- **Surpasses SFT in real-world tasks** — not just sim — reducing dependence on large-scale teleop data and improving distribution-shift generalization.
-- **Discovers the "pushcut" phenomenon** — during RL training, the policy independently discovers manipulation patterns *not present in the SFT demonstrations*, showing genuine exploration rather than mere refinement of the demonstrated behavior. This is the strongest evidence to date that RL adds new capabilities to VLAs rather than just polishing existing ones.
+- **State-of-the-art on LIBERO** when applied to OpenVLA-OFT: ~91.6% → **99.1%** average, with the largest gain on LIBERO-Long (86.5% → **98.5%**, +12 pts).
+- **Extreme data efficiency.** With only a *single* demonstration per task (one-trajectory SFT cold start), LIBERO-Long jumps from **17.3% → 91.7%** after RL — surpassing the full-data SFT baseline, the headline evidence that RL substitutes for teleop data.
+- **Outperforms π0 on RoboTwin 1.0 and 2.0** with the exploration-enhancing strategies (e.g. RoboTwin 1.0 ≈70.4% vs π0 ≈58.1%; RoboTwin 2.0 ≈68.8% vs π0 ≈49.2%) — a notable comparison, since π0's flow-matching head is the production reference point.
+- **Surpasses SFT in real-world tasks** — not just sim — on AgileX Piper dual-arm hardware (≈17.5% → 38.5% averaged over four tasks), reducing dependence on large-scale teleop data and improving distribution-shift generalization.
+- **Discovers the "pushcut" phenomenon** — during RL training the policy independently discovers strategies *absent from the SFT demonstrations*, e.g. directly **pushing an object to its goal pose instead of the demonstrated grasp-move-place routine**, showing genuine exploration rather than mere refinement of the demonstrated behavior. This is strong evidence that RL adds new capabilities to VLAs rather than just polishing existing ones.
 
 ## Significance
 SimpleVLA-RL is the **scaling-focused** counterpart to the residual-RL story told by [[PLD|ICLR-2026-PLD]] and the production-engineering story told by [[RL Tokens|ICLR-2026-RL-Tokens]]. Where PLD asks *"how do we get the most out of residual RL on a frozen base?"* and RLT asks *"how do we ship online RL on a real robot in hours?"*, SimpleVLA-RL asks *"what is the right open-source infrastructure for VLA RL at scale?"*
 
 Three things make the paper consequential for the field:
 
-1. **Open infrastructure.** veRL → SimpleVLA-RL is the first credible open-source path to do industrial-scale VLA RL outside Physical Intelligence and a few similar labs. This will democratize RL fine-tuning of VLAs through 2026–2027.
+1. **Open infrastructure.** veRL → SimpleVLA-RL is among the first credible open-source paths to do industrial-scale VLA RL outside Physical Intelligence and a few similar labs (the paper itself frames it as "one of the earliest systematic explorations of VLA online RL"). This will democratize RL fine-tuning of VLAs through 2026–2027.
 2. **The pushcut finding.** "Pushcut" — the policy discovering manipulation patterns *beyond* the SFT distribution — is the empirical evidence the field needed that VLA RL is not just polishing but genuine capability discovery. This re-frames the question from "does RL help?" (yes, settled) to "what does RL discover?" (now an active research question).
 3. **Beats π0 on RoboTwin.** The strongest open-data result against the production reference point. Combined with [[PLD|ICLR-2026-PLD]]'s 99% LIBERO and 100% real-world numbers, the "SFT is enough for VLAs" position no longer holds.
 
@@ -71,7 +72,7 @@ Three things make the paper consequential for the field:
 - [[PLD|ICLR-2026-PLD]] (residual-RL counterpart)
 - [[RL Tokens|ICLR-2026-RL-Tokens]] (production-engineering counterpart)
 - [[VLA-RFT|ICLR-2026-VLA-RFT]] (world-model alternative)
-- [[π0.6|ICLR-2026-pi06]] (the production reference π0 family)
-- [[RL for VLA — section landing|ICLR-2026-RL-for-VLA]]
+- [[π0.6|PI-pi06]] (the production reference π0 family)
+- [[RL for VLA — section landing|RL]]
 
 ← Back to [[ICLR-2026]] · Topic: [[RL]]

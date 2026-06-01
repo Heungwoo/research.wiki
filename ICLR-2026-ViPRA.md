@@ -90,14 +90,14 @@ ViPRA-FM trails π₀, UVA, UniVLA on LIBERO-10. Authors attribute this to "delt
 | Variant | Pretrain | Finetune | Succ. |
 |---|---|---|---|
 | LAPA (1-step latent only) | 1-step L | 1-step A | 53.1 |
-| ViPRA-AC (1-step latent + future state) | FS + 1-step L | 1-step A | 59.2 |
+| ViPRA-AC (1-step latent + future state) | FS + 1-step L | 1-step A | 59.2 (AR) / 44.8 (FM) |
 | ViPRA-LA (state-only) | FS only | H-step A | 60.7 |
 | ViPRA-SP2 (no future state at pretrain) | H-step L | H-step A | 59.4 (AR) / 53.2 (FM) |
 | **ViPRA-AR (full)** | FS + H-step L | H-step A | **69.8** |
 | **ViPRA-FM (full)** | FS + H-step L | H-step A | **62.5** |
 | ViPRA+SP3 (state at finetune) | H-step L | FS + H-step A | 53.1 (AR) / 31.3 (FM) |
 
-Both future-state and chunked latents matter; **predicting state at finetune compounds errors** (esp. -31 pts FM) — pretrain-only state prediction is the right design.
+Both future-state and chunked latents matter; collapsing chunked latents back to 1-step (–AC) is the single most damaging ablation for the continuous policy (62.5 → 44.8 FM, -17.7 pts), and **predicting state at finetune compounds errors** (esp. -31 pts FM) — pretrain-only state prediction is the right design.
 
 **Optical-flow loss (Table 4):** removing L_flow raises codebook perplexity 5.01 → 5.63, entropy 1.59 → 1.74, action-probe MSE 0.84 → 0.92.
 
@@ -137,6 +137,6 @@ The cleaner separation — *what changes* (video dynamics) vs *how the robot mov
 - [[Vid2World|ICLR-2026-Vid2World]]
 - [[Human Video Pretraining|ICLR-2026-Human-Video-Pretraining]]
 - [[DreamGen|CoRL-2025-DreamGen]]
-- [[VillaX|ICLR-2026-VillaX]] — also enhances latent-action modeling
+- [[VillaX|ICLR-2026-villa-X]] — also enhances latent-action modeling
 
 ← Back to [[ICLR-2026]]

@@ -3,7 +3,7 @@
 > **Venue:** CVPR 2026
 > **Category:** Bimanual / Hand Motion Generation
 > **Trend tag:** Trend 1
-> **Affiliations:** UIUC + collaborators
+> **Affiliations:** UIUC + Specs Inc. + Snap Inc.
 
 ## Approach diagram
 
@@ -22,17 +22,18 @@ Bimanual motion datasets are fragmented across sources (different mocap setups, 
 
 ## Method
 
-- **Consolidate and re-collect** mocap data for bimanual interactions.
-- Generate **LLM-grounded text descriptions** at scale to make the dataset language-conditioned.
-- Train motion-generation models at different scales and fit a scaling law.
+- **Consolidate and filter** existing datasets for quality, plus **re-collect** new mocap data targeting underrepresented bimanual interactions with detailed finger dynamics.
+- **Decoupled annotation strategy:** first extract representative motion features (contact events, finger flexion), then use LLM reasoning to produce fine-grained, semantically rich text descriptions — rather than captioning raw motion directly.
+- **Benchmark both diffusion and autoregressive** generators under multiple conditioning modes, and introduce new **hand-focused evaluation metrics** for dexterous motion quality.
+- Train models at different scales to characterize scaling behavior.
 
 ## Results
 
-The dataset and the scaling-law results — bimanual motion synthesis improves predictably with scale.
+The dataset and the scaling-law results — larger models trained on larger, higher-quality datasets produce more semantically coherent bimanual motion (clear scaling trends across both diffusion and autoregressive backbones).
 
 ## Significance
 
-HandX is the **dataset foundation** for bimanual motion / interaction at CVPR 2026. Sister position to [[ManipTrans|CVPR-2025-VLA-Manipulation-Survey]] (CVPR 2025) for bimanual dexterous manipulation. The clean scaling-law evidence is the most directly comparable to LLM-scaling claims in the bimanual-motion literature.
+HandX is the **dataset foundation** for bimanual motion / interaction at CVPR 2026. It continues the human-video / bimanual-transfer thread (e.g. ManipTrans) tracked in the [[CVPR 2025 survey|CVPR-2025-VLA-Manipulation-Survey]]. The clean scaling-law evidence is the most directly comparable to LLM-scaling claims in the bimanual-motion literature.
 
 ## Links
 
