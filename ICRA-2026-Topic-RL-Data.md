@@ -57,11 +57,11 @@ A tail of papers applies learned/reward models to *design* and *resilience*. **L
 | code | Title | arXiv |
 |---|---|---|
 | ThBT2.2 | Dense-Jump Flow Matching with Non-Uniform Time Scheduling for Robotic Policies: Mitigating Multi-Step Inference Degradation | [2509.13574](https://arxiv.org/abs/2509.13574) |
-| ThI1I.109 | Reference-Free Sampling-Based Model Predictive Control | — |
+| ThI1I.109 | Reference-Free Sampling-Based Model Predictive Control | [2511.19204](https://arxiv.org/abs/2511.19204) |
 | ThI1I.302 | Phys2Real: Fusing VLM Priors with Interactive Online Adaptation for Uncertainty-Aware Sim-To-Real Manipulation | [2510.11689](https://arxiv.org/abs/2510.11689) |
 | ThI1I.340 | SAGrid: Scaling Robot Simulation through Automatic Affordance Annotation on In-The-Wild 3D Assets | — |
 | ThI1I.363 | MLLM-Fabric: Multimodal Large Language Model-Driven Robotic Framework for Fabric Sorting and Selection | [2507.04351](https://arxiv.org/abs/2507.04351) |
-| ThI2I.189 | Impact-Robust Posture Optimization for Aerial Manipulation | — |
+| ThI2I.189 | Impact-Robust Posture Optimization for Aerial Manipulation | [2602.13762](https://arxiv.org/abs/2602.13762) |
 | ThI2I.269 | Learning Collision-Free Object Goal Pushing for Quadruped Robots with Safe Corridors | — |
 | ThI2I.306 | LeHome: A Simulation Environment for Deformable Object Manipulation in Household Scenarios | [2604.22363](https://arxiv.org/abs/2604.22363) |
 | ThI2I.356 | The Challenges of Using Robots to Automate the Recycling of Electronic Devices | — |
@@ -71,29 +71,29 @@ A tail of papers applies learned/reward models to *design* and *resilience*. **L
 | TuI1I.196 | Learning Push-Grasp Synergy for Occluded Objects in Cluttered Environments | — |
 | TuI1I.222 | SHaRe-RL: Structured, Interactive Reinforcement Learning for Contact-Rich Industrial Assembly Tasks | [2509.13949](https://arxiv.org/abs/2509.13949) |
 | TuI1I.46 | Learning to Design Soft Hands Using Reward Models | [2510.17086](https://arxiv.org/abs/2510.17086) |
-| TuI1I.87 | Shell-Type Soft Jig for Holding Objects During Disassembly | — |
+| TuI1I.87 | Shell-Type Soft Jig for Holding Objects During Disassembly | [2509.13802](https://arxiv.org/abs/2509.13802) |
 | TuI1LB.17 | ManiMorph: Object Representations in Robot Manipulators Morphology for Improving Multi-Task Manipulation Performance | — |
 | TuI2I.125 | Robotic Cell Manipulation at the Solid-Liquid Interface for Cryopreservation | — |
 | TuI2I.153 | Integrated Hydrogel Patterning and Dynamic Microparticle Manipulation Using Optoelectronic Tweezers | — |
-| TuI2I.199 | Judo: A User-Friendly Open-Source Package for Sampling-Based Model Predictive Control | — |
-| TuI2I.22 | Safety-Critical and Distributed Nonlinear Predictive Controllers for Teams of Quadrupedal Robots | — |
-| TuI2I.268 | Embracing Bulky Objects with Humanoid Robots: Whole-Body Manipulation with Reinforcement Learning | — |
+| TuI2I.199 | Judo: A User-Friendly Open-Source Package for Sampling-Based Model Predictive Control | [2506.17184](https://arxiv.org/abs/2506.17184) |
+| TuI2I.22 | Safety-Critical and Distributed Nonlinear Predictive Controllers for Teams of Quadrupedal Robots | [2503.14656](https://arxiv.org/abs/2503.14656) |
+| TuI2I.268 | Embracing Bulky Objects with Humanoid Robots: Whole-Body Manipulation with Reinforcement Learning | [2509.13534](https://arxiv.org/abs/2509.13534) |
 | TuI2I.274 | AnchorDream: Repurposing Video Diffusion for Embodiment-Aware Robot Data Synthesis | [2512.11797](https://arxiv.org/abs/2512.11797) |
 | TuI2I.331 | Failure-Aware RL: Reliable Offline-To-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation | [2601.07821](https://arxiv.org/abs/2601.07821) |
-| TuI2I.374 | Controlling Deformable Objects with Non-Negligible Dynamics: A Shape-Regulation Approach to End-Point Positioning | — |
+| TuI2I.374 | Controlling Deformable Objects with Non-Negligible Dynamics: A Shape-Regulation Approach to End-Point Positioning | [2402.16114](https://arxiv.org/abs/2402.16114) |
 | WeAT1.4 | OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction | [2509.26633](https://arxiv.org/abs/2509.26633) |
-| WeI1I.294 | Moving On, Even When You're Broken: Fail-Active Trajectory Generation Via Diffusion Policies Conditioned on Embodiment and Task (DEFT) | — |
+| WeI1I.294 | Moving On, Even When You're Broken: Fail-Active Trajectory Generation Via Diffusion Policies Conditioned on Embodiment and Task (DEFT) | [2602.02895](https://arxiv.org/abs/2602.02895) |
 | WeI1I.329 | The Translational/Rotational Piezoelectric Impact Drive Mechanism for Cell/Tissue Extraction from Mouse Cranial Window | — |
 | WeI1I.394 | Neuromorphic Event Camera-Based Object Recognition and Grasping Position Detection Using a Transfer Learning-Enhanced Multi-Task Model | — |
 | WeI1I.403 | FlowDreamer: A RGB-D World Model with Flow-Based Motion Representations for Robot Manipulation | [2505.10075](https://arxiv.org/abs/2505.10075) |
-| WeI2I.130 | ATA: Bridging Implicit Reasoning with Attention-Guided and Action-Guided Inference for Vision-Language Action Models | — |
-| WeI2I.137 | RM-RL: Role-Model Reinforcement Learning for Precise Robot Manipulation | — |
-| WeI2I.178 | IntentionVLA: Generalizable and Efficient Embodied Intention Reasoning for Human–Robot Interaction | — |
+| WeI2I.130 | ATA: Bridging Implicit Reasoning with Attention-Guided and Action-Guided Inference for Vision-Language Action Models | [2603.01490](https://arxiv.org/abs/2603.01490) |
+| WeI2I.137 | RM-RL: Role-Model Reinforcement Learning for Precise Robot Manipulation | [2510.15189](https://arxiv.org/abs/2510.15189) |
+| WeI2I.178 | IntentionVLA: Generalizable and Efficient Embodied Intention Reasoning for Human–Robot Interaction | [2510.07778](https://arxiv.org/abs/2510.07778) |
 | WeI2I.209 | RoboSQ: Semantic Queries for Task-Aligned Robot Training Data | — |
-| WeI2I.219 | CASSR: Continuous A-Star Search through Reachability for Real Time Footstep Planning | — |
+| WeI2I.219 | CASSR: Continuous A-Star Search through Reachability for Real Time Footstep Planning | [2603.02989](https://arxiv.org/abs/2603.02989) |
 | WeI2I.257 | Magnetic-Acoustic Microbubble Microrobot for Targeted Mechanical Stimulation of Cancer Cells | — |
-| WeI2I.38 | Denoising Particle Filters: Learning State Estimation with Single-Step Objectives | — |
-| WeI2I.387 | Primal-Dual iLQR for GPU-Accelerated Learning and Control in Legged Robots | — |
+| WeI2I.38 | Denoising Particle Filters: Learning State Estimation with Single-Step Objectives | [2602.19651](https://arxiv.org/abs/2602.19651) |
+| WeI2I.387 | Primal-Dual iLQR for GPU-Accelerated Learning and Control in Legged Robots | [2506.07823](https://arxiv.org/abs/2506.07823) |
 | WeI2I.39 | GraspClutter6D: A Large-Scale Real-World Dataset for Robust Perception and Grasping in Cluttered Scenes | [2504.06866](https://arxiv.org/abs/2504.06866) |
 
 ## Related

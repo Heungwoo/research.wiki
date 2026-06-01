@@ -51,29 +51,29 @@ A smaller but important set. **Exploiting Vulnerabilities** demonstrates *univer
 
 | Paper code | Title | arXiv |
 |---|---|---|
-| ThI1I.100 | Learning End-To-End Dexterous Arm-Hand VLA Policies with Shared Autonomy: DexGrasp AI Copilot for Efficient Teleoperation | |
-| ThI1I.271 | Learning Affordances at Inference-Time for Vision-Language-Action Models | |
+| ThI1I.100 | Learning End-To-End Dexterous Arm-Hand VLA Policies with Shared Autonomy: DexGrasp AI Copilot for Efficient Teleoperation | [2511.00139](https://arxiv.org/abs/2511.00139) |
+| ThI1I.271 | Learning Affordances at Inference-Time for Vision-Language-Action Models | [2510.19752](https://arxiv.org/abs/2510.19752) |
 | ThI1I.301 | Open-World Object Manipulation with Vision-Language-Action Models Via Synthetic Multi-Modal Data | |
-| ThI2I.128 | Do What You Say: Steering Vision-Language-Action Models Via Runtime Reasoning-Action Alignment Verification | |
+| ThI2I.128 | Do What You Say: Steering Vision-Language-Action Models Via Runtime Reasoning-Action Alignment Verification | [2510.16281](https://arxiv.org/abs/2510.16281) |
 | ThI2I.154 | FD-VLA: Force-Distilled Vision-Language-Action Model for Contact-Rich Manipulation | [2602.02142](https://arxiv.org/abs/2602.02142) |
 | ThI2I.164 | Offline Reinforced Finetuning for Chunk-Based VLA Via Real-World RL Policy Distillation with Vision-Guided Copilot | |
-| ThI2I.249 | CRAFT: Adapting VLA Models to Contact-Rich Manipulation Via Force-Aware Curriculum Fine-Tuning | |
+| ThI2I.249 | CRAFT: Adapting VLA Models to Contact-Rich Manipulation Via Force-Aware Curriculum Fine-Tuning | [2602.12532](https://arxiv.org/abs/2602.12532) |
 | ThI2I.69 | The Better You Learn, the Smarter You Prune: Towards Efficient Vision-Language-Action Models Via Differentiable Token Pruning (LightVLA) | [2509.12594](https://arxiv.org/abs/2509.12594) |
 | ThI2I.82 | Galaxy Open-World Dataset and G0 Dual-System VLA Model | [2509.00576](https://arxiv.org/abs/2509.00576) |
 | ThI2LB.11 | Robust Unknown Object Detection and Tracking for Vision-Language-Action Models on Edge Devices | |
-| TuAT3.2 | DAM-VLA: A Dynamic Action Model-Based Vision-Language-Action Framework for Robot Manipulation | |
-| TuI1I.167 | Developing Vision-Language-Action Model from Egocentric Videos | |
+| TuAT3.2 | DAM-VLA: A Dynamic Action Model-Based Vision-Language-Action Framework for Robot Manipulation | [2603.00926](https://arxiv.org/abs/2603.00926) |
+| TuI1I.167 | Developing Vision-Language-Action Model from Egocentric Videos | [2509.21986](https://arxiv.org/abs/2509.21986) |
 | TuI1I.179 | RealMirror: A Comprehensive, Open-Source Vision-Language-Action Platform for Embodied AI | [2509.14687](https://arxiv.org/abs/2509.14687) |
-| TuI1I.185 | Seeing Space and Motion: Enhancing Latent Actions with Geometric and Dynamic Awareness for Vision-Language-Action Models | |
-| TuI1I.332 | RetoVLA: Reusing Register Tokens for Spatial Reasoning in Vision-Language-Action Models | |
-| TuI1I.84 | EveryDayVLA: A Vision-Language-Action Model for Affordable Robotic Manipulation | |
+| TuI1I.185 | Seeing Space and Motion: Enhancing Latent Actions with Geometric and Dynamic Awareness for Vision-Language-Action Models | [2509.26251](https://arxiv.org/abs/2509.26251) |
+| TuI1I.332 | RetoVLA: Reusing Register Tokens for Spatial Reasoning in Vision-Language-Action Models | [2509.21243](https://arxiv.org/abs/2509.21243) |
+| TuI1I.84 | EveryDayVLA: A Vision-Language-Action Model for Affordable Robotic Manipulation | [2511.05397](https://arxiv.org/abs/2511.05397) |
 | TuI1LB.21 | Toward Human Preference Optimization for Vision-Language-Action Models: A Pilot Study on the Limits of Imitation Learning | |
 | TuI1LB.22 | Enhancing VLA Precision in Robotic Manipulation Via FiLM-Based Force/Torque-Vision Integration | |
 | TuI2I.104 | DepthVLA: Enhancing Vision-Language-Action Models with Depth-Aware Spatial Reasoning | [2510.13375](https://arxiv.org/abs/2510.13375) |
 | TuI2I.128 | VLA-Reasoner: Empowering Vision-Language-Action Models with Reasoning Via Online Monte Carlo Tree Search | [2509.22643](https://arxiv.org/abs/2509.22643) |
 | TuI2I.277 | A Vision-Language-Action Model for Adaptive Ultrasound-Guided Needle Insertion and Needle Tracking | |
 | TuI2I.287 | NeuroVLA: Surgical Scenario-Aware Learning of Debulking Skills in Endoscopic Robotic Neurosurgery Via Vision-Language-Action Model | |
-| TuI2I.295 | Scalable Vision-Language-Action Model Pretraining for Robotic Dexterous Manipulation with Real-Life Human Activity Videos | |
+| TuI2I.295 | Scalable Vision-Language-Action Model Pretraining for Robotic Dexterous Manipulation with Real-Life Human Activity Videos | [2510.21571](https://arxiv.org/abs/2510.21571) |
 | TuI2I.319 | TrackVLA++: Unleashing Reasoning and Memory Capabilities in VLA Models for Embodied Visual Tracking | [2510.07134](https://arxiv.org/abs/2510.07134) |
 | WeAT1.1 | Dexora: Open-Source VLA for High-DoF Bimanual Dexterity | [2605.18722](https://arxiv.org/abs/2605.18722) |
 | WeI1I.142 | Rethinking the Practicality of Vision-Language-Action Model: A Comprehensive Benchmark and an Improved Baseline | [2602.22663](https://arxiv.org/abs/2602.22663) |
@@ -81,16 +81,16 @@ A smaller but important set. **Exploiting Vulnerabilities** demonstrates *univer
 | WeI1I.148 | Exploiting Vulnerabilities: Universal Adversarial Attacks on Vision-Language-Action Models in Robotics | |
 | WeI1I.160 | Reinforcement Fine-Tuning of Flow-Matching Policies for Vision-Language-Action Models (FPO) | [2510.09976](https://arxiv.org/abs/2510.09976) |
 | WeI1I.238 | Audio-VLA: Adding Contact Audio Perception to Vision-Language-Action Model for Robotic Manipulation | [2511.09958](https://arxiv.org/abs/2511.09958) |
-| WeI1I.248 | ACG: Action Coherence Guidance for Flow-Based Vision-Language-Action Models | |
-| WeI1I.287 | INSIGHT: INference-Time Sequence Introspection for Generating Help Triggers in Vision-Language-Action Models | |
+| WeI1I.248 | ACG: Action Coherence Guidance for Flow-Based Vision-Language-Action Models | [2510.22201](https://arxiv.org/abs/2510.22201) |
+| WeI1I.287 | INSIGHT: INference-Time Sequence Introspection for Generating Help Triggers in Vision-Language-Action Models | [2510.01389](https://arxiv.org/abs/2510.01389) |
 | WeI1I.296 | Goal-VLA: Image-Generative VLMs As Object-Centric World Models Empowering Zero-Shot Robot Manipulation | [2506.23919](https://arxiv.org/abs/2506.23919) |
-| WeI1I.311 | TMR-VLA: Vision-Language-Action Model for Magnetic Motion Control of Tri-Leg Silicone-Based Soft Robot | |
-| WeI1I.87 | Toward Embodiment Equivariant Vision-Language-Action Policy | |
+| WeI1I.311 | TMR-VLA: Vision-Language-Action Model for Magnetic Motion Control of Tri-Leg Silicone-Based Soft Robot | [2603.00420](https://arxiv.org/abs/2603.00420) |
+| WeI1I.87 | Toward Embodiment Equivariant Vision-Language-Action Policy | [2509.14630](https://arxiv.org/abs/2509.14630) |
 | WeI1LB.7 | Hierarchical LLM-VLA-Controller Integration for Task Generalization | |
-| WeI2I.109 | CollabVLA: Self-Reflective Vision-Language-Action Model Dreaming Together with Human | |
-| WeI2I.145 | AugVLA-3D: Depth-Driven Feature Augmentation for Vision-Language-Action Models | |
+| WeI2I.109 | CollabVLA: Self-Reflective Vision-Language-Action Model Dreaming Together with Human | [2509.14889](https://arxiv.org/abs/2509.14889) |
+| WeI2I.145 | AugVLA-3D: Depth-Driven Feature Augmentation for Vision-Language-Action Models | [2602.10698](https://arxiv.org/abs/2602.10698) |
 | WeI2I.162 | MAP-VLA: Memory-Augmented Prompting for Vision-Language-Action Model in Robotic Manipulation | [2511.09516](https://arxiv.org/abs/2511.09516) |
-| WeI2I.241 | ExpReS-VLA: Specializing Vision-Language-Action Models through Experience Replay and Retrieval | |
+| WeI2I.241 | ExpReS-VLA: Specializing Vision-Language-Action Models through Experience Replay and Retrieval | [2511.06202](https://arxiv.org/abs/2511.06202) |
 | WeI2I.283 | OmniVLA: Physically-Grounded Multimodal VLA with Unified Multi-Sensor Perception for Robotic Manipulation | [2511.01210](https://arxiv.org/abs/2511.01210) |
 | WeI2I.301 | Stream-To-Act: ROS 2 Native Token Streaming for Continuous Motion Execution of Vision-Language-Action Models | |
 | WeI2I.324 | UrbanVLA: A Vision-Language-Action Model for Urban Micromobility | [2510.23576](https://arxiv.org/abs/2510.23576) |

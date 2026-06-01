@@ -54,48 +54,48 @@ Seven papers with confirmed arXiv records and concrete reported numbers. (Number
 
 | Code | Title | arXiv |
 |---|---|---|
-| ThBT2.9 | Factorizing Diffusion Policies for Observation Modality Prioritization | — |
+| ThBT2.9 | Factorizing Diffusion Policies for Observation Modality Prioritization | [2509.16830](https://arxiv.org/abs/2509.16830) |
 | ThI1I.11 | Motion before Action: Diffusing Object Motion As Manipulation Condition | [2411.09658](https://arxiv.org/abs/2411.09658) |
-| ThI1I.127 | Compose by Focus: Scene Graph-Based Atomic Skills | — |
+| ThI1I.127 | Compose by Focus: Scene Graph-Based Atomic Skills | [2509.16053](https://arxiv.org/abs/2509.16053) |
 | ThI1I.136 | MIMIC-D: Multi-Modal Imitation for Multi-Agent Coordination with Decentralized Diffusion Policies | [2509.14159](https://arxiv.org/abs/2509.14159) |
-| ThI1I.257 | Conditional Flow-VAE for Safety-Critical Traffic Scenario Generation | — |
-| ThI1I.282 | PPGuide: Steering Diffusion Policies with Performance Predictive Guidance | — |
-| ThI1I.285 | Prepare before You Act: Learning from Humans to Rearrange Initial States | — |
+| ThI1I.257 | Conditional Flow-VAE for Safety-Critical Traffic Scenario Generation | [2605.04366](https://arxiv.org/abs/2605.04366) |
+| ThI1I.282 | PPGuide: Steering Diffusion Policies with Performance Predictive Guidance | [2603.10980](https://arxiv.org/abs/2603.10980) |
+| ThI1I.285 | Prepare before You Act: Learning from Humans to Rearrange Initial States | [2509.18043](https://arxiv.org/abs/2509.18043) |
 | ThI1I.367 | S²-Diffusion: Generalizing from Instance-Level to Category-Level Skills in Robot Manipulation | [2502.09389](https://arxiv.org/abs/2502.09389) |
 | ThI1I.379 | Mini Diffuser: Fast Multi-Task Diffusion Policy Training Using Two-Level Mini-Batches | [2505.09430](https://arxiv.org/abs/2505.09430) |
-| ThI1I.58 | RoboMatch: A Unified Mobile-Manipulation Teleoperation Platform with Auto-Matching Network Architecture for Long-Horizon Tasks | — |
-| ThI1I.63 | DynaFlow: Dynamics-Embedded Flow Matching for Physically Consistent Motion Generation from State-Only Demonstrations | — |
-| ThI1I.88 | Physically-Based Lighting Generation for Robotic Manipulation | — |
-| ThI2I.122 | HITL-D: Human in the Loop Diffusion Assisted Shared Control | — |
-| ThI2I.161 | DA-MMP: Learning Coordinated and Accurate Throwing with Dynamics-Aware Motion Manifold Primitives | — |
-| ThI2I.262 | WorldPlanner: Monte Carlo Tree Search and MPC with Action-Conditioned Visual World Models | — |
+| ThI1I.58 | RoboMatch: A Unified Mobile-Manipulation Teleoperation Platform with Auto-Matching Network Architecture for Long-Horizon Tasks | [2509.08522](https://arxiv.org/abs/2509.08522) |
+| ThI1I.63 | DynaFlow: Dynamics-Embedded Flow Matching for Physically Consistent Motion Generation from State-Only Demonstrations | [2509.19804](https://arxiv.org/abs/2509.19804) |
+| ThI1I.88 | Physically-Based Lighting Generation for Robotic Manipulation | [2508.01442](https://arxiv.org/abs/2508.01442) |
+| ThI2I.122 | HITL-D: Human in the Loop Diffusion Assisted Shared Control | [2605.21460](https://arxiv.org/abs/2605.21460) |
+| ThI2I.161 | DA-MMP: Learning Coordinated and Accurate Throwing with Dynamics-Aware Motion Manifold Primitives | [2509.23721](https://arxiv.org/abs/2509.23721) |
+| ThI2I.262 | WorldPlanner: Monte Carlo Tree Search and MPC with Action-Conditioned Visual World Models | [2511.03077](https://arxiv.org/abs/2511.03077) |
 | ThI2I.281 | X-Diffusion: Training Diffusion Policies on Cross-Embodiment Human Demonstrations | [2511.04671](https://arxiv.org/abs/2511.04671) |
-| ThI2I.311 | Diffusion Stabilizer Policy for Automated Surgical Robot Manipulations | — |
-| ThI2I.71 | SafeFlowMPC: Predictive and Safe Trajectory Planning for Robot Manipulators with Learning-Based Policies | — |
+| ThI2I.311 | Diffusion Stabilizer Policy for Automated Surgical Robot Manipulations | [2503.01252](https://arxiv.org/abs/2503.01252) |
+| ThI2I.71 | SafeFlowMPC: Predictive and Safe Trajectory Planning for Robot Manipulators with Learning-Based Policies | [2602.12794](https://arxiv.org/abs/2602.12794) |
 | ThI2LB.10 | Diffusion Policy for Robot-Assisted Dressing with Moving Human Arms | — |
-| TuAT1.1 | GRITS: A Spillage-Aware Guided Diffusion Policy for Robot Food Scooping Tasks | — |
-| TuAT1.4 | Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning | — |
-| TuBT1.2 | Uncertainty Comes for Free: Human-In-The-Loop Policies with Diffusion Models | — |
-| TuI1I.104 | Scaling Single Human Demonstrations for Imitation Learning Using Generative Foundational Models | — |
-| TuI1I.170 | Joint Flow Trajectory Optimization for Feasible Robot Motion Generation from Video Demonstrations | — |
-| TuI1I.191 | From Demonstrations to Safe Deployment: Path-Consistent Safety Filtering for Diffusion Policies | — |
-| TuI1I.215 | FUNCanon: Learning Pose-Aware Action Primitives Via Functional Object Canonicalization for Generalizable Robotic Manipulation | — |
-| TuI1I.259 | Physics-Informed Diffusion Mamba Transformer for Real-World Driving | — |
-| TuI1I.299 | Ventura: Adapting Image Diffusion Models for Unified Task Conditioned Navigation | — |
+| TuAT1.1 | GRITS: A Spillage-Aware Guided Diffusion Policy for Robot Food Scooping Tasks | [2510.00573](https://arxiv.org/abs/2510.00573) |
+| TuAT1.4 | Do You Know Where Your Camera Is? View-Invariant Policy Learning with Camera Conditioning | [2510.02268](https://arxiv.org/abs/2510.02268) |
+| TuBT1.2 | Uncertainty Comes for Free: Human-In-The-Loop Policies with Diffusion Models | [2503.01876](https://arxiv.org/abs/2503.01876) |
+| TuI1I.104 | Scaling Single Human Demonstrations for Imitation Learning Using Generative Foundational Models | [2602.12734](https://arxiv.org/abs/2602.12734) |
+| TuI1I.170 | Joint Flow Trajectory Optimization for Feasible Robot Motion Generation from Video Demonstrations | [2509.20703](https://arxiv.org/abs/2509.20703) |
+| TuI1I.191 | From Demonstrations to Safe Deployment: Path-Consistent Safety Filtering for Diffusion Policies | [2511.06385](https://arxiv.org/abs/2511.06385) |
+| TuI1I.215 | FUNCanon: Learning Pose-Aware Action Primitives Via Functional Object Canonicalization for Generalizable Robotic Manipulation | [2509.19102](https://arxiv.org/abs/2509.19102) |
+| TuI1I.259 | Physics-Informed Diffusion Mamba Transformer for Real-World Driving | [2602.00808](https://arxiv.org/abs/2602.00808) |
+| TuI1I.299 | Ventura: Adapting Image Diffusion Models for Unified Task Conditioned Navigation | [2510.01388](https://arxiv.org/abs/2510.01388) |
 | TuI1I.63 | Latent Action Diffusion for Cross-Embodiment Manipulation | [2506.14608](https://arxiv.org/abs/2506.14608) |
 | TuI1I.78 | Seeing Motion, Generating Action: Explicit Motion-Aware Policy for Robotic Action Generation | — |
 | TuI2I.158 | MAKP: Multi-Mode Accurate Kicking Policy for Humanoid Robots | — |
 | TuI2I.160 | NavDP: Learning Sim-To-Real Navigation Diffusion Policy with Privileged Information Guidance | [2505.08712](https://arxiv.org/abs/2505.08712) |
-| TuI2I.45 | Inference-Stage Adaptation-Projection Strategy Adapts Diffusion Policy to Cross-Manipulators Scenarios | — |
+| TuI2I.45 | Inference-Stage Adaptation-Projection Strategy Adapts Diffusion Policy to Cross-Manipulators Scenarios | [2509.11621](https://arxiv.org/abs/2509.11621) |
 | TuI2I.63 | SCOOP'D: Learning Mixed-Liquid-Solid Scooping Via Sim2Real Generative Policy | [2510.11566](https://arxiv.org/abs/2510.11566) |
 | WeBT2.3 | Hybrid Diffusion Policies with Projective Geometric Algebra for Efficient Robot Manipulation Learning | [2507.05695](https://arxiv.org/abs/2507.05695) |
-| WeI1I.114 | Unified Humanoid Fall-Safety Policy from a Few Demonstrations | — |
+| WeI1I.114 | Unified Humanoid Fall-Safety Policy from a Few Demonstrations | [2511.07407](https://arxiv.org/abs/2511.07407) |
 | WeI1I.153 | MoE-DP: An MoE-Enhanced Diffusion Policy for Robust Long-Horizon Robotic Manipulation with Skill Decomposition and Failure Recovery | [2511.05007](https://arxiv.org/abs/2511.05007) |
-| WeI1I.192 | DRAW2ACT: Turning Depth-Encoded Trajectories into Robotic Demonstration Videos | — |
-| WeI1I.211 | ADM-DP: Adaptive Dynamic Modality Diffusion Policy through Vision-Tactile-Graph Fusion for Multi-Agent Manipulation | — |
+| WeI1I.192 | DRAW2ACT: Turning Depth-Encoded Trajectories into Robotic Demonstration Videos | [2512.14217](https://arxiv.org/abs/2512.14217) |
+| WeI1I.211 | ADM-DP: Adaptive Dynamic Modality Diffusion Policy through Vision-Tactile-Graph Fusion for Multi-Agent Manipulation | [2602.21622](https://arxiv.org/abs/2602.21622) |
 | WeI1I.222 | Masquerade: Learning from In-The-Wild Human Videos Using Data-Editing | [2508.09976](https://arxiv.org/abs/2508.09976) |
 | WeI1I.23 | DISCO: Language-Guided Manipulation with Diffusion Policies and Constrained Inpainting | [2406.09767](https://arxiv.org/abs/2406.09767) |
-| WeI1I.27 | Motion Manifold Flow Primitives for Task-Conditioned Trajectory Generation under Complex Task-Motion Dependencies | — |
+| WeI1I.27 | Motion Manifold Flow Primitives for Task-Conditioned Trajectory Generation under Complex Task-Motion Dependencies | [2407.19681](https://arxiv.org/abs/2407.19681) |
 | WeI2I.132 | Disentangled Point Diffusion for Precise Object Placement | — |
 | WeI2I.299 | SeFA-Policy: Fast and Accurate Visuomotor Policy Learning with Selective Flow Alignment | [2511.08583](https://arxiv.org/abs/2511.08583) |
 | WeI2I.311 | Physically-Grounded Data Generation Via Video Diffusion Models | — |

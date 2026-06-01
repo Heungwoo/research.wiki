@@ -64,8 +64,8 @@ A **Compliant Task Pipeline** that injects compliance into learning-based humano
 | Code | Title | arXiv |
 |------|-------|-------|
 | ThBT1.9 | A Kinesthetic Teaching Framework for Tasks with Contact Transitions and Time-Optimized Execution | — |
-| ThBT3.9 | A Gripper for Flap Separation and Opening of Sealed Bags | — |
-| ThI1I.108 | PaiP: An Operational Aware Interactive Planner for Unknown Cabinet Environments | — |
+| ThBT3.9 | A Gripper for Flap Separation and Opening of Sealed Bags | [2603.10890](https://arxiv.org/abs/2603.10890) |
+| ThI1I.108 | PaiP: An Operational Aware Interactive Planner for Unknown Cabinet Environments | [2509.11516](https://arxiv.org/abs/2509.11516) |
 | ThI1I.129 | Refinery: Active Fine-Tuning and Deployment-Time Optimization for Contact-Rich Policies | [2510.11019](https://arxiv.org/abs/2510.11019) |
 | ThI1I.209 | Adaptive Physical Human–Robot Interaction Via a Passivity-Aware Model Predictive Variable Admittance Control | — |
 | ThI1I.220 | M-VTOP: Modular Visuo-Tactile Object Pose Estimation for High-Precision Robotic Manipulation | — |
@@ -78,21 +78,21 @@ A **Compliant Task Pipeline** that injects compliance into learning-based humano
 | ThI2I.1 | Multimodal Variational DeepMDP: An Efficient Approach for Industrial Assembly in High-Mix, Low-Volume Production | — |
 | ThI2I.205 | Decentralized Admittance Control for a Multi–manipulator System: Theory and Experiments | — |
 | ThI2I.282 | CG-THWM: Curriculum-Guided Temporal Haptic World Modeling for Peg-In-Hole Tasks | — |
-| ThI2I.304 | GaussTwin: Unified Simulation and Correction with Gaussian Splatting for Robotic Digital Twins | — |
+| ThI2I.304 | GaussTwin: Unified Simulation and Correction with Gaussian Splatting for Robotic Digital Twins | [2603.05108](https://arxiv.org/abs/2603.05108) |
 | ThI2I.325 | Passive Multi-Task Compliance Control with Strict Priority through Energy Tanks | — |
-| ThI2I.357 | SDRS: Shape-Differentiable Robot Simulator | — |
+| ThI2I.357 | SDRS: Shape-Differentiable Robot Simulator | [2412.19127](https://arxiv.org/abs/2412.19127) |
 | ThI2I.395 | Data-Efficient Constrained Robot Learning with Probabilistic Lagrangian Control | — |
 | ThI2I.407 | Harmonising Safety Paradigms: Energy-Aware Control of Active Response and Passive Compliance for Safety-Critical Robotic Tasks | — |
 | ThI2I.45 | TIGeR: Text-Instructed Generation and Refinement for Template-Free Hand-Object Interaction | [2506.00953](https://arxiv.org/abs/2506.00953) |
-| TuAT1.5 | RCM Constraint-Consistent Dynamic Control in Surgical Robots | — |
-| TuBT3.9 | Differentiable Contact Dynamics for Stable Object Placement under Geometric Uncertainties | — |
-| TuBT4.1 | Morphogenetic Assembly and Adaptive Control for Heterogeneous Modular Robots | — |
+| TuAT1.5 | RCM Constraint-Consistent Dynamic Control in Surgical Robots | [2509.14075](https://arxiv.org/abs/2509.14075) |
+| TuBT3.9 | Differentiable Contact Dynamics for Stable Object Placement under Geometric Uncertainties | [2409.17725](https://arxiv.org/abs/2409.17725) |
+| TuBT4.1 | Morphogenetic Assembly and Adaptive Control for Heterogeneous Modular Robots | [2602.10561](https://arxiv.org/abs/2602.10561) |
 | TuI1I.122 | Bending Perception-Based Variable Stiffness Control for Snake Robots in Pipe Navigation | — |
-| TuI1I.14 | Limiting Kinetic Energy through Control Barrier Functions: Analysis and Experimental Validation | — |
+| TuI1I.14 | Limiting Kinetic Energy through Control Barrier Functions: Analysis and Experimental Validation | [2411.02186](https://arxiv.org/abs/2411.02186) |
 | TuI1I.163 | DiSPo: Diffusion-SSM Based Policy Learning for Coarse-To-Fine Action Discretization | [2409.14719](https://arxiv.org/abs/2409.14719) |
-| TuI1I.177 | ActionReasoning: Robot Action Reasoning in 3D Space with LLM for Robotic Brick Stacking | — |
-| TuI1I.216 | A Convex Formulation of Compliant Contact between Filaments and Rigid Bodies | — |
-| TuI1I.231 | IDfRA: Self-Verification for Iterative Design in Robotic Assembly | — |
+| TuI1I.177 | ActionReasoning: Robot Action Reasoning in 3D Space with LLM for Robotic Brick Stacking | [2602.21157](https://arxiv.org/abs/2602.21157) |
+| TuI1I.216 | A Convex Formulation of Compliant Contact between Filaments and Rigid Bodies | [2509.13434](https://arxiv.org/abs/2509.13434) |
+| TuI1I.231 | IDfRA: Self-Verification for Iterative Design in Robotic Assembly | [2509.16998](https://arxiv.org/abs/2509.16998) |
 | TuI1I.291 | Sym-Servo: Disambiguate Symmetric Object Pose by End-To-End Optimal Visual Servo | — |
 | TuI1I.360 | Torque-Bounded Task-Space Admittance Control for Redundant Manipulators | — |
 | TuI1LB.11 | Suppressing Initial Force Overshoot Using Admittance Filter and ASMC under Contact Location Uncertainty | — |
@@ -102,25 +102,25 @@ A **Compliant Task Pipeline** that injects compliance into learning-based humano
 | TuI2I.283 | Stroke-Based Variable-Damping with Force Attenuation for Capturing Large-Momentum Objects under Non-Zero Contact Velocity | — |
 | TuI2I.291 | Safe and Optimal Variable Impedance Control Via Certified Reinforcement Learning | [2511.16330](https://arxiv.org/abs/2511.16330) |
 | TuI2I.406 | Physics-Informed Passive Motion Paradigm for Parallel Robots: A High-Precision Motor-Primitives Framework | — |
-| TuI2I.5 | Semi-Autonomous Teleoperation Using Differential Flatness of a Crane Robot for Aircraft In-Wing Inspection | — |
+| TuI2I.5 | Semi-Autonomous Teleoperation Using Differential Flatness of a Crane Robot for Aircraft In-Wing Inspection | [2412.10973](https://arxiv.org/abs/2412.10973) |
 | TuI2LB.23 | GPT-PDDL: Towards Executable Robot Task Planning | — |
 | TuI2LB.4 | GLaMP: A Grounded Language Model-Based Multi-Agent System for Long-Horizon Robotic Task Planning in Industrial Settings | — |
 | WeAT4.1 | On Robust Coordinated Compliant Control Design for Space Manipulators under Flexible and Uncertain Dynamics | — |
 | WeAT4.9 | Astrobee: Free-Flying Robots for the International Space Station (I) | — |
-| WeI1I.121 | AssemMate: Graph-Based LLM for Robotic Assembly Assistance | — |
-| WeI1I.172 | Bipedal-Walking-Dynamics Model on Granular Terrains | — |
+| WeI1I.121 | AssemMate: Graph-Based LLM for Robotic Assembly Assistance | [2509.11617](https://arxiv.org/abs/2509.11617) |
+| WeI1I.172 | Bipedal-Walking-Dynamics Model on Granular Terrains | [2604.11981](https://arxiv.org/abs/2604.11981) |
 | WeI1I.375 | Flexible-Link Velocity-Bounding Proxy Based Sliding Mode Control | — |
 | WeI1I.391 | Nullspace Optimization of Redundant Robots for Dynamics Decoupling in Motion Force Control | — |
 | WeI1I.436 | Estimation of the Caged Object's Posture under Forces Using Stepwise Geometric Calculations | — |
-| WeI1I.9 | Stable Object Placement Planning from Contact Point Robustness | — |
+| WeI1I.9 | Stable Object Placement Planning from Contact Point Robustness | [2410.12483](https://arxiv.org/abs/2410.12483) |
 | WeI2I.121 | CoTaP: Compliant Task Pipeline and Reinforcement Learning of Its Controller with Compliance Modulation | [2509.25443](https://arxiv.org/abs/2509.25443) |
-| WeI2I.236 | Few-Shot Neural Differentiable Simulator: Real-To-Sim Rigid-Contact Modeling | — |
-| WeI2I.248 | MICA: Multi-Agent Industrial Coordination Assistant | — |
-| WeI2I.263 | Robust Differentiable Collision Detection for General Objects | — |
+| WeI2I.236 | Few-Shot Neural Differentiable Simulator: Real-To-Sim Rigid-Contact Modeling | [2603.06218](https://arxiv.org/abs/2603.06218) |
+| WeI2I.248 | MICA: Multi-Agent Industrial Coordination Assistant | [2509.15237](https://arxiv.org/abs/2509.15237) |
+| WeI2I.263 | Robust Differentiable Collision Detection for General Objects | [2511.06267](https://arxiv.org/abs/2511.06267) |
 | WeI2I.319 | Flow with the Force Field: Learning 3D Compliant Flow Matching Policies from Force and Demonstration-Guided Simulation Data | [2510.02738](https://arxiv.org/abs/2510.02738) |
 | WeI2I.373 | RoboMT: Human-Like Compliance Control for Assembly Via a Bilateral Robotic Teleoperation and Hybrid Mamba-Transformer Framework | — |
 | WeI2I.397 | Robotic Harvesting of Delicate Fruit: Design and Implementation of an Under-Actuated Disturbance-Resistant Gripper | — |
-| WeI2I.88 | HMC: Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation | — |
+| WeI2I.88 | HMC: Learning Heterogeneous Meta-Control for Contact-Rich Loco-Manipulation | [2511.14756](https://arxiv.org/abs/2511.14756) |
 
 ## Related
 - [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]

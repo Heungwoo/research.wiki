@@ -50,27 +50,27 @@ These papers were cross-checked against an authoritative source (arXiv + project
 
 | Code | Title | arXiv |
 |---|---|---|
-| ThI1I.114 | Latent Representations for Visual Proprioception in Inexpensive Robots | — |
+| ThI1I.114 | Latent Representations for Visual Proprioception in Inexpensive Robots | [2504.14634](https://arxiv.org/abs/2504.14634) |
 | ThI1I.134 | NovaFlow: Zero-Shot Manipulation Via Actionable Flow from Generated Videos | [2510.08568](https://arxiv.org/abs/2510.08568) |
 | ThI1I.185 | GAF: Gaussian Action Field As a 4D Representation for Dynamic World Modeling in Robotic Manipulation | [2506.14135](https://arxiv.org/abs/2506.14135) |
-| ThI1I.187 | Beyond Domain Randomization: Event-Inspired Perception for Visually Robust Adversarial Imitation from Videos | — |
-| ThI1I.195 | Robotic Grasping and Placement Controlled by EEG-Based Hybrid Visual and Motor Imagery | — |
+| ThI1I.187 | Beyond Domain Randomization: Event-Inspired Perception for Visually Robust Adversarial Imitation from Videos | [2505.18899](https://arxiv.org/abs/2505.18899) |
+| ThI1I.195 | Robotic Grasping and Placement Controlled by EEG-Based Hybrid Visual and Motor Imagery | [2603.03181](https://arxiv.org/abs/2603.03181) |
 | ThI1I.198 | OHMM-PA: A Learning from Demonstration Approach Using Online Hidden Markov Models with Path Planning | — |
-| ThI1I.212 | CoVAR: Co-Generation of Video and Action for Robotic Manipulation Via Multi-Modal Diffusion | — |
-| ThI1I.25 | Haptic Stiffness Perception Using Hand Exoskeletons in Tactile Robotic Telemanipulation | — |
+| ThI1I.212 | CoVAR: Co-Generation of Video and Action for Robotic Manipulation Via Multi-Modal Diffusion | [2512.16023](https://arxiv.org/abs/2512.16023) |
+| ThI1I.25 | Haptic Stiffness Perception Using Hand Exoskeletons in Tactile Robotic Telemanipulation | [2412.02613](https://arxiv.org/abs/2412.02613) |
 | ThI1I.330 | UniDoorManip: Learning Universal Door Manipulation Policy Over Large-Scale and Diverse Door Manipulation Environments | [2403.02604](https://arxiv.org/abs/2403.02604) |
 | ThI1I.333 | Kinematify: Open-Vocabulary Synthesis of High-DoF Articulated Objects | [2511.01294](https://arxiv.org/abs/2511.01294) |
 | ThI1I.383 | SPILL: Size, Pose, and Internal Liquid Level Estimation of Transparent Glassware for Robotic Bartending | — |
-| ThI1I.407 | VERM: Leveraging Foundation Models to Create a Virtual Eye for Efficient 3D Robotic Manipulation | — |
-| ThI1I.52 | GP3: A 3D Geometry-Aware Policy with Multi-View Images for Robotic Manipulation | — |
-| ThI1I.99 | Mash, Spread, Slice! Learning to Manipulate Object States Via Visual Spatial Progress | — |
-| ThI2I.114 | Actron3D: Learning Actionable Neural Functions from Videos for Transferable Robotic Manipulation | — |
-| ThI2I.121 | Improving Robotic Manipulation Robustness Via NICE Scene Surgery | — |
+| ThI1I.407 | VERM: Leveraging Foundation Models to Create a Virtual Eye for Efficient 3D Robotic Manipulation | [2512.16724](https://arxiv.org/abs/2512.16724) |
+| ThI1I.52 | GP3: A 3D Geometry-Aware Policy with Multi-View Images for Robotic Manipulation | [2509.15733](https://arxiv.org/abs/2509.15733) |
+| ThI1I.99 | Mash, Spread, Slice! Learning to Manipulate Object States Via Visual Spatial Progress | [2509.24129](https://arxiv.org/abs/2509.24129) |
+| ThI2I.114 | Actron3D: Learning Actionable Neural Functions from Videos for Transferable Robotic Manipulation | [2510.12971](https://arxiv.org/abs/2510.12971) |
+| ThI2I.121 | Improving Robotic Manipulation Robustness Via NICE Scene Surgery | [2511.22777](https://arxiv.org/abs/2511.22777) |
 | ThI2I.137 | T-FunS3D: Task-Driven Hierarchical Open-Vocabulary 3D Functionality Segmentation | — |
-| ThI2I.182 | Instrumentation for Imitation Learning: Enhancing Training Datasets for Clothes Hanger Insertion | — |
-| ThI2I.197 | OCRA: Object-Centric Learning with 3D and Tactile Priors for Human-To-Robot Action Transfer | — |
-| ThI2I.258 | VistaBot: View-Robust Robot Manipulation Via Spatiotemporal-Aware View Synthesis | — |
-| ThI2I.288 | Real-To-Sim Robot Policy Evaluation with Gaussian Splatting Simulation of Soft-Body Interactions | — |
+| ThI2I.182 | Instrumentation for Imitation Learning: Enhancing Training Datasets for Clothes Hanger Insertion | [2605.23847](https://arxiv.org/abs/2605.23847) |
+| ThI2I.197 | OCRA: Object-Centric Learning with 3D and Tactile Priors for Human-To-Robot Action Transfer | [2603.14401](https://arxiv.org/abs/2603.14401) |
+| ThI2I.258 | VistaBot: View-Robust Robot Manipulation Via Spatiotemporal-Aware View Synthesis | [2604.21914](https://arxiv.org/abs/2604.21914) |
+| ThI2I.288 | Real-To-Sim Robot Policy Evaluation with Gaussian Splatting Simulation of Soft-Body Interactions | [2511.04665](https://arxiv.org/abs/2511.04665) |
 | ThI2I.337 | PartPose: Attentive 6D Pose Estimation by Focusing on Graspable Parts of Multi-Part Deformable Objects | — |
 | ThI2I.364 | Interactive Robotic Moving Cable Segmentation by Motion Correlation | — |
 | ThI2I.374 | RUMI: Rummaging Using Mutual Information | [2408.10450](https://arxiv.org/abs/2408.10450) |
@@ -78,60 +78,60 @@ These papers were cross-checked against an authoritative source (arXiv + project
 | ThI2I.51 | Informative Object-Centric Next Best View for Object-Aware 3D Gaussian Splatting in Cluttered Scenes | — |
 | TuAT1.3 | FP3: A 3D Foundation Policy for Robotic Manipulation | [2503.08950](https://arxiv.org/abs/2503.08950) |
 | TuAT3.5 | SceneComplete: Open-World 3D Scene Completion in Cluttered Real World Environments for Robot Manipulation | [2410.23643](https://arxiv.org/abs/2410.23643) |
-| TuAT3.6 | Robust Bayesian Scene Reconstruction with Retrieval-Augmented Priors for Precise Grasping and Planning | — |
-| TuI1I.12 | Distributional Treatment of Real2Sim2Real for Object-Centric Agent Adaptation in Vision-Driven DLO Manipulation | — |
-| TuI1I.225 | Coupled Particle Filters for Robust Affordance Estimation | — |
-| TuI1I.242 | PokeNet: Learning Kinematic Models of Articulated Objects from Human Observations | — |
-| TuI1I.294 | COMPASS: Confined-Space Manipulation Planning with Active Sensing Strategy | — |
+| TuAT3.6 | Robust Bayesian Scene Reconstruction with Retrieval-Augmented Priors for Precise Grasping and Planning | [2411.19461](https://arxiv.org/abs/2411.19461) |
+| TuI1I.12 | Distributional Treatment of Real2Sim2Real for Object-Centric Agent Adaptation in Vision-Driven DLO Manipulation | [2502.18615](https://arxiv.org/abs/2502.18615) |
+| TuI1I.225 | Coupled Particle Filters for Robust Affordance Estimation | [2603.15223](https://arxiv.org/abs/2603.15223) |
+| TuI1I.242 | PokeNet: Learning Kinematic Models of Articulated Objects from Human Observations | [2602.02741](https://arxiv.org/abs/2602.02741) |
+| TuI1I.294 | COMPASS: Confined-Space Manipulation Planning with Active Sensing Strategy | [2509.14787](https://arxiv.org/abs/2509.14787) |
 | TuI1I.325 | An Autonomous and Hardware-Agnostic Vision-Servoed System for Microdevice Injection | — |
 | TuI1I.353 | Plug-And-Play Shape Matching Module for Zero-Shot Mesh-Free Grasp Refinement on Unknown Objects | — |
 | TuI1I.364 | Fine-Grained Classification for Depth Estimation from Monocular Microscopy for Robotic Micromanipulation of Motile Cells | — |
 | TuI1I.397 | Learning 6D Object Pose Estimation with Event Cameras Using Synthetic Data and Domain Randomization | — |
 | TuI1I.431 | Active-Perceptive Language-Oriented Grasp Policy for Heavily Cluttered Scenes | — |
-| TuI1I.68 | Perception-Control Coupled Visual Servoing for Textureless Objects Using Keypoint-Based EKF | — |
+| TuI1I.68 | Perception-Control Coupled Visual Servoing for Textureless Objects Using Keypoint-Based EKF | [2602.06834](https://arxiv.org/abs/2602.06834) |
 | TuI1I.86 | AdapGrasp: A Stiffness and Grasp Affordance Dataset with a Transformer-Based Adaptive Grasp Model | — |
-| TuI1I.97 | RoboHitch: Learning Visual Affordance from Disordered Keypoints for Hitch Knots Tying | — |
+| TuI1I.97 | RoboHitch: Learning Visual Affordance from Disordered Keypoints for Hitch Knots Tying | [2605.24394](https://arxiv.org/abs/2605.24394) |
 | TuI1LB.8 | Uncertainty-Aware Stereo Grasp Point Selection for Deformable Linear Objects | — |
 | TuI2I.123 | Dream2Flow: Bridging Video Generation and Open-World Manipulation with 3D Object Flow | [2512.24766](https://arxiv.org/abs/2512.24766) |
 | TuI2I.198 | Tactile Memory for Continuous Policy Blending in Unified Force-Impedance Control | — |
 | TuI2I.219 | CloSE: A Geometric Shape-Agnostic Cloth State Representation | [2504.05033](https://arxiv.org/abs/2504.05033) |
 | TuI2I.250 | Category-Level Object Shape and Pose Estimation in Less Than a Millisecond | [2509.18979](https://arxiv.org/abs/2509.18979) |
 | TuI2I.316 | MGS-Track: Monocular 6DoF Pose Tracking Via Masked 3D Prior and Online Gaussian Splatting | — |
-| TuI2I.323 | 3D Dynamics-Aware Manipulation: Endowing Manipulation Policies with 3D Foresight | — |
-| TuI2I.336 | The Price Is Not Right: Neuro-Symbolic Methods Outperform VLAs on Structured Long-Horizon Manipulation Tasks with Significantly Lower Energy Consumption | — |
+| TuI2I.323 | 3D Dynamics-Aware Manipulation: Endowing Manipulation Policies with 3D Foresight | [2502.10028](https://arxiv.org/abs/2502.10028) |
+| TuI2I.336 | The Price Is Not Right: Neuro-Symbolic Methods Outperform VLAs on Structured Long-Horizon Manipulation Tasks with Significantly Lower Energy Consumption | [2602.19260](https://arxiv.org/abs/2602.19260) |
 | TuI2I.345 | Visual Category-Guided One-Shot Open Affordance Grounding | — |
-| TuI2I.364 | ILeSiA: Interactive Learning of Robot Situational Awareness from Camera Input | — |
-| TuI2I.436 | Augmented Reality for RObots (ARRO): Pointing Visuomotor Policies towards Visual Robustness | — |
-| TuI2I.90 | Diffusion Knows Transparency: Repurposing Video Diffusion for Transparent Object Depth and Normal Estimation | — |
+| TuI2I.364 | ILeSiA: Interactive Learning of Robot Situational Awareness from Camera Input | [2409.20173](https://arxiv.org/abs/2409.20173) |
+| TuI2I.436 | Augmented Reality for RObots (ARRO): Pointing Visuomotor Policies towards Visual Robustness | [2505.08627](https://arxiv.org/abs/2505.08627) |
+| TuI2I.90 | Diffusion Knows Transparency: Repurposing Video Diffusion for Transparent Object Depth and Normal Estimation | [2512.23705](https://arxiv.org/abs/2512.23705) |
 | TuI2LB.16 | Toward Multimodal Liquid-Level Estimation for Closed-Loop Robotic Pouring | — |
 | WeAT3.1 | GFreeDet2: Exploiting Gaussian Splatting and Foundation Models for RGB-Based Model-Free 2D and 6D Detection of Unseen Objects | [2412.01552](https://arxiv.org/abs/2412.01552) |
-| WeI1I.131 | Imagine2Act: Leveraging Object-Action Motion Consistency from Imagined Goals for Robotic Manipulation | — |
-| WeI1I.159 | Bi-Manual Joint Camera Calibration and Scene Representation | — |
+| WeI1I.131 | Imagine2Act: Leveraging Object-Action Motion Consistency from Imagined Goals for Robotic Manipulation | [2509.17125](https://arxiv.org/abs/2509.17125) |
+| WeI1I.159 | Bi-Manual Joint Camera Calibration and Scene Representation | [2505.24819](https://arxiv.org/abs/2505.24819) |
 | WeI1I.16 | CVF-DLO: Cross-Visual-Field Branched Deformable Linear Objects Route Estimation | — |
 | WeI1I.194 | SE(3)-PoseFlow: Estimating 6D Pose Distributions for Uncertainty-Aware Robotic Manipulation | [2511.01501](https://arxiv.org/abs/2511.01501) |
-| WeI1I.214 | PIRATR: Parametric Object Inference for Robotic Applications with Transformers in 3D Point Clouds | — |
+| WeI1I.214 | PIRATR: Parametric Object Inference for Robotic Applications with Transformers in 3D Point Clouds | [2602.05557](https://arxiv.org/abs/2602.05557) |
 | WeI1I.228 | Sparse Meets Dense: Correspondence Guided Robotic Manipulation with Rigid-Deformable Interactions | — |
-| WeI1I.252 | VO-DP: Semantic-Geometric Adaptive Diffusion Policy for Vision-Only Robotic Manipulation | — |
-| WeI1I.268 | Ego-Vision World Model for Humanoid Contact Planning | — |
-| WeI1I.271 | GeoLanG: Geometry-Aware Language-Guided Grasping with Unified RGB-D Multimodal Learning | — |
+| WeI1I.252 | VO-DP: Semantic-Geometric Adaptive Diffusion Policy for Vision-Only Robotic Manipulation | [2510.15530](https://arxiv.org/abs/2510.15530) |
+| WeI1I.268 | Ego-Vision World Model for Humanoid Contact Planning | [2510.11682](https://arxiv.org/abs/2510.11682) |
+| WeI1I.271 | GeoLanG: Geometry-Aware Language-Guided Grasping with Unified RGB-D Multimodal Learning | [2602.04231](https://arxiv.org/abs/2602.04231) |
 | WeI1I.362 | TORM: Transparent Objects Reconstruction and Manipulation with Multi-View Segmentation | — |
 | WeI1I.382 | Fixture-Free Automated Sewing System Using Dual-Arm Manipulator and High-Speed Fabric Edge Detection | — |
 | WeI1I.88 | EdgeGrasp: Enhancing Edge Perception for 7-DoF Grasping Pose Estimation in Cluttered Scenes | — |
-| WeI1I.89 | Seeing the Bigger Picture: 3D Latent Mapping for Mobile Manipulation Policy Learning | — |
+| WeI1I.89 | Seeing the Bigger Picture: 3D Latent Mapping for Mobile Manipulation Policy Learning | [2510.03885](https://arxiv.org/abs/2510.03885) |
 | WeI1I.92 | Point2Act: Efficient 3D Distillation of Multimodal LLMs for Zero-Shot Context-Aware Grasping | [2508.03099](https://arxiv.org/abs/2508.03099) |
 | WeI2I.131 | Learning to Grasp by Integrating Human Preferences and Success Feedback | — |
-| WeI2I.181 | Clutt3R-Seg: Sparse-View 3D Instance Segmentation for Language-Grounded Grasping in Cluttered Scenes | — |
-| WeI2I.196 | Visual-Auditory Extrinsic Contact Estimation | — |
-| WeI2I.198 | RoboPCA: Pose-Centered Affordance Learning from Human Demonstrations for Robot Manipulation | — |
+| WeI2I.181 | Clutt3R-Seg: Sparse-View 3D Instance Segmentation for Language-Grounded Grasping in Cluttered Scenes | [2602.11660](https://arxiv.org/abs/2602.11660) |
+| WeI2I.196 | Visual-Auditory Extrinsic Contact Estimation | [2409.14608](https://arxiv.org/abs/2409.14608) |
+| WeI2I.198 | RoboPCA: Pose-Centered Affordance Learning from Human Demonstrations for Robot Manipulation | [2603.07691](https://arxiv.org/abs/2603.07691) |
 | WeI2I.223 | From Swept Contact to Pose: Probe-Aware Registration Via Complementary-Shape Docking | — |
 | WeI2I.230 | Subsecond 3D Mesh Generation for Robot Manipulation | [2512.24428](https://arxiv.org/abs/2512.24428) |
-| WeI2I.254 | Sim2real Image Translation Enables Viewpoint-Robust Policies from Fixed-Camera Datasets | — |
-| WeI2I.289 | Beyond the Patch: Exploring Vulnerabilities of Visuomotor Policies Via Viewpoint-Consistent 3D Adversarial Object | — |
-| WeI2I.312 | CAVER: Curious AudioVisual Exploring Robot | — |
-| WeI2I.327 | GUIDES: Guidance Using Instructor-Distilled Embeddings for Pre-Trained Robot Policy Enhancement | — |
+| WeI2I.254 | Sim2real Image Translation Enables Viewpoint-Robust Policies from Fixed-Camera Datasets | [2601.09605](https://arxiv.org/abs/2601.09605) |
+| WeI2I.289 | Beyond the Patch: Exploring Vulnerabilities of Visuomotor Policies Via Viewpoint-Consistent 3D Adversarial Object | [2603.04913](https://arxiv.org/abs/2603.04913) |
+| WeI2I.312 | CAVER: Curious AudioVisual Exploring Robot | [2511.07619](https://arxiv.org/abs/2511.07619) |
+| WeI2I.327 | GUIDES: Guidance Using Instructor-Distilled Embeddings for Pre-Trained Robot Policy Enhancement | [2511.03400](https://arxiv.org/abs/2511.03400) |
 | WeI2I.33 | DynOPETs: A Versatile Benchmark for Dynamic Object Pose Estimation and Tracking in Moving Camera Scenarios | [2503.19625](https://arxiv.org/abs/2503.19625) |
-| WeI2I.331 | OmniMap: A General Mapping Framework Integrating Optics, Geometry, and Semantics | — |
-| WeI2I.5 | NaturalVLM: Leveraging Fine-Grained Natural Language for Affordance-Guided Visual Manipulation | — |
+| WeI2I.331 | OmniMap: A General Mapping Framework Integrating Optics, Geometry, and Semantics | [2509.07500](https://arxiv.org/abs/2509.07500) |
+| WeI2I.5 | NaturalVLM: Leveraging Fine-Grained Natural Language for Affordance-Guided Visual Manipulation | [2403.08355](https://arxiv.org/abs/2403.08355) |
 
 ## Related
 

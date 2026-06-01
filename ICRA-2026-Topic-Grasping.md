@@ -48,7 +48,7 @@ The largest hardware contingent in years, much of it application-specialized. So
 
 | Code | Title | arXiv |
 |------|-------|-------|
-| ThI1I.233 | GIFT: Geometry-Induced Functional Transfer for Category-Level Object Manipulation | — |
+| ThI1I.233 | GIFT: Geometry-Induced Functional Transfer for Category-Level Object Manipulation | [2503.15371](https://arxiv.org/abs/2503.15371) |
 | ThI1I.300 | A Tactile Rubbing Gripper for Reliable Fabric Separation | — |
 | ThI1I.329 | GarmentPile++: Affordance-Driven Cluttered Garments Retrieval with Vision-Language Reasoning | [2603.04158](https://arxiv.org/abs/2603.04158) |
 | ThI1I.374 | GraspControl: Text-Sketch Instruction As an Interface for Controllable Grasp Synthesis | — |
@@ -57,32 +57,32 @@ The largest hardware contingent in years, much of it application-specialized. So
 | ThI1LB.2 | Structural Interlocking-Based Weaving Gripper for Enhanced Grasping Performance | — |
 | ThI2I.124 | Differentiable Optimization-Based Modular Planning Framework for Pick-And-Place with Regrasp | — |
 | ThI2I.211 | Design and Validation of a Soft Self-Centering Gripper for Delicate Object Handling | — |
-| ThI2I.389 | Efficient Alignment of Unconditioned Action Prior for Language-Conditioned Pick and Place in Clutter (I) | — |
+| ThI2I.389 | Efficient Alignment of Unconditioned Action Prior for Language-Conditioned Pick and Place in Clutter (I) | [2503.09423](https://arxiv.org/abs/2503.09423) |
 | ThI2I.96 | A Hybrid Optimization Framework for Grasp Synthesis under Partial Observations | — |
 | TuAT3.8 | Leveraging Embodied Mechanical Intelligence for Learning Decluttering Tasks | — |
-| TuI1I.113 | Taxonomy-Aware Dynamic Motion Generation on Hyperbolic Manifolds | — |
+| TuI1I.113 | Taxonomy-Aware Dynamic Motion Generation on Hyperbolic Manifolds | [2509.21281](https://arxiv.org/abs/2509.21281) |
 | TuI1I.117 | Zero-Shot Exocentric Viewpoint-Robust Imitation Learning (VIL): Bridging Handheld Gripper and Exocentric Views | — |
-| TuI1I.142 | Hierarchical Reactive Grasping Via Task-Space Velocity Fields and Joint-Space Quadratic Programming | — |
+| TuI1I.142 | Hierarchical Reactive Grasping Via Task-Space Velocity Fields and Joint-Space Quadratic Programming | [2509.01044](https://arxiv.org/abs/2509.01044) |
 | TuI1I.283 | A Novel Soft Gripper Design Integrating a Unilateral Fingernail-Like Mechanism for Grasping Flat Object | — |
 | TuI1I.328 | DiffuDepGrasp: Diffusion-Based Depth Noise Modeling Empowers Sim-To-Real Robotic Grasping | [2511.12912](https://arxiv.org/abs/2511.12912) |
 | TuI1I.425 | HEAPGrasp: Hand-Eye Active Perception to Grasp Objects with Diverse Optical Properties | — |
 | TuI1I.48 | GSWorld: Closed-Loop Photo-Realistic Simulation Suite for Robotic Manipulation | [2510.20813](https://arxiv.org/abs/2510.20813) |
-| TuI1I.9 | A Hyperspectral Imaging Guided Robotic Grasping System | — |
-| TuI2I.205 | Benchmarking the Effects of Object Pose Estimation and Reconstruction on Robotic Grasping Success | — |
+| TuI1I.9 | A Hyperspectral Imaging Guided Robotic Grasping System | [2512.05578](https://arxiv.org/abs/2512.05578) |
+| TuI2I.205 | Benchmarking the Effects of Object Pose Estimation and Reconstruction on Robotic Grasping Success | [2602.17101](https://arxiv.org/abs/2602.17101) |
 | TuI2I.207 | DAGDiff: Guiding Dual-Arm Grasp Diffusion to Stable and Collision-Free Grasps | [2509.21145](https://arxiv.org/abs/2509.21145) |
-| TuI2I.29 | A Benchmarking Study of Vision-Based Robotic Grasping Algorithms | — |
-| TuI2I.403 | Tracing Energy Flow: Learning Tactile-Based Grasping Force Control to Reduce Slippage in Dynamic Object Interaction | — |
+| TuI2I.29 | A Benchmarking Study of Vision-Based Robotic Grasping Algorithms | [2503.11163](https://arxiv.org/abs/2503.11163) |
+| TuI2I.403 | Tracing Energy Flow: Learning Tactile-Based Grasping Force Control to Reduce Slippage in Dynamic Object Interaction | [2512.21043](https://arxiv.org/abs/2512.21043) |
 | TuI2I.86 | Pose Retargeting from a Single RGB Camera: Optimization-Based Hand Pose Retargeting and Wrist Pose Estimation | — |
 | TuI2LB.17 | Active Perception for Deformable Linear Objects Stiffness Estimation | — |
 | WeI1I.150 | Tool-Grasp: A 6-DoF Functional Grasping Framework for General-Purpose Hand Tools | — |
 | WeI1I.298 | LACY: A Vision-Language Model-Based Language-Action Cycle for Self-Improving Robotic Manipulation | [2511.02239](https://arxiv.org/abs/2511.02239) |
-| WeI1I.305 | GAPG: Geometry Aware Push-Grasping Synergy for Goal-Oriented Manipulation in Clutter | — |
+| WeI1I.305 | GAPG: Geometry Aware Push-Grasping Synergy for Goal-Oriented Manipulation in Clutter | [2603.21195](https://arxiv.org/abs/2603.21195) |
 | WeI1I.366 | Zero-Shot Recognition of Test Tube Types by Automatically Collecting and Labeling RGB Data | — |
 | WeI1I.433 | A Cable-Driven Soft Robotic Hand with an In-Hand RGB-D Camera for Dexterous Grasping and Manipulation | — |
 | WeI2I.126 | GPD-AP: A Grasp Pose-Driven Active Perception Framework for Occlusion-Robust Robotic Manipulation | — |
 | WeI2I.22 | A Dual-Adhesion-Enhanced Soft Gripper with Microwedge Adhesives and SMA-Driven Microspines | — |
-| WeI2I.362 | Learning from Planned Data to Improve Robotic Pick-And-Place Planning Efficiency | — |
-| WeI2I.366 | Communication-Efficient Module-Wise Federated Learning for Grasp Pose Detection in Cluttered Environments | — |
+| WeI2I.362 | Learning from Planned Data to Improve Robotic Pick-And-Place Planning Efficiency | [2506.15920](https://arxiv.org/abs/2506.15920) |
+| WeI2I.366 | Communication-Efficient Module-Wise Federated Learning for Grasp Pose Detection in Cluttered Environments | [2507.05861](https://arxiv.org/abs/2507.05861) |
 | WeI2I.390 | RoboPacker: An Autonomous Robotic Packing System for General Objects (I) | — |
 | WeI2I.82 | SureGrip: Perceptual Grasping of Natural Handholds for Free-Climbing Robots | — |
 | WeI2I.95 | Grasp-MPC: Closed-Loop Visual Grasping Via Value-Guided Model Predictive Control | [2509.06201](https://arxiv.org/abs/2509.06201) |

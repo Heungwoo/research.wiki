@@ -64,72 +64,72 @@ These papers I confirmed with arXiv ID plus at least one reported number.
 | ThI1I.320 | MachaGrasp: Morphology-Aware Cross-Embodiment Dexterous Hand Articulation Generation for Grasping | [2510.06068](https://arxiv.org/abs/2510.06068) |
 | ThI1I.321 | OmniDexGrasp: Generalizable Dexterous Grasping via Foundation Model and Force Feedback | [2510.23119](https://arxiv.org/abs/2510.23119) |
 | ThI1I.346 | Multi-Keypoint Affordance Representation for Functional Dexterous Grasping | [2502.20018](https://arxiv.org/abs/2502.20018) |
-| ThI1I.381 | Robot Deformable Object Manipulation via NMPC-Generated Demonstrations in Deep RL (I) | — |
-| ThI1I.386 | The Developments and Challenges towards Dexterous and Embodied Robotic Manipulation: A Survey | — |
+| ThI1I.381 | Robot Deformable Object Manipulation via NMPC-Generated Demonstrations in Deep RL (I) | [2502.11375](https://arxiv.org/abs/2502.11375) |
+| ThI1I.386 | The Developments and Challenges towards Dexterous and Embodied Robotic Manipulation: A Survey | [2507.11840](https://arxiv.org/abs/2507.11840) |
 | ThI1I.56 | Switchable Neural Teleoperation | — |
 | ThI1I.85 | Monorail-Like Gripper System with Dynamic and Modular Reconfiguration for Diverse Finger Layouts | — |
 | ThI1I.96 | DemoDiffusion: One-Shot Human Imitation Using Pre-Trained Diffusion Policy | [2506.20668](https://arxiv.org/abs/2506.20668) |
 | ThI2I.125 | MultiHand: Design and Verification of a Dexterous Hand with Multi-Modal Grasping Capabilities | — |
-| ThI2I.143 | SEM: Enhancing Spatial Understanding for Robust Robot Manipulation | — |
+| ThI2I.143 | SEM: Enhancing Spatial Understanding for Robust Robot Manipulation | [2505.16196](https://arxiv.org/abs/2505.16196) |
 | ThI2I.231 | Robust Hand Tracking from Visual-Inertial Fusion | — |
-| ThI2I.235 | Adversarial Game-Theoretic Algorithm for Dexterous Grasp Synthesis | — |
+| ThI2I.235 | Adversarial Game-Theoretic Algorithm for Dexterous Grasp Synthesis | [2511.05809](https://arxiv.org/abs/2511.05809) |
 | ThI2I.26 | High-Speed Scooping through Dynamic Manipulation: Model and Practice | — |
 | ThI2I.292 | Generate, Transfer, Adapt: Learning Functional Dexterous Grasping from a Single Human Demonstration | [2601.05243](https://arxiv.org/abs/2601.05243) |
 | ThI2I.296 | TransDexNet: End-to-End Motion Retargeting Network with Transformer for Dexterous Hand Teleoperation from RGB Images | — |
-| ThI2I.352 | Development of the Bioinspired Tendon-Driven DexHand 021 with Proprioceptive Compliance Control | — |
-| ThI2I.377 | Enhancing Exploration with Diffusion Policies in Hybrid Off-Policy RL: Application to Non-Prehensile Manipulation | — |
+| ThI2I.352 | Development of the Bioinspired Tendon-Driven DexHand 021 with Proprioceptive Compliance Control | [2511.03481](https://arxiv.org/abs/2511.03481) |
+| ThI2I.377 | Enhancing Exploration with Diffusion Policies in Hybrid Off-Policy RL: Application to Non-Prehensile Manipulation | [2411.14913](https://arxiv.org/abs/2411.14913) |
 | ThI2I.383 | DexSinGrasp: Learning a Unified Policy for Dexterous Object Singulation and Grasping in Densely Cluttered Environments | [2504.04516](https://arxiv.org/abs/2504.04516) |
-| ThI2I.83 | FAR-Dex: Few-Shot Data Augmentation and Adaptive Residual Policy Refinement for Dexterous Manipulation | — |
+| ThI2I.83 | FAR-Dex: Few-Shot Data Augmentation and Adaptive Residual Policy Refinement for Dexterous Manipulation | [2603.10451](https://arxiv.org/abs/2603.10451) |
 | TuAT3.1 | Spatially-Anchored Tactile Awareness for Robust Dexterous Manipulation (SaTA) | [2510.14647](https://arxiv.org/abs/2510.14647) |
 | TuAT3.7 | Irrotational Contact Fields | [2312.03908](https://arxiv.org/abs/2312.03908) |
 | TuAT3.9 | Language-Guided Dexterous Functional Grasping by LLM Generated Grasp Functionality and Synergy for Humanoid Manipulation (I) | — |
 | TuAT4.6 | Soft Omni-Functional Robotic Gripper with a Force-Enhanced Pleated Mechanism for High Force and Multi-DoF Manipulation | — |
 | TuBT3.3 | CoorGrasp: Coordinated Contact Control for Adaptive Dexterous Grasping under Uncertainty | — |
 | TuI1I.124 | Dynamic Scoop-and-Flick Manipulation for Rapid Non-Prehensile High-Arc Object Transfer | — |
-| TuI1I.169 | Hydrosoft: Non-Holonomic Hydroelastic Models for Compliant Tactile Manipulation | — |
+| TuI1I.169 | Hydrosoft: Non-Holonomic Hydroelastic Models for Compliant Tactile Manipulation | [2509.13126](https://arxiv.org/abs/2509.13126) |
 | TuI1I.171 | CEDex: Cross-Embodiment Dexterous Grasp Generation at Scale from Human-Like Contact Representations | [2509.24661](https://arxiv.org/abs/2509.24661) |
-| TuI1I.183 | VFP: Variational Flow-Matching Policy for Multi-Modal Robot Manipulation | — |
+| TuI1I.183 | VFP: Variational Flow-Matching Policy for Multi-Modal Robot Manipulation | [2508.01622](https://arxiv.org/abs/2508.01622) |
 | TuI1I.198 | Dexterous Planar Pushing under Uncertain Object Properties: A Contact-Aware Goal-Oriented Approach | — |
 | TuI1I.199 | DexKnot: Generalizable Visuomotor Policy Learning for Dexterous Bag-Knotting Manipulation | [2603.07136](https://arxiv.org/abs/2603.07136) |
-| TuI1I.206 | SoftHand Model-W: A 3D-Printed, Anthropomorphic, Underactuated Robot Hand with Integrated Wrist and Carpal Tunnel | — |
+| TuI1I.206 | SoftHand Model-W: A 3D-Printed, Anthropomorphic, Underactuated Robot Hand with Integrated Wrist and Carpal Tunnel | [2604.00738](https://arxiv.org/abs/2604.00738) |
 | TuI1I.214 | Two Degree-of-Freedom Vibratory Transport in a Grasp | — |
 | TuI1I.249 | Suction Leap-Hand: Suction Cups on a Multi-Fingered Hand Enable Embodied Dexterity and In-Hand Teleoperation | [2509.20646](https://arxiv.org/abs/2509.20646) |
-| TuI1I.292 | MiniBEE: A New Form Factor for Compact Bimanual Dexterity | — |
-| TuI1I.375 | Approximating Global Contact-Implicit MPC via Sampling and Local Complementarity | — |
+| TuI1I.292 | MiniBEE: A New Form Factor for Compact Bimanual Dexterity | [2510.01603](https://arxiv.org/abs/2510.01603) |
+| TuI1I.375 | Approximating Global Contact-Implicit MPC via Sampling and Local Complementarity | [2505.13350](https://arxiv.org/abs/2505.13350) |
 | TuI1I.52 | A Gripper with Extreme Stiffness Anisotropy for High-Speed Handling of Fragile Foods | — |
-| TuI1I.67 | Design of an Adaptive Modular Anthropomorphic Dexterous Hand for Human-Like Manipulation | — |
+| TuI1I.67 | Design of an Adaptive Modular Anthropomorphic Dexterous Hand for Human-Like Manipulation | [2511.22100](https://arxiv.org/abs/2511.22100) |
 | TuI1I.79 | Multi-Modal Affordance Planner with Temporal-Context Action Policy for Long-Horizon Bimanual Robot Manipulation | — |
 | TuI1LB.4 | A Wire-Driven Robotic Hand with Mode-Switchable Planetary Transmission for Dynamic Manipulation | — |
 | TuI2I.11 | Nonlinear Model Predictive Control for Robotic Pushing of Planar Objects with Generic Shape | — |
 | TuI2I.111 | Dexterity from Smart Lenses: Multi-Fingered Robot Manipulation with In-The-Wild Human Demonstrations (AINA) | [2511.16661](https://arxiv.org/abs/2511.16661) |
 | TuI2I.141 | DextrAH-RGB: Visuomotor Policies to Grasp Anything with Dexterous Hands | [2412.01791](https://arxiv.org/abs/2412.01791) |
-| TuI2I.169 | One-Policy-Fits-All: Geometry-Aware Action Latents for Cross-Embodiment Manipulation | — |
-| TuI2I.173 | Learning Generalizable Robot Policy with Human Demonstration Video as a Prompt | — |
+| TuI2I.169 | One-Policy-Fits-All: Geometry-Aware Action Latents for Cross-Embodiment Manipulation | [2603.14522](https://arxiv.org/abs/2603.14522) |
+| TuI2I.173 | Learning Generalizable Robot Policy with Human Demonstration Video as a Prompt | [2505.20795](https://arxiv.org/abs/2505.20795) |
 | TuI2I.196 | UltraDexGrasp: Learning Universal Dexterous Grasping for Bimanual Robots with Synthetic Data | [2603.05312](https://arxiv.org/abs/2603.05312) |
-| TuI2I.218 | Diffusing Trajectory Optimization Problems for Recovery During Multi-Finger Manipulation | — |
+| TuI2I.218 | Diffusing Trajectory Optimization Problems for Recovery During Multi-Finger Manipulation | [2510.07030](https://arxiv.org/abs/2510.07030) |
 | TuI2I.309 | Humanoid Everyday: A Comprehensive Robotic Dataset for Open-World Humanoid Manipulation | [2510.08807](https://arxiv.org/abs/2510.08807) |
-| TuI2I.337 | Spectral Decomposition of Inverse Dynamics for Fast Exploration in Model-Based Manipulation | — |
+| TuI2I.337 | Spectral Decomposition of Inverse Dynamics for Fast Exploration in Model-Based Manipulation | [2603.27796](https://arxiv.org/abs/2603.27796) |
 | TuI2I.34 | The Folding Hand: Anthropomorphic Robotic Hands with a Compact Reconfigurable Humanoid Palm Design | — |
-| TuI2I.67 | Learning Geometry-Aware Nonprehensile Pushing and Pulling with Dexterous Hands | — |
+| TuI2I.67 | Learning Geometry-Aware Nonprehensile Pushing and Pulling with Dexterous Hands | [2509.18455](https://arxiv.org/abs/2509.18455) |
 | TuI2I.95 | Approximated Collision Detection for Contact-Rich Dexterous Manipulation with Nonnegative Least Squares | — |
-| WeAT1.2 | Robotic Dexterous Manipulation via Anisotropic Friction Modulation Using Passive Rollers | — |
-| WeAT1.5 | Push Anything: Single and Multi-Object Pushing from First Sight with Contact-Implicit MPC | — |
+| WeAT1.2 | Robotic Dexterous Manipulation via Anisotropic Friction Modulation Using Passive Rollers | [2603.27452](https://arxiv.org/abs/2603.27452) |
+| WeAT1.5 | Push Anything: Single and Multi-Object Pushing from First Sight with Contact-Implicit MPC | [2510.19974](https://arxiv.org/abs/2510.19974) |
 | WeI1I.109 | Touch-Based Object Localisation with Spatially-Aware Belief Entropy Estimation | — |
-| WeI1I.165 | Bi-Hap: A Bi-Directional Learning-Based Control and Momentum-Based Haptic Feedback System for Dexterous In-Hand Telemanipulation | — |
+| WeI1I.165 | Bi-Hap: A Bi-Directional Learning-Based Control and Momentum-Based Haptic Feedback System for Dexterous In-Hand Telemanipulation | [2409.20527](https://arxiv.org/abs/2409.20527) |
 | WeI1I.183 | HybNetic: A Mobile Hybrid Magnetic Actuation System | — |
 | WeI1I.213 | DexCtrl: Sim-To-Real Dexterity with Adaptive Controller Learning | [2505.00991](https://arxiv.org/abs/2505.00991) |
 | WeI1I.345 | Frictional and Prismatic Pin-Array Gripper for Universal Gripping and Stable Tool Manipulation | — |
-| WeI1I.36 | A Multi-Level Similarity Approach for Single-View Object Grasping: Matching, Planning, and Fine-Tuning | — |
+| WeI1I.36 | A Multi-Level Similarity Approach for Single-View Object Grasping: Matching, Planning, and Fine-Tuning | [2507.11938](https://arxiv.org/abs/2507.11938) |
 | WeI1I.376 | UniFucGrasp: Human-Hand-Inspired Unified Functional Grasp Annotation Strategy and Dataset for Diverse Dexterous Hands | [2508.03339](https://arxiv.org/abs/2508.03339) |
 | WeI1I.386 | On Transient Release Dynamics in Robot Throwing: A Sliding Pivot Model | — |
-| WeI1I.411 | Deformable Cluster Manipulation via Whole-Arm Policy Learning | — |
-| WeI2I.101 | Best of Sim and Real: Decoupled Visuomotor Manipulation via Learning Control in Simulation and Perception in Real | — |
+| WeI1I.411 | Deformable Cluster Manipulation via Whole-Arm Policy Learning | [2507.17085](https://arxiv.org/abs/2507.17085) |
+| WeI2I.101 | Best of Sim and Real: Decoupled Visuomotor Manipulation via Learning Control in Simulation and Perception in Real | [2509.25747](https://arxiv.org/abs/2509.25747) |
 | WeI2I.13 | Enhancing Safety and Manipulability of Redundant Manipulators: Accelerated Motion Generation in Dynamic Environments | — |
 | WeI2I.176 | T(R,O) Grasp: Efficient Graph Diffusion of Robot-Object Spatial Transformation for Cross-Embodiment Dexterous Grasping | [2510.12724](https://arxiv.org/abs/2510.12724) |
 | WeI2I.204 | Learning Dexterous Manipulation with Quantized Hand State (DQ-RISE) | [2509.17450](https://arxiv.org/abs/2509.17450) |
-| WeI2I.292 | Towards Automated Chicken Deboning via Learning-Based Dynamically-Adaptive 6-DoF Multi-Material Cutting | — |
-| WeI2I.338 | Manipulating Elasto-Plastic Objects with 3D Occupancy and Learning-Based Predictive Control | — |
-| WeI2I.428 | Estimating Deformable-Rigid Contact Interactions for a Deformable Tool via Learning and Model-Based Optimization | — |
+| WeI2I.292 | Towards Automated Chicken Deboning via Learning-Based Dynamically-Adaptive 6-DoF Multi-Material Cutting | [2510.15376](https://arxiv.org/abs/2510.15376) |
+| WeI2I.338 | Manipulating Elasto-Plastic Objects with 3D Occupancy and Learning-Based Predictive Control | [2505.16249](https://arxiv.org/abs/2505.16249) |
+| WeI2I.428 | Estimating Deformable-Rigid Contact Interactions for a Deformable Tool via Learning and Model-Based Optimization | [2505.10884](https://arxiv.org/abs/2505.10884) |
 | WeI2I.55 | Flow before Imitation: Learning Dexterous In-Hand Manipulation with Dynamic Visuotactile Shortcut Policy (FBI) | [2508.14441](https://arxiv.org/abs/2508.14441) |
 | WeI2LB.10 | Ultra-Low-Impedance Robotic Gripper for High-Bandwidth and Transparent Physical Interaction | — |
 

@@ -57,74 +57,74 @@ A long tail applies tactile/force to compliant and applied settings. Soft grippe
 | Code | Title | arXiv |
 |---|---|---|
 | ThAT3.7 | TacTape: Real-Time High-Accuracy Tactile Fiducial System with Structured 3D Texture for Vision-Based Tactile Sensors | — |
-| ThBT3.5 | 3D Printable Soft Liquid Metal Sensors for Delicate Manipulation Tasks | — |
+| ThBT3.5 | 3D Printable Soft Liquid Metal Sensors for Delicate Manipulation Tasks | [2509.17389](https://arxiv.org/abs/2509.17389) |
 | ThI1I.150 | SlipSense: Multimodal Sensing for Online Slip Detection in Legged Robots | — |
-| ThI1I.158 | ViTac-Tracing: Visual-Tactile Imitation Learning of Deformable Object Tracing | — |
-| ThI1I.163 | RICE: Reactive Interaction Controller for Cluttered Canopy Environment | — |
-| ThI1I.164 | Balancing Marker and Markerless Modes in Vision-Based Tactile Sensors with a Translucent Skin | — |
+| ThI1I.158 | ViTac-Tracing: Visual-Tactile Imitation Learning of Deformable Object Tracing | [2603.18784](https://arxiv.org/abs/2603.18784) |
+| ThI1I.163 | RICE: Reactive Interaction Controller for Cluttered Canopy Environment | [2506.10383](https://arxiv.org/abs/2506.10383) |
+| ThI1I.164 | Balancing Marker and Markerless Modes in Vision-Based Tactile Sensors with a Translucent Skin | [2512.06829](https://arxiv.org/abs/2512.06829) |
 | ThI1I.176 | DOT-Sim: Differentiable Optical Tactile Simulation with Precise Real-To-Sim Physical Calibration | [2604.27367](https://arxiv.org/abs/2604.27367) |
 | ThI1I.223 | MINT: A Vision-Based Soft Sensor for Mutual Integration of Normal Interaction Force and Texture Perception | — |
-| ThI1I.236 | Built Different: Tactile Perception to Overcome Cross-Embodiment Capability Differences in Collaborative Manipulation | — |
+| ThI1I.236 | Built Different: Tactile Perception to Overcome Cross-Embodiment Capability Differences in Collaborative Manipulation | [2409.14896](https://arxiv.org/abs/2409.14896) |
 | ThI1I.256 | TacTip-Based Dynamic Contact Force Estimation with Sequential Tactile Images and Its Applications to Robotic Force Tracking | — |
-| ThI1I.287 | SuckTac: Camera-Based Tactile Sucker for Unstructured Surface Perception and Interaction | — |
+| ThI1I.287 | SuckTac: Camera-Based Tactile Sucker for Unstructured Surface Perception and Interaction | [2511.02294](https://arxiv.org/abs/2511.02294) |
 | ThI1I.311 | Wearable, Fabric-Embedded Acoustic Waveguides for Meter-Scale Contact Localization and Force Sensing | — |
-| ThI1I.317 | Tactile Recognition of Both Shapes and Materials with Automatic Feature Optimization-Enabled Meta Learning | — |
+| ThI1I.317 | Tactile Recognition of Both Shapes and Materials with Automatic Feature Optimization-Enabled Meta Learning | [2603.08423](https://arxiv.org/abs/2603.08423) |
 | ThI1I.348 | InvariantCloud: A Globally Invariant, Uniquely Indexed Point Cloud Framework for Robust 6-DoF Tactile Pose Tracking | — |
 | ThI1I.373 | Tactile-Driven Dexterous In-Hand Writing Via Extrinsic Contact Sensing | — |
-| ThI1I.41 | Grasp, Slide, Roll: Comparative Analysis of Contact Modes for Tactile-Based Shape Reconstruction | — |
-| ThI1I.68 | Acoustic Sensing for Universal Jamming Grippers | — |
+| ThI1I.41 | Grasp, Slide, Roll: Comparative Analysis of Contact Modes for Tactile-Based Shape Reconstruction | [2602.23206](https://arxiv.org/abs/2602.23206) |
+| ThI1I.68 | Acoustic Sensing for Universal Jamming Grippers | [2603.00351](https://arxiv.org/abs/2603.00351) |
 | ThI1LB.17 | Intelligent Mechanical Characterization of Date Fruits for Automated Harvesting Grippers | — |
-| ThI2I.133 | MultiDiffSense: Diffusion-Based Multi-Modal Visuo-Tactile Image Generation Conditioned on Object Shape and Contact Pose | — |
+| ThI2I.133 | MultiDiffSense: Diffusion-Based Multi-Modal Visuo-Tactile Image Generation Conditioned on Object Shape and Contact Pose | [2602.19348](https://arxiv.org/abs/2602.19348) |
 | ThI2I.192 | Tactile Hide and Seek: Bimanual Object Blind Search and Retrieval Via Tactile-Only Feedback | — |
-| ThI2I.196 | How to Train Your Tactile Model: Tactile Perception with Multi-Fingered Robot Hands | — |
+| ThI2I.196 | How to Train Your Tactile Model: Tactile Perception with Multi-Fingered Robot Hands | [2604.00744](https://arxiv.org/abs/2604.00744) |
 | ThI2I.257 | ManipForce: Force-Guided Policy Learning with Frequency-Aware Representation for Contact-Rich Manipulation | [2509.19047](https://arxiv.org/abs/2509.19047) |
-| ThI2I.276 | Learning Dexterous Manipulation Skills from Imperfect Simulations (DexScrew) | — |
+| ThI2I.276 | Learning Dexterous Manipulation Skills from Imperfect Simulations (DexScrew) | [2512.02011](https://arxiv.org/abs/2512.02011) |
 | ThI2I.308 | Automatic Physically-Based Sim2Real for Tactile Images through Differentiable Path-Tracing Rendering | — |
 | ThI2I.314 | ConTact: Contrastive Tactile Alignment for Sim-To-Real Robotic Manipulation | — |
 | ThI2I.345 | Modular Actuator for Multimodal Proprioceptive and Kinesthetic Feedback of Robotic Hands | — |
 | ThI2I.371 | Tacser and Action-Conditioned Latent Filter for Generalizable Robotic Surface Perception | — |
 | ThI2I.397 | PoCoDP3: Pose and Contact-Aware Visual-Tactile Policy for Contact-Rich 3D Manipulation | — |
-| ThI2I.416 | Shear-Based Grasp Control for Multi-Fingered Underactuated Tactile Robotic Hands | — |
-| ThI2I.81 | Symmetry-Aware Fusion of Vision and Tactile Sensing Via Bilateral Force Priors for Robotic Manipulation | — |
+| ThI2I.416 | Shear-Based Grasp Control for Multi-Fingered Underactuated Tactile Robotic Hands | [2503.17501](https://arxiv.org/abs/2503.17501) |
+| ThI2I.81 | Symmetry-Aware Fusion of Vision and Tactile Sensing Via Bilateral Force Priors for Robotic Manipulation | [2602.13689](https://arxiv.org/abs/2602.13689) |
 | ThI2LB.16 | High-Stiffness Capacitive Torque Sensor Based on a Hybrid Scott-Russell and Parallelogram Mechanism | — |
 | ThI2LB.7 | Time-Division Multimodal Tactile Perception for Physical AI and Robotic Hands | — |
 | TuAT4.1 | Contact Detection and Manipulation with a Shape-Memory Alloy Based Soft Gripper | — |
-| TuBT1.5 | ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation | — |
-| TuI1I.160 | NLiPsCalib: An Efficient Calibration Framework for High-Fidelity 3D Reconstruction of Curved Visuotactile Sensors | — |
+| TuBT1.5 | ETac: A Lightweight and Efficient Tactile Simulation Framework for Learning Dexterous Manipulation | [2604.20295](https://arxiv.org/abs/2604.20295) |
+| TuI1I.160 | NLiPsCalib: An Efficient Calibration Framework for High-Fidelity 3D Reconstruction of Curved Visuotactile Sensors | [2603.09319](https://arxiv.org/abs/2603.09319) |
 | TuI1I.181 | MFCC Inspired Spectral Feature Extraction for Robust Touch Interaction in Social Robots | — |
-| TuI1I.203 | Learning-Guided Force-Feedback Model Predictive Control with Obstacle Avoidance for Robotic Deburring | — |
-| TuI1I.219 | Touch2Insert: Zero-Shot Peg Insertion by Touching Intersections of Peg and Hole | — |
-| TuI1I.221 | Multifingered Force-Aware Control for Humanoid Robots | — |
-| TuI1I.229 | Tactile-Conditioned Diffusion Policy for Force-Aware Robotic Manipulation | — |
+| TuI1I.203 | Learning-Guided Force-Feedback Model Predictive Control with Obstacle Avoidance for Robotic Deburring | [2604.06133](https://arxiv.org/abs/2604.06133) |
+| TuI1I.219 | Touch2Insert: Zero-Shot Peg Insertion by Touching Intersections of Peg and Hole | [2603.03627](https://arxiv.org/abs/2603.03627) |
+| TuI1I.221 | Multifingered Force-Aware Control for Humanoid Robots | [2603.08142](https://arxiv.org/abs/2603.08142) |
+| TuI1I.229 | Tactile-Conditioned Diffusion Policy for Force-Aware Robotic Manipulation | [2510.13324](https://arxiv.org/abs/2510.13324) |
 | TuI1I.262 | SpikeATac: A Multimodal Tactile Finger with Taxelized Dynamic Sensing for Dexterous Manipulation | [2510.27048](https://arxiv.org/abs/2510.27048) |
-| TuI1I.348 | ViTacGen: Robotic Pushing with Vision-To-Touch Generation | — |
+| TuI1I.348 | ViTacGen: Robotic Pushing with Vision-To-Touch Generation | [2510.14117](https://arxiv.org/abs/2510.14117) |
 | TuI1I.434 | Haptics of Pulse Palpation: Simulation and Validation through Novel Sensor-Actuator System (I) | — |
 | TuI1I.51 | Multi-Modal Manipulation Via Multi-Modal Policy Consensus | [2509.23468](https://arxiv.org/abs/2509.23468) |
-| TuI1I.54 | MoiréTac: A Dual-Mode Visuotactile Sensor for Multidimensional Perception Using Moiré Pattern Amplification | — |
-| TuI1I.85 | Estimating Force Interactions of Deformable Linear Objects from Their Shapes | — |
+| TuI1I.54 | MoiréTac: A Dual-Mode Visuotactile Sensor for Multidimensional Perception Using Moiré Pattern Amplification | [2509.12714](https://arxiv.org/abs/2509.12714) |
+| TuI1I.85 | Estimating Force Interactions of Deformable Linear Objects from Their Shapes | [2602.01085](https://arxiv.org/abs/2602.01085) |
 | TuI1LB.19 | Low-Dimensional Tactile Glove for Visuo-Tactile Robot Hand Control: A Preliminary Study | — |
 | TuI2I.122 | A Tri-Axial FBG-Based Force Sensor at the Tool Tip of a Continuum Manipulator for Single-Port Access Surgery | — |
-| TuI2I.146 | UNIC: Learning Unified Multimodal Extrinsic Contact Estimation | — |
+| TuI2I.146 | UNIC: Learning Unified Multimodal Extrinsic Contact Estimation | [2601.04356](https://arxiv.org/abs/2601.04356) |
 | TuI2I.163 | Magnet-Based Soft Robotic Skin Using a 3D-Printed Multi-Lattice Structure and CNN-Based Tactile Super-Resolution | — |
 | TuI2I.177 | FreeTacMan: Robot-Free Visuo-Tactile Data Collection System for Contact-Rich Manipulation | [2506.01941](https://arxiv.org/abs/2506.01941) |
-| TuI2I.216 | SARL: Spatially-Aware Self-Supervised Representation Learning for Visuo-Tactile Perception | — |
-| TuI2I.224 | ShapeForce: Low-Cost Soft Robotic Wrist for Contact-Rich Manipulation | — |
+| TuI2I.216 | SARL: Spatially-Aware Self-Supervised Representation Learning for Visuo-Tactile Perception | [2512.01908](https://arxiv.org/abs/2512.01908) |
+| TuI2I.224 | ShapeForce: Low-Cost Soft Robotic Wrist for Contact-Rich Manipulation | [2511.19955](https://arxiv.org/abs/2511.19955) |
 | TuI2I.327 | CableSense: MuJoCo Simulation-Guided Neural Networks for Force Estimation in Cable-Driven Manipulators | — |
 | TuI2I.378 | Grasp Independent Indirect Tool Force Estimation Using Vision-Based Tactile Sensors | — |
 | TuI2I.381 | ActiveSPN: Active Soft Polyhedral Networks with Pose Estimation for In-Finger Object Manipulation | — |
 | TuI2I.392 | Multi-Modal Sensing in Colonoscopy: A Data-Driven Approach | — |
 | TuI2I.420 | FORTE: Tactile Force and Slip Sensing on Compliant Fingers for Delicate Manipulation | [2506.18960](https://arxiv.org/abs/2506.18960) |
-| TuI2I.425 | Simultaneous Extrinsic Contact and In-Hand Pose Estimation Via Distributed Tactile Sensing | — |
+| TuI2I.425 | Simultaneous Extrinsic Contact and In-Hand Pose Estimation Via Distributed Tactile Sensing | [2512.23856](https://arxiv.org/abs/2512.23856) |
 | TuI2I.437 | Tactile Object Recognition with Recurrent Neural Networks through a Perceptive Soft Gripper | — |
 | TuI2I.47 | Constructing Contact Estimation Models for Barometric Tactile Sensors | — |
-| WeI1I.105 | EIT–Pneumatic Hybrid Robotic Skin for Practical and Accurate Force Map Reconstruction | — |
-| WeI1I.113 | Active Tactile Exploration for Rigid Body Pose and Shape Estimation | — |
-| WeI1I.144 | TaSA: Two-Phased Deep Predictive Learning of Tactile Sensory Attenuation for Improving In-Grasp Manipulation | — |
+| WeI1I.105 | EIT–Pneumatic Hybrid Robotic Skin for Practical and Accurate Force Map Reconstruction | [2605.28468](https://arxiv.org/abs/2605.28468) |
+| WeI1I.113 | Active Tactile Exploration for Rigid Body Pose and Shape Estimation | [2510.13595](https://arxiv.org/abs/2510.13595) |
+| WeI1I.144 | TaSA: Two-Phased Deep Predictive Learning of Tactile Sensory Attenuation for Improving In-Grasp Manipulation | [2602.05468](https://arxiv.org/abs/2602.05468) |
 | WeI1I.169 | TranTac: Leveraging Transient Tactile Signals for Contact-Rich Robotic Manipulation | [2509.16550](https://arxiv.org/abs/2509.16550) |
 | WeI1I.184 | Touch with Insight: Physics-Aware Data-Driven Learning for EIT-Based Tactile Sensing | — |
 | WeI1I.197 | Bootstrapping Self-Supervised Learning of Binary Classification Using Error Bounds: A Case Study on a Robotic Insertion Task | — |
-| WeI1I.198 | TactEx: An Explainable Multimodal Robotic Interaction Framework for Human-Like Touch and Hardness Estimation | — |
-| WeI1I.209 | Multimodal Diffusion Forcing for Forceful Manipulation | — |
+| WeI1I.198 | TactEx: An Explainable Multimodal Robotic Interaction Framework for Human-Like Touch and Hardness Estimation | [2602.18967](https://arxiv.org/abs/2602.18967) |
+| WeI1I.209 | Multimodal Diffusion Forcing for Forceful Manipulation | [2511.04812](https://arxiv.org/abs/2511.04812) |
 | WeI1I.226 | Low Cost, Easily Manufactured, Highly Flexible Strain and Touch Sensitive Fiber for Robotics Applications | — |
 | WeI1I.255 | INTACT-GRIP: An Inflatable Tactile Gripper for Soft Manipulation and High-Resolution Texture Mapping | — |
 | WeI1I.317 | Tactile Execution Monitoring of Robotic Manipulation Via Time-Series Based Predictive Encoding | — |
@@ -132,22 +132,22 @@ A long tail applies tactile/force to compliant and applied settings. Soft grippe
 | WeI1I.35 | UVDtact: UV Marker-Embedded Fingertip-Like Vision-Based Tactile Sensor for Shape Reconstruction and Force Estimation | — |
 | WeI1I.4 | Tactile Elastography | — |
 | WeI1I.420 | TacFlex: Multi-Mode Tactile Imprints Simulation for Visuotactile Sensors with Coating Patterns | — |
-| WeI1I.437 | DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit | — |
-| WeI1I.53 | Grasp Like Humans: Learning Generalizable Multi-Fingered Grasping from Human Proprioceptive Sensorimotor Integration | — |
+| WeI1I.437 | DexFruit: Dexterous Manipulation and Gaussian Splatting Inspection of Fruit | [2508.07118](https://arxiv.org/abs/2508.07118) |
+| WeI1I.53 | Grasp Like Humans: Learning Generalizable Multi-Fingered Grasping from Human Proprioceptive Sensorimotor Integration | [2509.08354](https://arxiv.org/abs/2509.08354) |
 | WeI1LB.14 | Local Linearized Cosserat Rod Model for Contact Force Estimation in Flexible Medical Instruments and Continuum Robots | — |
-| WeI2I.107 | A Closed-Loop CPR Training Glove with Integrated Tactile Sensing and Haptic Feedback | — |
+| WeI2I.107 | A Closed-Loop CPR Training Glove with Integrated Tactile Sensing and Haptic Feedback | [2603.05793](https://arxiv.org/abs/2603.05793) |
 | WeI2I.125 | Learning Controlled Separation of Small Objects between Two Fingers with a Tactile Skin | — |
-| WeI2I.142 | Omnidirectional Dual-Arm Aerial Manipulator with Proprioceptive Contact Localization for Landing on Slanted Roofs | — |
-| WeI2I.148 | High-Bandwidth Tactile-Reactive Control for Grasp Adjustment | — |
-| WeI2I.152 | Reactive Slip Control in Multifingered Grasping: Hybrid Tactile Sensing and Internal-Force Optimization | — |
+| WeI2I.142 | Omnidirectional Dual-Arm Aerial Manipulator with Proprioceptive Contact Localization for Landing on Slanted Roofs | [2602.10703](https://arxiv.org/abs/2602.10703) |
+| WeI2I.148 | High-Bandwidth Tactile-Reactive Control for Grasp Adjustment | [2509.15876](https://arxiv.org/abs/2509.15876) |
+| WeI2I.152 | Reactive Slip Control in Multifingered Grasping: Hybrid Tactile Sensing and Internal-Force Optimization | [2602.16127](https://arxiv.org/abs/2602.16127) |
 | WeI2I.187 | Force Estimation and Position Control of a Hydraulic Folded Pouch Actuator for Soft Robotics | — |
-| WeI2I.188 | TacUMI: A Multi-Modal Universal Manipulation Interface for Contact-Rich Tasks | — |
-| WeI2I.201 | Zero-Shot Sim2Real Transfer for Magnet-Based Tactile Sensor on Insertion Tasks | — |
-| WeI2I.211 | Vi-TacMan: Articulated Object Manipulation Via Vision and Touch | — |
+| WeI2I.188 | TacUMI: A Multi-Modal Universal Manipulation Interface for Contact-Rich Tasks | [2601.14550](https://arxiv.org/abs/2601.14550) |
+| WeI2I.201 | Zero-Shot Sim2Real Transfer for Magnet-Based Tactile Sensor on Insertion Tasks | [2505.02915](https://arxiv.org/abs/2505.02915) |
+| WeI2I.211 | Vi-TacMan: Articulated Object Manipulation Via Vision and Touch | [2510.06339](https://arxiv.org/abs/2510.06339) |
 | WeI2I.401 | Autonomous Exploration for Shape Reconstruction and Measurement Via Informative Contact-Guided Planning | — |
 | WeI2I.408 | Ultra-Fast Lightweight Incipient Slip Detection Using Hyperdimensional Computing with the PapillArray Tactile Sensor | — |
-| WeI2I.44 | No Need to Look! Locating and Grasping Objects by a Robot Arm Covered with Sensitive Skin | — |
-| WeI2I.47 | Few-Shot Transfer of Tool-Use Skills Using Human Demonstrations with Proximity and Tactile Sensing | — |
+| WeI2I.44 | No Need to Look! Locating and Grasping Objects by a Robot Arm Covered with Sensitive Skin | [2508.17986](https://arxiv.org/abs/2508.17986) |
+| WeI2I.47 | Few-Shot Transfer of Tool-Use Skills Using Human Demonstrations with Proximity and Tactile Sensing | [2507.13200](https://arxiv.org/abs/2507.13200) |
 
 ## Related
 

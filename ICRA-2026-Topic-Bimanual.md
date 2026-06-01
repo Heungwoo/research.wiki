@@ -65,51 +65,51 @@ Finally, several papers target specific two-arm capabilities. **BiGraspFormer** 
 |------|-------|-------|
 | ThBT3.2 | ByteWrist: A Parallel Robotic Wrist Enabling Flexible and Anthropomorphic Motion for Confined Spaces | [2509.18084](https://arxiv.org/abs/2509.18084) |
 | ThI1I.116 | TOCALib: Optimal Control Library with Interpolation for Bimanual Manipulation and Obstacles Avoidance | [2504.07708](https://arxiv.org/abs/2504.07708) |
-| ThI1I.128 | Connectivity-Aware Representations for Constrained Motion Planning Via Multi-Scale Contrastive Learning | — |
+| ThI1I.128 | Connectivity-Aware Representations for Constrained Motion Planning Via Multi-Scale Contrastive Learning | [2603.25298](https://arxiv.org/abs/2603.25298) |
 | ThI1I.144 | TrajBooster: Boosting Humanoid Whole-Body Manipulation Via Trajectory-Centric Learning | [2509.11839](https://arxiv.org/abs/2509.11839) |
 | ThI1I.253 | Dual Quaternion Based Compliant Movement Primitives for Deformable Object Manipulation | — |
 | ThI1I.268 | PA-BiCoop: A Primary-Auxiliary Cooperative Framework for General Bimanual Manipulation | — |
 | ThI1I.284 | Observer–Actor: Active Vision Imitation Learning with Sparse-View Gaussian Splatting | [2511.18140](https://arxiv.org/abs/2511.18140) |
 | ThI1I.303 | Look, Focus, Act: Efficient and Robust Robot Learning Via Human Gaze and Foveated Vision Transformers | [2507.15833](https://arxiv.org/abs/2507.15833) |
 | ThI1I.341 | RoboEval: Where Robotic Manipulation Meets Structured and Scalable Evaluation | [2507.00435](https://arxiv.org/abs/2507.00435) |
-| ThI1I.71 | Planning-Guided Diffusion Policy Learning for Contact-Rich Bimanual Object Reorientation | — |
-| ThI1I.93 | Give Me Scissors: Collision-Free Dual-Arm Surgical Assistive Robot for Instrument Delivery | — |
+| ThI1I.71 | Planning-Guided Diffusion Policy Learning for Contact-Rich Bimanual Object Reorientation | [2412.02676](https://arxiv.org/abs/2412.02676) |
+| ThI1I.93 | Give Me Scissors: Collision-Free Dual-Arm Surgical Assistive Robot for Instrument Delivery | [2603.02553](https://arxiv.org/abs/2603.02553) |
 | ThI2I.118 | Right-Side-Out: Learning Zero-Shot Sim-To-Real Garment Reversal | [2509.15953](https://arxiv.org/abs/2509.15953) |
 | ThI2I.18 | TactileAloha: Learning Bimanual Manipulation with Tactile Sensing | RA-L 2025 |
-| ThI2I.181 | RoTri-Diff: A Spatial Robot–Object Triadic Interaction-Guided Diffusion Model for Bimanual Manipulation | — |
+| ThI2I.181 | RoTri-Diff: A Spatial Robot–Object Triadic Interaction-Guided Diffusion Model for Bimanual Manipulation | [2603.07165](https://arxiv.org/abs/2603.07165) |
 | ThI2I.248 | DAG-Plan: Generating Directed Acyclic Dependency Graphs for Dual-Arm Cooperative Planning | [2406.09953](https://arxiv.org/abs/2406.09953) |
-| ThI2I.31 | Dual Arm Steering of Flexible Linear Objects in 2-D and 3-D Environments Using Euler's Elastica Solutions | — |
+| ThI2I.31 | Dual Arm Steering of Flexible Linear Objects in 2-D and 3-D Environments Using Euler's Elastica Solutions | [2502.07509](https://arxiv.org/abs/2502.07509) |
 | TuI1I.123 | DexTele: A Dual-Arm Dexterous Teleoperation System Based on Motion Retargeting and Adaptive Force Control | — |
 | TuI1I.157 | DSPv2: Improved Dense Policy for Effective and Generalizable Whole-Body Mobile Manipulation | [2509.16063](https://arxiv.org/abs/2509.16063) |
 | TuI1I.159 | Leveraging Two Robotic Arms for Tight Assembly Performance Gains | — |
-| TuI1I.256 | DiffDef: A Diffusion Model for Generating Multimodal Goal Shapes from Demonstrations for Deformable Object Manipulation | — |
-| TuI1I.395 | CaFe-TeleVision: A Coarse-To-Fine Teleoperation System with Immersive Situated Visualization for Enhanced Ergonomics | — |
-| TuI1I.409 | SIS: Seam-Informed Strategy for T-Shirt Unfolding | — |
-| TuI1I.7 | Iterative Shaping of Multi-Particle Aggregates Based on Action Trees and VLM | — |
+| TuI1I.256 | DiffDef: A Diffusion Model for Generating Multimodal Goal Shapes from Demonstrations for Deformable Object Manipulation | [2506.18779](https://arxiv.org/abs/2506.18779) |
+| TuI1I.395 | CaFe-TeleVision: A Coarse-To-Fine Teleoperation System with Immersive Situated Visualization for Enhanced Ergonomics | [2512.14270](https://arxiv.org/abs/2512.14270) |
+| TuI1I.409 | SIS: Seam-Informed Strategy for T-Shirt Unfolding | [2409.06990](https://arxiv.org/abs/2409.06990) |
+| TuI1I.7 | Iterative Shaping of Multi-Particle Aggregates Based on Action Trees and VLM | [2501.13507](https://arxiv.org/abs/2501.13507) |
 | TuI2I.114 | Search Strategy for Layered Peg-In-Hole Using Dual Manipulator System | — |
-| TuI2I.167 | HeRO: Hierarchical 3D Semantic Representation for Pose-Aware Object Manipulation | — |
+| TuI2I.167 | HeRO: Hierarchical 3D Semantic Representation for Pose-Aware Object Manipulation | [2602.18817](https://arxiv.org/abs/2602.18817) |
 | TuI2I.203 | Velocity-Based Admittance-Impedance Control with Contact Compliance Modeling for Robust Dual-Arm Manipulation | — |
 | TuI2I.228 | CRAFT: Long-Horizon Cable Routing Algorithm and Low-Friction Caging Gripper | — |
 | TuI2I.230 | Residual Off-Policy RL for Finetuning Behavior Cloning Policies | [2509.19301](https://arxiv.org/abs/2509.19301) |
 | TuI2I.235 | Consensus Driven Dynamical Systems Control for Dual-Arm Handover | — |
 | TuI2I.365 | VLM-SFD: VLM-Assisted Siamese Flow Diffusion Framework for Dual-Arm Cooperative Manipulation | [2506.13428](https://arxiv.org/abs/2506.13428) |
-| TuI2I.375 | Bimanual Regrasp Planning and Control for Active Reduction of Object Pose Uncertainty | — |
-| TuI2I.382 | Transformer Driven Visual Servoing for Fabric Texture Matching Using Dual-Arm Manipulator | — |
+| TuI2I.375 | Bimanual Regrasp Planning and Control for Active Reduction of Object Pose Uncertainty | [2503.22240](https://arxiv.org/abs/2503.22240) |
+| TuI2I.382 | Transformer Driven Visual Servoing for Fabric Texture Matching Using Dual-Arm Manipulator | [2511.21203](https://arxiv.org/abs/2511.21203) |
 | TuI2LB.2 | An Efficient Learning-Based Task Planning Approach Using a Bio-Inspired Action Context-Free Grammar for Bimanual Manipulation | — |
 | TuI2LB.7 | Stereo-Based Vision and Tactile Sensing for Robust Dual-Arm Robotic Connector Assembly | — |
-| WeAT1.3 | Bi-Adapt: Few-Shot Bimanual Adaptation for Novel Categories of 3D Objects Via Semantic Correspondence | — |
-| WeI1I.112 | Adaptive Diffusion Constrained Sampling for Bimanual Robot Manipulation | — |
+| WeAT1.3 | Bi-Adapt: Few-Shot Bimanual Adaptation for Novel Categories of 3D Objects Via Semantic Correspondence | [2602.08425](https://arxiv.org/abs/2602.08425) |
+| WeI1I.112 | Adaptive Diffusion Constrained Sampling for Bimanual Robot Manipulation | [2505.13667](https://arxiv.org/abs/2505.13667) |
 | WeI1I.203 | ScheduleStream: Temporal Planning with Samplers for GPU-Accelerated Multi-Arm Task and Motion Planning & Scheduling | [2511.04758](https://arxiv.org/abs/2511.04758) |
 | WeI1I.262 | MonoDuo: Using One Robot Arm to Learn Bimanual Policies | — |
 | WeI1I.292 | BiGraspFormer: End-To-End Bimanual Grasp Transformer | [2509.19142](https://arxiv.org/abs/2509.19142) |
-| WeI1I.33 | Enhancing Reusability of Learned Skills for Robot Manipulation Via Gaze Information and Motion Bottlenecks | — |
+| WeI1I.33 | Enhancing Reusability of Learned Skills for Robot Manipulation Via Gaze Information and Motion Bottlenecks | [2502.18121](https://arxiv.org/abs/2502.18121) |
 | WeI1I.395 | Impact-Aware Dual-Arm Manipulation | — |
-| WeI1I.57 | ROPA: Synthetic Robot Pose Generation for RGB-D Bimanual Data Augmentation | — |
+| WeI1I.57 | ROPA: Synthetic Robot Pose Generation for RGB-D Bimanual Data Augmentation | [2509.19454](https://arxiv.org/abs/2509.19454) |
 | WeI2I.18 | BFA: Best-Feature-Aware Fusion for Multi-View Fine-Grained Manipulation | [2502.11161](https://arxiv.org/abs/2502.11161) |
 | WeI2I.216 | ALOHA Lightning: Learning Fast and Precise Manipulation | — |
-| WeI2I.224 | High-Performance Dual-Arm Task and Motion Planning for Tabletop Rearrangement | — |
-| WeI2I.233 | How Well Do Diffusion Policies Learn Kinematic Constraint Manifolds? | — |
-| WeI2I.281 | Towards Exploratory and Focused Manipulation with Bimanual Active Perception: A New Problem, Benchmark and Strategy | — |
+| WeI2I.224 | High-Performance Dual-Arm Task and Motion Planning for Tabletop Rearrangement | [2512.08206](https://arxiv.org/abs/2512.08206) |
+| WeI2I.233 | How Well Do Diffusion Policies Learn Kinematic Constraint Manifolds? | [2510.01404](https://arxiv.org/abs/2510.01404) |
+| WeI2I.281 | Towards Exploratory and Focused Manipulation with Bimanual Active Perception: A New Problem, Benchmark and Strategy | [2602.01939](https://arxiv.org/abs/2602.01939) |
 | WeI2I.295 | Adaptive Curvature-Aware Routing for Stiff Cable Control Via Dual Manipulation | — |
 | WeI2I.332 | A Transendoscopic Telerobotic System Using Heterogeneous Flexible Manipulators for Bimanual Endoscopic Submucosal Dissection | — |
 | WeI2I.436 | Time-Series Data-Driven Three Dimensional Shape Control of Deformable Linear Objects Using a Dual-Arm Robot with Dynamic Model Updating | — |

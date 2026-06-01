@@ -58,55 +58,55 @@ Representative of the learned-planner-as-generator thread. A classifier-free den
 | ID | Title | arXiv |
 |---|---|---|
 | ThAT1.6 | Robust Task Planning via Failure Detection Using Scene Graph from Multi-View Images | |
-| ThBT2.7 | Learning Problem Decomposition for Efficient Sequential Multi-Object Manipulation Planning | |
+| ThBT2.7 | Learning Problem Decomposition for Efficient Sequential Multi-Object Manipulation Planning | [2408.06843](https://arxiv.org/abs/2408.06843) |
 | ThI1I.242 | Find the Fruit: Zero-Shot Sim2Real RL for Occlusion-Aware Plant Manipulation | [2505.16547](https://arxiv.org/abs/2505.16547) |
-| ThI1I.29 | Tidiness Score-Guided Monte Carlo Tree Search for Visual Tabletop Rearrangement | |
+| ThI1I.29 | Tidiness Score-Guided Monte Carlo Tree Search for Visual Tabletop Rearrangement | [2502.17235](https://arxiv.org/abs/2502.17235) |
 | ThI1I.358 | A Closed-Chain Approach to Generating Affordance Joint Trajectories for Robotic Manipulators | |
-| ThI1I.397 | Whole-Body Integrated Motion Planning for Aerial Manipulators | |
+| ThI1I.397 | Whole-Body Integrated Motion Planning for Aerial Manipulators | [2501.06493](https://arxiv.org/abs/2501.06493) |
 | ThI1I.72 | Not Throwing Away My Shot: Planning Ahead with Dual Subgoals in Long-Horizon Robot Manipulation Tasks | |
-| ThI1I.86 | Uni-Skill: Building Self-Evolving Skill Repository for Generalizable Robotic Manipulation | |
-| ThI2I.132 | Seeing Farther and Smarter: Value-Guided Multi-Path Reflection for VLM Policy Optimization | |
+| ThI1I.86 | Uni-Skill: Building Self-Evolving Skill Repository for Generalizable Robotic Manipulation | [2603.02623](https://arxiv.org/abs/2603.02623) |
+| ThI2I.132 | Seeing Farther and Smarter: Value-Guided Multi-Path Reflection for VLM Policy Optimization | [2602.19372](https://arxiv.org/abs/2602.19372) |
 | ThI2I.175 | The iMETRO Dynamic Simulation: An Open-Source Simulator for Intravehicular Space Robotics Research | |
 | ThI2I.183 | Accelerated Multi-Modal Motion Planning Using Context-Conditioned Diffusion Models (CAMPD) | [2510.14615](https://arxiv.org/abs/2510.14615) |
-| ThI2I.295 | A Contact-Driven Framework for Manipulating in the Blind | |
+| ThI2I.295 | A Contact-Driven Framework for Manipulating in the Blind | [2510.20177](https://arxiv.org/abs/2510.20177) |
 | ThI2I.300 | GeoFIK: A Fast and Reliable Geometric Solver for the IK of the Franka Arm Based on Screw Theory | [2503.03992](https://arxiv.org/abs/2503.03992) |
-| ThI2I.54 | Distracted Robot: How Visual Clutter Undermine Robotic Manipulation | |
-| ThI2I.63 | CAPE: Context-Aware Diffusion Policy via Proximal Mode Expansion for Collision Avoidance | |
-| TuAT3.4 | DYMO-Hair: Generalizable Volumetric Dynamics Modeling for Robot Hair Manipulation | |
-| TuI1I.114 | From CAD to POMDP: Probabilistic Planning for Robotic Disassembly of End-Of-Life Products | |
+| ThI2I.54 | Distracted Robot: How Visual Clutter Undermine Robotic Manipulation | [2511.22780](https://arxiv.org/abs/2511.22780) |
+| ThI2I.63 | CAPE: Context-Aware Diffusion Policy via Proximal Mode Expansion for Collision Avoidance | [2511.22773](https://arxiv.org/abs/2511.22773) |
+| TuAT3.4 | DYMO-Hair: Generalizable Volumetric Dynamics Modeling for Robot Hair Manipulation | [2510.06199](https://arxiv.org/abs/2510.06199) |
+| TuI1I.114 | From CAD to POMDP: Probabilistic Planning for Robotic Disassembly of End-Of-Life Products | [2511.23407](https://arxiv.org/abs/2511.23407) |
 | TuI1I.126 | Planning Using Belief Summaries for Goal-Directed Manipulation of Articulated Objects with Force and Proprioception | |
-| TuI1I.211 | Pack It In: Packing into Partially Filled Containers through Contact | |
-| TuI1I.244 | Safety-Critical Dynamic Motion Generation for Manipulators Using Differentiable Distance Fields in Configuration Space | |
+| TuI1I.211 | Pack It In: Packing into Partially Filled Containers through Contact | [2602.12095](https://arxiv.org/abs/2602.12095) |
+| TuI1I.244 | Safety-Critical Dynamic Motion Generation for Manipulators Using Differentiable Distance Fields in Configuration Space | [2412.16456](https://arxiv.org/abs/2412.16456) |
 | TuI1I.298 | ConsistencyPlanner: Real-Time Planning with Fast-Sampling Consistency Models | |
 | TuI1I.415 | TARAD: Task-Aware Robot Affordance-Centric Diffusion Policy Learned from LLM-Generated Demonstrations | |
 | TuI1I.47 | KAN Policy: Learning Efficient and Smooth Robotic Trajectories via Kolmogorov-Arnold Networks | |
 | TuI2I.105 | MO-SeGMan: Rearrangement Planning Framework for Multi-Objective Sequential and Guided Manipulation in Constrained Environments | [2511.01476](https://arxiv.org/abs/2511.01476) |
 | TuI2I.12 | Robust and Error-Tolerant Peg-In-Hole Assembly Using Simple Control | |
 | TuI2I.142 | Learning Composable Skills by Discovering Spatial and Temporal Structure with Foundation Models (STACK) | |
-| TuI2I.143 | Enhancing Classical Motion Planners Using RL with Safety Guarantees | |
+| TuI2I.143 | Enhancing Classical Motion Planners Using RL with Safety Guarantees | [2403.18524](https://arxiv.org/abs/2403.18524) |
 | TuI2I.15 | H-MaP: An Iterative and Hybrid Sequential Manipulation Planner | [2403.10436](https://arxiv.org/abs/2403.10436) |
 | TuI2I.201 | DynDLO: Learning-Based Trajectory Planning for Dynamic Robotic Manipulation of Deformable Linear Objects | |
 | TuI2I.272 | Run-Time Optimization of Overall Energy Consumption in Lightweight Collaborative Arms for Repetitive Tasks | |
-| TuI2I.303 | Learning to Drive by Imitating Surrounding Vehicles | |
-| TuI2I.407 | A Differential Dynamic Programming Framework for Inverse Reinforcement Learning | |
-| TuI2I.88 | Robustness-Aware Tool Selection and Manipulation Planning with Learned Energy-Informed Guidance | |
+| TuI2I.303 | Learning to Drive by Imitating Surrounding Vehicles | [2503.05997](https://arxiv.org/abs/2503.05997) |
+| TuI2I.407 | A Differential Dynamic Programming Framework for Inverse Reinforcement Learning | [2407.19902](https://arxiv.org/abs/2407.19902) |
+| TuI2I.88 | Robustness-Aware Tool Selection and Manipulation Planning with Learned Energy-Informed Guidance | [2506.03362](https://arxiv.org/abs/2506.03362) |
 | WeBT1.8 | SymSkill: Symbol and Skill Co-Invention for Data-Efficient and Reactive Long-Horizon Manipulation | [2510.01661](https://arxiv.org/abs/2510.01661) |
 | WeBT2.2 | Human2Nav: Learning Crowd Navigation from Human Videos across Robots via Feasibility-Guided Flow Matching | |
 | WeBT2.4 | Shifted Flow Policy: Uncertainty-Aware Time Reparameterization for Visuomotor Learning | |
-| WeBT2.5 | Closed-Loop Action Chunks with Dynamic Corrections for Training-Free Diffusion Policy (DCDP) | |
-| WeI1I.124 | Placeit! A Framework for Learning Robot Object Placement Skills | |
+| WeBT2.5 | Closed-Loop Action Chunks with Dynamic Corrections for Training-Free Diffusion Policy (DCDP) | [2603.01953](https://arxiv.org/abs/2603.01953) |
+| WeI1I.124 | Placeit! A Framework for Learning Robot Object Placement Skills | [2510.09267](https://arxiv.org/abs/2510.09267) |
 | WeI1I.179 | Task Generalization with Pathwise Conditioning of Gaussian Process for Learning from Demonstration | |
 | WeI1I.187 | Optimal Dexterity Path Planning for Robotic Manipulators Using Rapid Workspace Density Approximation | |
-| WeI1I.221 | 3DFacePolicy: Speech-Driven 3D Facial Animation Based on Diffusion Policy | |
-| WeI1I.256 | MOASIC: Skill-Centric Manipulation Planning with Physics Simulation | |
+| WeI1I.221 | 3DFacePolicy: Speech-Driven 3D Facial Animation Based on Diffusion Policy | [2409.10848](https://arxiv.org/abs/2409.10848) |
+| WeI1I.256 | MOASIC: Skill-Centric Manipulation Planning with Physics Simulation | [2504.16738](https://arxiv.org/abs/2504.16738) |
 | WeI1I.339 | AORRTC: Almost-Surely Asymptotically Optimal Planning with RRT-Connect | [2505.10542](https://arxiv.org/abs/2505.10542) |
 | WeI1I.64 | IMPACT: Intelligent Motion Planning with Acceptable Contact Trajectories via Vision-Language Models | [2503.10110](https://arxiv.org/abs/2503.10110) |
 | WeI1I.68 | Global Tensor Motion Planning | [2411.19393](https://arxiv.org/abs/2411.19393) |
 | WeI2I.116 | MetaDP: Meta-Manipulation Diffusion Policy for Robotic Manipulation | |
 | WeI2I.159 | Manual2Skill++: Connector-Aware General Robotic Assembly from Instruction Manuals via Vision–Language Models | [2510.16344](https://arxiv.org/abs/2510.16344) |
 | WeI2I.184 | AdaptPNP: Integrating Prehensile and Non-Prehensile Skills for Adaptive Robotic Manipulation | [2511.11052](https://arxiv.org/abs/2511.11052) |
-| WeI2I.259 | Screw Geometry Meets Bandits: Incremental Acquisition of Demonstrations to Generate Manipulation Plans | |
-| WeI2I.300 | GPU-Accelerated Continuous-Time Successive Convexification for Contact-Implicit Legged Locomotion | |
+| WeI2I.259 | Screw Geometry Meets Bandits: Incremental Acquisition of Demonstrations to Generate Manipulation Plans | [2410.18275](https://arxiv.org/abs/2410.18275) |
+| WeI2I.300 | GPU-Accelerated Continuous-Time Successive Convexification for Contact-Implicit Legged Locomotion | [2604.09993](https://arxiv.org/abs/2604.09993) |
 
 ## Related
 - [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]

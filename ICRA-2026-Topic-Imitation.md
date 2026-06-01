@@ -87,9 +87,9 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | ✓ | TWIST2: Scalable, Portable, and Holistic Humanoid Data Collection System | WeBT3.1 | 2511.02832 |
 | ✓ | EgoMI: Learning Active Vision and Whole-Body Manipulation from Egocentric Human Demonstrations | TuI2I.259 | 2511.00153 |
 |  | COBALT: Crowdsourcing Robot Learning Via Cloud-Based Teleoperation with Smartphones | ThI1I.238 |  |
-|  | RAMPA: Robotic Augmented Reality for Machine Programming by DemonstrAtion | TuI2I.3 |  |
-|  | AVR: Active Vision-Driven Precise Robot Manipulation with Viewpoint and Focal Length Optimization | TuI1I.239 |  |
-|  | Robot Control Stack: A Lean Ecosystem for Robot Learning at Scale | TuI1I.250 |  |
+|  | RAMPA: Robotic Augmented Reality for Machine Programming by DemonstrAtion | TuI2I.3 | 2410.13412 |
+|  | AVR: Active Vision-Driven Precise Robot Manipulation with Viewpoint and Focal Length Optimization | TuI1I.239 | 2503.01439 |
+|  | Robot Control Stack: A Lean Ecosystem for Robot Learning at Scale | TuI1I.250 | 2509.14932 |
 |  | Hierarchical Grid-Based Sensor Pose Extraction for Demonstration Dataset Generation | TuI2LB.10 |  |
 
 ### Demonstration scaling, curation & augmentation
@@ -97,13 +97,13 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 | ✓ | SCIZOR: A Self-Supervised Approach to Data Curation for Large-Scale Imitation Learning | ThBT2.3 | 2505.22626 |
-|  | Quality Over Quantity: Demonstration Curation Via Influence Functions for Data-Centric Robot Learning | ThI2I.153 |  |
-|  | Beyond the Majority: Long-Tail Imitation Learning for Robotic Manipulation | WeI1I.286 |  |
-|  | LLM Trainer: Automated Robotic Data Generating Via Demonstration Augmentation Using LLMs | TuI1I.336 |  |
-|  | SoftMimicGen: A Data Generation System for Scalable Robot Learning in Deformable Object Manipulation | WeI2I.305 |  |
-|  | MOVE: A Simple Motion-Based Data Collection Paradigm for Spatial Generalization in Robotic Manipulation | ThI1I.192 |  |
+|  | Quality Over Quantity: Demonstration Curation Via Influence Functions for Data-Centric Robot Learning | ThI2I.153 | 2603.09056 |
+|  | Beyond the Majority: Long-Tail Imitation Learning for Robotic Manipulation | WeI1I.286 | 2602.06512 |
+|  | LLM Trainer: Automated Robotic Data Generating Via Demonstration Augmentation Using LLMs | TuI1I.336 | 2509.20070 |
+|  | SoftMimicGen: A Data Generation System for Scalable Robot Learning in Deformable Object Manipulation | WeI2I.305 | 2603.25725 |
+|  | MOVE: A Simple Motion-Based Data Collection Paradigm for Spatial Generalization in Robotic Manipulation | ThI1I.192 | 2512.04813 |
 |  | The Curse of Precision: A Data Scaling Law for High-Precision Robotic Manipulation | ThI2I.162 |  |
-|  | Data Scaling Laws for Imitation Learning-Based End-To-End Autonomous Driving | ThI2I.259 |  |
+|  | Data Scaling Laws for Imitation Learning-Based End-To-End Autonomous Driving | ThI2I.259 | 2412.02689 |
 
 ### Learning from human video & play (actionless data)
 
@@ -113,8 +113,8 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | ✓ | ViSA-Flow: Accelerating Robot Skill Learning Via Large-Scale Video Semantic Action Flow | ThI2I.98 | 2505.01288 |
 | ✓ | MimicDroid: In-Context Learning for Humanoid Robot Manipulation from Human Play Videos | WeBT3.3 | 2509.09769 |
 | ✓ | MotionTrans: Human VR Data Enable Motion-Level Learning for Robotic Manipulation Policies | WeI1I.96 | 2509.17759 |
-|  | EasyMimic: A Low-Cost Framework for Robot Imitation Learning from Human Videos | WeI2I.193 |  |
-|  | HAND Me the Data: Fast Robot Adaptation Via Hand Path Retrieval | WeI2I.182 |  |
+|  | EasyMimic: A Low-Cost Framework for Robot Imitation Learning from Human Videos | WeI2I.193 | 2602.11464 |
+|  | HAND Me the Data: Fast Robot Adaptation Via Hand Path Retrieval | WeI2I.182 | 2505.20455 |
 
 ### Classical structured LfD: dynamical systems, movement primitives, manifolds
 
@@ -122,17 +122,17 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 |---|---|---|---|
 |  | Learning Dynamical System-Based Robot Motions from Demonstrations Via ODE-Driven Diffeomorphic Mappings | TuI1I.322 |  |
 |  | Learning Constraint-Aware Dynamical Systems from Human Demonstrations for Constrained Manipulation Tasks | TuI1I.333 |  |
-|  | Safe and Stable Neural Network Dynamical Systems for Robot Motion Planning | TuI1I.410 |  |
+|  | Safe and Stable Neural Network Dynamical Systems for Robot Motion Planning | TuI1I.410 | 2511.20593 |
 |  | Behavior-Controllable Stable Dynamics Models on Riemannian Configuration Manifolds | ThI2I.418 |  |
 |  | Dynamic Movement Primitives with Control Barrier Functions for Constrained Trajectory Planning | WeI1I.30 |  |
-|  | SafeDMPs: Integrating Formal Safety with DMPs for Adaptive HRI | ThI1I.273 |  |
+|  | SafeDMPs: Integrating Formal Safety with DMPs for Adaptive HRI | ThI1I.273 | 2603.29708 |
 |  | Learning Contact Tasks Skills Based on DMP and Affordance Templates | TuI1LB.2 |  |
-|  | Differentiable Motion Manifold Primitives for Reactive Motion Generation under Kinodynamic Constraints | ThI1I.31 |  |
-|  | From Movement Primitives to Distance Fields to Dynamical Systems | WeI2I.27 |  |
+|  | Differentiable Motion Manifold Primitives for Reactive Motion Generation under Kinodynamic Constraints | ThI1I.31 | 2410.12193 |
+|  | From Movement Primitives to Distance Fields to Dynamical Systems | WeI2I.27 | 2504.09705 |
 |  | Learning from Demonstrations Over Riemannian Manifolds Using Neural ODEs | TuI2LB.24 |  |
-|  | Riemannian Time Warping: Multiple Sequence Alignment in Curved Spaces | WeI1I.358 |  |
-|  | Task-Parameterized Motion Learning with Time-Sensitive Constraints | TuI1I.363 |  |
-|  | An Alignment-Based Approach to Learning Motions from Demonstrations | TuI2I.358 |  |
+|  | Riemannian Time Warping: Multiple Sequence Alignment in Curved Spaces | WeI1I.358 | 2506.01635 |
+|  | Task-Parameterized Motion Learning with Time-Sensitive Constraints | TuI1I.363 | 2312.03506 |
+|  | An Alignment-Based Approach to Learning Motions from Demonstrations | TuI2I.358 | 2511.14988 |
 |  | A Computationally Efficient Nonparametric Approach for Robot Imitation Learning | ThI2I.170 |  |
 
 ### Generalization, robustness & data quality at test time
@@ -140,25 +140,25 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 | ✓ | PEEK: Guiding and Minimal Image Representations for Zero-Shot Generalization of Robot Manipulation Policies | WeI1I.279 | 2509.18282 |
-|  | AutoFocus-IL: VLM-Based Saliency Maps for Data-Efficient Visual Imitation Learning without Extra Human Annotations | ThI1I.323 |  |
-|  | The Temporal Trap: Entanglement in Pre-Trained Visual Representations for Visuomotor Policy Learning | WeI1I.61 |  |
+|  | AutoFocus-IL: VLM-Based Saliency Maps for Data-Efficient Visual Imitation Learning without Extra Human Annotations | ThI1I.323 | 2511.18617 |
+|  | The Temporal Trap: Entanglement in Pre-Trained Visual Representations for Visuomotor Policy Learning | WeI1I.61 | 2502.03270 |
 |  | Unsupervised Domain Adaptation for Robust Imitation Learning under Visual Perturbations | WeI1I.218 |  |
 |  | Task Robustness Via Re-Labelling Vision-Action Robot Data | WeI1I.199 |  |
-|  | Using Non-Expert Data to Robustify Imitation Learning Via Offline Reinforcement Learning | ThI2I.234 |  |
+|  | Using Non-Expert Data to Robustify Imitation Learning Via Offline Reinforcement Learning | ThI2I.234 | 2510.19495 |
 |  | Beyond the Teacher: Leveraging Mixed-Skill Demonstrations for Robust Imitation Learning | WeI2I.291 |  |
 |  | Better Than Diverse Demonstrators: Reward Decomposition from Suboptimal and Heterogeneous Demonstrations | WeBT2.7 |  |
-|  | Failure Identification in Imitation Learning Via Statistical and Semantic Filtering | WeI2I.172 |  |
-|  | BOSS: Benchmark for Observation Space Shift in Long-Horizon Task | ThI1I.17 |  |
+|  | Failure Identification in Imitation Learning Via Statistical and Semantic Filtering | WeI2I.172 | 2604.13788 |
+|  | BOSS: Benchmark for Observation Space Shift in Long-Horizon Task | ThI1I.17 | 2502.15679 |
 
 ### Cross-embodiment & transfer learning
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 |  | Cross-Embodiment Transfer Via Behavior-Aligned Representations | ThI2I.283 |  |
-|  | Cross-Embodiment Imitation: Learning a Unified Latent Space for Multi-Robot Control | ThI2I.404 |  |
-|  | One-Shot Cross-Geometry Skill Transfer through Part Decomposition | ThI1I.122 |  |
-|  | Efficient Learning of Object Placement with Intra-Category Transfer | TuI2I.367 |  |
-|  | Spatio-Temporal Motion Retargeting for Quadruped Robots | WeI2I.21 |  |
+|  | Cross-Embodiment Imitation: Learning a Unified Latent Space for Multi-Robot Control | ThI2I.404 | 2601.15419 |
+|  | One-Shot Cross-Geometry Skill Transfer through Part Decomposition | ThI1I.122 | 2604.15455 |
+|  | Efficient Learning of Object Placement with Intra-Category Transfer | TuI2I.367 | 2411.03408 |
+|  | Spatio-Temporal Motion Retargeting for Quadruped Robots | WeI2I.21 | 2404.11557 |
 |  | D-CLING: Prior-Preserving Depth-Conditioned Fine-Tuning for Navigation Foundation Models | TuI2I.145 |  |
 
 ### Long-horizon, hierarchical, lifelong & skill-discovery IL
@@ -166,12 +166,12 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 |  | Playbook: Scalable Discrete Skill Discovery from Unstructured Datasets for Long-Horizon Decision-Making Problems | TuI2I.38 |  |
-|  | T2S: Tokenized Skill Scaling for Lifelong Imitation Learning | TuI1I.72 |  |
-|  | SPREAD: Subspace Representation Distillation for Lifelong Imitation Learning | TuI2I.102 |  |
+|  | T2S: Tokenized Skill Scaling for Lifelong Imitation Learning | TuI1I.72 | 2508.01167 |
+|  | SPREAD: Subspace Representation Distillation for Lifelong Imitation Learning | TuI2I.102 | 2603.08763 |
 |  | From Dream to Action: Hierarchical Policy Learning with 3D World Imagination for Robotic Manipulation | TuI1I.146 |  |
-|  | Sequentially Teaching Sequential Tasks (ST)²: Teaching Robots Long-Horizon Manipulation Skills | WeI1I.424 |  |
-|  | MTIL: Encoding Full History with Mamba for Temporal Imitation Learning | TuI2I.348 |  |
-|  | History-Aware Visuomotor Policy Learning Via Point Tracking | TuI2I.168 |  |
+|  | Sequentially Teaching Sequential Tasks (ST)²: Teaching Robots Long-Horizon Manipulation Skills | WeI1I.424 | 2510.21046 |
+|  | MTIL: Encoding Full History with Mamba for Temporal Imitation Learning | TuI2I.348 | 2505.12410 |
+|  | History-Aware Visuomotor Policy Learning Via Point Tracking | TuI2I.168 | 2509.17141 |
 
 ### Action representation, tokenization & reasoning
 
@@ -179,11 +179,11 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 |---|---|---|---|
 | ✓ | MolmoAct: Action Reasoning Models That Can Reason in Space | TuI1I.327 | 2508.07917 |
 | ✓ | Fast ECoT: Efficient Embodied Chain-Of-Thought Via Thoughts Reuse | ThI2I.60 | 2506.07639 |
-|  | MLA: A Multisensory Language–Action Model for Multimodal Understanding and Forecasting in Robotic Manipulation | TuI2I.195 |  |
-|  | Cross-Modal Instructions for Robot Motion Generation | WeI2I.294 |  |
-|  | TeNet: Text-To-Network for Compact Policy Synthesis | WeI1LB.19 |  |
+|  | MLA: A Multisensory Language–Action Model for Multimodal Understanding and Forecasting in Robotic Manipulation | TuI2I.195 | 2509.26642 |
+|  | Cross-Modal Instructions for Robot Motion Generation | WeI2I.294 | 2509.21107 |
+|  | TeNet: Text-To-Network for Compact Policy Synthesis | WeI1LB.19 | 2601.15912 |
 |  | CLAR: Learning 3D Representations for Robotic Manipulation by Fusing Masked Reconstruction with Multi-Level Contrastive Alignment | TuI1I.150 |  |
-|  | ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation | ThI2I.158 |  |
+|  | ABPolicy: Asynchronous B-Spline Flow Policy for Real-Time and Smooth Robotic Manipulation | ThI2I.158 | 2602.23901 |
 |  | Viper: Verifiable Imitation Learning Policy for Efficient Robotic Manipulation | TuI2I.139 |  |
 
 ### IL ∪ RL: residual, adversarial, IRL & self-improvement
@@ -191,61 +191,61 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 | ✓ | GRAPE: Generalizing Robot Policy Via Preference Alignment | ThI1I.94 | 2411.19309 |
-|  | Rainbow-DemoRL: Combining Improvements in Demonstration-Augmented Reinforcement Learning | ThI1I.299 |  |
-|  | Generative Adversarial Imitation Learning for Robot Swarms: Learning from Human Demonstrations and Trained Policies | ThI1I.214 |  |
+|  | Rainbow-DemoRL: Combining Improvements in Demonstration-Augmented Reinforcement Learning | ThI1I.299 | 2603.27400 |
+|  | Generative Adversarial Imitation Learning for Robot Swarms: Learning from Human Demonstrations and Trained Policies | ThI1I.214 | 2603.02783 |
 |  | EDAIL: Adversarial Imitation Learning Via Exploration-Driven Data Augmentation | WeI2I.115 |  |
-|  | Masked IRL: LLM-Guided Reward Disambiguation from Demonstrations and Language | ThI2I.233 |  |
-|  | ILCL: Inverse Logic-Constraint Learning from Temporally Constrained Demonstrations | ThI2I.353 |  |
-|  | Learning Neural Control Barrier Functions from Expert Demonstrations Using Inverse Constraint Learning | ThI2I.123 |  |
+|  | Masked IRL: LLM-Guided Reward Disambiguation from Demonstrations and Language | ThI2I.233 | 2511.14565 |
+|  | ILCL: Inverse Logic-Constraint Learning from Temporally Constrained Demonstrations | ThI2I.353 | 2507.11000 |
+|  | Learning Neural Control Barrier Functions from Expert Demonstrations Using Inverse Constraint Learning | ThI2I.123 | 2510.21560 |
 |  | Learning Traversability Cost Maps with Decomposed Uncertainties Via Continuous-State MEDIRL | TuI1LB.3 |  |
-|  | SOE: Sample-Efficient Robot Policy Self-Improvement Via On-Manifold Exploration | TuI1I.134 |  |
-|  | Robust Online Residual Refinement Via Koopman-Guided Dynamics Modeling | WeI1I.134 |  |
-|  | Unlocking the Potential of Soft Actor-Critic for Imitation Learning | TuI2I.270 |  |
+|  | SOE: Sample-Efficient Robot Policy Self-Improvement Via On-Manifold Exploration | TuI1I.134 | 2509.19292 |
+|  | Robust Online Residual Refinement Via Koopman-Guided Dynamics Modeling | WeI1I.134 | 2509.12562 |
+|  | Unlocking the Potential of Soft Actor-Critic for Imitation Learning | TuI2I.270 | 2509.24539 |
 |  | Quasimetric Decision Transformers: Enhancing Goal-Conditioned Reinforcement Learning with Structured Distance Guidance | TuI2I.328 |  |
-|  | Data-Efficient Hierarchical Goal-Conditioned Reinforcement Learning Via Normalizing Flows | ThI1I.203 |  |
+|  | Data-Efficient Hierarchical Goal-Conditioned Reinforcement Learning Via Normalizing Flows | ThI1I.203 | 2602.11142 |
 
 ### Domain: locomotion & humanoid motion
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
-|  | KiRAS: Keyframe Guided Self-Imitation for Robust and Adaptive Skill Learning in Quadruped Robots | ThI2I.142 |  |
-|  | Learning Quadruped Walking from Seconds of Demonstration | TuI2I.118 |  |
-|  | Behavior Foundation Model for Humanoid Robots | TuI1I.120 |  |
+|  | KiRAS: Keyframe Guided Self-Imitation for Robust and Adaptive Skill Learning in Quadruped Robots | ThI2I.142 | 2603.15179 |
+|  | Learning Quadruped Walking from Seconds of Demonstration | TuI2I.118 | 2603.06961 |
+|  | Behavior Foundation Model for Humanoid Robots | TuI1I.120 | 2509.13780 |
 |  | Adaptive Motion Priors with Constrained Optimization | WeI1I.235 |  |
-|  | RPG: Robust Policy Gating for Smooth Multi-Skill Transitions in Humanoid Fighting | TuI2I.280 |  |
-|  | Flip Stunts on Bicycle Robots Using Iterative Motion Imitation | ThI2I.240 |  |
+|  | RPG: Robust Policy Gating for Smooth Multi-Skill Transitions in Humanoid Fighting | TuI2I.280 | 2604.21355 |
+|  | Flip Stunts on Bicycle Robots Using Iterative Motion Imitation | ThI2I.240 | 2603.27944 |
 |  | Teaching to Individual Needs: Bidirectional Teacher-Student Learning for Wheeled-Legged Locomotion | ThI1I.201 |  |
 
 ### Domain: autonomous driving
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
-|  | CAPS: Context-Aware Priority Sampling for Enhanced Imitation Learning in Autonomous Driving | ThI1I.202 |  |
+|  | CAPS: Context-Aware Priority Sampling for Enhanced Imitation Learning in Autonomous Driving | ThI1I.202 | 2503.01650 |
 |  | STAGE: STyle-Controllable Action GEneration for Personalized Autonomous Driving | ThI2I.410 |  |
-|  | CoPlanner: An Interactive Motion Planner with Contingency-Aware Diffusion for Autonomous Driving | TuI1I.75 |  |
-|  | Mimir: Hierarchical Goal-Driven Diffusion with Uncertainty Propagation for End-To-End Autonomous Driving | TuI2I.388 |  |
+|  | CoPlanner: An Interactive Motion Planner with Contingency-Aware Diffusion for Autonomous Driving | TuI1I.75 | 2509.17080 |
+|  | Mimir: Hierarchical Goal-Driven Diffusion with Uncertainty Propagation for End-To-End Autonomous Driving | TuI2I.388 | 2512.07130 |
 |  | Learning Location-Specific Latent Behavior Priors for Occupancy Prediction in Automated Driving | TuBT3.5 |  |
-|  | Perfect Prediction or Plenty of Proposals? What Matters Most in Planning for Autonomous Driving | TuI2I.72 |  |
-|  | Toward Efficient and Robust Behavior Models for Multi-Agent Driving Simulation | WeI2I.438 |  |
+|  | Perfect Prediction or Plenty of Proposals? What Matters Most in Planning for Autonomous Driving | TuI2I.72 | 2510.15505 |
+|  | Toward Efficient and Robust Behavior Models for Multi-Agent Driving Simulation | WeI2I.438 | 2512.05812 |
 
 ### Domain: navigation
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
 | ✓ | The One RING: A Robotic Indoor Navigation Generalist | ThAT1.4 | 2412.14401 |
-|  | Narrate2Nav: Real-Time Visual Navigation with Implicit Language Reasoning in Human-Centric Environments | ThI2I.202 |  |
+|  | Narrate2Nav: Real-Time Visual Navigation with Implicit Language Reasoning in Human-Centric Environments | ThI2I.202 | 2506.14233 |
 |  | ECAHD: Efficient Collision-Aware Hierarchical Diffusion Navigation | ThI2I.280 |  |
-|  | Learning Social Navigation from Positive and Negative Demonstrations and Rule-Based Specifications | WeI2I.133 |  |
-|  | Learning Sidewalk Autopilot from Multi-Scale Imitation with Corrective Behavior Expansion | ThI1I.326 |  |
-|  | Synthetic vs. Real Training Data for Visual Navigation | WeI1I.74 |  |
-|  | NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation | TuI2I.332 |  |
+|  | Learning Social Navigation from Positive and Negative Demonstrations and Rule-Based Specifications | WeI2I.133 | 2510.12215 |
+|  | Learning Sidewalk Autopilot from Multi-Scale Imitation with Corrective Behavior Expansion | ThI1I.326 | 2603.22527 |
+|  | Synthetic vs. Real Training Data for Visual Navigation | WeI1I.74 | 2509.11791 |
+|  | NavGSim: High-Fidelity Gaussian Splatting Simulator for Large-Scale Navigation | TuI2I.332 | 2603.15186 |
 
 ### Domain: medical & surgical
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
-|  | UltraHiT: A Hierarchical Transformer Architecture for Generalizable Internal Carotid Artery Robotic Ultrasonography | ThI2I.188 |  |
-|  | Breaking the Latency Barrier: Synergistic Perception and Control for High-Frequency 3D Ultrasound Servoing | WeAT2.2 |  |
+|  | UltraHiT: A Hierarchical Transformer Architecture for Generalizable Internal Carotid Artery Robotic Ultrasonography | ThI2I.188 | 2509.13832 |
+|  | Breaking the Latency Barrier: Synergistic Perception and Control for High-Frequency 3D Ultrasound Servoing | WeAT2.2 | 2511.00983 |
 |  | Real-Time Robotic Needle Insertion in Deformable and Moving Structure Using Learning-By-Example Method | ThI2I.160 |  |
 |  | Overcoming Imperfect Kinematics in Surgical Robotics through Sim-To-Real Visuomotor Learning | WeI1I.231 |  |
 
@@ -256,24 +256,24 @@ Papers are listed under their sub-theme. The "Code/links" column marks an open-s
 |  | Training Humans to Teach Robots: Large and Lasting Skill Gains | TuI1I.108 |  |
 |  | A Passivity-Based Framework for Dynamic Arbitration between Trajectory and Force Tracking Using Human Demonstration | TuI1I.98 |  |
 |  | A Soft-Rigid Hybrid Robot-Assisted Feeding System with a Tendon-Driven Continuum Robot | ThI2I.348 |  |
-|  | Spline-FRIDA: Towards Diverse, Humanlike Robot Painting Styles with a Sample-Efficient, Differentiable Brush Stroke Model | WeI1I.380 |  |
+|  | Spline-FRIDA: Towards Diverse, Humanlike Robot Painting Styles with a Sample-Efficient, Differentiable Brush Stroke Model | WeI1I.380 | 2412.00597 |
 
 ### Evaluation, benchmarks, multi-agent & infrastructure
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
-|  | A Taxonomy for Evaluating Generalist Robot Manipulation Policies | ThI1I.435 |  |
-|  | Real-Is-Sim: Bridging the Sim-To-Real Gap with a Dynamic Digital Twin | ThI2I.56 |  |
-|  | R2BC: Multi-Agent Imitation Learning from Single-Agent Demonstrations | WeI1I.71 |  |
+|  | A Taxonomy for Evaluating Generalist Robot Manipulation Policies | ThI1I.435 | 2503.01238 |
+|  | Real-Is-Sim: Bridging the Sim-To-Real Gap with a Dynamic Digital Twin | ThI2I.56 | 2504.03597 |
+|  | R2BC: Multi-Agent Imitation Learning from Single-Agent Demonstrations | WeI1I.71 | 2510.18085 |
 |  | Imitation-BT: Automating Behavior Tree Generation by Echoing Reinforcement Learning Agents | WeI2I.439 |  |
 
 ### Other / cross-cutting IL methods
 
 | Code | Title | Paper ID | arXiv |
 |---|---|---|---|
-|  | Flow-Enabled Generalization to Human Demonstrations in Few-Shot Imitation Learning | TuI2I.53 |  |
-|  | Real-Time Generation of Near-Minimum-Energy Trajectories Via Constraint-Informed Residual Learning | WeI2I.383 |  |
-|  | Learning Multiple Initial Solutions to Optimization Problems | WeI1I.45 |  |
+|  | Flow-Enabled Generalization to Human Demonstrations in Few-Shot Imitation Learning | TuI2I.53 | 2602.10594 |
+|  | Real-Time Generation of Near-Minimum-Energy Trajectories Via Constraint-Informed Residual Learning | WeI2I.383 | 2501.09450 |
+|  | Learning Multiple Initial Solutions to Optimization Problems | WeI1I.45 | 2411.02158 |
 
 ## Related
 
