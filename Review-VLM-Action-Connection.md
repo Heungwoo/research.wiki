@@ -246,6 +246,8 @@ These don't define new interface patterns — they optimize existing ones:
    - **Research / unified objective / interpretability** → mechanism 1 (discrete diffusion, VLA-0)
    - **Dual-system / long-horizon** → mechanisms 4 or 6
 
+7. **By ICRA 2026 the *mechanism set* has stabilized — the frontier moved from inventing wirings to deploying them.** The Vienna cohort adds **no eighth coupling primitive**: its contributions slot into the existing seven and stress-test them on deployment/sensor/RL axes the ML venues under-explore — a *sensor token* distilled into the VLM prefix ([[FD-VLA|ICRA-2026-FD-VLA]], a variant of mechanism 1/5), a production **S2→S1 subtask hand-off** ([[Galaxea G0|ICRA-2026-Galaxea-G0]], mechanism 4 at 23-DoF), and **architecture-free RL around a frozen flow interface** ([[FPO|ICRA-2026-RFT-Flow]], mechanism 7). The interesting question is no longer "which wiring?" but "how cheaply can I adapt a frozen one at deploy time?"
+
 ---
 
 ## 8. Open questions — the ablations no one has done

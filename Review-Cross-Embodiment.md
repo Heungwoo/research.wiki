@@ -355,7 +355,7 @@ ICRA 2026 (Vienna) adds a deployment-flavored layer to this map rather than a ne
 
 ## 8. Open questions
 
-**Q1. Does scale alone solve cross-embodiment?** π0.7's UR5e result suggests *scale + prompting is enough for robots that "look like" your training distribution*. But **AnyBody** shows extrapolation to new link structures still fails. Likely answer: **scale for coverage, architecture for extrapolation** — both matter, they're not alternatives.
+**Q1. Does scale alone solve cross-embodiment?** π0.7's UR5e result suggests *scale + prompting is enough for robots that "look like" your training distribution*. But **AnyBody** shows extrapolation to new link structures still fails. **ICRA 2026 adds a third caveat from the data side:** [[Galaxea / G0|ICRA-2026-Galaxea-G0]] cross-embodiment-pretrains on ~1,000 h OXE but finds the *single-embodiment* stage decisive, and few-shot tests favor embodiment-consistent pretraining — i.e., raw cross-embodiment scale is not automatically better than consistent, well-annotated data for a fixed target. Updated answer: **scale for coverage, architecture for extrapolation, and data consistency/quality for the deployment embodiment** — three levers, not one. The "give it enough data and it figures out the body itself" thesis (trend #6) holds for *in-class* morphologies but is not a substitute for target-embodiment data quality.
 
 **Q2. Sim-to-real vs. real-to-sim for cross-embodiment?**
 - *Sim-to-real* (DreamGen, Cosmos Policy, Visual-Imit-Humanoid): best when task-completion is specifiable in sim and the embodiment gap is large (humanoid).
