@@ -48,6 +48,8 @@
   - [[CoRL 2025|CoRL-2025]]
 - [[IROS]]
   - [[IROS 2025|IROS-2025]] 🆕
+- [[ICRA]]
+  - [[ICRA 2026|ICRA-2026]] 🆕
 
 ### ICLR 2026
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
@@ -191,3 +193,20 @@
   - [[DreamGen|CoRL-2025-DreamGen]]
 - Benchmarks
   - [[ManipBench|CoRL-2025-ManipBench]]
+
+### ICRA 2026 🆕
+- [[Survey: VLA & Manipulation (ICRA 2026)|ICRA-2026-VLA-Manipulation-Survey]]
+- Sensor-grounded / reasoning
+  - [[FD-VLA|ICRA-2026-FD-VLA]]
+  - [[VLA-Reasoner|ICRA-2026-VLA-Reasoner]]
+- Efficiency / RL fine-tuning
+  - [[LightVLA (token pruning)|ICRA-2026-Token-Pruning]]
+  - [[Flow Policy Optimization|ICRA-2026-RFT-Flow]]
+- Data / dual-system / dexterous
+  - [[Galaxea + G0|ICRA-2026-Galaxea-G0]]
+  - [[Dexora|ICRA-2026-Dexora]]
+- Memory / goal / navigation / benchmark
+  - [[MAP-VLA|ICRA-2026-MAP-VLA]]
+  - [[Goal-VLA|ICRA-2026-Goal-VLA]]
+  - [[OmniVLA (navigation)|ICRA-2026-OmniVLA-Nav]]
+  - [[Rethinking VLA Practicality|ICRA-2026-VLA-Practicality]]

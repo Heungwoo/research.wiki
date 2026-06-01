@@ -150,7 +150,9 @@ Same transformer produces **both frames and actions**. Inline autoregressive (Co
 
 π0.7's home cluster. A **separate, web-pretrained, generative** world model produces subgoals; the policy ingests them as **prompt tokens** alongside subtask text and episode metadata; each of these context components has its own **dropout schedule** at training time so any subset is valid at test time; **CFG** is applied on the metadata component to steer style; attention is **block-causal** so the fixed prefix (obs + subgoal) is shared across the 5 denoising steps.
 
-This cluster currently has **exactly one member**. §6 spells out why each of its six design choices is a clean departure from every other cluster.
+This cluster currently has **exactly one member** for the full π0.7 recipe. §6 spells out why each of its six design choices is a clean departure from every other cluster.
+
+🆕 **ICRA 2026 cousin — [[Goal-VLA|ICRA-2026-Goal-VLA]]:** an image-generative VLM produces a *goal state* from which the **target object pose** is derived as the interface, separating a highly-generalizable VLM from training-free low-level control (with a Reflection-through-Synthesis validation loop). Same "generated goal as the interface" spirit, but the consumed signal is an *object pose* rather than a subgoal-image prompt — and it is **zero-shot** (59.9% on 8 RLBench tasks vs OpenVLA 0.2% / π0 0.0%).
 
 ---
 

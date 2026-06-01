@@ -13,7 +13,7 @@ This page sits alongside [[Review-System-0-1-2]] (hierarchical-control taxonomy)
 
 Hirose, Glossop, Shah, and Levine (Berkeley + Toyota + Princeton) build a **two-policy navigation stack** in which:
 
-- An **8.26 B-parameter** OmniVLA foundation model runs on a **remote workstation** at 5 Hz.
+- An **8.26 B-parameter** [[OmniVLA|ICRA-2026-OmniVLA-Nav]] foundation model (ICRA 2026) runs on a **remote workstation** at 5 Hz.
 - A **76 M-parameter** Edge Adapter runs on the **robot** (Jetson Orin, 30 W) at 8 Hz.
 - The two communicate over **WiFi with up to 6 seconds of latency**.
 

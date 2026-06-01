@@ -16,6 +16,7 @@ Every paper is reachable from **both axes** — by conference or via an in-depth
 | [[CVPR]] | Computer Vision and Pattern Recognition | **2026 + 2025 surveys live** 🆕 |
 | [[CoRL]] | Conference on Robot Learning | 2025 survey live |
 | [[IROS]] | International Conference on Intelligent Robots and Systems | **2025 survey live** 🆕 |
+| [[ICRA]] | International Conference on Robotics and Automation | **2026 survey live** 🆕 |
 
 ## 2. 📖 In-depth reviews
 
@@ -81,6 +82,8 @@ Earlier papers and datasets that the 2025–2026 pages repeatedly compare agains
 
 ## Latest surveys
 
+- 🆕 **[[ICRA 2026 — VLA & Manipulation Survey|ICRA-2026-VLA-Manipulation-Survey]]** *(June 2026)*
+  Vienna, **June 1–5, 2026**. **5,088 submissions (record)**; ~2,820 archival papers + 131 late-breaking (official rate pending; ICRA 2025 was 38.7%). Manipulation/learning dominates (RL 254 · Imitation Learning 197 · Grasping & Manipulation 146 · Dexterous 75) and **≥ 46 papers carry "VLA" in the title**. ICRA's VLA work is distinctly **deployment- and sensor-centric** — force/tactile grounding ([[FD-VLA|ICRA-2026-FD-VLA]]), efficiency ([[LightVLA|ICRA-2026-Token-Pruning]]), RL fine-tuning of flow policies ([[FPO|ICRA-2026-RFT-Flow]]), online MCTS reasoning ([[VLA-Reasoner|ICRA-2026-VLA-Reasoner]]), dual-system data engines ([[Galaxea + G0|ICRA-2026-Galaxea-G0]]), and practicality benchmarks ([[CEBench|ICRA-2026-VLA-Practicality]]). 10 per-paper deep-dives + an 11-cluster reading list.
 - 🆕 **[[CVPR 2026 — VLA & Manipulation Survey|CVPR-2026-VLA-Manipulation-Survey]]** *(May 2026)*
   Denver, **June 3–7, 2026**. **4,090 accepted of 16,092 (25.4 %)** — embodied-AI / robotics share of accepted papers grew from ~2.9 % (CVPR 2025) to ~6.2 %. ~29 VLA / manipulation papers indexed across 10 buckets (VLA architecture · reasoning/CoT · world-model/RL · egocentric · humanoid loco-manipulation · affordance/grounding · diffusion/flow · tactile/bimanual · mobile manipulation · benchmarks/robustness). Awards not yet announced. Five distinguishing trends vs CVPR 2025: (1) **VLA papers are now the modal manipulation contribution**, (2) **humanoid loco-manip grew from niche to sub-cluster** (VIRAL · Open-Sim-to-Real-Door · Humanoid-GPT · Gallant), (3) **world-model + RL crosses into CVPR** (GigaBrain · Robo-Dopamine · CoWVLA), (4) **reasoning VLAs split into action-CoT vs. visual-sketch camps** (ACoT-VLA · Action-Sketcher · Fast-ThinkAct), (5) **egocentric → manipulation has matured** (UniDex · EgoVLA · EgoScale · FunREC — EgoScale is the GR00T N1.7 data delta). Confirmed Highlight: **Action-Sketcher**. Robustness wake-up call: **LIBERO-Plus shows top VLAs drop 95 % → < 30 %** under modest perturbations.
 - **[[ICLR 2026 — VLA & Manipulation Survey|ICLR-2026-VLA-Manipulation-Survey]]** *(April 2026 · **rebuilt May 2026** vs. official accepted list)*

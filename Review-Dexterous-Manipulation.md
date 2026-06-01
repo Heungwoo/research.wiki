@@ -135,6 +135,8 @@ Two-handed dex manipulation exploded as a distinct sub-field in 2024. Flagship p
 | **DexMimicGen** | ICRA 2025 (NVIDIA), [2410.24185](https://arxiv.org/abs/2410.24185) | **Auto-generates 20K+ bimanual demos from 60 human demos** across 9 tasks, 3 sims, real world. Bimanual analog of MimicGen |
 | **BiDex (Bimanual Dexterity)** | 2024, [2411.13677](https://arxiv.org/abs/2411.13677) | <$30K total bimanual LEAP v2 + xArm teleop via Manus gloves. Beats SteamVR/Vision Pro for bimanual |
 | **BiDexHD** (Learning Diverse Bimanual Dex from Humans) | 2024, [2410.02477](https://arxiv.org/abs/2410.02477) | Teacher-student over bimanual datasets, shared two-stage reward |
+| 🆕 **[[Dexora\|ICRA-2026-Dexora]]** | ICRA 2026, [2605.18722](https://arxiv.org/abs/2605.18722) | **Open-source 36-DoF dual-arm/dual-hand VLA** (AIRBOT ×2 + XHAND ×2); diffusion-transformer head + discriminator-guided PU training; **66.7%** dexterous success vs GR00T N1's 51.7% |
+| 🆕 **[[FD-VLA\|ICRA-2026-FD-VLA]]** | ICRA 2026, [2602.02142](https://arxiv.org/abs/2602.02142) | **Force-distilled** VLA — predicts a force token from vision+state, giving contact-rich dexterity **without a force/torque sensor** (distilled token beats real sensor readings) |
 | **AsymDex** | 2024, [2411.13020](https://arxiv.org/abs/2411.13020) | **Asymmetric bimanual RL** with relative coordinates; 7 bimanual tasks |
 | **OKAMI** | CoRL 2024, [2410.11792](https://arxiv.org/abs/2410.11792) | **Single RGB-D video → bimanual humanoid dex** (Yuke Zhu / UT-Austin) |
 | **DexMan** | 2025, [2510.08475](https://arxiv.org/abs/2510.08475) | Bimanual dex from RGB video (real + generated); **+19% on OakInk-v2** over prior |

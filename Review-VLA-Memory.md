@@ -56,7 +56,7 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 | **SAM2Act+** | [2501.18564](https://arxiv.org/abs/2501.18564) / 2025 | B (spatial) | SAM2 features + spatial memory bank; 94.3% MemoryBench |
 | **MemER** | [2510.20328](https://arxiv.org/abs/2510.20328) / 2025 | D | Hierarchical keyframe retrieval; minute-scale recall |
 | **Long-VLA** | CoRL 2025, [2508.19958](https://arxiv.org/abs/2508.19958) | (not really memory) | Phase-aware attention masking for long horizons |
-| **MAP-VLA** | [2511.09516](https://arxiv.org/abs/2511.09516) / 2025 | D | Stage-level soft-prompt library, frozen VLA, +25% real |
+| **[[MAP-VLA\|ICRA-2026-MAP-VLA]]** | [2511.09516](https://arxiv.org/abs/2511.09516) / ICRA 2026 | D | Stage-level soft-prompt library, frozen VLA, +25% real |
 | **ReMem-VLA** | [2603.12942](https://arxiv.org/abs/2603.12942) / 2026 | B (recurrent) | Dual-level recurrent queries, 5 memory axes |
 | **EchoVLA** | [2511.18112](https://arxiv.org/abs/2511.18112) / 2025 | C + D | Scene memory + episodic memory for mobile manip |
 | **ExpReS-VLA** | ICRA 2026, [2511.06202](https://arxiv.org/abs/2511.06202) | D (adaptation-time) | Retrieval + replay for on-device adapt (31 s, 12 demos) |

@@ -55,6 +55,7 @@ An alternative to the outcome-conditioned workaround: *modify the flow-matching 
 |---|---|---|
 | **🆕 [[ReinFlow\|NeurIPS-2025-ReinFlow]]** *(NeurIPS 2025)* | **Inject learnable noise** into deterministic flow path → discrete-time Markov process with exact likelihoods | +135% reward on legged, +40% manipulation; drops into π0 / π0.5 / GR00T-N1.5 |
 | **[[DSRL\|CoRL-2025-DSRL]]** *(CoRL 2025 Oral)* | RL in the initial-noise latent space of a *frozen* diffusion policy | Ancestor of ReinFlow and the RL-on-pretrained-flow line |
+| **🆕 [[Flow Policy Optimization (FPO)\|ICRA-2026-RFT-Flow]]** *(ICRA 2026)* | **Likelihood-FREE** — uses the per-sample change in the CFM objective as a PPO importance-ratio proxy (no log-prob estimate), leaves the flow sampler untouched | π0 on LIBERO avg 87.2; the complementary design point to ReinFlow's exact-likelihood route and [[Qwen-VLA\|Review-Qwen-VLA]]'s ODE→SDE analytic log-prob |
 
 ## 4. World-model RFT
 

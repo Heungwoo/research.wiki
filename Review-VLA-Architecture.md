@@ -109,6 +109,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **OpenHelix** | [2505.03912](https://arxiv.org/abs/2505.03912) / 2025 | F | Open-source dual-system reference model |
 | **VITA-VLA** | [2510.09607](https://arxiv.org/abs/2510.09607) / 2025 | F | Distills small action model into a 7B VLM (reverse direction) |
 | **[[DuoCore-FS\|Review-DuoCore-FS]]** | [2512.20188](https://arxiv.org/abs/2512.20188) / Dec 2025 (Astribot) | F+H | **Truly parallel fast-slow whole-body VLA.** π0-FAST on PaliGemma-3B @ 1–3 Hz + Pi0-small flow-matching @ 25–30 Hz, decoupled by a **bridge buffer of instruction + learnable fusion-query embeddings** (fusion-query params trained through fast-side loss = differentiable interface). Whole-body action tokenizer = **3-stream residual VQ-VAE** (pos / 6D-SO(3) / gripper) × codebook 1024 with geodesic SO(3) loss — 36 fixed tokens vs FAST's avg 81 / max 205. Trained jointly E2E with Δ ∼ U[0,25]-frame delay sampling. **32.3 Hz vs π0 12.5 Hz on RTX 4090; 90% vs 85% in-distribution; 50% vs 10% OOD; 42.9% vs 14.3% language following** on a popcorn-kiosk task (1,780 traj / 10.22 h, Astribot S1 25-DoF mobile dual-arm). Closed implementation (commercial via Astribot). Differentiates explicitly from FiS-VLA / OpenHelix (fixed-ratio scheduling), Helix (closed), Hume (cascaded, not E2E). |
+| 🆕 **[[Galaxea + G0\|ICRA-2026-Galaxea-G0]]** | [2509.00576](https://arxiv.org/abs/2509.00576) / ICRA 2026 | F | Dual-system: Qwen2.5-VL planner (System-2) + PaliGemma-3B flow-matching actor (System-1), trained on a 500 h / 100 K-trajectory open-world dataset |
 | **ECoT / ECoT-Lite** | Berkeley 2024–2025 | G | Embodied chain-of-thought |
 | **[[Hybrid Training\|ICLR-2026-Hybrid-Training]]** | ICLR 2026 | G | Makes ECoT skippable at deployment |
 | **MolmoAct** | [2508.07917](https://arxiv.org/abs/2508.07917) / AllenAI 2025 | G | "Action Reasoning Models"; reason in 3D before acting |
@@ -117,6 +118,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **CoA-VLA** | ICCV 2025 | G | Chain-of-Affordance |
 | **ACoT-VLA** | [2601.11404](https://arxiv.org/abs/2601.11404) / CVPR 2026 | G | Action-CoT with Explicit + Implicit Reasoners |
 | **VLA-R1** | [2510.01623](https://arxiv.org/abs/2510.01623) / 2025 | G | R1-style RL over reasoning + execution |
+| 🆕 **[[VLA-Reasoner\|ICRA-2026-VLA-Reasoner]]** | [2509.22643](https://arxiv.org/abs/2509.22643) / ICRA 2026 | G | Plug-and-play **online MCTS** with a world model + value net at test time; OpenVLA real-world 22% → 41% |
 | **[[Steerable Policies\|Review-Steerable-Policies]]** | [2602.13193](https://arxiv.org/abs/2602.13193) / Feb 2026 | F+G | **5-level steering vocabulary** (subtask + atomic motion + point + trace + hybrid) replaces NL-only S2/S1 interface; backbone-agnostic on OpenVLA + π0.5; off-the-shelf Gemini ICL drives the policy without high-level fine-tune |
 | **TraceVLA (ICLR-2025)** | [2412.10345](https://arxiv.org/abs/2412.10345) | G | Visual trace prompting |
 | **[[Embodied-R1\|ICLR-2026-Embodied-R1]]** | ICLR 2026 | G | R1 RL on pointing primitives |
@@ -128,6 +130,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **TinyVLA** | [2409.12514](https://arxiv.org/abs/2409.12514) | I | Small data-efficient VLA |
 | **SmolVLA** | [2506.01844](https://arxiv.org/abs/2506.01844) / HF-LeRobot 2025 | I | <0.5B params, single-GPU training |
 | **RoboMamba** | [2406.04339](https://arxiv.org/abs/2406.04339) | I | Mamba SSM backbone; 0.1% policy-head params |
+| 🆕 **[[LightVLA (token pruning)\|ICRA-2026-Token-Pruning]]** | [2509.12594](https://arxiv.org/abs/2509.12594) / ICRA 2026 | H+I | **Differentiable, parameter-free visual-token pruning** (Gumbel-softmax over cross-attention saliency); −59% FLOPs / −38% latency *and* +2.9% success on OpenVLA-OFT |
 | **NORA** | [2504.19854](https://arxiv.org/abs/2504.19854) / 2025 | I | Small generalist VLA on Qwen-2.5-VL-3B |
 | **Lite VLA** | [2511.05642](https://arxiv.org/abs/2511.05642) / 2025 | I | CPU-bound edge deployment |
 | **ChatVLA** | [2502.14420](https://arxiv.org/abs/2502.14420) | I | Unified multimodal understanding + control |
