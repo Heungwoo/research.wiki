@@ -74,6 +74,15 @@ Don't predict full RGB — predict a **compact bundle of world-knowledge cues** 
 - **Exemplar:** [[DreamVLA|NeurIPS-2025-DreamVLA]] (forecasts dynamic-region mask + depth + DINOv2/SAM features, not pixels; CALVIN 4.44, real 76.7%).
 - **Pros:** cheapest WM signal, no pixel-decode at inference, a free representation regularizer. **Cons:** not a simulator — can't roll out for RL/eval; a regularizer, not a substitute for the action head.
 
+### F. World-model + inverse-dynamics action decoding (compositional)
+Not a distinct prediction target but a **composition** that cuts across families A–D: a world model predicts the **future** (frames / latents / geometry) and a separate **inverse-dynamics model (IDM)** — or latent-action model — reads consecutive predicted states and outputs the **action** that bridges them. *"Generate the future, then decode the action that gets there."* Three sub-variants:
+
+- **Explicit video-WM → IDM (generate-then-decode).** A text/goal-conditioned video diffusion model produces an H-frame plan; an inverse-dynamics net maps each consecutive frame pair → action, so the policy *is* the IDM. **UniPi** (NeurIPS 2023), **HiP** (NeurIPS 2023; LLM subgoal → video → VC-1-init IDM), **VLP** (Video-Language Planning), **RoboDreamer** (ICML 2024; compositional video → IDM, closed-loop replan). The data-factory use of the same pattern is [[DreamGen|CoRL-2025-DreamGen]], which runs an IDM / latent-action model *post-hoc* on generated video to recover pseudo-actions ("neural trajectories") for imitation learning.
+- **Disentangled forward + inverse pretraining.** Train the world (forward) model and the IDM as explicitly-paired modules. [[DeFI|ICLR-2026-Disentangled-FwdInv]] (ICLR 2026): forward-dynamics GFDM (video pretraining) + inverse-dynamics GIDM (self-supervised latent actions from action-free video); CALVIN ABC-D **4.51**, real-world **81.3%**.
+- **Latent-action IDM (from action-free video).** A latent-action model `z_t = IDM(o_t, o_{t+K})` paired with a forward model reconstructs the future; the latent action is later grounded to real actuation. [[villa-X|ICLR-2026-villa-X]] (adds a proprio-FDM), [[UniVLA|ICLR-2026-UniVLA]], [[ViPRA|ICLR-2026-ViPRA]], [[Human-Video Pretraining|ICLR-2026-Human-Video-Pretraining]]. External precedents: LAPA, OpenAI VPT.
+
+- **Pros:** **decouples *what-to-do* (world model — learnable from cheap action-free / human video) from *how-to-act* (IDM)**, which unlocks internet/human-video pretraining and cross-embodiment (the IDM is the only embodiment-specific part); latent-action variants need *zero* action labels. **Cons:** **inverse-dynamics drift** — any pixel/latent error in the predicted future compounds into actuation error; open-loop variants (UniPi) fail on contact-rich tasks; a full video rollout per replan is expensive. This is precisely why the field has shifted toward **co-generation** (actions + frames denoised jointly — CoT-VLA, [[dVLA|ICLR-2026-dVLA]], [[VideoVLA|NeurIPS-2025-VideoVLA]]) and **goal-pose decoding** ([[Goal-VLA|ICRA-2026-Goal-VLA]], collapsing the generated image to an object pose for a planner — decoupling at the *pose* level rather than the *frame-pair* level), and why [[π0.7|PI-pi07]] deliberately avoids IDM (its flow-matching expert consumes subgoal *tokens* and outputs actions directly). Full cluster: [[Goal-Image review §4.B|Review-Goal-Image-Conditioning]].
+
 ---
 
 ## 4. The five usage roles (Axis 2 — cross-ref Category E)
@@ -125,6 +134,7 @@ Don't predict full RGB — predict a **compact bundle of world-knowledge cues** 
 | **C. Latent / JEPA** | embeddings | 0.3–1 B | cheap, zero-shot planning, data-efficient | fidelity cap, short-horizon, opaque | planner |
 | **D. 3D / 4D geometry** | pointmaps · flow · splats | 1–2.4 B | physically grounded, embodiment-agnostic | open-loop, slow, perception-stack dep. | planner (geometry→IK) |
 | **E. Structured cues** | mask+depth+features | adds to base | cheapest, free regularizer | not a simulator | auxiliary loss |
+| **F. WM + inverse-dynamics** *(compositional)* | future + decoded action | WM + small IDM | action-free/human-video pretraining, cross-embodiment | inverse-dynamics drift, open-loop on contact, replan cost | data factory · planner · pretraining |
 
 ---
 
