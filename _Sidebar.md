@@ -17,6 +17,7 @@
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
   - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] 🆕
   - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] 🆕
+  - [[World Models|Review-World-Models]] 🆕
 - **Per-paper / per-series:**
   - [[π0.7 (long-form)|Review-pi07]]
   - [[π0.6 (long-form)|Review-pi06]]
