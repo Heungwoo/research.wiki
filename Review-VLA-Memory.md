@@ -291,6 +291,16 @@ Each category is detailed in §5 with exemplars, pros, cons, and when to pick it
 
 5. **Prompt expansion as the integration surface.** [[π0.7|PI-pi07]] is the clearest instance: instead of new memory hardware, dump subtask text, subgoal images, episode metadata, and MEM summaries into the prompt. Classifier-free guidance does the rest. Expect 2026–2027 to push this harder — **multimodal prompt = multimodal memory**.
 
+### ICRA 2026 developments
+
+The ICRA 2026 cohort is striking for *where* it puts memory: not in the architecture-and-benchmark frame of the ML venues, but squarely in a **"memory as a cheap adapter on a frozen, deployed VLA"** posture (see the [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]], which files these under a dedicated "Memory & retrieval" cluster). All three of its memory contributions are retrieval-flavored, which is the strongest single-venue evidence yet for trend #4.
+
+- **[[MAP-VLA|ICRA-2026-MAP-VLA]]** (Cat D, already a row above) is the canonical instance: a library of **stage-level soft prompts** built offline from demos, retrieved by ℓ₂ trajectory-similarity over a sliding window restricted to neighboring stages, and injected by *element-wise addition* onto the base prompt of a **frozen π0**. The economics are explicitly RAG-over-frozen-model + LoRA-over-full-finetune; the tell is that the real-robot gain (**+25%**) dwarfs the sim gain (**+7%**), i.e. stage memory matters most exactly where long-horizon distribution shift bites.
+- **ExpReS-VLA** (Cat D, already a row) reinforces the same retrieval economics on the *adaptation* axis rather than the inference axis — replay + cosine-similarity retrieval over compressed embeddings to specialize a generalist (OpenVLA) to a fixed deployment without full retraining.
+- **TrackVLA++** ([2510.07134](https://arxiv.org/abs/2510.07134)) extends the pattern beyond manipulation: a **Target-Identification Memory** (paired with a Polar-CoT spatial reasoning token) lets an embodied visual-tracking VLA re-identify its target across occlusion and distractors — the navigation/tracking analogue of the re-identification problem in §1, and another vote for explicit per-target episodic state over a wider context window.
+
+Read together, ICRA 2026 says the deployment community has already picked a side: **lightweight retrieval/prompting over a frozen backbone beats retraining**, and retrieval keys are diversifying (trajectory windows, compressed embeddings, tracked-target identity) exactly as predicted by the "embodied RAG" thesis.
+
 ---
 
 ## 8. Open questions

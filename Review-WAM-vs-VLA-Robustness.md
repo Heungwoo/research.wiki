@@ -453,6 +453,16 @@ RobustVLA (Beihang + PKU + CUHK + Tsinghua, ICLR 2026) evaluates **VLAs only** u
 
 A reader picking a 2026 production VLA should consult **both** — RobustVLA for action-side stability, this paper for architecture-family-level visual generalization.
 
+### ICRA 2026 developments
+
+The ICRA 2026 cohort ([[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]) approaches robustness from a deployment-centric angle rather than the architecture-family lens used here, but three threads bear directly on this review's thesis.
+
+**Domain-randomized generalization as the practicality axis.** [[Rethinking VLA Practicality|ICRA-2026-VLA-Practicality]] introduces **CEBench**, a single-arm / bimanual / mobile-bimanual benchmark (14.4k sim trajectories over 36 tasks + 1.6k real over 8 tasks) built with explicit domain randomization — clutter, lighting, texture, table height — so that *seen* vs *domain-randomized* success can be read off directly. Its 0.5B **LLaVA-VLA** baseline scores **40.3% seen → 28.6% DR** on RoboTwin and **44.2% → 30.7%** on real bimanual, quantifying a seen→DR gap on a *small data-lean* model. This is the cheap-deployment mirror of this paper's central lever: where Huawei shows the WAM video prior is necessary-but-not-sufficient and **Fast-WAM collapses on clean-only LIBERO data (97.6%→51.5%)**, CEBench shows the same data-diversity dependence survives all the way down to a 0.5B backbone trained on a single 4090. Both findings reinforce that domain-randomized / diverse training data — not parameter count or backbone family alone — is the dominant robustness knob.
+
+**Adversarial and failure-side robustness.** The ICRA "generalization, robustness & security" cluster ([[ICRA-2026-Topic-VLA]] §9) adds axes this study does not touch: *Exploiting Vulnerabilities* demonstrates **universal adversarial attacks** on VLAs (physical-world VLAs are attackable), and **SVP (Dual Stochastic Visual Prompting)** diagnoses "distracted attention" as shortcut learning in OpenVLA-class models and corrects it without architecture changes. These are an *adversarial* complement to the *natural*-perturbation suites (LIBERO-Plus / RoboTwin 2.0-Plus) benchmarked here — worst-case rather than distributional robustness.
+
+**Clutter as a perturbation dimension.** CEBench's clutter randomization and the cohort's clutter-based evaluation protocols extend the Layout/distractor axis of this paper's 7-dimension taxonomy toward denser, more deployment-realistic scenes — a natural next stress test for the WAMs that already lead this study on layout (LingBot-VA 87.9% RT, Cosmos-Policy 82.2% LIB).
+
 ---
 
 ## 11. The "is the answer WAM or VLA?" question, plainly
@@ -496,6 +506,8 @@ The 2026 architectural meta-question — *will video-generation backbones replac
 - [[VLA Architectures review|Review-VLA-Architecture]] — §5 Category E (world-model / VAM sub-patterns E1–E5) — this paper is the empirical reference for E4.
 - [[GR00T N1 → N1.7|Review-GR00T-Series]] — NVIDIA's evolving humanoid VLA; uses Cosmos backbone + DreamGen data but keeps VLM-style architecture rather than going full WAM.
 - [[RobustVLA|ICLR-2026-VLA-Robustness]] — VLA-only robustness sibling.
+- [[Rethinking VLA Practicality|ICRA-2026-VLA-Practicality]] — CEBench seen→domain-randomized benchmark + 0.5B LLaVA-VLA baseline; the deployment-centric companion to this study's data-diversity lever.
+- [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]] · [[ICRA 2026 VLA topic analysis|ICRA-2026-Topic-VLA]] — adversarial-attack, SVP attention-shortcut, and clutter-based robustness threads (§9 / §11).
 - [[LBM Co-training Study|Review-LBM-Cotraining]] — data-side empirical companion (TRI).
 - [[Cosmos-Policy|ICLR-2026-Cosmos-Policy]] — the strongest WAM on LIBERO-Plus in this paper.
 - [[Genie-Envisioner / GE-Act|ICLR-2026-Genie-Envisioner]] — the LTX-Video-2B-backed WAM (80.3% LIBERO-Plus).

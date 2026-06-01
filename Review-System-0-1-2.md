@@ -273,6 +273,18 @@ Ordered roughly by influence and publication date. **Bold** = has a dedicated wi
 
 **Reading the table.** Note that several "two-tier" papers — [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], LeVERB, SkillBlender — actually have a *third* tier underneath: an RL whole-body controller that decodes the VLA's latent-verb output into 1 kHz joint torques. That third tier is functionally a System 0 even when the paper doesn't label it as such. This is the academic mirror of Figure's S0 design choice.
 
+### 6.1 ICRA 2026 dual-system entries
+
+ICRA 2026 ([[survey|ICRA-2026-VLA-Manipulation-Survey]]) is the deployment-and-sensor-centric corner of the 2026 VLA wave, and even there the dual-system split shows up as a load-bearing design choice rather than a slogan — none of these papers reaches for the literal "System 1/2" branding, yet each instantiates the slow-VLM-plans / fast-policy-acts partition cleanly. The entries below place the relevant ICRA (and one closely-paired ICLR navigation sibling) papers in the S2/S1 framing.
+
+| Paper | Venue | S2 (slow) | S1 (fast) | S2→S1 interface | Notes for this page |
+|---|---|---|---|---|---|
+| **[[Galaxea / G0\|ICRA-2026-Galaxea-G0]]** | ICRA 2026 | **G0-VLM** — Qwen2.5-VL planner (7B/32B/72B evaluated), subtask reasoning | **G0-VLA** — PaliGemma-3B + SigLIP, FAST tokenizer + flow-matching action expert | Subtask goal (text) | Cleanest ICRA instance of the VLM-planner + separate flow action-expert pattern; S2 fine-tuned G0-VLM hits **83.3% on Table Bussing vs 32.0% for Gemini-2.5-pro**. The empirical headline is data-side (single-embodiment pre-training), but the *architecture* is textbook dual-system. No S0. |
+| **CollabVLA** | ICRA 2026 | Self-reflective reasoning loop that "dreams together" with a human, soliciting help | Underlying visuomotor policy | Reflection / uncertainty-triggered human hand-off | An *inference-time* S2 bolted onto a frozen S1 — the slow tier is a reflection-and-collaboration layer rather than a pretrained planner. Belongs to ICRA's reasoning/introspection cluster ([[Topic-VLA §3\|ICRA-2026-Topic-VLA]]). No S0. |
+| **[[DualVLN — Ground Slow, Move Fast\|ICLR-2026-Ground-Slow-Move-Fast]]** | ICLR 2026 (navigation) | 7B VLM global planner, image-grounded reasoning → mid-term **pixel-goal waypoint + latent**, ~2 Hz | Lightweight multi-modal-conditioning **Diffusion Transformer** local policy, ~30 Hz | Pixel goal + continuous latent (dual interface) | The VLN sibling of the manipulation dual-systems; ports the split into navigation as a *foundation-model* recipe. Its pixel-goal-plus-latent interface is a distinct S2→S1 mechanism worth filing alongside the seven in [[Review-VLM-Action-Connection]] §4. No S0. |
+
+**What ICRA adds to the framing.** Three signals reinforce the dominant dual-system thesis of this page. (1) The split has crossed from ML venues into the *systems* community without the marketing vocabulary — ICRA authors adopt slow-plan / fast-act because it solves the [[frequency-mismatch|#-why-this-framing-matters-in-2026]] problem on real robots, not because Figure popularised the labels. (2) The S2→S1 interface keeps diversifying: Galaxea uses *subtask text* (the [[π0.5|CoRL-2025-pi05]]/Hi Robot lineage), DualVLN pairs a *discrete pixel goal with a continuous latent*, and CollabVLA makes S2 an *inference-time reflection loop* over a frozen S1 — three more points in the design space §6 already maps. (3) Crucially for the System-0 thread: **none of the ICRA dual-system entries has a System 0.** Galaxea's R1 Lite, the CollabVLA platforms, and DualVLN's continuous-control base all inherit their low-level controller from the embodiment, exactly like [[GR00T|Review-GR00T-Series]]. ICRA — the venue closest to real hardware — thus confirms the §7 observation that S0 remains an industry-and-whole-body-RL concern, not yet a manipulation-VLA one.
+
 ---
 
 ## 7. Triple-system / explicit-System-0 papers
@@ -425,6 +437,7 @@ Pulling everything together, the operational definitions that are actually load-
 - [[Review: VLA Memory|Review-VLA-Memory]] — where memory sits in the cognitive stack
 - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] · [[ThinkAct|NeurIPS-2025-ThinkAct]] · [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] · [[VLA-OS|NeurIPS-2025-VLA-OS]] — the four NeurIPS 2025 papers that diversified the dual-system interface design space
 - [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] · [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — ICLR 2026 dual-system descendants
+- [[Galaxea / G0|ICRA-2026-Galaxea-G0]] · [[DualVLN — Ground Slow, Move Fast|ICLR-2026-Ground-Slow-Move-Fast]] — ICRA/ICLR 2026 dual-system entries (see §6.1); plus the broader [[ICRA 2026 VLA survey|ICRA-2026-VLA-Manipulation-Survey]]
 - [[SafeVLA|NeurIPS-2025-SafeVLA]] · [[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]] — the safety pillar that doubles as a System-0 candidate
 
 ← Back to [[Home]]

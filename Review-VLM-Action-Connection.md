@@ -188,6 +188,16 @@ flowchart TB
 
 ---
 
+## ICRA 2026 developments
+
+The [[ICRA 2026 VLA cohort|ICRA-2026-Topic-VLA]] is deployment- and sensor-centric, and that shifts where it pushes on the interface. It contributes no *new* coupling primitive, but it stress-tests three of the seven along axes the ML venues ignore — chiefly **what extra modality enters the VLM**, and **how to upgrade a frozen interface from reward**.
+
+**A "sensor-token into the VLM prefix" variant of mechanism 1/5.** [[FD-VLA|ICRA-2026-FD-VLA]] is the cleanest example: a Force Distillation Module fuses a learnable query token over vision + robot state into a *predicted force token* that is injected into the pretrained VLM, distilled at training time against the latent of a real force/torque signal so the sensor is needed only during training. The injected token rides the VLM's own stream (mechanism 1) rather than cross-attending from outside — but unlike VLA-0's text tokens it carries a *non-linguistic sensor channel*, and the design is explicitly engineered to **preserve the VLM's vision-language semantics** (the force token augments, does not disrupt, the prefix). The same theme appears as FiLM in the cohort — *Enhancing VLA Precision via FiLM-based Force/Torque-Vision Integration* modulates the visual stream with F/T features (mechanism 5) instead of adding a prefix token. Together they show the interface question now includes *which sensor modality* gets wired in, and via which of the seven slots.
+
+**Mechanism 4, in production dual-system form.** [[Galaxea / G0|ICRA-2026-Galaxea-G0]] is a textbook latent/subtask cascade: a System-2 G0-VLM (Qwen2.5-VL) emits a high-level subtask goal that conditions a separate System-1 G0-VLA (PaliGemma-3B + SigLIP, FAST tokenizer + flow matching). The hand-off is a low-bandwidth subtask interface between two independently-trained networks — the canonical mechanism-4 frequency-decoupling trade-off — and G0 is a real-robot, 23-DoF mobile-bimanual instantiation of it rather than a benchmark study.
+
+**Mechanism 7, sharpened for flow heads.** ICRA's RL cluster targets the "outside-the-VLM" slot. [[FPO|ICRA-2026-RFT-Flow]] is a **drop-in online-RL recipe that needs no architectural change**: it builds a likelihood-free policy ratio from per-sample changes in the conditional-flow-matching loss the policy is already trained with, leaving the VLM↔action coupling (here π0's same-stack MoE) untouched. Like RFS and RTC, it adapts behavior *around* a frozen interface — extending the mechanism-7 pattern to reward-driven fine-tuning of flow-matching experts specifically. See the [[ICRA VLA topic|ICRA-2026-Topic-VLA]] page for the full cohort.
+
 ## 5. Bonus: Interface-efficiency work
 
 These don't define new interface patterns — they optimize existing ones:

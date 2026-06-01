@@ -250,6 +250,22 @@ flowchart TB
 
 ---
 
+## 4b. ICRA 2026 developments
+
+ICRA 2026 (Vienna) adds a deployment-flavored layer to this map rather than a new paradigm; see the [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]. None of these claim novel-morphology extrapolation — consistent with **AnyBody** — and most stay firmly *in-distribution*.
+
+- **[[OmniVLA (nav)|ICRA-2026-OmniVLA-Nav]]** (UC Berkeley, [2509.19480](https://arxiv.org/abs/2509.19480)) extends **Category F** into navigation: an ~8.26B OpenVLA-class backbone trained on ~9,500 h across **10 platforms**, with *randomized modality fusion* over pose / goal-image / language goals. Its goal-modality dropout is the navigation analogue of π0.7's prompt-component dropout, and it reports **zero-shot cross-embodiment** transfer to **Unitree Go1** and **VizBot** — a rare in-the-wild data point for Cat F outside manipulation. (Name collision: a separate manipulation "OmniVLA," [2511.01210](https://arxiv.org/abs/2511.01210), fuses IR/radar/audio and is unrelated.)
+
+- **[[Galaxea / G0|ICRA-2026-Galaxea-G0]]** ([2509.00576](https://arxiv.org/abs/2509.00576)) is the cohort's **counter-thesis to scale-driven Cat F**: a 500 h / 100K-trajectory dataset on a *single* 23-DoF mobile-bimanual embodiment. Its three-stage curriculum cross-embodiment-pretrains (~1,000 h OXE) but finds the **single-embodiment** stage decisive, and in 20-trajectory few-shot tests embodiment-consistent pretraining beats no-pretraining. The takeaway sharpens Open Question Q1: raw cross-embodiment scale is not automatically better than consistent, well-annotated data for a fixed target.
+
+- **Toward Embodiment-Equivariant VLA Policy** ([2509.14630](https://arxiv.org/abs/2509.14630)) attacks cross-embodiment generalization through **equivariance rather than scale** — a structural inductive bias that sits alongside **Category E**'s morphology-aware architectures and is, in spirit, the architecture-not-data reply AnyBody invites.
+
+- On the data/architecture side, **OmniRetarget** ([2509.26633](https://arxiv.org/abs/2509.26633)) is an interaction-preserving engine that augments a *single* demo across embodiments and terrains for humanoid loco-manipulation on a Unitree G1 — a **Category D** (retargeting) tool aimed at the humanoid whole-body regime — while **DEFT** ([2602.02895](https://arxiv.org/abs/2602.02895)) conditions a diffusion policy on **embodiment and task** so a *damaged* robot still completes it, a body-conditioning idea (**Category B**) repurposed for resilience rather than new-robot extension.
+
+**Net:** ICRA 2026 mostly *operationalizes* existing categories (F omni-modal prompting, E equivariance, D retargeting, B body-conditioning) on real hardware, and Galaxea supplies the year's sharpest empirical caution against assuming more embodiments always helps.
+
+---
+
 ## 5. Categories compared — pros, cons, when to pick
 
 ### Category A — Unified tokenized action space

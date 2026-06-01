@@ -124,6 +124,18 @@ RL papers depend critically on having benchmarks that don't saturate. Two ICLR 2
 
 ---
 
+## ICRA 2026 developments
+
+ICRA 2026 (Vienna, June 1–5) does not open a new RL *recipe* so much as confirm and harden the ones above — the throughline of its [[ICRA RL/Data topic|ICRA-2026-Topic-RL-Data]] is that **RL is now the standard post-training lever, not a from-scratch trainer**, and the open problems have shifted from "does RL help?" to "is it *safe and sample-efficient enough* to run on the real robot, and can flow/diffusion policies actually be optimized from reward?"
+
+On §3a (flow-matching RL), ICRA fills in the design space. **[[FPO|ICRA-2026-RFT-Flow]]** is the likelihood-free entry already rowed above — using the per-sample CFM-loss differential as a PPO ratio proxy (π0 LIBERO avg 87.2), it sits opposite ReinFlow's learnable-noise exact log-probs and Qwen-VLA's ODE→SDE analytic density as the third point on the "how do you policy-gradient a flow policy?" triangle. Complementing it from the pure-IL side, **Dense-Jump Flow Matching** (arXiv 2509.13574) diagnoses *why* adding integration steps degrades flow policies (late-time oversampling + non-Lipschitz velocity near t=1) and fixes it with U-shaped time scheduling for up to +23.7% — a sampler-side correction that any flow-RL recipe inherits for free.
+
+The more consequential shift is **failure-aware, safety-gated real-world RL**, the missing safety story for the residual/online recipes in §1–2. **Failure-Aware RL** (arXiv 2601.07821) pairs a world-model safety critic with an offline-trained self-recovery policy and reports cutting intervention-requiring failures **73.1%** while raising performance **11.3%** during offline-to-online post-training, shipped with a *FailureBench* — the cleanest answer this year to open question 6's deployment-safety gap. **SHaRe-RL** (arXiv 2509.13949) brings the same sample-efficiency/safety discipline to sub-mm contact-rich assembly by structuring skills into primitives and bounding interaction forces, and **I-FailSense** (arXiv 2509.16072) adds a lightweight VLM failure detector that generalizes zero-shot — together a toolkit for the "last millimeter" problem RLT first surfaced.
+
+Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline as *grounding* rather than brute-force randomization. **Phys2Real** (arXiv 2510.11689) lets a VLM guess physical parameters (mass, CoM) then refines them from a few interactions, lifting a weighted-T-block push from 23%→57% and 79%→100% over domain randomization — the online-adaptation flavor of sim-to-real. On the data side, real-to-sim and generative engines (Re³Sim's photorealistic reconstruction, AnchorDream's embodiment-anchored video diffusion at +36.4% sim / ~2× real) attack the rollout-cost problem from a different direction than §4's world-model RFT: instead of rolling RL *inside* a learned world model, they manufacture cheap training data *for* it. On preference RL, **GRAPE** (trajectory-level preference alignment, +51.8% in-domain / +58.2% unseen) extends §9's human-preference line to flow-matching VLAs. The net picture: the recipes are settled; ICRA's contribution is making them deployable.
+
+---
+
 ## Cross-cutting open questions
 
 1. **Composability of recipes** — can residual RL ([[PLD|ICLR-2026-PLD]] / [[RL Tokens|ICLR-2026-RL-Tokens]]) be combined with world-model RFT ([[VLA-RFT|ICLR-2026-VLA-RFT]]) and outcome conditioning ([[RECAP|PI-RECAP]]) in a single pipeline?
