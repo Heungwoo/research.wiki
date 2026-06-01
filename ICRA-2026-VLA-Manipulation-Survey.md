@@ -20,6 +20,28 @@ Where [[ICLR 2026|ICLR-2026-VLA-Manipulation-Survey]] emphasized *architecture* 
 4. **Practicality benchmarks** — moving past LIBERO toward latency / data-efficiency / robustness on real platforms.
 5. **Navigation VLA** as its own cluster, distinct from manipulation.
 
+## Detailed topic analyses — the full 728-paper corpus
+
+Every manipulation/VLA paper in the ICRA 2026 program is grouped by technical topic and analyzed in a dedicated page (sub-trends + standout deep-dives + a complete paper table). The 728 papers partition as:
+
+| Topic | Papers | Detailed analysis |
+|---|--:|---|
+| Vision-Language-Action models | 45 | [[VLA|ICRA-2026-Topic-VLA]] |
+| Tactile & force-based manipulation | 92 | [[Tactile & Force|ICRA-2026-Topic-Tactile-Force]] |
+| Dexterous & in-hand manipulation | 75 | [[Dexterous|ICRA-2026-Topic-Dexterous]] |
+| Bimanual & dual-arm manipulation | 50 | [[Bimanual|ICRA-2026-Topic-Bimanual]] |
+| Mobile manipulation | 34 | [[Mobile|ICRA-2026-Topic-Mobile]] |
+| Assembly & contact-rich manipulation | 58 | [[Assembly|ICRA-2026-Topic-Assembly]] |
+| Grasp synthesis & grippers | 41 | [[Grasping|ICRA-2026-Topic-Grasping]] |
+| Perception for manipulation | 82 | [[Perception|ICRA-2026-Topic-Perception]] |
+| Manipulation planning & TAMP | 50 | [[Planning|ICRA-2026-Topic-Planning]] |
+| Diffusion & flow-matching policies | 46 | [[Diffusion Policy|ICRA-2026-Topic-Diffusion-Policy]] |
+| Imitation learning & LfD (non-diffusion) | 116 | [[Imitation Learning|ICRA-2026-Topic-Imitation]] |
+| RL · datasets · sim · representation | 39 | [[RL/Data/Repr|ICRA-2026-Topic-RL-Data]] |
+| **Total** | **728** | |
+
+*(Partition is by primary keyword: VLA-titled papers first, then manipulation type, then learning paradigm. The curated reading list below highlights the most distinctive papers; the topic pages give exhaustive coverage.)*
+
 ## Themed reading list
 
 ### 1. Sensor-grounded VLA (force · tactile · audio · multi-sensor)
