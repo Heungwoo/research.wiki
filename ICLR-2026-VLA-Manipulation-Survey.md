@@ -93,8 +93,8 @@ flowchart TB
 - [[Action-aware Dynamic Pruning|ICLR-2026-Action-Aware-Pruning]] — phase-adaptive token pruning, 1.35× on OpenVLA-OFT
 - [[SP-VLA|ICLR-2026-SP-VLA]] — joint model scheduling + token pruning, 1.5×/2.4× speedup
 - [[Verifier-free Test-Time Sampling|ICLR-2026-Verifier-Free-Sampling]] — MG-Select via KL-to-masked-reference
-- *Block-wise Adaptive Caching for Accelerating Diffusion Policy* (page pending)
-- *Real-Time Robot Execution with Masked Action Chunking* (page pending)
+- [[Block-wise Adaptive Caching for Accelerating Diffusion Policy|ICLR-2026-Block-Caching]]
+- [[Real-Time Robot Execution with Masked Action Chunking|ICLR-2026-Masked-Action-Chunking]]
 
 ### 1.3 Memory · MoE · Cross-embodiment
 
@@ -111,7 +111,7 @@ flowchart TB
 - [[PixelVLA|ICLR-2026-PixelVLA]] — *Advancing Pixel-level Understanding in VLA*
 - [[TwinVLA|ICLR-2026-TwinVLA]] — *Twin Single-Arm VLAs for Bimanual Manipulation*
 - [[VER|ICLR-2026-VER]] — *Vision Expert Transformer for Robot Learning via Foundation Distillation*
-- *Abstracting Robot Manipulation Skills via Mixture-of-Experts Diffusion Policies* (page pending)
+- [[Abstracting Robot Manipulation Skills via Mixture-of-Experts Diffusion Policies|ICLR-2026-MoE-Diffusion-Skills]]
 
 ---
 
@@ -141,7 +141,7 @@ flowchart TB
 - **Embodied chain-of-thought (ECoT) — train-time CoT:** [[Hybrid Training|ICLR-2026-Hybrid-Training]] (CoT helps as a *training-time* signal, not at inference), [[Embodied-R1|ICLR-2026-Embodied-R1]] (point/trace supervision)
 - **Compositional / test-time:** [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]] (distribution-level composition of diffusion / flow policies at test time)
 - **Reasoning-augmented backbones:** [[Vlaser|ICLR-2026-Vlaser]], [[OneTwoVLA|ICLR-2026-OneTwoVLA]], [[From Seeing to Doing|ICLR-2026-From-Seeing-To-Doing]], [[OmniEVA|ICLR-2026-OmniEVA]], [[Self-Refining VLM (ARMOR)|ICLR-2026-Self-Refining-VLM]]
-- **Auto-generated supervision:** [[VLMgineer|ICLR-2026-VLMgineer]] (VLMs as robotic toolsmiths), *Self-Improving Loops for Visual Robotic Planning* (page pending), *Policy Contrastive Decoding for Robotic Foundation Models* (page pending), [[DataMIL|ICLR-2026-DataMIL]] (datamodel-based imitation-data selection)
+- **Auto-generated supervision:** [[VLMgineer|ICLR-2026-VLMgineer]] (VLMs as robotic toolsmiths), [[Self-Improving Loops for Visual Robotic Planning|ICLR-2026-Self-Improving-Loops]], [[Policy Contrastive Decoding for Robotic Foundation Models|ICLR-2026-Policy-Contrastive-Decoding]], [[DataMIL|ICLR-2026-DataMIL]] (datamodel-based imitation-data selection)
 - **Architectural / representation:** [[Cortical Policy|ICLR-2026-Cortical-Policy]] (dual-stream view transformer), [[RoboInter|ICLR-2026-RoboInter]] (intermediate representation suite)
 
 ---
@@ -156,8 +156,8 @@ A new ICLR 2026 cluster — explicitly using 3D / spatial signals to improve VLA
 - [[Seeing Across Views|ICLR-2026-Seeing-Across-Views]] — MV-RoboBench (1.7k QA, 8 subtasks)
 - [[PA3FF|ICLR-2026-PA3FF]] — Part-aware dense 3D feature field + Part-Aware Diffusion Policy
 - [[EquAct|ICLR-2026-EquAct]] — SE(3)-equivariant multi-task transformer + iFiLM language conditioning
-- *Generalizable Coarse-to-Fine Robot Manipulation via Language-Aligned 3D Keypoints* (page pending)
-- *Towards Physically Executable 3D Gaussian for Embodied Navigation* (page pending)
+- [[Generalizable Coarse-to-Fine Robot Manipulation via Language-Aligned 3D Keypoints|ICLR-2026-Coarse-To-Fine-Keypoints]]
+- [[Towards Physically Executable 3D Gaussian for Embodied Navigation|ICLR-2026-Executable-3DGS-Nav]]
 
 ---
 
@@ -166,13 +166,13 @@ A new ICLR 2026 cluster — explicitly using 3D / spatial signals to improve VLA
 - [[On Robustness of VLA|ICLR-2026-VLA-Robustness]] — RobustVLA, 17 perturbations / 4 modalities, +12.6% on π₀
 - [[Robust Fine-tuning via Parameter Merging|ICLR-2026-Robust-Param-Merging]] — pretrained ↔ finetuned weight interpolation
 - [[Align-Then-Steer|ICLR-2026-Align-Then-Steer]] — VAE-aligned latents, +9.8% sim / +32% real cross-embodiment
-- *When would Vision-Proprioception Policies Fail in Robotic Manipulation?* (page pending)
-- *Demystifying Robot Diffusion Policies: Action Memorization and a Simple Lookup Table Alternative* (page pending)
-- *Cross-Embodiment Offline Reinforcement Learning for Heterogeneous Robot Datasets* (page pending)
-- *Disentangled Robot Learning via Separate Forward and Inverse Dynamics Pretraining* (page pending)
-- *Scaling up Memory for Robotic Control via Experience Retrieval* (page pending)
-- *RoboMD: Uncovering Robot Vulnerabilities through Semantic Potential Fields* (page pending)
-- *Remotely Detectable Robot Policy Watermarking* (page pending — security)
+- [[When would Vision-Proprioception Policies Fail in Robotic Manipulation?|ICLR-2026-VP-Fail]]
+- [[Demystifying Robot Diffusion Policies: Action Memorization and a Simple Lookup Table Alternative|ICLR-2026-Demystifying-DP]]
+- [[Cross-Embodiment Offline Reinforcement Learning for Heterogeneous Robot Datasets|ICLR-2026-CrossEmb-Offline-RL]]
+- [[Disentangled Robot Learning via Separate Forward and Inverse Dynamics Pretraining|ICLR-2026-Disentangled-FwdInv]]
+- [[Scaling up Memory for Robotic Control via Experience Retrieval|ICLR-2026-Memory-Experience-Retrieval]]
+- [[RoboMD: Uncovering Robot Vulnerabilities through Semantic Potential Fields|ICLR-2026-RoboMD]]
+- [[Remotely Detectable Robot Policy Watermarking|ICLR-2026-Policy-Watermarking]]
 
 ---
 
@@ -188,22 +188,22 @@ The "data + RL" era of dexterity matures. Same recipes used for tabletop general
 - [[DemoGrasp|ICLR-2026-DemoGrasp]] — Universal dexterous grasping from a single demonstration
 - [[DexMove|ICLR-2026-DexMove]] — Tactile-Guided Non-Prehensile Manipulation
 - [[D-REX|ICLR-2026-D-REX]] — Differentiable Real-to-Sim-to-Real Engine
-- *Emergent Dexterity Via Diverse Resets and Large-Scale RL* (page pending)
-- *House Of Dextra: Cross-Embodied Co-Design for Dexterous Hands* (page pending)
+- [[Emergent Dexterity Via Diverse Resets and Large-Scale RL|ICLR-2026-Emergent-Dexterity]]
+- [[House Of Dextra: Cross-Embodied Co-Design for Dexterous Hands|ICLR-2026-House-Of-Dextra]]
 
 **Bimanual / mobile manipulation:**
 - [[VLBiMan|ICLR-2026-VLBiMan]] — Vision-Language Anchored Bimanual from one-shot demos
 - [[MoMaGen|ICLR-2026-MoMaGen]] — Bimanual mobile manipulation demos under constraints
 - [[TwinVLA|ICLR-2026-TwinVLA]] — Bimanual VLA from two single-arm VLAs
-- *RoboPARA: Dual-Arm Planning with Parallel Allocation* (page pending)
+- [[RoboPARA: Dual-Arm Planning with Parallel Allocation|ICLR-2026-RoboPARA]]
 
 **Humanoid · whole-body · locomanipulation:**
 - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — unified-latent VLA for whole-body loco-manip
 - [[BFM-Zero|ICLR-2026-BFM-Zero]] — Promptable Behavioral Foundation Model for Humanoid Control via Unsupervised RL
 - [[HWC-Loco|ICLR-2026-HWC-Loco]] — Hierarchical Whole-Body Control for Robust Humanoid Locomotion
 - [[From Language to Locomotion|ICLR-2026-Lang-To-Loco]] — Retargeting-free Humanoid Control via Motion Latent Guidance
-- *Towards Bridging the Gap between Large-Scale Pretraining and Efficient Finetuning for Humanoid Control* (page pending)
-- *Hierarchical Value-Decomposed Offline RL for Whole-Body Control* (page pending)
+- [[Towards Bridging the Gap between Large-Scale Pretraining and Efficient Finetuning for Humanoid Control|ICLR-2026-Pretrain-Finetune-Humanoid]]
+- [[Hierarchical Value-Decomposed Offline RL for Whole-Body Control|ICLR-2026-HVD-Offline-RL]]
 
 **Tactile sensing:**
 - *AnyTouch 2: General Optical Tactile Representation Learning For Dynamic Tactile Perception*
@@ -224,9 +224,9 @@ See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of al
 | [[Flow Matching Policy Gradients\|ICLR-2026-Flow-Matching-PG]] (FPO) | Policy gradient for flow-matching policies | RL recipe for flow-matching VLAs |
 | [[Translating Flow to Policy\|ICLR-2026-Flow-To-Policy]] (HinFlow) | Hindsight online imitation for flow models | >2× improvement on flow-policy adaptation |
 | [[Guided Flow Policy\|ICLR-2026-Guided-Flow-Policy]] | Offline RL with high-value flow guidance | Sample-efficient offline RL across 144 tasks |
-| *Cross-Embodiment Offline RL for Heterogeneous Robot Datasets* (page pending) | Multi-embodiment offline RL | Heterogeneous-data RL |
-| *What Matters for Batch Online Reinforcement Learning in Robotics?* (page pending) | Empirical study | Batch online RL recipe analysis |
-| *When a Robot is More Capable than a Human: Learning from Constrained Demonstrators* (page pending) | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
+| [[Cross-Embodiment Offline RL for Heterogeneous Robot Datasets|ICLR-2026-CrossEmb-Offline-RL]] | Multi-embodiment offline RL | Heterogeneous-data RL |
+| [[What Matters for Batch Online Reinforcement Learning in Robotics?|ICLR-2026-Batch-Online-RL]] | Empirical study | Batch online RL recipe analysis |
+| [[When a Robot is More Capable than a Human: Learning from Constrained Demonstrators|ICLR-2026-Constrained-Demonstrators]] | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
 
 **Companion (PI technical reports — not at ICLR 2026):** [[π*0.6 + RECAP|PI-RECAP]] (positive/negative outcome conditioning for flow-matching), [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]] (compact RL-token interface, 3× contact-rich speedup).
 
@@ -243,9 +243,9 @@ A new ICLR 2026 cluster building on Cosmos / DreamGen / Vid2World:
 - [[Geometry-aware 4D Video Generation|ICLR-2026-Geometry-4D-Video]] — 4D video gen for manipulation
 - [[Sim2Real VLA|ICLR-2026-Sim2Real-VLA]] — zero-shot synthesized-skills transfer
 - [[Ctrl-World|ICLR-2026-Ctrl-World]] — *Controllable Generative World Model for Robot Manipulation*
-- *Robotic Manipulation by Imitating Generated Videos Without Physical Demonstrations* (page pending)
-- *Sparse Imagination for Efficient Visual World Model Planning* (page pending)
-- *Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments* (page pending)
+- [[Robotic Manipulation by Imitating Generated Videos Without Physical Demonstrations|ICLR-2026-Imitating-Generated-Videos]]
+- [[Sparse Imagination for Efficient Visual World Model Planning|ICLR-2026-Sparse-Imagination]]
+- [[Test-Time Mixture of World Models for Embodied Agents in Dynamic Environments|ICLR-2026-TT-MoWM]]
 
 ---
 
