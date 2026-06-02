@@ -3,6 +3,8 @@
 A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulation** papers — browsable by **conference** or by **in-depth cross-paper review**. Full navigation is in the sidebar; this page is a lean index.
 
 > **Start here:** [[VLA Architectures review|Review-VLA-Architecture]] ("which architecture?") · latest [[ICRA 2026 survey|ICRA-2026-VLA-Manipulation-Survey]] · [[π series evolution|pi-series-evolution]] (the 2026 production baseline).
+>
+> 🕸️ **[[View as knowledge graph|Knowledge-Graph]]** — a visual, clickable map of how the pages connect.
 
 ## Conferences
 

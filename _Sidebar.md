@@ -1,6 +1,7 @@
 ## Navigation
 
 - [[Home]]
+- 🕸️ [[Knowledge Graph|Knowledge-Graph]]
 
 ### 🧠 ML foundations 🆕
 - [[ML Foundations|ML]]
