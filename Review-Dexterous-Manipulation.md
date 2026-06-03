@@ -8,12 +8,13 @@
 
 ## 1. TL;DR — what changed in 2024+
 
-**Dexterous manipulation had its biggest single year of growth in 2024–2025.** Four structural shifts:
+**Dexterous manipulation had its biggest single year of growth in 2024–2025.** Five structural shifts:
 
 1. **Scale arrived.** The dex dataset landscape went from DexYCB-scale (~1k grasps) to **billion-scale** — **Dex1B** (RSS 2025, 1B synthesized demos across Shadow / Inspire / Ability), **SynGrasp-1B** underlying **GraspVLA**, **DexMimicGen** (60 human demos → 20K bimanual demos automatically).
 2. **Foundation controllers, not just foundation grasp.** **DexterityGen** (RSS 2025, Meta FAIR + Berkeley) introduces the first RL-pretrained *controller* over motion primitives (in-hand rotation, translation) that can be *steered by teleop* — distinct from a task policy. 10–100× stability gains on dex tool use.
 3. **Hardware democratized.** **LEAP Hand v2** ($200, <2 h assembly) · **ORCA Hand** ($2K, 17 DoF, tendon-driven) · **RUKA** (3D-printed 15-DoF tendon hand) · **DOGlove** ($600 haptic glove). Dex stopped being a Shadow-Hand-only field.
 4. **VLAs entered dex — but RL stayed the core.** DexVLA / UniHM / WholeBodyVLA / RFS / DexGraspVLA all add dex to generalist VLAs. **But in every 2024–26 dex-capable generalist, RL is still the internal mechanism** (teacher for distillation, residual corrector, outcome-conditioned refinement). Unlike tabletop, dex was not absorbed by VLA.
+5. **ICRA 2026 stress-tested all of this on real hardware — at volume — and confirmed it.** 75 dexterous + 92 tactile + 50 bimanual papers (Vienna, June 2026) ratify shifts 1–4 and add two ICRA-specific signatures: **cross-embodiment grasp foundation models** (CEDex's 500K-object / 4-gripper / 20M-grasp set, T(R,O)-Grasp, bimanual UltraDexGrasp) and **smart-glasses human-video data pipelines** (AINA on Aria Gen 2). The thesis held: even the reference open dex-VLA — [[Dexora|ICRA-2026-Dexora]] (36-DoF dual-arm/dual-hand, **66.7%** vs GR00T N1's 51.7%) — keeps privileged-state RL distillation as its internal engine, and **force-without-a-sensor** ([[FD-VLA|ICRA-2026-FD-VLA]], a distilled force token that reportedly beats real F/T readings) reframes tactile/force as a *representation* problem. Deep-dive in §4b; full lists in [[ICRA Dexterous|ICRA-2026-Topic-Dexterous]] · [[Tactile|ICRA-2026-Topic-Tactile-Force]] · [[Bimanual|ICRA-2026-Topic-Bimanual]].
 
 **The headline 2024+ papers:** Dex1B · DexterityGen · RobustDexGrasp · DextrAH-G/RGB · AnyRotate · DexNDM · π0.5 (long-horizon in homes) · Figure Helix-02 (4-min dishwasher demo) · Gemini Robotics.
 
@@ -345,6 +346,12 @@ Arbitrary-object arbitrary-rotation under adversarial disturbance is **not solve
 6. **Tactile becomes a track, not a footnote.** IROS 2025 named it; Meta FAIR's Tactile Beyond Pixels (1M interactions); Tactile-VLA, VLA-Touch, TaF-VLA, OmniVTLA form a dedicated cluster.
 7. **VLAs arrive — but RL stays the dex core.** Every dex-capable generalist VLA (DexVLA, UniHM, WholeBodyVLA, π0.5, RFS, π*0.6) uses RL internally. Tabletop got absorbed by BC/VLA; dex did not.
 8. **Humanoid dex goes industrial.** Figure, 1X, Tesla, Apptronik, Unitree ship bimanual humanoid dex at OEM scale. Academic dex now targets "what runs on Optimus / NEO / Apollo?"
+
+**ICRA 2026 additions (the three trends the venue made explicit):**
+
+9. **Cross-embodiment grasp generation is the one genuinely-converging foundation-model axis** — ICRA 2026's CEDex, MachaGrasp, T(R,O)-Grasp and bimanual UltraDexGrasp align robot kinematics to human-like contact and synthesize at the 10–20M-grasp scale across multiple hands. Note the scope: this consolidates *grasp synthesis*, not closed-loop dexterous *policy*.
+10. **Smart-glasses / wearable human-video is the dominant new dex-data route.** ICRA 2026's AINA (Aria Gen 2 "smart lenses"), DemoBot (single RGB-D human video → bimanual skills) and DemoDiffusion lift raw human video toward 4D, displacing teleop rigs as the multi-finger data engine — the venue's clearest scaling signature (extends Family F, §10).
+11. **Force-without-a-sensor — tactile/force becomes a learned representation.** [[FD-VLA|ICRA-2026-FD-VLA]] distills a force token (reportedly beating real F/T readings) and **SaTA** anchors tactile features to the hand frame for sub-mm USB-C mating (+30% over visuo-tactile baselines), while optical-tactile sim-to-real turned differentiable + physically-calibrated (DOT-Sim). Tactile is no longer just a hardware add-on. (Full ICRA insight: §4b.)
 
 ---
 
