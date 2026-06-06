@@ -74,6 +74,6 @@ OmniVTA is the clearest 2026 instance of **touch-as-a-world-model rather than to
 - arXiv: [2603.19201](https://arxiv.org/abs/2603.19201) · Code: [github.com/MrSecant/OmniVTA](https://github.com/MrSecant/OmniVTA)
 
 ## Related pages
-- [[Dexterous Manipulation review (§ tactile)|Review-Dexterous-Manipulation]] · [[ICRA 2026 Tactile/Force cluster|ICRA-2026-Topic-Tactile-Force]] · [[FD-VLA|ICRA-2026-FD-VLA]] · [[HapticVLA|CVPR-2026-HapticVLA]] · [[World Models|Review-World-Models]] · [[VLA Architectures (Category J)|Review-VLA-Architecture]]
+- [[Tactile VLA cross-paper review|Review-Tactile-VLA]] · [[Dexterous Manipulation review (§ tactile)|Review-Dexterous-Manipulation]] · [[ICRA 2026 Tactile/Force cluster|ICRA-2026-Topic-Tactile-Force]] · [[FD-VLA|ICRA-2026-FD-VLA]] · [[HapticVLA|CVPR-2026-HapticVLA]] · [[World Models|Review-World-Models]] · [[VLA Architectures (Category J)|Review-VLA-Architecture]]
 
 ← Back to [[Home]]

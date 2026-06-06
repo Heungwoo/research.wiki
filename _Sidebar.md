@@ -17,6 +17,7 @@
   - [[VLA Memory|Review-VLA-Memory]]
   - [[Cross-Embodiment|Review-Cross-Embodiment]]
   - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] 🆕
+  - [[Tactile VLA|Review-Tactile-VLA]] 🆕
   - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] 🆕
   - [[World Models|Review-World-Models]] 🆕
 - **Per-paper / per-series:**

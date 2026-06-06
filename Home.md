@@ -30,6 +30,7 @@ A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulat
 - [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies (AnyBody falsifier)
 - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
+- [[Tactile VLA|Review-Tactile-VLA]] 🆕 — how touch enters the policy × sensor hardware × ICRA/ICLR/CVPR 2026 trends
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — controlled world-model-vs-VLA benchmark
 
 **ML foundations:** [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]
@@ -58,6 +59,7 @@ A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulat
 
 - [[Qwen-VLA|Review-Qwen-VLA]] — the Qwen team's first dedicated VLA (May 2026)
 - [[DuoCore-FS|Review-DuoCore-FS]] — Astribot's parallel fast-slow whole-body stack
+- [[Tactile VLA|Review-Tactile-VLA]] — touch/force-grounded VLAs: architecture × sensor HW × 2026 trends
 - [[World Models|Review-World-Models]] — model-centric world-model review (incl. WM + inverse-dynamics)
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled WAM-vs-VLA benchmark
 - [[ICRA 2026 survey|ICRA-2026-VLA-Manipulation-Survey]] — + 12 topic analyses + the full 728-paper list

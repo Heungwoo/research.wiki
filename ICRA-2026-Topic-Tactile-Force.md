@@ -151,6 +151,7 @@ A long tail applies tactile/force to compliant and applied settings. Soft grippe
 
 ## Related
 
+- [[Tactile VLA cross-paper review|Review-Tactile-VLA]] (architecture × sensor HW × 2026 trends)
 - [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]
 - [[Dexterous Manipulation review|Review-Dexterous-Manipulation]]
 - [[FD-VLA|ICRA-2026-FD-VLA]] (force awareness without a force sensor)
