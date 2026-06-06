@@ -36,7 +36,7 @@ A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulat
 
 ## Per-paper / per-series deep-dives
 
-[[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π series evolution|pi-series-evolution]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[Steerable Policies|Review-Steerable-Policies]] · [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[AsyncVLA|Review-AsyncVLA]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[VLM4VLA|Review-VLM4VLA]]
+[[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π series evolution|pi-series-evolution]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[Steerable Policies|Review-Steerable-Policies]] · [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[AsyncVLA|Review-AsyncVLA]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[VLM4VLA|Review-VLM4VLA]]
 
 ## Surveys
 

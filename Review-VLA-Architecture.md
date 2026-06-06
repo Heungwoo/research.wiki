@@ -149,6 +149,7 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 | **VLA-Touch** | [2507.17294](https://arxiv.org/abs/2507.17294) | J | Pretrained tactile-language + diffusion controller |
 | **TaF-VLA** | [2601.20321](https://arxiv.org/abs/2601.20321) / 2026 | J | Tactile + 6-axis force/torque |
 | **OmniVTLA** | [2508.08706](https://arxiv.org/abs/2508.08706) / 2025 | J | Vision-Tactile-Language-Action |
+| 🆕 **[[OmniVTA\|Review-OmniVTA]]** | [2603.19201](https://arxiv.org/abs/2603.19201) / 2026 | J + WM | Visuo-tactile **world model** (predict contact evolution) + 60 Hz reflexive control; not a language-conditioned VLA |
 | **E-VLA** | [2604.04834](https://arxiv.org/abs/2604.04834) / 2026 | J | **Event-camera** VLA for dark / blurred scenes |
 | **HybridVLA** | [2503.10631](https://arxiv.org/abs/2503.10631) / Mar 2025 | K | Single LLM with diffusion denoising interleaved into AR |
 | **AR-VLA** | [2603.10126](https://arxiv.org/abs/2603.10126) / 2026 | K | True AR over continuous action chunks |

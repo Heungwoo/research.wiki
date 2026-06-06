@@ -30,6 +30,7 @@
   - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
+  - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
 
 ### 📌 Foundational / referenced works
 - [[OpenVLA|CoRL-2024-OpenVLA]]

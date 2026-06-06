@@ -242,6 +242,7 @@ IROS 2025 named tactile a full research track. The 2024–26 tactile cluster:
 | **VLA-Touch** | 2025, [2507.17294](https://arxiv.org/abs/2507.17294) | Pretrained tactile-language model + diffusion controller refining VLA actions |
 | **TaF-VLA** | 2026, [2601.20321](https://arxiv.org/abs/2601.20321) | Tactile + 6-axis force/torque grounding; **10M-sample dataset** + automated data acquisition |
 | **OmniVTLA** | 2025, [2508.08706](https://arxiv.org/abs/2508.08706) | Vision-Tactile-Language-Action with semantic-aligned tactile |
+| 🆕 **[[OmniVTA\|Review-OmniVTA]]** | 2026, [2603.19201](https://arxiv.org/abs/2603.19201) | **Visuo-tactile world model** (predicts short-horizon contact) + **60 Hz reflexive controller** servoing predicted-vs-observed tactile; GelSight-Mini; OmniViTac dataset (21k+ traj / 86 tasks). The "servo on the sensor" counterpoint to FD-VLA's "remove the sensor." |
 | **ViTaSCOPE** | RSS 2025, [2506.12239](https://arxiv.org/abs/2506.12239) | Visuo-tactile implicit SDF + shear neural fields |
 | **[[VTAO-BiManip\|IROS-2025]]** | IROS 2025 | Visuo-Tactile-Action bimanual pretraining |
 | **Tactile Beyond Pixels** (Meta FAIR + GT) | CoRL 2025 | Pretrains tactile reps from **~1M contact-rich interactions** across 4 tactile modalities |
