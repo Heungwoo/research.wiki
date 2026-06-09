@@ -45,6 +45,7 @@
 - [[NeurIPS]]
   - [[NeurIPS 2025|NeurIPS-2025]] 🆕
 - [[ICML]]
+  - [[ICML 2026|ICML-2026]] 🆕
 - [[CVPR]]
   - [[CVPR 2026|CVPR-2026]] 🆕
   - [[CVPR 2025|CVPR-2025]]

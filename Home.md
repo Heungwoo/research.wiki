@@ -16,7 +16,7 @@ A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulat
 | [[CoRL]] | 2025 survey |
 | [[IROS]] | 2025 survey |
 | [[ICRA]] | 2026 survey |
-| [[ICML]] | placeholder |
+| [[ICML]] | [[2026 index|ICML-2026]] 🆕 — 99 manipulation papers |
 
 ## Cross-paper reviews (topic landings)
 
