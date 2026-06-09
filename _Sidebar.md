@@ -215,3 +215,32 @@
   - [[Goal-VLA|ICRA-2026-Goal-VLA]]
   - [[OmniVLA (navigation)|ICRA-2026-OmniVLA-Nav]]
   - [[Rethinking VLA Practicality|ICRA-2026-VLA-Practicality]]
+
+### ICML 2026 🆕
+- [[ICML 2026 index|ICML-2026]] — 99 manip papers · 🏅 Top-20
+- Foundation / World model
+  - [[RDT2|CVPR-2026-RDT2]]
+  - [[DreamDojo|ICML-2026-DreamDojo]]
+  - [[Dual-Stream Diffusion (DUST)|ICML-2026-DUST]]
+- VLA Architecture
+  - [[XR-1|ICLR-2026-XR-1]]
+  - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
+  - [[BehaviorVLA|ICML-2026-BehaviorVLA]]
+  - [[VLANeXt|ICML-2026-VLANeXt]]
+- Human-video / Dexterous / Tactile
+  - [[Being-H0|ICLR-2026-Human-Video-Pretraining]]
+  - [[DexMachina|ICML-2026-DexMachina]]
+  - [[DECO|ICML-2026-DECO]]
+- Reasoning / Efficiency
+  - [[Latent Reasoning VLA|ICML-2026-Latent-Reasoning-VLA]]
+  - [[HALO|ICML-2026-HALO]]
+  - [[See What Matters|ICML-2026-See-What-Matters]]
+  - [[SpecPrune-VLA|ICML-2026-SpecPrune-VLA]]
+- RL / Decomposition
+  - [[VLAC (Progress Critic)|ICML-2026-VLAC]]
+  - [[LangForce|ICML-2026-LangForce]]
+- Insight / Memory *(Orals ★)*
+  - [[From Pixels to Tokens ★|ICML-2026-From-Pixels-to-Tokens]]
+  - [[Pretrained VLAs Resist Forgetting ★|ICML-2026-VLA-Forgetting]]
+  - [[Demystifying Action Space|ICML-2026-Demystifying-Action-Space]]
+  - [[RoboMME ★|ICML-2026-RoboMME]]
