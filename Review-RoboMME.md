@@ -86,6 +86,57 @@ Symbolic memory integrates trivially (concatenate subgoals onto the task instruc
 
 **Evaluation protocol:** fixed **memory budget of 512 tokens** (matching the current-observation image-token count) for fair comparison; **50 episodes/task** (800 total) with held-out seeds; single multi-task model, ≤1,300 steps/episode; scores averaged over the **last 3 checkpoints × 3 seeds (9 runs)**.
 
+## 3.4 Implementation detail — the best config (FrameSamp + Modulator) on the VLM+AE stack
+
+*Grounded in the paper's Appendix A (math) and the official code in [`RoboMME/robomme_policy_learning`](https://github.com/RoboMME/robomme_policy_learning) — the model suite lives there (an [openpi](https://github.com/Physical-Intelligence/openpi)/π0.5 fork), while the benchmark env is in `robomme_benchmark`. Weights: [`Yinpei/mme_vla_suite`](https://huggingface.co/Yinpei/mme_vla_suite).*
+
+### The base VLM + Action-Expert (AE) backbone
+
+π0.5 is a **Mixture-of-Transformers (MoT) dual-expert** model. In code, `HistoryPi0` subclasses openpi's `Pi0` (`src/mme_vla_suite/models/integration/history_pi0.py`) and runs two Gemma experts under one **blockwise-causal** attention:
+
+- **VLM expert (PaliGemma)** — a SigLIP image encoder (`PaliGemma.img`) turns each camera view into ~256 vision tokens; these plus the tokenized language prompt form the **prefix**. This is the "understand the scene" expert.
+- **Action expert (Gemma-300M)** — takes the **noised action chunk + a flow-matching timestep** and forms the **suffix**; it predicts the flow-matching velocity that denoises the action chunk. In π0.5 it is conditioned on the diffusion timestep via **AdaRMSNorm** (`use_adarms=[False, True]`, `adarms_cond = time_emb`).
+
+Attention is blockwise-causal: action (suffix) tokens attend to the VLM prefix; the mask is built so **vision tokens never attend to memory tokens, but action tokens can** (`make_attn_mask`, `mask_na`). The training loss is the standard flow-matching objective on the action expert's predicted velocity.
+
+### The perceptual-memory branch (FrameSamp)
+
+From the frame history, **FrameSamp** evenly samples `N` past frames (`S_t = EvenSample({0…t}; N)`, Appendix Eq. 14), pools their patch tokens, and caps the total at the **512-token budget**. These are embedded by a small `mem_encoder` from three streams — image features + positional embedding + (optional) proprio state (`obs.static_image_emb / static_pos_emb / static_state_emb` in `embed_memory`) — yielding the memory tokens **M_t**. (TokenDrop instead keeps the least-redundant patches by RGB/Jaccard similarity; recurrent variants feed `recur_*` streams through an RMT/TTT encoder.)
+
+### How "Memory-as-Modulator" injects M_t into the AE
+
+Crucially, in modulation mode the memory tokens **do not enter the token sequence** (that is the *context* variant, which prepends `M_t` to the prefix). Instead memory conditions the AE through **feature-wise AdaLN**, implemented in `history_gemma.py` and gated by `mem_mods=[False, True]` so that **only the action expert is modulated — the VLM expert is left untouched**, preserving its pretrained behaviour. Per action-expert layer, at the **feed-forward sublayer of the last block** (Appendix Eqs. 21–23):
+
+1. **Cross-attention, action → memory** (`MemoryAttention`): query = current action features `s̃ₜ`, key/value = memory tokens `Mₜ`, with a softmax masked over valid memory slots →
+   `rₜ = Attn_mod(Q = s̃ₜ, K = Mₜ, V = Mₜ)`.
+2. **Produce scale & shift** (`MemoryRMSNorm` → a single `Dense(2·width)` on `rₜ`): `(γₜ, βₜ) = MLP_mod(rₜ)`.
+3. **AdaLN-modulate the action features**: `ŝₜ = γₜ ⊙ Norm(s̃ₜ) + βₜ` (code: `normed * (1 + scale) + shift`, with near-zero init so the block starts as identity).
+
+So the action expert is conditioned on **both** signals simultaneously: π0.5's existing **time-AdaRMSNorm** (diffusion timestep) *and* the new **memory-AdaLN** (history). Because the conditioning is a lightweight per-feature scale/shift rather than extra sequence tokens, it barely perturbs the base policy — which is exactly why the paper finds modulation the most robust integration and why TokenDrop's lost global context hurts less here than under *context* integration.
+
+### End-to-end data flow
+
+```mermaid
+flowchart LR
+  subgraph IN[Inputs]
+    OBS["current obs<br/>front + wrist RGB"]
+    LANG["language goal"]
+    HIST["frame history"]
+  end
+  HIST -->|"FrameSamp: EvenSample N + pool, ≤512 tok"| MENC["mem_encoder<br/>(img+pos+state)"]
+  MENC --> MT["memory tokens Mₜ"]
+  OBS --> SIG["SigLIP encoder"]
+  SIG --> VLM["VLM expert<br/>(PaliGemma / Gemma)"]
+  LANG --> VLM
+  VLM -->|"prefix KV (blockwise-causal)"| AE
+  NOISE["noised action chunk + flow time τ"] --> AE["Action expert (Gemma-300M)"]
+  TIME["time_emb"] -->|"AdaRMSNorm"| AE
+  MT -->|"cross-attn → γ,β (AdaLN)"| AE
+  AE --> V["flow velocity vθ → denoise → action chunk aₜ"]
+```
+
+**Key code pointers:** `models/integration/history_pi0.py` (`HistoryPi0`, `embed_memory`, `embed_prefix/suffix`, `compute_loss` routing on `integration_type ∈ {context, modulation, expert}`) · `models/integration/history_gemma.py` (`MemoryAttention`, `MemoryRMSNorm`, block `__call__` applying `mem_attn` + AdaLN at the FFN) · `src/openpi/models/pi0.py` (base MoT π0.5). The *expert* variant instead adds a third **Gemma-150M memory expert** with the blockwise rule "action expert attends to VLM + memory experts; VLM and memory do not attend each other".
+
 ## 4. Performance comparison (§5.2)
 
 ### 4.1 Main results — success rate (%) by task suite (Table 3)
