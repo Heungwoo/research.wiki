@@ -5,6 +5,8 @@
 > **Affiliations:** University of Michigan; Stanford; Figure AI
 > **Traction (2026-06-09):** ★111 GitHub · 6 citations (arXiv preprint)
 
+> 📖 **In-depth review** with the paper's figures, full results tables, and the memory-implementation breakdown: **[[Review-RoboMME]]**
+
 ## Problem
 Memory is critical for long-horizon and history-dependent robotic manipulation, tasks that involve counting repeated actions or manipulating objects that become temporarily occluded. Recent VLA models have begun adding memory mechanisms, but their evaluations remain confined to narrow, non-standardized settings, which limits systematic understanding, comparison, and progress measurement.
 
