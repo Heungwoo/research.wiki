@@ -67,9 +67,9 @@ flowchart TB
 | **OpenVLA** (CoRL 2024) | AR discrete tokens | 256 bins in extra vocab, AR next-token prediction via LLaMA-2 decoder |
 | **RT-2 / RT-X / π0-FAST** | AR with custom tokenizer | Same stream, FAST/DCT tokenizer compresses actions to fewer tokens |
 | **VLA-0** ([2510.13054](https://arxiv.org/abs/2510.13054)) | **Actions as plain text** | No new tokens at all — actions encoded as decimal numerals; Qwen2.5-VL-3B backbone **untouched** (no action head/expert). **94.7% avg LIBERO** — beats all same-data methods (π0.5-KI, OpenVLA-OFT, SmolVLA) and, without large-scale robot pretraining, also beats large-data methods (π0, GR00T-N1, MolmoAct) |
-| **[[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]** ([2508.20072](https://arxiv.org/abs/2508.20072)) | Masked discrete diffusion | Action tokens in VLM vocab; parallel unmasking with adaptive order. 96.3% LIBERO |
-| **[[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]]** | Joint frame+action diffusion | Block-wise causal mask; action tokens attend to still-being-denoised future-image tokens |
-| **[[dVLA|ICLR-2026-dVLA]]** | Multimodal CoT in one stream | Discrete diffusion over future frames + text CoT + actions, all in parallel |
+| **[[Discrete Diffusion VLA\|ICLR-2026-Discrete-Diffusion-VLA]]** ([2508.20072](https://arxiv.org/abs/2508.20072)) | Masked discrete diffusion | Action tokens in VLM vocab; parallel unmasking with adaptive order. 96.3% LIBERO |
+| **[[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]]** | Joint frame+action diffusion | Block-wise causal mask; action tokens attend to still-being-denoised future-image tokens |
+| **[[dVLA\|ICLR-2026-dVLA]]** | Multimodal CoT in one stream | Discrete diffusion over future frames + text CoT + actions, all in parallel |
 | **HybridVLA** ([2503.10631](https://arxiv.org/abs/2503.10631)) | Interleaved AR + diffusion | Single LLM; diffusion denoising interleaved into next-token prediction |
 
 - ✅ Zero architectural surgery · inherits LLM training + serving tooling · preserves VLM knowledge most directly · no inter-module interface to hand-design

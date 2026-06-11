@@ -447,9 +447,9 @@ This category covers **every architectural pattern where a generative model of f
 | Lowest inference latency | **π0.6 / π0.7** (B) — 63 ms on H100; **Fast-dVLA** (D+H) — catching up |
 | Most accurate on LIBERO | **Discrete Diffusion VLA** (D) — 96.3%; **VLA-0** (A) — competitive |
 | Strongest zero-shot cross-embodiment | **π0.7** (B+F+G) — UR5e laundry ≈ expert teleop |
-| Best long-horizon | **[[π0.7|PI-pi07]]** / **GR00T N1.6** (F+G) · air-fryer compositional generalization |
+| Best long-horizon | **[[π0.7\|PI-pi07]]** / **GR00T N1.6** (F+G) · air-fryer compositional generalization |
 | Best interpretability | **dVLA** (D+G) — text CoT + future frames + action in one pass |
-| Best contact-rich | **Tactile-VLA** / **TaF-VLA** (J) · **[[RFS|ICLR-2026-RFS]]** (B residual) |
+| Best contact-rich | **Tactile-VLA** / **TaF-VLA** (J) · **[[RFS\|ICLR-2026-RFS]]** (B residual) |
 | Lowest training cost | **FLOWER** (B+I) — 200 H100-hr pretrain |
 | Edge deployment | **RoboMamba** (I) · **Lite VLA** (I) · **SmolVLA** (I) |
 | Most data-efficient | **UniVLA** latent (bonus) — 1/20 compute vs OpenVLA |

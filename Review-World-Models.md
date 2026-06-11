@@ -89,13 +89,13 @@ Not a distinct prediction target but a **composition** that cuts across families
 
 | Role | What the WM does | Canonical robot exemplars |
 |---|---|---|
-| **Backbone (VAM)** — E4 | the video model *is* the policy; actions co-generated | [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[Genie Envisioner|ICLR-2026-Genie-Envisioner]], [[VideoVLA|NeurIPS-2025-VideoVLA]], LingBot-VA, DreamZero |
-| **RL environment** — E3 | imagine rollouts + reward → policy gradient | [[WMPO|ICLR-2026-WMPO]] (GRPO, real **53→70%**), [[VLA-RFT|ICLR-2026-VLA-RFT]], [[GigaBrain RAMP|CVPR-2026-GigaBrain-0.5M]] |
-| **Data factory** — E2 | offline-generate trajectories → standard IL | [[DreamGen|CoRL-2025-DreamGen]] (~10× teleop, log-linear scaling), [[RIGVid|ICLR-2026-Imitating-Generated-Videos]] (85% zero-demo), **AnchorDream** ([2512.11797](https://arxiv.org/abs/2512.11797), +36.4% sim) |
-| **Evaluator** — (E3-adjacent) | rank checkpoints by imagined success | [[WorldGym|ICLR-2026-WorldGym]] (r=0.78), [[Ctrl-World|ICLR-2026-Ctrl-World]] (+44.7% via imagined-rollout SFT), **1X World Model** |
-| **Planner / MPC** — E5/F | search actions toward an imagined goal | [[Sparse Imagination|ICLR-2026-Sparse-Imagination]], [[TMoW|ICLR-2026-TT-MoWM]], [[Goal-VLA|ICRA-2026-Goal-VLA]], DINO-WM, **NWM** ([2412.03572](https://arxiv.org/abs/2412.03572)) |
-| **Auxiliary loss** — E1 | forecast as a representation regularizer | [[DreamVLA|NeurIPS-2025-DreamVLA]], [[Geometry-4D|ICLR-2026-Geometry-4D-Video]] (E1+E5) |
-| **Predictive reference for reflexive control** *(new)* | forecast short-horizon contact; servo predicted-vs-observed at sensor rate | [[OmniVTA|Review-OmniVTA]] (visuo-tactile WM + 60 Hz reflexive controller) |
+| **Backbone (VAM)** — E4 | the video model *is* the policy; actions co-generated | [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]], [[VideoVLA\|NeurIPS-2025-VideoVLA]], LingBot-VA, DreamZero |
+| **RL environment** — E3 | imagine rollouts + reward → policy gradient | [[WMPO\|ICLR-2026-WMPO]] (GRPO, real **53→70%**), [[VLA-RFT\|ICLR-2026-VLA-RFT]], [[GigaBrain RAMP\|CVPR-2026-GigaBrain-0.5M]] |
+| **Data factory** — E2 | offline-generate trajectories → standard IL | [[DreamGen\|CoRL-2025-DreamGen]] (~10× teleop, log-linear scaling), [[RIGVid\|ICLR-2026-Imitating-Generated-Videos]] (85% zero-demo), **AnchorDream** ([2512.11797](https://arxiv.org/abs/2512.11797), +36.4% sim) |
+| **Evaluator** — (E3-adjacent) | rank checkpoints by imagined success | [[WorldGym\|ICLR-2026-WorldGym]] (r=0.78), [[Ctrl-World\|ICLR-2026-Ctrl-World]] (+44.7% via imagined-rollout SFT), **1X World Model** |
+| **Planner / MPC** — E5/F | search actions toward an imagined goal | [[Sparse Imagination\|ICLR-2026-Sparse-Imagination]], [[TMoW\|ICLR-2026-TT-MoWM]], [[Goal-VLA\|ICRA-2026-Goal-VLA]], DINO-WM, **NWM** ([2412.03572](https://arxiv.org/abs/2412.03572)) |
+| **Auxiliary loss** — E1 | forecast as a representation regularizer | [[DreamVLA\|NeurIPS-2025-DreamVLA]], [[Geometry-4D\|ICLR-2026-Geometry-4D-Video]] (E1+E5) |
+| **Predictive reference for reflexive control** *(new)* | forecast short-horizon contact; servo predicted-vs-observed at sensor rate | [[OmniVTA\|Review-OmniVTA]] (visuo-tactile WM + 60 Hz reflexive controller) |
 
 ---
 

@@ -14,10 +14,10 @@
 
 | Paper | What it is |
 |---|---|
-| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight)* | Physical Intelligence's formalization of the training recipe used in π0.5-KI → π0.6 → π0.7. Gradient-insulates the VLM from the action expert. |
-| **[[SafeVLA|NeurIPS-2025-SafeVLA]]** *(Spotlight)* | First constrained-learning safety alignment for VLAs. −83.58% safety violations, +3.85% task success. |
-| **[[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]** *(Spotlight)* | Treats expert latent embeddings as an implicit barrier; decouples imitation from OOD recovery. |
-| **[[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight)* | 684,710 VQA from 463 scenes / 176k real trajectories. Uses robot proprioception as non-visual ground-truth. |
+| **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight)* | Physical Intelligence's formalization of the training recipe used in π0.5-KI → π0.6 → π0.7. Gradient-insulates the VLM from the action expert. |
+| **[[SafeVLA\|NeurIPS-2025-SafeVLA]]** *(Spotlight)* | First constrained-learning safety alignment for VLAs. −83.58% safety violations, +3.85% task success. |
+| **[[Latent Policy Barrier\|NeurIPS-2025-Latent-Policy-Barrier]]** *(Spotlight)* | Treats expert latent embeddings as an implicit barrier; decouples imitation from OOD recovery. |
+| **[[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight)* | 684,710 VQA from 463 scenes / 176k real trajectories. Uses robot proprioception as non-visual ground-truth. |
 
 ## Quick paper index (by category)
 

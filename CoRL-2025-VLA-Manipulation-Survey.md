@@ -49,10 +49,10 @@ Every subsequent π release builds on π0.5: π0.6 (Nov 2025, Gemma3-4B + Knowle
 
 | Paper | Novelty |
 |---|---|
-| **[[π0.5|CoRL-2025-pi05]]** *(Oral + Best Paper Finalist)* | Hierarchical VLA = language subtask head + flow-matching action expert; co-training on heterogeneous sources unlocks open-world generalization |
-| **[[DexVLA|CoRL-2025-DexVLA]]** | ~1B-parameter *plug-in* diffusion action expert attached to a VLM backbone; cross-embodiment training across arms, dex hands, bimanual |
-| **[[TA-VLA|CoRL-2025-TA-VLA]]** | Single torque-history token injected in the decoder raises contact-rich success from ≤25% to 85–90% with no regression on non-contact tasks |
-| **[[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]]** *(Oral)* | Treats the action chunk as a single point on a *longer* flow trajectory — can be streamed and extended for low-latency rollout |
+| **[[π0.5\|CoRL-2025-pi05]]** *(Oral + Best Paper Finalist)* | Hierarchical VLA = language subtask head + flow-matching action expert; co-training on heterogeneous sources unlocks open-world generalization |
+| **[[DexVLA\|CoRL-2025-DexVLA]]** | ~1B-parameter *plug-in* diffusion action expert attached to a VLM backbone; cross-embodiment training across arms, dex hands, bimanual |
+| **[[TA-VLA\|CoRL-2025-TA-VLA]]** | Single torque-history token injected in the decoder raises contact-rich success from ≤25% to 85–90% with no regression on non-contact tasks |
+| **[[Streaming Flow Policy\|CoRL-2025-Streaming-Flow-Policy]]** *(Oral)* | Treats the action chunk as a single point on a *longer* flow trajectory — can be streamed and extended for low-latency rollout |
 
 *Also worth knowing:* **FLOWER** (efficient VLA for consumer hardware), **3DS-VLA** (3D spatial features inside a VLA), **Long-VLA** (long-horizon planning tokens), **OneTwoVLA** (reasoning + acting dual mode).
 
@@ -62,8 +62,8 @@ Every subsequent π release builds on π0.5: π0.6 (Nov 2025, Gemma3-4B + Knowle
 
 | Paper | Novelty |
 |---|---|
-| **[[ECoT-Lite|CoRL-2025-ECoT-Lite]]** | Ablation-driven lightweight recipe for embodied chain-of-thought: isolates which sub-CoT steps (plan / subtask / gripper pose / bbox) actually drive downstream gains |
-| **[[RoboMonkey|CoRL-2025-RoboMonkey]]** | Test-time best-of-N: sample many VLA proposals, score with a learned verifier, execute the best — brings LLM-style inference-scaling to VLAs |
+| **[[ECoT-Lite\|CoRL-2025-ECoT-Lite]]** | Ablation-driven lightweight recipe for embodied chain-of-thought: isolates which sub-CoT steps (plan / subtask / gripper pose / bbox) actually drive downstream gains |
+| **[[RoboMonkey\|CoRL-2025-RoboMonkey]]** | Test-time best-of-N: sample many VLA proposals, score with a learned verifier, execute the best — brings LLM-style inference-scaling to VLAs |
 | **DemoSpeedup** (Tsinghua) | Entropy-guided demonstration re-timing: preserves low-entropy precise segments, accelerates high-entropy ones → 1.7–3× policy speed-up with no accuracy loss |
 | **SAIL** | Streaming action inference — extends previous trajectory instead of regenerating, cutting latency and drift |
 | **RICL** | First convincing rollout-based in-context learning for pretrained VLAs (no fine-tune) |
@@ -75,11 +75,11 @@ Every subsequent π release builds on π0.5: π0.6 (Nov 2025, Gemma3-4B + Knowle
 
 | Paper | Novelty |
 |---|---|
-| **[[DexUMI|CoRL-2025-DexUMI]]** *(Finalist)* | Human hand as *universal manipulation interface* — wearable sensorized glove directly supervises robot hands |
-| **[[ClutterDexGrasp|CoRL-2025-ClutterDexGrasp]]** *(Oral)* | First zero-shot sim-to-real **closed-loop** target-oriented dexterous grasping in clutter |
-| **[[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]]** *(Best Student Paper)* | Internet video → simulated humanoid → real humanoid; contextual whole-body policies distilled from everyday footage |
-| **[[UniFP|CoRL-2025-UniFP]]** *(Best Paper)* | Single policy outputting both position and force targets for legged loco-manipulation |
-| **[[Fabrica|CoRL-2025-Fabrica]]** *(Best Paper)* | Dual-arm assembly of *general* multi-part objects combining planning + learned manipulation |
+| **[[DexUMI\|CoRL-2025-DexUMI]]** *(Finalist)* | Human hand as *universal manipulation interface* — wearable sensorized glove directly supervises robot hands |
+| **[[ClutterDexGrasp\|CoRL-2025-ClutterDexGrasp]]** *(Oral)* | First zero-shot sim-to-real **closed-loop** target-oriented dexterous grasping in clutter |
+| **[[Visual Imitation → Humanoid\|CoRL-2025-Visual-Imitation-Humanoid]]** *(Best Student Paper)* | Internet video → simulated humanoid → real humanoid; contextual whole-body policies distilled from everyday footage |
+| **[[UniFP\|CoRL-2025-UniFP]]** *(Best Paper)* | Single policy outputting both position and force targets for legged loco-manipulation |
+| **[[Fabrica\|CoRL-2025-Fabrica]]** *(Best Paper)* | Dual-arm assembly of *general* multi-part objects combining planning + learned manipulation |
 | **DexSkin** *(Oral)* | Full-coverage conformable robotic skin + contact-rich dex LfD |
 | **KineSoft** *(Oral)* | Proprioception-only imitation on soft hands |
 | **BEHAVIOR Robot Suite** (Stanford) | Open-source whole-body bimanual mobile platform + household task benchmark |
@@ -125,7 +125,7 @@ This whole direction is the seed of ICLR 2026's explosion of RL-for-flow-matchin
 
 | Paper | Novelty |
 |---|---|
-| **[[DreamGen|CoRL-2025-DreamGen]]** (NVIDIA) | Trains robot policies *inside* a video-world-model's rollouts at scale |
+| **[[DreamGen\|CoRL-2025-DreamGen]]** (NVIDIA) | Trains robot policies *inside* a video-world-model's rollouts at scale |
 | **LaDi-WM** | Latent-diffusion world model tailored to manipulation prediction |
 | **FLARE** | Implicit (non-reconstructive) world-model auxiliary objective |
 | **ParticleFormer** (Stanford) | 3D particle-based dynamics handling cloth / granular / rigid |
@@ -159,15 +159,15 @@ Direct descendant threads (links go to ICLR 2026 pages):
 
 | CoRL 2025 seed | ICLR 2026 offspring |
 |---|---|
-| **[[π0.5|CoRL-2025-pi05]]** (Oral) | [[π0.6|PI-pi06]] → [[π*0.6 + RECAP|PI-RECAP]] → [[π0.7|PI-pi07]]. See [[π series evolution|pi-series-evolution]]. |
-| **[[DSRL|CoRL-2025-DSRL]]** (noise-latent RL) | [[RECAP|PI-RECAP]], [[RL Tokens|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]], [[VITA|ICLR-2026-VITA]] |
-| **[[DreamGen|CoRL-2025-DreamGen]]** / LaDi-WM / FLARE | [[Ctrl-World|ICLR-2026-Ctrl-World]], [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[WorldGym|ICLR-2026-WorldGym]] |
-| **[[ECoT-Lite|CoRL-2025-ECoT-Lite]]** | [[Embodied-R1|ICLR-2026-Embodied-R1]], [[Actions as Language|ICLR-2026-Actions-as-Language]], [[InstructVLA|ICLR-2026-InstructVLA]] |
-| **[[DexVLA|CoRL-2025-DexVLA]]** (plug-in diffusion expert) | Directly challenged by [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA|ICLR-2026-dVLA]] |
-| UniSkill / X-Sim / ImMimic | [[X-VLA|ICLR-2026-X-VLA]], [[XR-1|ICLR-2026-XR-1]], [[UniVLA|ICLR-2026-UniVLA]] |
-| DexUMI / DexSkin / ClutterDexGrasp | [[DexNDM|ICLR-2026-DexNDM]], [[UniHM|ICLR-2026-UniHM]], [[RFS|ICLR-2026-RFS]] |
-| BEHAVIOR Robot Suite / Mobi-π | [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], [[RoboCasa365|ICLR-2026-RoboCasa365]], [[RoboArena|ICLR-2026-RoboArena]] |
-| **[[ManipBench|CoRL-2025-ManipBench]]** | [[VLM4VLA|ICLR-2026-VLM4VLA]] (the "VLM score ≠ manipulation skill" finding) |
+| **[[π0.5\|CoRL-2025-pi05]]** (Oral) | [[π0.6\|PI-pi06]] → [[π*0.6 + RECAP\|PI-RECAP]] → [[π0.7\|PI-pi07]]. See [[π series evolution\|pi-series-evolution]]. |
+| **[[DSRL\|CoRL-2025-DSRL]]** (noise-latent RL) | [[RECAP\|PI-RECAP]], [[RL Tokens\|ICLR-2026-RL-Tokens]], [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT\|ICLR-2026-VLA-RFT]], [[Stage-Aware RL\|ICLR-2026-Stage-Aware-RL]], [[VITA\|ICLR-2026-VITA]] |
+| **[[DreamGen\|CoRL-2025-DreamGen]]** / LaDi-WM / FLARE | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[WorldGym\|ICLR-2026-WorldGym]] |
+| **[[ECoT-Lite\|CoRL-2025-ECoT-Lite]]** | [[Embodied-R1\|ICLR-2026-Embodied-R1]], [[Actions as Language\|ICLR-2026-Actions-as-Language]], [[InstructVLA\|ICLR-2026-InstructVLA]] |
+| **[[DexVLA\|CoRL-2025-DexVLA]]** (plug-in diffusion expert) | Directly challenged by [[Discrete Diffusion VLA\|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA\|ICLR-2026-dVLA]] |
+| UniSkill / X-Sim / ImMimic | [[X-VLA\|ICLR-2026-X-VLA]], [[XR-1\|ICLR-2026-XR-1]], [[UniVLA\|ICLR-2026-UniVLA]] |
+| DexUMI / DexSkin / ClutterDexGrasp | [[DexNDM\|ICLR-2026-DexNDM]], [[UniHM\|ICLR-2026-UniHM]], [[RFS\|ICLR-2026-RFS]] |
+| BEHAVIOR Robot Suite / Mobi-π | [[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]], [[RoboCasa365\|ICLR-2026-RoboCasa365]], [[RoboArena\|ICLR-2026-RoboArena]] |
+| **[[ManipBench\|CoRL-2025-ManipBench]]** | [[VLM4VLA\|ICLR-2026-VLM4VLA]] (the "VLM score ≠ manipulation skill" finding) |
 
 Papers I could **not** confirm as CoRL 2025 (intentionally absent): Octo (ICRA 2024), OpenVLA (CoRL 2024), RDT-1B (ICLR 2025), HPT (NeurIPS 2024). Helix (Figure AI) and Gemini Robotics (DeepMind) were industry demos around the venue, not accepted CoRL 2025 papers.
 
@@ -177,13 +177,13 @@ Papers I could **not** confirm as CoRL 2025 (intentionally absent): Octo (ICRA 2
 
 | Priority | Papers |
 |---|---|
-| **Must read** | [[π0.5|CoRL-2025-pi05]], [[DSRL|CoRL-2025-DSRL]], [[DreamGen|CoRL-2025-DreamGen]], [[DexUMI|CoRL-2025-DexUMI]] |
-| Award winners | [[Fabrica|CoRL-2025-Fabrica]], [[UniFP|CoRL-2025-UniFP]], [[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]] |
-| Architecture | [[DexVLA|CoRL-2025-DexVLA]], [[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]], [[TA-VLA|CoRL-2025-TA-VLA]] |
-| Training / inference | [[ECoT-Lite|CoRL-2025-ECoT-Lite]], [[RoboMonkey|CoRL-2025-RoboMonkey]] |
-| Cross-embodiment | [[X-Sim|CoRL-2025-X-Sim]] |
-| Dexterous | [[ClutterDexGrasp|CoRL-2025-ClutterDexGrasp]], [[DexUMI|CoRL-2025-DexUMI]] |
-| Benchmarks | [[ManipBench|CoRL-2025-ManipBench]] |
+| **Must read** | [[π0.5\|CoRL-2025-pi05]], [[DSRL\|CoRL-2025-DSRL]], [[DreamGen\|CoRL-2025-DreamGen]], [[DexUMI\|CoRL-2025-DexUMI]] |
+| Award winners | [[Fabrica\|CoRL-2025-Fabrica]], [[UniFP\|CoRL-2025-UniFP]], [[Visual Imitation → Humanoid\|CoRL-2025-Visual-Imitation-Humanoid]] |
+| Architecture | [[DexVLA\|CoRL-2025-DexVLA]], [[Streaming Flow Policy\|CoRL-2025-Streaming-Flow-Policy]], [[TA-VLA\|CoRL-2025-TA-VLA]] |
+| Training / inference | [[ECoT-Lite\|CoRL-2025-ECoT-Lite]], [[RoboMonkey\|CoRL-2025-RoboMonkey]] |
+| Cross-embodiment | [[X-Sim\|CoRL-2025-X-Sim]] |
+| Dexterous | [[ClutterDexGrasp\|CoRL-2025-ClutterDexGrasp]], [[DexUMI\|CoRL-2025-DexUMI]] |
+| Benchmarks | [[ManipBench\|CoRL-2025-ManipBench]] |
 
 ---
 

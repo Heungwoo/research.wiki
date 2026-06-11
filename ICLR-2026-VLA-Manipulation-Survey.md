@@ -224,9 +224,9 @@ See the cross-venue **[[RL topic landing|RL]]** for a comparative overview of al
 | [[Flow Matching Policy Gradients\|ICLR-2026-Flow-Matching-PG]] (FPO) | Policy gradient for flow-matching policies | RL recipe for flow-matching VLAs |
 | [[Translating Flow to Policy\|ICLR-2026-Flow-To-Policy]] (HinFlow) | Hindsight online imitation for flow models | >2× improvement on flow-policy adaptation |
 | [[Guided Flow Policy\|ICLR-2026-Guided-Flow-Policy]] | Offline RL with high-value flow guidance | Sample-efficient offline RL across 144 tasks |
-| [[Cross-Embodiment Offline RL for Heterogeneous Robot Datasets|ICLR-2026-CrossEmb-Offline-RL]] | Multi-embodiment offline RL | Heterogeneous-data RL |
-| [[What Matters for Batch Online Reinforcement Learning in Robotics?|ICLR-2026-Batch-Online-RL]] | Empirical study | Batch online RL recipe analysis |
-| [[When a Robot is More Capable than a Human: Learning from Constrained Demonstrators|ICLR-2026-Constrained-Demonstrators]] | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
+| [[Cross-Embodiment Offline RL for Heterogeneous Robot Datasets\|ICLR-2026-CrossEmb-Offline-RL]] | Multi-embodiment offline RL | Heterogeneous-data RL |
+| [[What Matters for Batch Online Reinforcement Learning in Robotics?\|ICLR-2026-Batch-Online-RL]] | Empirical study | Batch online RL recipe analysis |
+| [[When a Robot is More Capable than a Human: Learning from Constrained Demonstrators\|ICLR-2026-Constrained-Demonstrators]] | Demo correction beyond demonstrator limits | Recovers from sub-optimal demos |
 
 **Companion (PI technical reports — not at ICLR 2026):** [[π*0.6 + RECAP|PI-RECAP]] (positive/negative outcome conditioning for flow-matching), [[RL Tokens (RLT)|ICLR-2026-RL-Tokens]] (compact RL-token interface, 3× contact-rich speedup).
 

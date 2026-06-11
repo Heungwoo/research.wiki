@@ -144,13 +144,13 @@ Two architectural inferences:
 
 | Field | Disclosed? | Why it matters |
 |---|---|---|
-| VLM backbone identity | **No** | Determines reasoning capability ceiling — see [[VLM4VLA|Review-VLM4VLA]] |
+| VLM backbone identity | **No** | Determines reasoning capability ceiling — see [[VLM4VLA\|Review-VLM4VLA]] |
 | Parameter count | **No** | Determines deployment economics (Jetson? DGX Spark? cloud?) |
 | Action chunk length H | **No** | Determines latency × planning-horizon trade-off |
 | Denoising / Euler steps K | **No** | Determines real latency vs theoretical chunk rate |
 | Cross-embodiment design | **No** | Per-embodiment heads (GR00T pattern) vs unified token vocab (RT-X / VLA-0 pattern) |
 | Memory architecture | **No** | See [[Review-VLA-Memory]] — long-horizon 4-min cooking implies memory but mechanism unspecified |
-| Knowledge-Insulation analogue | **No** | Whether VLM gradients are protected during action fine-tuning ([[KI|NeurIPS-2025-Knowledge-Insulation]]) |
+| Knowledge-Insulation analogue | **No** | Whether VLM gradients are protected during action fine-tuning ([[KI\|NeurIPS-2025-Knowledge-Insulation]]) |
 | Reasoning / CoT capability | **No** | No claim of chain-of-thought or hierarchical S2 planning |
 | Open weights / license | **No** | Closed; pricing and access model undisclosed |
 

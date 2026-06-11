@@ -51,12 +51,12 @@ flowchart LR
 
 | Paper | Novelty |
 |---|---|
-| **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** | Dynamic MoE that preserves VLM pretraining during action fine-tuning; beats OpenVLA / DexVLA / π0. 82.7% on open-world math-matching. |
-| **[[DreamVLA|NeurIPS-2025-DreamVLA]]** | Forecasts dynamic regions + depth + geometry + semantics + segmentation as action-forecasting signal. 76.7% real-robot success. |
-| **[[VLA-OS|NeurIPS-2025-VLA-OS]]** | Controlled ablation across OS-A / OS-I / OS-H paradigms. Finds visual-grounded > language planning; Hierarchical-VLA > Integrated / ActionOnly. |
-| **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** | System-1 embedded *inside* System-2 via shared parameters (not cascaded). +8% sim / +11% real at 117.7 Hz. |
-| **[[ThinkAct|NeurIPS-2025-ThinkAct]]** *(NVIDIA)* | MLLM generates embodied reasoning plans; RL reward = goal completion + trajectory consistency. Plans compressed to visual latent for action head. |
-| **[[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]** *(ByteDance Seed)* | **Backward** trajectory AR from a goal keyframe. SOTA on 60 RLBench + 8 real tasks. |
+| **[[ChatVLA-2\|NeurIPS-2025-ChatVLA-2]]** | Dynamic MoE that preserves VLM pretraining during action fine-tuning; beats OpenVLA / DexVLA / π0. 82.7% on open-world math-matching. |
+| **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** | Forecasts dynamic regions + depth + geometry + semantics + segmentation as action-forecasting signal. 76.7% real-robot success. |
+| **[[VLA-OS\|NeurIPS-2025-VLA-OS]]** | Controlled ablation across OS-A / OS-I / OS-H paradigms. Finds visual-grounded > language planning; Hierarchical-VLA > Integrated / ActionOnly. |
+| **[[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]]** | System-1 embedded *inside* System-2 via shared parameters (not cascaded). +8% sim / +11% real at 117.7 Hz. |
+| **[[ThinkAct\|NeurIPS-2025-ThinkAct]]** *(NVIDIA)* | MLLM generates embodied reasoning plans; RL reward = goal completion + trajectory consistency. Plans compressed to visual latent for action head. |
+| **[[Chain-of-Action\|NeurIPS-2025-Chain-of-Action]]** *(ByteDance Seed)* | **Backward** trajectory AR from a goal keyframe. SOTA on 60 RLBench + 8 real tasks. |
 | **BridgeVLA** | Projects 3D inputs to multi-view 2D, unifies I/O as 2D heatmaps. RLBench 81.4 → 88.2%, real 96.8% on 10 tasks w/ 3 trajectories each. |
 | **CogVLA** | FiLM-based instruction-driven encoder + LLM routing + token pruning. LIBERO 97.4%, 2.5× training / 2.8× inference speedup. |
 | **Hyper-GoalNet** | **HyperNetwork emits policy parameters from goal specs**, not just input conditioning. |
@@ -67,8 +67,8 @@ flowchart LR
 
 | Paper | Novelty |
 |---|---|
-| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight, PI)* | Gradient-insulated VLM + action expert; published π0.5-KI recipe that seeds π0.6/π0.7. |
-| **[[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]** *(PI + Berkeley)* | Async inpainting of pending actions while previous chunk executes — works on any diffusion/flow VLA without retraining. |
+| **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight, PI)* | Gradient-insulated VLM + action expert; published π0.5-KI recipe that seeds π0.6/π0.7. |
+| **[[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]]** *(PI + Berkeley)* | Async inpainting of pending actions while previous chunk executes — works on any diffusion/flow VLA without retraining. |
 | **Two-Steps Diffusion Policy** via genetic denoising | Population-based sampling stabilizes 2-step diffusion policies; 5 NFE competitive. |
 
 ---
@@ -77,8 +77,8 @@ flowchart LR
 
 | Paper | Novelty |
 |---|---|
-| **[[What Can RL Bring to VLA Generalization?|NeurIPS-2025-What-Can-RL-Bring]]** | Empirical: **PPO > DPO / GRPO** on VLA semantic + execution generalization. |
-| **[[ReinFlow|NeurIPS-2025-ReinFlow]]** | Injects learnable noise into deterministic flow path → Markov discrete-time process with exact likelihoods → enables online RL fine-tune of π0 / π0.5 / GR00T-N1.5. +135% reward on legged. |
+| **[[What Can RL Bring to VLA Generalization?\|NeurIPS-2025-What-Can-RL-Bring]]** | Empirical: **PPO > DPO / GRPO** on VLA semantic + execution generalization. |
+| **[[ReinFlow\|NeurIPS-2025-ReinFlow]]** | Injects learnable noise into deterministic flow path → Markov discrete-time process with exact likelihoods → enables online RL fine-tune of π0 / π0.5 / GR00T-N1.5. +135% reward on legged. |
 | **Robot-R1** | DeepSeek-R1-style RL rewarding reasoning traces that lead to accurate keypoint predictions. 7B beats GPT-4o on low-level spatial reasoning. |
 | **APO** (Action Preference Optimization) | Binary-signal RLHF-for-VLAs from on-deployment failures via HRI. |
 
@@ -88,8 +88,8 @@ flowchart LR
 
 | Paper | Novelty |
 |---|---|
-| **[[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]** | Async chunk inpainting for any diffusion/flow VLA. |
-| **[[ReinFlow|NeurIPS-2025-ReinFlow]]** | Online RL fine-tune via learned noise injection. |
+| **[[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]]** | Async chunk inpainting for any diffusion/flow VLA. |
+| **[[ReinFlow\|NeurIPS-2025-ReinFlow]]** | Online RL fine-tune via learned noise injection. |
 | **DynaGuide** *(Stanford — Shuran Song)* | Latent dynamics model guides pretrained diffusion policies at denoising time toward/away from outcomes; up-weights rare behaviors. |
 | **AC-DiT** *(PKU)* | Mobile-to-body conditioning + perception-aware 2D/3D fusion for mobile manipulation. |
 | **Two-Steps Diffusion Policy** | Genetic denoising → 2-step diffusion competitive at 5 NFE. |
@@ -100,8 +100,8 @@ flowchart LR
 
 | Paper | Novelty |
 |---|---|
-| **[[DreamVLA|NeurIPS-2025-DreamVLA]]** | Multi-modal world-knowledge forecasting as inverse-dynamics signal. |
-| **[[VideoVLA|NeurIPS-2025-VideoVLA]]** | Multimodal DiT jointly predicts action chunks + future video; imagined futures correlate with task success. |
+| **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** | Multi-modal world-knowledge forecasting as inverse-dynamics signal. |
+| **[[VideoVLA\|NeurIPS-2025-VideoVLA]]** | Multimodal DiT jointly predicts action chunks + future video; imagined futures correlate with task success. |
 | **SAMPO** | Scale-wise intra-frame AR fused with temporal causal decoding for generative world models. |
 | **OSVI-WM** | End-to-end learned world model for **one-shot visual imitation** on unseen tasks — no pretraining. |
 | **RLVR-World** *(THUML)* | RL-with-verifiable-rewards for world-model quality (optimizes transition-prediction directly, not just likelihood). |
@@ -114,9 +114,9 @@ This cluster is **new at NeurIPS 2025** — VLA-specific safety had not formed a
 
 | Paper | Novelty |
 |---|---|
-| **[[SafeVLA|NeurIPS-2025-SafeVLA]]** *(Spotlight, PKU-Alignment)* | Constrained-learning safety alignment via CMDPs (Integrated Safety Approach, ISA). −83.58% violations, +3.85% task success. OOD-robust. |
+| **[[SafeVLA\|NeurIPS-2025-SafeVLA]]** *(Spotlight, PKU-Alignment)* | Constrained-learning safety alignment via CMDPs (Integrated Safety Approach, ISA). −83.58% violations, +3.85% task success. OOD-robust. |
 | **SAFE** | Task-generic failure detector from VLA internal features; tested on OpenVLA, π0, π0-FAST. Conformal prediction trade-off. |
-| **[[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]** *(Spotlight, Stanford — Sun & Song)* | Expert latent embeddings as implicit barrier; dynamics model optimizes future latents to stay on-manifold. Decouples imitation from OOD recovery. |
+| **[[Latent Policy Barrier\|NeurIPS-2025-Latent-Policy-Barrier]]** *(Spotlight, Stanford — Sun & Song)* | Expert latent embeddings as implicit barrier; dynamics model optimizes future latents to stay on-manifold. Decouples imitation from OOD recovery. |
 
 ---
 
@@ -138,7 +138,7 @@ This cluster is **new at NeurIPS 2025** — VLA-specific safety had not formed a
 
 | Paper | Size / content |
 |---|---|
-| **[[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight, Berkeley — Goldberg)* | **684,710 VQA** from 463 scenes / 3,396 tasks / 176k real robot trajectories. Uses end-effector pose + gripper + force as non-visual ground-truth. |
+| **[[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight, Berkeley — Goldberg)* | **684,710 VQA** from 463 scenes / 3,396 tasks / 176k real robot trajectories. Uses end-effector pose + gripper + force as non-visual ground-truth. |
 | **Impromptu VLA** | **80k curated corner-case driving clips** (from 2M source) with planning-oriented QA. Improves NeuroNCAP closed-loop + nuScenes L2. |
 | **HumanoidGen** | LLM-synthesized dex bimanual task suite |
 | **DexFlyWheel** | 2000+ dex demos, digital-twin sim-to-real |
@@ -173,29 +173,29 @@ NeurIPS 2025 sits chronologically between CoRL 2025 (Sept) and ICLR 2026 (Apr). 
 
 | CoRL 2025 seed | NeurIPS 2025 descendant |
 |---|---|
-| **[[π0.5|CoRL-2025-pi05]]** (Oral, co-training + hierarchical) | **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight)* — same recipe, formalized |
-| **[[DSRL|CoRL-2025-DSRL]]** (RL in noise-latent space) | **[[ReinFlow|NeurIPS-2025-ReinFlow]]** — extends to flow matching + π0 / π0.5 / GR00T targets |
-| **[[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]]** | **[[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]** — async chunk inpainting variant |
-| **[[ECoT-Lite|CoRL-2025-ECoT-Lite]]** | **[[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]** + **Robot-R1** + **[[ThinkAct|NeurIPS-2025-ThinkAct]]** — full CoT for actions |
-| **[[DreamGen|CoRL-2025-DreamGen]]** | **[[DreamVLA|NeurIPS-2025-DreamVLA]]** + **[[VideoVLA|NeurIPS-2025-VideoVLA]]** — video-as-supervision matures |
-| **[[RoboMonkey|CoRL-2025-RoboMonkey]]** (test-time scaling) | **SAFE** — failure detection on the same OpenVLA / π0 / π0-FAST targets |
-| **[[X-Sim|CoRL-2025-X-Sim]]** | **DexFlyWheel** — sim-to-real self-improving variant |
-| **[[ManipBench|CoRL-2025-ManipBench]]** | **[[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight)* — larger VQA dataset from real robot trajectories |
+| **[[π0.5\|CoRL-2025-pi05]]** (Oral, co-training + hierarchical) | **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** *(Spotlight)* — same recipe, formalized |
+| **[[DSRL\|CoRL-2025-DSRL]]** (RL in noise-latent space) | **[[ReinFlow\|NeurIPS-2025-ReinFlow]]** — extends to flow matching + π0 / π0.5 / GR00T targets |
+| **[[Streaming Flow Policy\|CoRL-2025-Streaming-Flow-Policy]]** | **[[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]]** — async chunk inpainting variant |
+| **[[ECoT-Lite\|CoRL-2025-ECoT-Lite]]** | **[[Chain-of-Action\|NeurIPS-2025-Chain-of-Action]]** + **Robot-R1** + **[[ThinkAct\|NeurIPS-2025-ThinkAct]]** — full CoT for actions |
+| **[[DreamGen\|CoRL-2025-DreamGen]]** | **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** + **[[VideoVLA\|NeurIPS-2025-VideoVLA]]** — video-as-supervision matures |
+| **[[RoboMonkey\|CoRL-2025-RoboMonkey]]** (test-time scaling) | **SAFE** — failure detection on the same OpenVLA / π0 / π0-FAST targets |
+| **[[X-Sim\|CoRL-2025-X-Sim]]** | **DexFlyWheel** — sim-to-real self-improving variant |
+| **[[ManipBench\|CoRL-2025-ManipBench]]** | **[[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]]** *(Spotlight)* — larger VQA dataset from real robot trajectories |
 
 ### NeurIPS 2025 → ICLR 2026 (forward lineage)
 
 | NeurIPS 2025 seed | ICLR 2026 descendant |
 |---|---|
-| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** | [[π0.6|PI-pi06]] → [[π*0.6 + RECAP|PI-RECAP]] → [[π0.7|PI-pi07]] |
-| **[[ThinkAct|NeurIPS-2025-ThinkAct]]** / **[[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]** / **[[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]** | [[HAMLET|ICLR-2026-HAMLET]], [[InstructVLA|ICLR-2026-InstructVLA]], [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] |
-| **[[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]** + **Robot-R1** + **[[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]** | [[Embodied-R1|ICLR-2026-Embodied-R1]], [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT|ICLR-2026-VLA-RFT]], [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]], [[RL Tokens|ICLR-2026-RL-Tokens]] |
-| **[[DreamVLA|NeurIPS-2025-DreamVLA]]** + **[[VideoVLA|NeurIPS-2025-VideoVLA]]** + **SAMPO** | [[Ctrl-World|ICLR-2026-Ctrl-World]], [[Cosmos Policy|ICLR-2026-Cosmos-Policy]], [[WorldGym|ICLR-2026-WorldGym]] |
-| **[[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]]** + **[[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]** + **CogVLA** | [[FASTER|ICLR-2026-FASTER]], [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA|ICLR-2026-dVLA]], [[DIVA & Fast-dVLA|ICLR-2026-DIVA-Fast-dVLA]] |
-| **[[VLA-OS|NeurIPS-2025-VLA-OS]]** | [[UniVLA|ICLR-2026-UniVLA]], [[X-VLA|ICLR-2026-X-VLA]], [[HyperVLA|ICLR-2026-HyperVLA]], [[VLM4VLA|ICLR-2026-VLM4VLA]] |
-| **[[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]** + **Impromptu VLA** | [[RoboCasa365|ICLR-2026-RoboCasa365]], [[RoboArena ∞|ICLR-2026-RoboArena]], [[EgoDex|ICLR-2026-EgoDex]] |
-| **CR-DAgger** + **APO** | [[Hybrid Training|ICLR-2026-Hybrid-Training]], [[PLD|ICLR-2026-PLD]] |
-| **AC-DiT** + **OWMM-Agent** | [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]], [[OmniSAT|ICLR-2026-OmniSAT]] |
-| **[[SafeVLA|NeurIPS-2025-SafeVLA]]** + **SAFE** + **[[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]** | No 1:1 ICLR 2026 mirror yet — the safety sub-literature seeded here is still maturing. Likely follow-ups at ICLR 2027 / NeurIPS 2026. |
+| **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** | [[π0.6\|PI-pi06]] → [[π*0.6 + RECAP\|PI-RECAP]] → [[π0.7\|PI-pi07]] |
+| **[[ThinkAct\|NeurIPS-2025-ThinkAct]]** / **[[ChatVLA-2\|NeurIPS-2025-ChatVLA-2]]** / **[[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]]** | [[HAMLET\|ICLR-2026-HAMLET]], [[InstructVLA\|ICLR-2026-InstructVLA]], [[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]], [[HiMoE-VLA\|ICLR-2026-HiMoE-VLA]] |
+| **[[Chain-of-Action\|NeurIPS-2025-Chain-of-Action]]** + **Robot-R1** + **[[What-Can-RL-Bring\|NeurIPS-2025-What-Can-RL-Bring]]** | [[Embodied-R1\|ICLR-2026-Embodied-R1]], [[SimpleVLA-RL\|ICLR-2026-SimpleVLA-RL]], [[VLA-RFT\|ICLR-2026-VLA-RFT]], [[Stage-Aware RL\|ICLR-2026-Stage-Aware-RL]], [[RL Tokens\|ICLR-2026-RL-Tokens]] |
+| **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** + **[[VideoVLA\|NeurIPS-2025-VideoVLA]]** + **SAMPO** | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[WorldGym\|ICLR-2026-WorldGym]] |
+| **[[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]]** + **[[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]]** + **CogVLA** | [[FASTER\|ICLR-2026-FASTER]], [[Discrete Diffusion VLA\|ICLR-2026-Discrete-Diffusion-VLA]], [[Unified Diffusion VLA\|ICLR-2026-Unified-Diffusion-VLA]], [[dVLA\|ICLR-2026-dVLA]], [[DIVA & Fast-dVLA\|ICLR-2026-DIVA-Fast-dVLA]] |
+| **[[VLA-OS\|NeurIPS-2025-VLA-OS]]** | [[UniVLA\|ICLR-2026-UniVLA]], [[X-VLA\|ICLR-2026-X-VLA]], [[HyperVLA\|ICLR-2026-HyperVLA]], [[VLM4VLA\|ICLR-2026-VLM4VLA]] |
+| **[[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]]** + **Impromptu VLA** | [[RoboCasa365\|ICLR-2026-RoboCasa365]], [[RoboArena ∞\|ICLR-2026-RoboArena]], [[EgoDex\|ICLR-2026-EgoDex]] |
+| **CR-DAgger** + **APO** | [[Hybrid Training\|ICLR-2026-Hybrid-Training]], [[PLD\|ICLR-2026-PLD]] |
+| **AC-DiT** + **OWMM-Agent** | [[WholeBodyVLA\|ICLR-2026-WholeBodyVLA]], [[OmniSAT\|ICLR-2026-OmniSAT]] |
+| **[[SafeVLA\|NeurIPS-2025-SafeVLA]]** + **SAFE** + **[[Latent Policy Barrier\|NeurIPS-2025-Latent-Policy-Barrier]]** | No 1:1 ICLR 2026 mirror yet — the safety sub-literature seeded here is still maturing. Likely follow-ups at ICLR 2027 / NeurIPS 2026. |
 
 ---
 
@@ -203,14 +203,14 @@ NeurIPS 2025 sits chronologically between CoRL 2025 (Sept) and ICLR 2026 (Apr). 
 
 | Priority | Papers |
 |---|---|
-| **Must read** | [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]] *(Spotlight)*, [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]], [[DreamVLA|NeurIPS-2025-DreamVLA]], [[ThinkAct|NeurIPS-2025-ThinkAct]] |
-| Spotlights | [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]], [[SafeVLA|NeurIPS-2025-SafeVLA]], [[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]], [[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]] |
-| Architecture | [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]], [[DreamVLA|NeurIPS-2025-DreamVLA]], [[VLA-OS|NeurIPS-2025-VLA-OS]], [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]], [[Chain-of-Action|NeurIPS-2025-Chain-of-Action]] |
-| Training / Efficiency | [[Knowledge Insulation|NeurIPS-2025-Knowledge-Insulation]], [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]] |
-| RL for VLA | [[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]], [[ReinFlow|NeurIPS-2025-ReinFlow]] |
-| World models | [[DreamVLA|NeurIPS-2025-DreamVLA]], [[VideoVLA|NeurIPS-2025-VideoVLA]] |
-| Safety | [[SafeVLA|NeurIPS-2025-SafeVLA]], [[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]] |
-| Data | [[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]] |
+| **Must read** | [[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]] *(Spotlight)*, [[ChatVLA-2\|NeurIPS-2025-ChatVLA-2]], [[DreamVLA\|NeurIPS-2025-DreamVLA]], [[ThinkAct\|NeurIPS-2025-ThinkAct]] |
+| Spotlights | [[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]], [[SafeVLA\|NeurIPS-2025-SafeVLA]], [[Latent Policy Barrier\|NeurIPS-2025-Latent-Policy-Barrier]], [[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]] |
+| Architecture | [[ChatVLA-2\|NeurIPS-2025-ChatVLA-2]], [[DreamVLA\|NeurIPS-2025-DreamVLA]], [[VLA-OS\|NeurIPS-2025-VLA-OS]], [[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]], [[Chain-of-Action\|NeurIPS-2025-Chain-of-Action]] |
+| Training / Efficiency | [[Knowledge Insulation\|NeurIPS-2025-Knowledge-Insulation]], [[Real-Time Chunking\|NeurIPS-2025-Real-Time-Chunking]] |
+| RL for VLA | [[What-Can-RL-Bring\|NeurIPS-2025-What-Can-RL-Bring]], [[ReinFlow\|NeurIPS-2025-ReinFlow]] |
+| World models | [[DreamVLA\|NeurIPS-2025-DreamVLA]], [[VideoVLA\|NeurIPS-2025-VideoVLA]] |
+| Safety | [[SafeVLA\|NeurIPS-2025-SafeVLA]], [[Latent Policy Barrier\|NeurIPS-2025-Latent-Policy-Barrier]] |
+| Data | [[Robo2VLM-1\|NeurIPS-2025-Robo2VLM-1]] |
 
 ---
 

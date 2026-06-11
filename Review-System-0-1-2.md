@@ -76,7 +76,7 @@ Working definitions used throughout this page:
 | Tier | Function | Typical realisation | Operating frequency |
 |---|---|---|---|
 | **System 2** | Slow semantic reasoning · scene understanding · task decomposition · language grounding · goal selection | Pretrained VLM (PaliGemma, Eagle-2, Cosmos-Reason, Qwen3-VL, Gemma3-4B), 2B–14B parameters | **1–10 Hz** |
-| **System 1** | Fast intuitive visuomotor policy · maps current observation + S2 latent → action chunk · "the cerebellum" | Diffusion / flow-matching / discrete-diffusion / AR action head, 80M–1B parameters; sometimes the last few VLM blocks ([[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]) | **50–200 Hz** |
+| **System 1** | Fast intuitive visuomotor policy · maps current observation + S2 latent → action chunk · "the cerebellum" | Diffusion / flow-matching / discrete-diffusion / AR action head, 80M–1B parameters; sometimes the last few VLM blocks ([[Fast-in-Slow\|NeurIPS-2025-Fast-in-Slow]]) | **50–200 Hz** |
 | **System 0** | Reflex / safety / sub-policy controller · enforces feasibility, balance, contact dynamics, joint/torque limits · "the spinal cord + brainstem" | Whole-body MPC, RL controller, balance prior, tactile servo, projection-based safety filter | **100 Hz – 1 kHz** |
 
 **The inter-tier interfaces** are where the design space diverges most:
