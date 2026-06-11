@@ -1,6 +1,6 @@
 # In-Depth Review — VLA Architectures
 
-> Compiled April 2026 · Focus: how VLA policies are *structurally* organized — how the VLM connects to the action generator, what objective trains actions, and where novel research directions sit.
+> Compiled April 2026 · **updated June 2026 (ICML 2026)** · Focus: how VLA policies are *structurally* organized — how the VLM connects to the action generator, what objective trains actions, and where novel research directions sit.
 
 This is the canonical "which architecture should I pick?" cross-paper review. Companion reviews: [[RL for VLA|RL]] · [[VLA Memory|Review-VLA-Memory]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · per-paper: [[Review-pi07]] · [[Review-VLM4VLA]].
 
@@ -8,7 +8,7 @@ This is the canonical "which architecture should I pick?" cross-paper review. Co
 
 ## 1. Why architecture matters
 
-Two VLAs with the same data and the same VLM backbone can have wildly different capabilities depending on **how the action head is wired in**. The ICLR 2026 / CoRL 2025 / 2024–2026 arXiv landscape now has ten+ distinct architectural directions — some orthogonal, some competing. Picking the wrong one costs you:
+Two VLAs with the same data and the same VLM backbone can have wildly different capabilities depending on **how the action head is wired in**. The CoRL 2025 → ICLR 2026 → CVPR 2026 → **ICML 2026** landscape now has ten+ distinct architectural directions — some orthogonal, some competing. Picking the wrong one costs you:
 
 - **Inference latency** (AR token-by-token decoding vs. parallel diffusion refinement)
 - **Training stability** (action-head gradients corrupting a VLM is a real failure mode — why Knowledge Insulation exists)
@@ -49,12 +49,27 @@ flowchart TB
   CHOICE -- latency / training cost --> H
   CHOICE -- edge deployment --> I
   CHOICE -- contact-rich / native 3D sensor --> J
-  CHOICE -- "can't choose" --> K
+  CHOICE -- cannot choose --> K
   CHOICE -- 3D-aware from RGB via foundation models --> L
   CHOICE -- unlabeled-video pretraining --> M
 ```
 
 §5 details each category with exemplars, pros, cons, when to pick. **Categories E, L, M are new or expanded in this rebuild** — E now distinguishes five world-model sub-patterns, while L (3D-foundation-aligned) and M (latent-action / video-pretrained) are promoted to full categories given ICLR 2026's volume of papers in each.
+
+---
+
+## 2.5 What's new — ICML 2026 (Jul 2026)
+
+The [[ICML 2026 index|ICML-2026]] (99 manipulation papers, each with an in-depth page) confirms and sharpens the picture above. Architecture-relevant takeaways:
+
+- **The action-representation question got a definitive answer.** [[Demystifying Action Space|ICML-2026-Demystifying-Action-Space]] (13k+ real rollouts) shows **delta > absolute** (only if *chunk-wise* — step-wise integration amplifies prediction noise O(k) vs O(1)), and that **joint-space vs end-effector/SE(3) is complementary**: joint space wins for control stability on a single platform and *improves with scale*, while **EEF wins for cross-embodiment / transfer**. This is the cross-cutting axis under every category here.
+- **Category D (discrete diffusion in the VLM) matured into a real contender.** [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]] reaches 96.5% LIBERO with adaptive decode-order + re-masking — discrete diffusion is now a credible structural alternative to the flow-matching action expert (B).
+- **Category E (world-model-augmented VLA) is now a mature cluster, not a frontier.** [[DUST|ICML-2026-DUST]] (dual-stream diffusion), [[VLAW|ICML-2026-VLAW]] (policy↔world-model co-improvement), [[DreamDojo|ICML-2026-DreamDojo]] (real-time human-video world model) instantiate the E1–E5 sub-patterns at scale.
+- **Category G/M (reasoning + latent action) is going *latent and test-time*.** [[Latent Reasoning VLA|ICML-2026-Latent-Reasoning-VLA]] (−90% latency vs explicit CoT) and [[XR-1|ICLR-2026-XR-1]] (unified vision-motion codes) move CoT out of token space; [[BehaviorVLA|ICML-2026-BehaviorVLA]] adds a causal-Mamba behavior representation.
+- **Category H (efficiency) is the single largest ICML cluster.** [[SpecPrune-VLA|ICML-2026-SpecPrune-VLA]], [[EcoVLA|ICML-2026-EcoVLA]], [[See What Matters|ICML-2026-See-What-Matters]] (−76% FLOPs), and streaming/real-time inference — on-robot deployment is now a first-class architectural concern.
+- **π0 / π0.5 is the universal baseline** every new architecture reports against (the role OpenVLA played in 2024).
+
+> Net: no category was overturned — but **action-representation choice (delta + joint-vs-EEF)** is now established as orthogonal to the head family, **discrete diffusion (D)** earned its seat next to flow-matching (B), and **efficiency (H)** moved from optional to mandatory.
 
 ---
 
@@ -208,35 +223,35 @@ The "world model in a VLA" thread is large enough that the five sub-patterns des
 
 ```mermaid
 flowchart TB
-  subgraph E1[E1 — World model as <b>auxiliary loss</b>]
+  subgraph E1["E1 — World model as auxiliary loss"]
     direction LR
     E1_V[obs] --> E1_VLM[VLM]
     E1_VLM --> E1_AE[action head]
     E1_VLM -. future-frame loss .-> E1_WM[future video prediction]
   end
-  subgraph E2[E2 — World model as <b>data factory</b> for SFT]
+  subgraph E2["E2 — World model as data factory for SFT"]
     direction LR
     E2_LANG[novel prompt] --> E2_VG[video generator]
     E2_VG --> E2_FRAMES[generated rollouts]
     E2_FRAMES -- IDM / re-captioning --> E2_DATA[synthetic action-labeled data]
     E2_DATA --> E2_POL[downstream policy SFT]
   end
-  subgraph E3[E3 — World model as <b>environment</b> for policy optimization]
+  subgraph E3["E3 — World model as environment for policy optimization"]
     direction LR
-    E3_POL[policy π] --> E3_ACT[a_t]
-    E3_ACT --> E3_WM[learned world model<br/>future-frame predictor]
-    E3_WM --> E3_NEXT[ŝ_{t+1} + reward]
+    E3_POL[policy] --> E3_ACT["action a_t"]
+    E3_ACT --> E3_WM["learned world model (future-frame predictor)"]
+    E3_WM --> E3_NEXT["next state + reward"]
     E3_NEXT --> E3_POL
   end
-  subgraph E4[E4 — VAM: video-gen model <b>replaces the VLM</b>]
+  subgraph E4["E4 — VAM: video-gen model replaces the VLM"]
     direction LR
-    E4_OBS[obs + language] --> E4_VID[video-gen backbone<br/>pretrained on web video]
+    E4_OBS[obs + language] --> E4_VID["video-gen backbone (web-video pretrained)"]
     E4_VID --> E4_DEC[small action decoder]
     E4_DEC --> E4_A[action]
   end
-  subgraph E5[E5 — <b>Geometry-first</b>: predict 4D / point cloud → IK]
+  subgraph E5["E5 — Geometry-first: predict 4D / point cloud then IK"]
     direction LR
-    E5_OBS[obs + language] --> E5_GEN[predict future point cloud<br/>or 4D Gaussian]
+    E5_OBS[obs + language] --> E5_GEN["predict future point cloud or 4D Gaussian"]
     E5_GEN --> E5_IK[inverse kinematics / contact search]
     E5_IK --> E5_A[action]
   end
