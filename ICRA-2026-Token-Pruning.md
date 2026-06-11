@@ -12,7 +12,7 @@ The method is called **LightVLA**. Built on OpenVLA-OFT, it learns *which* visua
 flowchart LR
   IMG[Input images] --> ViT[ViT encoder<br/>visual tokens H_v]
   LANG[Language tokens H_l] --> Q
-  ViT --> Q[Query generation<br/>Q = softmax(H_v H_l^T/√D) H_l]
+  ViT --> Q["Query generation<br/>Q = softmax(H_v H_l^T/√D) H_l"]
   Q --> S[Token scoring<br/>S = Q H_v^T / √D]
   S --> GS[Gumbel-softmax selection<br/>hard argmax + soft path<br/>differentiable in backward]
   GS --> KEEP[Keep informative tokens<br/>~78 avg vs full set]

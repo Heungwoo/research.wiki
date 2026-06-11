@@ -19,7 +19,7 @@ flowchart LR
   AT --> Add[Element-wise add]
   MLP --> Add
   Add --> Head[Spatial-Enhanced Action Head<br/>MLP or LSTM]
-  Head --> Act[Action chunk a_t..a_{t+C-1}]
+  Head --> Act["Action chunk a_t..a_{t+C-1}"]
 ```
 
 ## Problem

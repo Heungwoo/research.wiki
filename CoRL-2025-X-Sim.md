@@ -10,7 +10,7 @@
 flowchart LR
   HV[RGBD human video] --> SIM[Real-to-sim:<br/>photorealistic scene +<br/>tracked object trajectories]
   SIM --> RL[RL policy in sim<br/>w/ object-centric rewards]
-  RL --> POL[Distill into image-conditioned<br/>diffusion policy<br/>(randomized views/lighting)]
+  RL --> POL["Distill into image-conditioned<br/>diffusion policy<br/>(randomized views/lighting)"]
   POL --> REAL[Real robot<br/>w/ online domain adaptation]
 ```
 

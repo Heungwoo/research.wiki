@@ -9,7 +9,7 @@
 flowchart LR
   Obs[Observation] --> E[Policy encoder]
   E --> L[Latent z]
-  L --> ExpertMani[Expert latent manifold<br/>(implicit from demos)]
+  L --> ExpertMani["Expert latent manifold<br/>(implicit from demos)"]
   E -- OOD? --> B{barrier:<br/>stay on manifold}
   B -- dynamics model --> Future[Optimize future latents<br/>to return to manifold]
   Future --> A[Action]

@@ -11,7 +11,7 @@ flowchart LR
   Real[Real robot data] --> WM[Train data-driven<br/>controllable world model]
   Pol[Policy] --> Sim[Rollout INSIDE world model]
   WM --> Sim
-  Sim --> Vr[Verified reward:<br/>−(L1 + LPIPS) of rollout frames<br/>vs goal-achieving reference frames]
+  Sim --> Vr["Verified reward:<br/>−(L1 + LPIPS) of rollout frames<br/>vs goal-achieving reference frames"]
   Vr --> Grad[GRPO policy gradient]
   Grad --> Pol
   note[No real rollouts<br/>No physics simulator<br/>No sim-to-real gap]:::n

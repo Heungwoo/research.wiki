@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart LR
-  Demo[Single successful grasp trajectory<br/>{q_t*, p_t*ee-obj}_{t=0..T_D}] --> Editor[Demo Editor π · single-step MDP]
+  Demo["Single successful grasp trajectory<br/>{q_t*, p_t*ee-obj}_{t=0..T_D}"] --> Editor[Demo Editor π · single-step MDP]
   Obs[Initial p_0^ee, p_0^obj, full point cloud c_0^obj<br/>PointNet 128-d → MLP 1024-1024-512-512] --> Editor
   Editor --> Edit[T^ee ∈ SE(3) Δxyz∈[-0.05,0.05]m<br/>Δrpy∈[-1.57,1.57]rad<br/>Δq^G ∈ [-1,1]rad]
   Edit --> Replay[Open-loop replay in IsaacGym<br/>40 sim steps · motion-planned approach]

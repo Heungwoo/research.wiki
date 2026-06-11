@@ -329,9 +329,9 @@ The N1 paper (§4) introduced a three-tier blueprint that every subsequent relea
 
 ```mermaid
 flowchart TB
-  WV["<b>Base: web + human ego-video</b><br/>7 ego-video datasets<br/>VQ-VAE latent actions<br/>unlabeled, pseudo-actions"]
-  SIM["<b>Middle: synthetic</b><br/>780k DexMimicGen sim traj<br/>~6,500h equivalent<br/>+ 827h neural trajectories<br/>action-labeled, cheap to scale"]
-  ROBOT["<b>Peak: real robot teleop</b><br/>88h GR-1 teleop<br/>+ OpenX embodiments<br/>+ 140k AgiBot-Alpha<br/>action-labeled, grounded, scarce"]
+  WV["Base: web + human ego-video<br/>7 ego-video datasets<br/>VQ-VAE latent actions<br/>unlabeled, pseudo-actions"]
+  SIM["Middle: synthetic<br/>780k DexMimicGen sim traj<br/>~6,500h equivalent<br/>+ 827h neural trajectories<br/>action-labeled, cheap to scale"]
+  ROBOT["Peak: real robot teleop<br/>88h GR-1 teleop<br/>+ OpenX embodiments<br/>+ 140k AgiBot-Alpha<br/>action-labeled, grounded, scarce"]
   WV --> SIM --> ROBOT
   classDef base fill:#e8f5e9,stroke:#2e7d32,color:#000
   classDef mid fill:#fff3e0,stroke:#ef6c00,color:#000

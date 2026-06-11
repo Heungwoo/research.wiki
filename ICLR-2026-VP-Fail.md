@@ -18,7 +18,7 @@ flowchart LR
   end
   SUP --> FAIL[Policy fails when vision is<br/>actually required]
   subgraph GAP[GAP: Gradient Adjustment with Phase-guidance]
-    EST[Use proprioception to estimate<br/>P(timestep in motion-transition phase)]
+    EST["Use proprioception to estimate<br/>P(timestep in motion-transition phase)"]
     EST --> ADJ[Reduce proprioception gradient<br/>magnitude by estimated probability]
     ADJ --> BAL[Dynamic vision-proprioception collaboration]
   end

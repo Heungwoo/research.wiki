@@ -27,7 +27,7 @@ flowchart LR
     Enc --> XEnc
     XEnc --> MLP2[2-layer MLP] --> DiffH[Diffusion action head<br/>DDPM train, DDIM infer]
     State[Robot state q_t] --> XEnc
-    DiffH --> Act[Action chunk a_t..a_{t+H-1}]
+    DiffH --> Act["Action chunk a_t..a_{t+H-1}"]
   end
 ```
 

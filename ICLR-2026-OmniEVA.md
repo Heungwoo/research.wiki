@@ -21,7 +21,7 @@ flowchart LR
   ST --> Concat[Concat<br/>1024+384]
   AvgP --> Concat
   Concat --> MLP[2-layer MLP · hidden 256] --> Logits[V^g ∈ R²]
-  Logits --> Gumbel[Gumbel-Softmax · hard gating g ∈ {0,1}]
+  Logits --> Gumbel["Gumbel-Softmax · hard gating g ∈ {0,1}"]
   ViT --> Hybrid[V_hybrid = V^I + g · V^p]
   P3D --> Hybrid
   Hybrid --> LLM[InternVL3-8B LLM]

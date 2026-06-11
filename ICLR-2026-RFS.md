@@ -16,7 +16,7 @@ flowchart LR
   Noise --> Base
   Base --> Sum((+))
   Res --> Sum
-  Sum --> Act[Final action<br/>a = Des(s, a₀, v_θ) + a_r]
+  Sum --> Act["Final action<br/>a = Des(s, a₀, v_θ) + a_r"]
 ```
 
 ## Problem

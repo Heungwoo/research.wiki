@@ -11,7 +11,7 @@
 flowchart LR
   subgraph High[High-level Planner: 2D point flow]
     Vid[Action-free videos D_h<br/>~300 demos/task] --> CT[CoTracker / video tracker Φ]
-    CT --> Lbl[Trace labels p_{t+1:t+H}]
+    CT --> Lbl["Trace labels p_{t+1:t+H}"]
     Lbl --> TT[Track-Transformer F_flow<br/>ATM-style multi-modal transformer]
     Img[Current frame o_t] --> TT
     Sample[Task-centric sampler:<br/>random points on end-effector + objects<br/>16 / 8 / 8 / 16 per task] --> TT
@@ -20,11 +20,11 @@ flowchart LR
     TT --> Subgoal[Subgoal G_t = future H point trajectories]
     Subgoal --> Pol[Transformer policy<br/>spatial CLS + proprio + action CLS<br/>chunk size = 5, frame stack = 2]
     Img --> Pol
-    Pol --> Act[Action chunk a_{t:t+5}]
+    Pol --> Act["Action chunk a_{t:t+5}"]
   end
   Act --> Env[Environment]
-  Env --> Rollout[Online rollout τ = {o, a}_{1:T}<br/>Gaussian exploration σ=0.1]
-  Rollout --> Hind[Hindsight relabel:<br/>compute ACHIEVED flow via Φ<br/>store ot, at, achieved p_{t:t+H}]
+  Env --> Rollout["Online rollout τ = {o, a}_{1:T}<br/>Gaussian exploration σ=0.1"]
+  Rollout --> Hind["Hindsight relabel:<br/>compute ACHIEVED flow via Φ<br/>store ot, at, achieved p_{t:t+H}"]
   Hind --> Buf[Replay buffer D_r]
   Buf --> Pol
 ```

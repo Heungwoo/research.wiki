@@ -9,7 +9,7 @@
 
 ```mermaid
 flowchart LR
-  VD[Pretrained DynamiCrafter<br/>1.1B U-Net video diffusion] --> Caus[Causalization<br/>1) Causal mask on temporal attn<br/>2) Extrapolative weight transfer<br/>   for temporal conv]
+  VD[Pretrained DynamiCrafter<br/>1.1B U-Net video diffusion] --> Caus["Causalization<br/>1) Causal mask on temporal attn<br/>2) Extrapolative weight transfer<br/>   for temporal conv"]
   Caus --> DF[Diffusion Forcing<br/>k_t ~ U 0,K independently per frame]
   DF --> CAI[Causal Action Injection<br/>per-frame action embed via MLP]
   CAI --> CAG[Causal Action Guidance<br/>action dropout p +<br/>classifier-free ε_guided = 1+λ ε_cond − λ ε_uncond]

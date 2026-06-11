@@ -18,7 +18,7 @@ flowchart LR
     B --> S[Static region]
     B --> W[Sliding region]
     B --> D[Dynamic region]
-    S & W & D --> C[O(1) KV-cache update]
+    S & W & D --> C["O(1) KV-cache update"]
     C --> N[AdaRMSNorm]
     N --> P[Async pipeline]
     P --> O[50Hz streaming actions]

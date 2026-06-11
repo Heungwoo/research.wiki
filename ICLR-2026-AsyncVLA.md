@@ -11,7 +11,7 @@
 ```mermaid
 flowchart LR
   subgraph Remote[Remote workstation · RTX 4090]
-    OBS1[Past observation I_{t-k}] --> BVLA
+    OBS1["Past observation I_{t-k}"] --> BVLA
     INST[Language / 2D-pose goal] --> BVLA[OmniVLA<br/>8.26B params · 5 Hz]
     BVLA -- delayed action token<br/>embeddings via WiFi --> NET((WiFi · 0.28–6.0 s))
   end
