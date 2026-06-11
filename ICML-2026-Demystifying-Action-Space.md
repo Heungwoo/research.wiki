@@ -5,6 +5,8 @@
 > **Affiliations:** Tsinghua (IAIR/Wuxi)
 > **Traction (2026-06-09):** 1 citation (arXiv preprint)
 
+> 📖 **In-depth review** (taxonomy, EEF-vs-joint verdict, full findings, figures): **[[Review-Demystifying-Action-Space]]**
+
 ## Problem
 The action space fundamentally shapes the optimization landscape of imitation-based manipulation policy learning, yet while the field has poured effort into scaling data and model capacity, action-space choices remain guided by ad-hoc heuristics or legacy designs. This leaves an ambiguous understanding of what action representations are actually good and why.
 

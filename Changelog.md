@@ -4,6 +4,7 @@ Reverse-chronological log of page additions and major updates to this wiki. Date
 
 ## 2026-06
 
+- **2026-06-11** — [[Action Space: EEF vs Joint (in-depth)|Review-Demystifying-Action-Space]] — taxonomy (joint vs EEF · absolute vs delta · chunking), the EEF-vs-joint verdict, and the O(k)-vs-O(1) chunk-wise-delta result.
 - **2026-06-11** — [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] — cross-paper review of StarVLA (Lego-modular) vs TRI VLA Foundry (LLM→VLM→VLA); structure, supported features, pros/cons.
 - **2026-06-10** — [[RoboMME (in-depth)|Review-RoboMME]] — memory-implementation breakdown (3 representations × 3 integration mechanisms on π0.5), full results tables, and the FrameSamp+Modulator code analysis.
 - **2026-06-08** — [[ICML 2026 index|ICML-2026]] — 99 manipulation papers in 10 categories (abstract-verified), the 🏅 Top-20 synthesized ranking, and 16 new per-paper pages.

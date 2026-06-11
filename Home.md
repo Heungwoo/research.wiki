@@ -97,7 +97,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 - [[AsyncVLA|Review-AsyncVLA]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]
 
 ### Data / Training / Evaluation
-- [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[VLM4VLA|Review-VLM4VLA]] · [[RoboMME (memory benchmark)|Review-RoboMME]]
+- [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[VLM4VLA|Review-VLM4VLA]] · [[RoboMME (memory benchmark)|Review-RoboMME]] · [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]]
 
 ### Systems / World-model
 - [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]]
