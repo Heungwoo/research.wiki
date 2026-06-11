@@ -5,6 +5,8 @@
 > **Affiliations:** University of Michigan, Stanford University, Figure AI
 > **Traction (2026-06):** 6 citations (arXiv)
 
+> 📖 **In-depth review** with the memory-implementation breakdown, full results tables, and the FrameSamp+Modulator code analysis: **[[Review-RoboMME]]**
+
 ![RoboMME is a large-scale robotic benchmark for evaluating memory in long-horizon, history-dependent manipulation (Figure 1 from Dai et al., 2026)](assets/RoboMME_fig1_overview.png)
 
 ## Problem
