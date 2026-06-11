@@ -1,0 +1,35 @@
+# Changelog
+
+Reverse-chronological log of page additions and major updates to this wiki. Dates are page-addition dates; **month-level** where the exact day is approximate. Back to [[Home]].
+
+## 2026-06
+
+- **2026-06-11** — [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] — cross-paper review of StarVLA (Lego-modular) vs TRI VLA Foundry (LLM→VLM→VLA); structure, supported features, pros/cons.
+- **2026-06-10** — [[RoboMME (in-depth)|Review-RoboMME]] — memory-implementation breakdown (3 representations × 3 integration mechanisms on π0.5), full results tables, and the FrameSamp+Modulator code analysis.
+- **2026-06-08** — [[ICML 2026 index|ICML-2026]] — 99 manipulation papers in 10 categories (abstract-verified), the 🏅 Top-20 synthesized ranking, and 16 new per-paper pages.
+- **2026-06** — [[Qwen-VLA|Review-Qwen-VLA]] — the Qwen team's first dedicated VLA.
+- **2026-06** — [[DuoCore-FS|Review-DuoCore-FS]] — Astribot's parallel fast-slow whole-body stack.
+- **2026-06** — [[Tactile VLA|Review-Tactile-VLA]] — touch/force-grounded VLAs: architecture × sensor hardware × 2026 trends.
+- **2026-06** — [[World Models|Review-World-Models]] — model-centric robotics world-model taxonomy (incl. WM + inverse-dynamics).
+- **2026-06** — [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark.
+
+## 2026-05
+
+- [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]] — Vienna; record 5,088 submissions; 728 manip/VLA papers; deployment/sensor-centric (+12 topic analyses).
+- [[CVPR 2026 Survey|CVPR-2026-VLA-Manipulation-Survey]] — Denver; VLA is now the modal manipulation contribution (+29 per-paper pages).
+- [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[AsyncVLA|Review-AsyncVLA]] · [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[Steerable Policies|Review-Steerable-Policies]] · [[GR00T N1→N1.7|Review-GR00T-Series]].
+- [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] — visuo-tactile world model.
+- [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] · [[System 0/1/2|Review-System-0-1-2]] · [[VLA Attention|Review-VLA-Attention]] · [[ML foundations|ML]].
+
+## Earlier (2026-Q1 and before)
+
+- Per-paper / per-series deep-dives: [[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π Series Evolution|pi-series-evolution]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[VLM4VLA|Review-VLM4VLA]].
+- Core topic reviews: [[VLA Architectures|Review-VLA-Architecture]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]] · [[VLA Memory|Review-VLA-Memory]] · [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[RL for VLA|RL]].
+- Venue surveys: [[NeurIPS 2025|NeurIPS-2025-VLA-Manipulation-Survey]] · [[CoRL 2025|CoRL-2025-VLA-Manipulation-Survey]] · [[IROS 2025|IROS-2025-VLA-Manipulation-Survey]] · [[ICLR 2026|ICLR-2026-VLA-Manipulation-Survey]] · [[CVPR 2025|CVPR-2025-VLA-Manipulation-Survey]].
+- Foundational references: [[OpenVLA|CoRL-2024-OpenVLA]] · [[ReKep|CoRL-2024-ReKep]] · [[AgiBot World Colosseo|IROS-2025-AgiBot-World]] · [[RoboBrain 2.0|RoboBrain-2]].
+
+---
+
+*How to maintain:* when adding a page, prepend a dated bullet under the current month. Use exact `YYYY-MM-DD` when known, else `YYYY-MM`. Keep [[Home]] §2 to the ~6 most recent; everything else lives here.
+
+← Back to [[Home]]

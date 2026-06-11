@@ -1,74 +1,139 @@
-# VLA / Manipulation Research Wiki
+# VLA / Robot AI Research Review Wiki
 
-A living survey of recent **Vision-Language-Action (VLA)** and **robot-manipulation** papers — browsable by **conference** or by **in-depth cross-paper review**. Full navigation is in the sidebar; this page is a lean index.
+A living research wiki for **Vision-Language-Action models, robot manipulation, humanoid intelligence, tactile/force interaction, world models, and robot-AI systems**.
 
-> **Start here:** [[VLA Architectures review|Review-VLA-Architecture]] ("which architecture?") · latest [[ICRA 2026 survey|ICRA-2026-VLA-Manipulation-Survey]] · [[π series evolution|pi-series-evolution]] (the 2026 production baseline).
->
-> 🕸️ **[[View as knowledge graph|Knowledge-Graph]]** — a visual, clickable map of how the pages connect.
+*286 pages · 7 venues · ~14 cross-paper reviews · updated 2026-06-11. The sidebar holds full navigation; this page routes you to the right entry.*
 
-## Conferences
+> **Start here:**
+> - [[VLA Architectures|Review-VLA-Architecture]] — choose the model family / action decoder
+> - [[π Series Evolution|pi-series-evolution]] — production-oriented VLA baseline evolution
+> - [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]] — latest large-scale venue survey
+> - 🕸️ [[Knowledge Graph|Knowledge-Graph]] — visual map of topics and papers
 
-| Venue | Status |
-|---|---|
-| [[ICLR]] | 2026 survey |
-| [[NeurIPS]] | 2025 survey |
-| [[CVPR]] | 2026 + 2025 surveys |
-| [[CoRL]] | 2025 survey |
-| [[IROS]] | 2025 survey |
-| [[ICRA]] | 2026 survey |
-| [[ICML]] | [[2026 index|ICML-2026]] 🆕 — 99 manipulation papers |
+---
 
-## Cross-paper reviews (topic landings)
+## 1. Research Decision Map
 
+| Question | Go to | Why it matters |
+|---|---|---|
+| Which VLA architecture should we use? | [VLA Architectures](Review-VLA-Architecture) | Decoder, action representation, VLM–action coupling |
+| How should the VLM connect to the action expert? | [VLM↔Action Connection](Review-VLM-Action-Connection) | Early fusion, cross-attention, adapter, expert design |
+| How should attention / KV-cache be designed? | [VLA Attention](Review-VLA-Attention) | Runtime, memory, streaming, RTC compatibility |
+| How do we make inference real-time / faster? | [VLA Attention](Review-VLA-Attention) · [Fast-in-Slow](Review-Fast-in-Slow) | Async / dual-rate decoding, streaming inference |
+| How do we handle long-horizon tasks? | [VLA Memory](Review-VLA-Memory) · [System 0/1/2](Review-System-0-1-2) | Memory, planning, task decomposition |
+| Do world models help VLA? | [World Models](Review-World-Models) · [WAM vs VLA Robustness](Review-WAM-vs-VLA-Robustness) | Prediction, robustness, sim/real reasoning |
+| How do we improve dexterous manipulation? | [Dexterous Manipulation](Review-Dexterous-Manipulation) · [Tactile VLA](Review-Tactile-VLA) | Hand, tactile, force, in-hand manipulation |
+| How do we generalize across robots? | [Cross-Embodiment](Review-Cross-Embodiment) | Embodiment transfer, unified policies |
+| Which training framework / codebase? | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA (modular) vs TRI VLA Foundry (full pipeline) |
+
+---
+
+## 2. Latest Updates
+
+*Newest first. Full history → [[Changelog]].*
+
+| Date | Page | Why it was added |
+|---|---|---|
+| 2026-06-11 | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA vs TRI VLA Foundry — structure, pros/cons |
+| 2026-06-10 | [RoboMME (in-depth)](Review-RoboMME) | Memory implementation breakdown + full results |
+| 2026-06-08 | [ICML 2026 index](ICML-2026) | 99 manipulation papers + 🏅 Top-20 + 16 pages |
+| 2026-06 | [Qwen-VLA](Review-Qwen-VLA) | Qwen team's first dedicated VLA |
+| 2026-06 | [Tactile VLA](Review-Tactile-VLA) | Sensor + architecture trend review |
+| 2026-06 | [World Models](Review-World-Models) | Robotics world-model taxonomy |
+
+---
+
+## 3. Core Topic Reviews
+
+*Cross-paper landings — taxonomy, comparison tables, and a decision guide each.*
+
+### VLA Core
 - [[VLA Architectures|Review-VLA-Architecture]] — 13 action-decoder categories; the canonical "what architecture?" review
-- [[World Models|Review-World-Models]] 🆕 — what a world model predicts × how robotics uses it; pros/cons per family
 - [[VLM↔Action Connection|Review-VLM-Action-Connection]] — 7 ways the VLM conditions the action expert
 - [[VLA Attention|Review-VLA-Attention]] — per-family attention masks (π · GR00T · StarVLA · Qwen-VL)
-- [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
-- [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT (+ ICRA 2026)
 - [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide
-- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies (AnyBody falsifier)
 - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
+
+### Learning & Training
+- [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT
+- [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] 🆕 — StarVLA (Lego-modular) vs TRI VLA Foundry (LLM→VLM→VLA)
+
+### Robot Capability & Sensing
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
-- [[Tactile VLA|Review-Tactile-VLA]] 🆕 — how touch enters the policy × sensor hardware × ICRA/ICLR/CVPR 2026 trends
-- [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — controlled world-model-vs-VLA benchmark
+- [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × 2026 trends
+- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies (AnyBody falsifier)
+- [[World Models|Review-World-Models]] — what a world model predicts × how robotics uses it
+- [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
+
+### Evaluation & Robustness
+- [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
 
 **ML foundations:** [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]
 
-## Per-paper / per-series deep-dives
+---
 
-[[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π series evolution|pi-series-evolution]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[Steerable Policies|Review-Steerable-Policies]] · [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[AsyncVLA|Review-AsyncVLA]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[VLM4VLA|Review-VLM4VLA]]
+## 4. Conference Surveys
 
-## Surveys
+| Venue | Year | Survey / Index | Focus |
+|---|---:|---|---|
+| [ICRA](ICRA) | 2026 | [Survey](ICRA-2026-VLA-Manipulation-Survey) | Manipulation, deployment, sensors (728 papers) |
+| [CVPR](CVPR) | 2026 / 25 | [2026](CVPR-2026-VLA-Manipulation-Survey) · [2025](CVPR-2025-VLA-Manipulation-Survey) | Vision-first VLA / robot perception |
+| [ICLR](ICLR) | 2026 | [Survey](ICLR-2026-VLA-Manipulation-Survey) | Learning methods, representation (~211 papers) |
+| [NeurIPS](NeurIPS) | 2025 | [Survey](NeurIPS-2025-VLA-Manipulation-Survey) | Foundation-model training methods |
+| [CoRL](CoRL) | 2025 | [Survey](CoRL-2025-VLA-Manipulation-Survey) | Robot learning / VLA benchmarks |
+| [IROS](IROS) | 2025 | [Survey](IROS-2025-VLA-Manipulation-Survey) | Hardware, systems, deployment |
+| [ICML](ICML) | 2026 | [Index (99 manip)](ICML-2026) | Manipulation papers at ICML + 🏅 Top-20 |
 
-- 🆕 [[ICRA 2026|ICRA-2026-VLA-Manipulation-Survey]] — Vienna; 5,088 submissions (record); 728 manip/VLA papers; deployment/sensor-centric
-- 🆕 [[CVPR 2026|CVPR-2026-VLA-Manipulation-Survey]] — Denver; VLA is now the modal manipulation contribution
-- [[ICLR 2026|ICLR-2026-VLA-Manipulation-Survey]] — ~211 papers, 8 sections, 11 trend findings
-- [[NeurIPS 2025|NeurIPS-2025-VLA-Manipulation-Survey]] — 33 papers; flagship Knowledge Insulation
-- [[IROS 2025|IROS-2025-VLA-Manipulation-Survey]] — hardware/deployment lens; AgiBot World flagship
-- [[CoRL 2025|CoRL-2025-VLA-Manipulation-Survey]] — π0.5 flagship + 14 standouts
-- [[CVPR 2025|CVPR-2025-VLA-Manipulation-Survey]] — perception-first; CoT-VLA → [[dVLA|ICLR-2026-dVLA]] bridge
+---
 
-## Foundational references
+## 5. Key Paper / Series Deep-Dives
 
-[[OpenVLA|CoRL-2024-OpenVLA]] (open 7B AR baseline) · [[ReKep|CoRL-2024-ReKep]] (training-free keypoint constraints) · [[AgiBot World Colosseo|IROS-2025-AgiBot-World]] (1M+ trajectories) · [[RoboBrain 2.0|RoboBrain-2]] (embodied-reasoning VLM)
+*Per-paper / per-series pages — Problem → Method → Results → Significance.*
 
-## What's new
+### Production / Generalist VLA
+- [[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π Series Evolution|pi-series-evolution]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Qwen-VLA|Review-Qwen-VLA]]
 
-*Newest first — full detail on each linked page.*
+### Action Generation / Runtime
+- [[AsyncVLA|Review-AsyncVLA]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]
 
-- [[Qwen-VLA|Review-Qwen-VLA]] — the Qwen team's first dedicated VLA (May 2026)
-- [[DuoCore-FS|Review-DuoCore-FS]] — Astribot's parallel fast-slow whole-body stack
-- [[Tactile VLA|Review-Tactile-VLA]] — touch/force-grounded VLAs: architecture × sensor HW × 2026 trends
-- [[World Models|Review-World-Models]] — model-centric world-model review (incl. WM + inverse-dynamics)
-- [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled WAM-vs-VLA benchmark
-- [[ICRA 2026 survey|ICRA-2026-VLA-Manipulation-Survey]] — + 12 topic analyses + the full 728-paper list
-- [[CVPR 2026 survey|CVPR-2026-VLA-Manipulation-Survey]] — + 29 per-paper pages
-- [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[AsyncVLA|Review-AsyncVLA]] · [[LBM Co-training|Review-LBM-Cotraining]] · [[Steerable Policies|Review-Steerable-Policies]] · [[GR00T series|Review-GR00T-Series]]
-- [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] · [[System 0/1/2|Review-System-0-1-2]] · [[VLA Attention|Review-VLA-Attention]] · [[ML foundations|ML]]
+### Data / Training / Evaluation
+- [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[VLM4VLA|Review-VLM4VLA]] · [[RoboMME (memory benchmark)|Review-RoboMME]]
 
-## About
+### Systems / World-model
+- [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]]
 
-Per-paper pages follow a fixed format — metadata · mermaid diagram · Problem → Method → Results → Significance · links — and link back to their venue survey. Cross-paper reviews add a taxonomy, full tables, and a decision guide. To add a page, follow `_Paper-Template.md` (path `<Venue>-<Year>-<short-name>.md`).
+---
 
-**Disclaimer.** Summaries are compiled from public listings (conference sites, arXiv, OpenReview, blogs) and are *not* substitutes for the original papers — verify numbers against the source before citing.
+## 6. Foundational References
+
+- [[OpenVLA|CoRL-2024-OpenVLA]] — open autoregressive 7B VLA baseline
+- [[ReKep|CoRL-2024-ReKep]] — training-free keypoint constraints
+- [[AgiBot World Colosseo|IROS-2025-AgiBot-World]] — 1M+ trajectory robot dataset
+- [[RoboBrain 2.0|RoboBrain-2]] — embodied-reasoning VLM
+
+---
+
+## 7. Page Format / Maintenance Rule
+
+**Per-paper pages** follow a fixed format:
+
+1. Metadata (venue · category · affiliations · traction)
+2. Mermaid architecture diagram
+3. Problem
+4. Method
+5. Results
+6. Significance
+7. Links to original paper / code / project
+8. Links back to the venue survey and topic review
+
+**Cross-paper reviews** should include:
+
+1. Taxonomy
+2. Comparison table
+3. Design trade-offs
+4. Recommended decision guide
+5. Open questions
+
+To add a page, follow `_Paper-Template.md` (path `<Venue>-<Year>-<short-name>.md`). Record additions in [[Changelog]].
+
+> **Disclaimer.** Summaries are compiled from public listings (conference sites, arXiv, OpenReview, blogs) and are *not* substitutes for the original papers — verify numbers against the source before citing.
