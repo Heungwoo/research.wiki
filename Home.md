@@ -77,12 +77,12 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 | Venue | Year | Survey / Index | Focus |
 |---|---:|---|---|
 | [ICRA](ICRA) | 2026 | [Survey](ICRA-2026-VLA-Manipulation-Survey) | Manipulation, deployment, sensors (728 papers) |
-| [CVPR](CVPR) | 2026 / 25 | [2026](CVPR-2026-VLA-Manipulation-Survey) · [2025](CVPR-2025-VLA-Manipulation-Survey) | Vision-first VLA / robot perception |
+| [CVPR](CVPR) | 2026 | [Survey](CVPR-2026-VLA-Manipulation-Survey) | Vision-first VLA / robot perception (also [2025](CVPR-2025-VLA-Manipulation-Survey)) |
 | [ICLR](ICLR) | 2026 | [Survey](ICLR-2026-VLA-Manipulation-Survey) | Learning methods, representation (~211 papers) |
 | [NeurIPS](NeurIPS) | 2025 | [Survey](NeurIPS-2025-VLA-Manipulation-Survey) | Foundation-model training methods |
 | [CoRL](CoRL) | 2025 | [Survey](CoRL-2025-VLA-Manipulation-Survey) | Robot learning / VLA benchmarks |
 | [IROS](IROS) | 2025 | [Survey](IROS-2025-VLA-Manipulation-Survey) | Hardware, systems, deployment |
-| [ICML](ICML) | 2026 | [Index (99 manip)](ICML-2026) | Manipulation papers at ICML + 🏅 Top-20 |
+| [ICML](ICML) | 2026 | [Index](ICML-2026) | Manipulation papers at ICML (99 papers + 🏅 Top-20) |
 
 ---
 
