@@ -1,24 +1,29 @@
-# DUST: Dual-Stream Diffusion for World-Model Augmented VLA — bridging the state/action modality gap
+# DUST: Dual-Stream Diffusion for World-Model Augmented VLA — Resolving the state/action modality conflict
 
 > **Venue:** ICML 2026 (Poster)
 > **Category:** World Model
-> **Affiliations:** KAIST (with RLWRLD)
-> **Traction (2026-06-09):** 13 citations (arXiv preprint)
+> **Traction (2026-06):** 13 citations (arXiv)
+
+![DUST overview: a VLM backbone conditions a dual-stream diffusion model that jointly predicts action sequences and future observation embeddings (Figure 1 / x1 from Yoon et al., 2026)](assets/DUST_fig1_overview.png)
 
 ## Problem
-Augmenting VLA models with world models is promising for robotic policy learning but is hard in practice: jointly predicting future states and actions is complicated by the **modality gap** between vision and action tokens. Naively coupling the two streams degrades both prediction quality and policy performance.
+Augmenting VLAs with world-modeling objectives — training a policy to predict future observations alongside actions — has shown promise for grounding robots in physical dynamics. But jointly predicting next-state observations and action sequences is hard because the two modalities are fundamentally different: actions are low-dimensional and temporally smooth, while future image observations are high-dimensional and spatially structured. Forcing them into a shared latent space creates a *modality conflict* that limits gains.
 
 ## Method
-- Proposes **DUal-STream diffusion (DUST)**, a world-model-augmented VLA framework built on a **multimodal diffusion transformer** that maintains separate modality streams while enabling cross-modal knowledge sharing.
-- Uses **independent noise perturbations** and a **decoupled flow-matching loss** to learn cross-modal causal relationships between states and actions.
-- Introduces an **asynchronous sampling method** for action and vision tokens that boosts performance via inference-time scaling.
-- Supports transfer learning through pretraining on action-free videos and joint training with heterogeneous robot and human datasets.
+**DUST (DUal-STream diffusion)** is built on a central VLM backbone that produces semantic conditioning features Φₜ from the current observation and instruction. These condition a core diffusion model π_θ that ingests the triplet (proprioceptive state, noised action sequence, noised future-observation embedding), processed by a stack of **Multi-Modal Diffusion Transformer (MMDiT)** blocks.
+
+![MMDiT block: action and vision token streams stay separate, concatenating only briefly in a shared cross-modal attention layer (mmdit figure from Yoon et al., 2026)](assets/DUST_fig2_mmdit.png)
+
+Three design choices distinguish DUST:
+- **Separate modality streams.** Within each MMDiT block, action and vision tokens flow through separate pathways, concatenating only temporarily during a shared cross-modal attention layer, then splitting back — enabling cross-modal sharing without a unified latent space.
+- **Decoupled flow-matching loss with per-modality noise.** Inspired by Diffusion Forcing, actions and image embeddings receive *independent* noise timesteps (τ_A, τ_o). Asymmetric noising teaches bidirectional causality: a clean future from a noisy action learns the inverse ("what action produced this state?"), and vice versa for the forward dynamics.
+- **Asynchronous joint sampling (test-time scaling).** At inference, vision tokens (needing more denoising steps) update every fine-grained step while action tokens update only every q steps (N_o = q × N_A), exploiting the decoupled design for inference-time scaling.
 
 ## Results
-On simulated benchmarks RoboCasa and GR-1, DUST achieves **up to 6% gains over state-of-the-art VLA and world-modeling baselines, with inference-time scaling providing an additional 2-5% improvement; real-world Franka Research 3 outperforms baselines by 10% in success rate.**
+On **RoboCasa**, DUST + GR00T-N1.5 beats both the GR00T baseline and the FLARE world-model baseline at every data scale: 0.501 avg (100 demos), 0.585 (300), 0.663 (1000 demos) — up to ~6% over baselines. On **GR-1**, it likewise outperforms GR00T-N1.5 and FLARE. **Test-time scaling** by raising the vision step count N_o lifts RoboCasa-1000 from 0.663 → 0.697 and GR-1-1000 to 0.471, an extra 2–5% boost. **Transfer learning:** pre-training only the world-modeling term on action-free **BridgeV2** video raises RoboCasa from 0.501 → 0.585, showing DUST can absorb cheap video data before policy fine-tuning. On **real-world Franka Research 3** tasks, DUST improves success rates by **13%** over baselines.
 
 ## Significance
-DUST addresses the central difficulty of world-model-augmented VLAs — fusing state prediction and action generation without one harming the other — by keeping modality streams separate yet causally linked through decoupled flow matching. Its asynchronous, inference-time-scalable sampling and demonstrated transfer from action-free video and human data align with the 2026 push to leverage cheap, heterogeneous data for robot policy learning.
+DUST shows that the state/action modality conflict in world-model-augmented VLAs is best handled by *architectural and training-time decoupling* rather than a unified latent space. The dual-stream design unlocks bidirectional dynamics learning, asynchronous test-time scaling, and large-scale pre-training on action-free video — a promising recipe for scalable VLA pretraining.
 
 ## Links
 - arXiv: [2510.27607](https://arxiv.org/abs/2510.27607)
