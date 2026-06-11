@@ -219,51 +219,15 @@ The VLM backbone is shared across all three; what differs is **where actions are
 
 ### 4.2 World-model / video-based action — five sub-patterns
 
-The "world model in a VLA" thread is large enough that the five sub-patterns deserve to be named explicitly. Each sub-pattern uses the world / video model at a different point in the policy lifecycle:
+The "world model in a VLA" thread is large enough that the five sub-patterns deserve to be named explicitly. Each sub-pattern uses the world / video model at a different point in the policy lifecycle — summarized in the table below (each row is a one-line pipeline: **input → where the world model sits → action**):
 
-```mermaid
-flowchart TB
-  subgraph E1["E1 — World model as auxiliary loss"]
-    direction LR
-    E1_V[obs] --> E1_VLM[VLM]
-    E1_VLM --> E1_AE[action head]
-    E1_VLM -. future-frame loss .-> E1_WM[future video prediction]
-  end
-  subgraph E2["E2 — World model as data factory for SFT"]
-    direction LR
-    E2_LANG[novel prompt] --> E2_VG[video generator]
-    E2_VG --> E2_FRAMES[generated rollouts]
-    E2_FRAMES -- IDM / re-captioning --> E2_DATA[synthetic action-labeled data]
-    E2_DATA --> E2_POL[downstream policy SFT]
-  end
-  subgraph E3["E3 — World model as environment for policy optimization"]
-    direction LR
-    E3_POL[policy] --> E3_ACT["action a_t"]
-    E3_ACT --> E3_WM["learned world model (future-frame predictor)"]
-    E3_WM --> E3_NEXT["next state + reward"]
-    E3_NEXT --> E3_POL
-  end
-  subgraph E4["E4 — VAM: video-gen model replaces the VLM"]
-    direction LR
-    E4_OBS[obs + language] --> E4_VID["video-gen backbone (web-video pretrained)"]
-    E4_VID --> E4_DEC[small action decoder]
-    E4_DEC --> E4_A[action]
-  end
-  subgraph E5["E5 — Geometry-first: predict 4D / point cloud then IK"]
-    direction LR
-    E5_OBS[obs + language] --> E5_GEN["predict future point cloud or 4D Gaussian"]
-    E5_GEN --> E5_IK[inverse kinematics / contact search]
-    E5_IK --> E5_A[action]
-  end
-```
-
-| Sub-pattern | Where the world model lives | Exemplars |
-|---|---|---|
-| **E1** auxiliary loss | Parallel head on top of VLM features; supervises representation | [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[Vid2World\|ICLR-2026-Vid2World]], [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Base), WorldVLA, DreamVLA, [[VideoVLA\|NeurIPS-2025-VideoVLA]] |
-| **E2** data factory | Generates trajectories; policy never queries WM at inference | [[DreamGen\|CoRL-2025-DreamGen]], [[ViPRA\|ICLR-2026-ViPRA]] (NSVQ + DINOv2 video pretrain), GR00T-Dreams blueprint, "Robotic Manipulation by Imitating Generated Videos" |
-| **E3** environment for RL/MPC | World model serves as simulator; policy is optimized against it | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[WMPO\|ICLR-2026-WMPO]] (OpenSora + VideoMAE reward → GRPO), RLVR-World |
-| **E4** VAM — video-gen as backbone | The "VLM" *is* a video-generation model; small action decoder rides on top | mimic-video, DiT4DiT, S-VAM, [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Act on LTX-Video features) |
-| **E5** geometry-first | Predict 4D geometry / point cloud / Gaussians and solve for action | Avi (point cloud → IK), [[Geometry-aware 4D Video\|ICLR-2026-Geometry-4D-Video]] (Stanford + MIT + TRI), 4DPiVAE |
+| Sub-pattern | Pipeline (input → WM role → action) | Where the world model lives | Exemplars |
+|---|---|---|---|
+| **E1** auxiliary loss | obs → VLM (+ future-frame loss branch) → action head | Parallel head on top of VLM features; supervises representation | [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]], [[Vid2World\|ICLR-2026-Vid2World]], [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Base), WorldVLA, DreamVLA, [[VideoVLA\|NeurIPS-2025-VideoVLA]] |
+| **E2** data factory | prompt → video generator → IDM/re-caption → synthetic data → policy SFT | Generates trajectories; policy never queries WM at inference | [[DreamGen\|CoRL-2025-DreamGen]], [[ViPRA\|ICLR-2026-ViPRA]] (NSVQ + DINOv2 video pretrain), GR00T-Dreams blueprint, "Robotic Manipulation by Imitating Generated Videos" |
+| **E3** environment for RL/MPC | policy → action → learned WM → next state + reward → policy | World model serves as simulator; policy is optimized against it | [[Ctrl-World\|ICLR-2026-Ctrl-World]], [[WMPO\|ICLR-2026-WMPO]] (OpenSora + VideoMAE reward → GRPO), RLVR-World |
+| **E4** VAM — video-gen as backbone | obs + language → video-gen backbone → small action decoder → action | The "VLM" *is* a video-generation model; small action decoder rides on top | mimic-video, DiT4DiT, S-VAM, [[Genie Envisioner\|ICLR-2026-Genie-Envisioner]] (GE-Act on LTX-Video features) |
+| **E5** geometry-first | obs + language → predict 4D / point cloud → IK / contact search → action | Predict 4D geometry / point cloud / Gaussians and solve for action | Avi (point cloud → IK), [[Geometry-aware 4D Video\|ICLR-2026-Geometry-4D-Video]] (Stanford + MIT + TRI), 4DPiVAE |
 
 The five sub-patterns reflect progressively more aggressive claims about how much of the policy should be ceded to the world model: from "regularize features" (E1) → "generate data" (E2) → "replace the simulator" (E3) → "replace the backbone" (E4) → "skip action generation" (E5).
 
