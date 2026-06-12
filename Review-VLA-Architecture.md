@@ -1,6 +1,6 @@
 # In-Depth Review — VLA Architectures
 
-> Compiled April 2026 · **updated June 2026 (ICML 2026)** · Focus: how VLA policies are *structurally* organized — how the VLM connects to the action generator, what objective trains actions, and where novel research directions sit.
+> Compiled April 2026 · **updated June 2026 (ICML 2026; diagrams converted to tables for reliable rendering)** · Focus: how VLA policies are *structurally* organized — how the VLM connects to the action generator, what objective trains actions, and where novel research directions sit.
 
 This is the canonical "which architecture should I pick?" cross-paper review. Companion reviews: [[RL for VLA|RL]] · [[VLA Memory|Review-VLA-Memory]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · per-paper: [[Review-pi07]] · [[Review-VLM4VLA]].
 
