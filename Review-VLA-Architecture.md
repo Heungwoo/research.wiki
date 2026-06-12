@@ -22,37 +22,23 @@ The 2026 question isn't "what's the best VLA?" but **"which architectural family
 
 ## 2. The 13 categories at a glance
 
-```mermaid
-flowchart TB
-  A[A. Autoregressive<br/>action tokens]
-  B[B. Flow-matching<br/>action expert]
-  C[C. Continuous<br/>diffusion head]
-  D[D. Discrete diffusion<br/>in the VLM]
-  E[E. World-model /<br/>video-action / VAM]
-  F[F. Hierarchical /<br/>dual-system / MoE]
-  G[G. Reasoning-<br/>augmented CoT]
-  H[H. Tokenizer-centric<br/>efficiency]
-  I[I. Small / efficient]
-  J[J. Sensory-augmented<br/>3D-input / tactile / event]
-  K[K. Hybrid<br/>AR + diffusion]
-  L[L. 3D-foundation-<br/>aligned VLA]
-  M[M. Latent-action /<br/>video-pretrained]
+**Pick a family by what matters most:**
 
-  CHOICE{What matters most?}
-  CHOICE -- simplest LLM-style recipe --> A
-  CHOICE -- smooth continuous control --> B
-  CHOICE -- multimodal action distribution --> C
-  CHOICE -- one unified transformer --> D
-  CHOICE -- video-pretrain wins / world simulator --> E
-  CHOICE -- decouple reasoning from servo --> F
-  CHOICE -- interpretable / few-shot --> G
-  CHOICE -- latency / training cost --> H
-  CHOICE -- edge deployment --> I
-  CHOICE -- contact-rich / native 3D sensor --> J
-  CHOICE -- cannot choose --> K
-  CHOICE -- 3D-aware from RGB via foundation models --> L
-  CHOICE -- unlabeled-video pretraining --> M
-```
+| If what matters most is… | → Category |
+|---|---|
+| Simplest LLM-style recipe | **A. Autoregressive action tokens** |
+| Smooth continuous control | **B. Flow-matching action expert** |
+| Multimodal action distribution | **C. Continuous diffusion head** |
+| One unified transformer | **D. Discrete diffusion in the VLM** |
+| Video-pretrain wins / world simulator | **E. World-model / video-action / VAM** |
+| Decouple reasoning from servo | **F. Hierarchical / dual-system / MoE** |
+| Interpretable / few-shot | **G. Reasoning-augmented CoT** |
+| Latency / training cost | **H. Tokenizer-centric efficiency** |
+| Edge deployment | **I. Small / efficient** |
+| Contact-rich / native 3D sensor | **J. Sensory-augmented (3D-input / tactile / event)** |
+| Can't choose between AR and diffusion | **K. Hybrid AR + diffusion** |
+| 3D-aware from RGB via foundation models | **L. 3D-foundation-aligned VLA** |
+| Unlabeled-video pretraining | **M. Latent-action / video-pretrained** |
 
 §5 details each category with exemplars, pros, cons, when to pick. **Categories E, L, M are new or expanded in this rebuild** — E now distinguishes five world-model sub-patterns, while L (3D-foundation-aligned) and M (latent-action / video-pretrained) are promoted to full categories given ICLR 2026's volume of papers in each.
 
@@ -193,27 +179,11 @@ Ordered roughly by architectural family. **Bold** = has a dedicated wiki page.
 
 ### 4.1 The three dominant action-head patterns
 
-```mermaid
-flowchart LR
-  subgraph A_AR[A. Autoregressive tokens]
-    A_V[Vision] --> A_T[SAME transformer as VLM]
-    A_L[Lang] --> A_T
-    A_T -- sequential --> A_a1[tok 1] --> A_a2[tok 2] --> A_a3[...] --> A_a4[action chunk]
-  end
-  subgraph B_Flow[B. Flow-matching expert]
-    B_V[Vision] --> B_VLM[VLM backbone]
-    B_L[Lang] --> B_VLM
-    B_VLM -- features --> B_AE[SEPARATE flow expert]
-    B_N[noise] --> B_AE
-    B_AE -- 5 Euler steps --> B_a[continuous chunk]
-  end
-  subgraph D_DD[D. Discrete diffusion in VLM]
-    D_V[Vision] --> D_T[SAME transformer]
-    D_L[Lang] --> D_T
-    D_M[masked action tokens] --> D_T
-    D_T -- parallel unmask --> D_a[action chunk]
-  end
-```
+| Pattern | Where actions are generated | Training objective | Inference |
+|---|---|---|---|
+| **A. Autoregressive** | the **same** transformer as the VLM | cross-entropy over action tokens | sequential, token-by-token → action chunk |
+| **B. Flow-matching expert** | a **separate** action expert reading VLM features | flow-matching from noise | ~5 Euler steps → continuous chunk |
+| **D. Discrete diffusion** | the **same** transformer (masked action tokens) | masked cross-entropy | parallel unmask → action chunk |
 
 The VLM backbone is shared across all three; what differs is **where actions are generated** (same transformer vs. separate expert) and **by what objective** (cross-entropy vs. flow-matching vs. masked CE).
 
@@ -235,14 +205,7 @@ The five sub-patterns reflect progressively more aggressive claims about how muc
 
 ### 4.3 Hierarchical / dual-system pattern
 
-```mermaid
-flowchart LR
-  Obs[Observation] --> S2[System 2: VLM<br/>slow, reasoning]
-  S2 -- subtask text / latent --> S1[System 1: small action expert<br/>fast, continuous]
-  Obs --> S1
-  S1 --> A[action at 50 Hz]
-  note[π0.7 / GR00T N1 / HiMoE-VLA<br/>all instantiate this]
-```
+**Dual-system flow:** the observation feeds both a slow **System 2** (VLM, reasoning) and a fast **System 1** (small continuous action expert, ~50 Hz). System 2 passes a *subtask text / latent* down to System 1, which also reads the raw observation and emits actions at ~50 Hz. *π0.7 / GR00T N1 / HiMoE-VLA all instantiate this.*
 
 ---
 
