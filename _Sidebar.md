@@ -14,6 +14,7 @@
   - [[VLA Architectures|Review-VLA-Architecture]]
   - [[VLM↔Action Connection|Review-VLM-Action-Connection]]
   - [[System 0 / 1 / 2|Review-System-0-1-2]] 🆕
+  - [[Humanoid VLA|Review-Humanoid-VLA]] 🆕
   - [[RL for VLA|RL]]
   - [[VLA Memory|Review-VLA-Memory]]
   - [[Cross-Embodiment|Review-Cross-Embodiment]]

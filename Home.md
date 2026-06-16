@@ -24,6 +24,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 | Do world models help VLA? | [World Models](Review-World-Models) · [WAM vs VLA Robustness](Review-WAM-vs-VLA-Robustness) | Prediction, robustness, sim/real reasoning |
 | How do we improve dexterous manipulation? | [Dexterous Manipulation](Review-Dexterous-Manipulation) · [Tactile VLA](Review-Tactile-VLA) | Hand, tactile, force, in-hand manipulation |
 | How do we generalize across robots? | [Cross-Embodiment](Review-Cross-Embodiment) | Embodiment transfer, unified policies |
+| How do we run a VLA on a humanoid? | [Humanoid VLA](Review-Humanoid-VLA) · [System 0/1/2](Review-System-0-1-2) | Bipedal balance, whole-body DoF, data collection |
 | Which training framework / codebase? | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA (modular) vs TRI VLA Foundry (full pipeline) |
 
 ---
@@ -64,6 +65,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 - [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies (AnyBody falsifier)
 - [[World Models|Review-World-Models]] — what a world model predicts × how robotics uses it
 - [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
+- [[Humanoid VLA|Review-Humanoid-VLA]] 🆕 — whole-body & bipedal loco-manipulation: balance × high-DoF action space × data collection
 
 ### Evaluation & Robustness
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark

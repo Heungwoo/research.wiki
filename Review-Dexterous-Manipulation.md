@@ -1,6 +1,6 @@
 # In-Depth Review — Dexterous 5-Finger Manipulation (2024 → 2026)
 
-> Compiled April 2026 · Focus: the **2024–2026 wave** of dexterous manipulation research — multi-finger humanoid hands (Shadow, Allegro, LEAP v1/v2, Psyonic Ability, Inspire, ORCA, RUKA, humanoid OEM). Pre-2024 foundations are compressed to a short appendix; the body of the review is the 70+ papers published since 2024 that define the current state.
+> Compiled April 2026 · **Cross-venue refresh June 2026** (adds the ICML 2026 dex/tactile cluster — §4c) · Focus: the **2024–2026 wave** of dexterous manipulation research — multi-finger humanoid hands (Shadow, Allegro, LEAP v1/v2, Psyonic Ability, Inspire, ORCA, RUKA, humanoid OEM). Pre-2024 foundations are compressed to a short appendix; the body of the review is the 70+ papers published since 2024 that define the current state.
 >
 > Companion reviews: [[VLA Architectures|Review-VLA-Architecture]] · [[RL for VLA|RL]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]].
 
@@ -8,7 +8,7 @@
 
 ## 1. TL;DR — what changed in 2024+
 
-**Dexterous manipulation had its biggest single year of growth in 2024–2025.** Five structural shifts:
+**Dexterous manipulation had its biggest single year of growth in 2024–2025.** Six structural shifts (the sixth added in the June 2026 cross-venue refresh):
 
 1. **Scale arrived.** The dex dataset landscape went from DexYCB-scale (~1k grasps) to **billion-scale** — **Dex1B** (RSS 2025, 1B synthesized demos across Shadow / Inspire / Ability), **SynGrasp-1B** underlying **GraspVLA**, **DexMimicGen** (60 human demos → 20K bimanual demos automatically).
 2. **Foundation controllers, not just foundation grasp.** **DexterityGen** (RSS 2025, Meta FAIR + Berkeley) introduces the first RL-pretrained *controller* over motion primitives (in-hand rotation, translation) that can be *steered by teleop* — distinct from a task policy. 10–100× stability gains on dex tool use.
@@ -16,7 +16,9 @@
 4. **VLAs entered dex — but RL stayed the core.** DexVLA / UniHM / WholeBodyVLA / RFS / DexGraspVLA all add dex to generalist VLAs. **But in every 2024–26 dex-capable generalist, RL is still the internal mechanism** (teacher for distillation, residual corrector, outcome-conditioned refinement). Unlike tabletop, dex was not absorbed by VLA.
 5. **ICRA 2026 stress-tested all of this on real hardware — at volume — and confirmed it.** 75 dexterous + 92 tactile + 50 bimanual papers (Vienna, June 2026) ratify shifts 1–4 and add two ICRA-specific signatures: **cross-embodiment grasp foundation models** (CEDex's 500K-object / 4-gripper / 20M-grasp set, T(R,O)-Grasp, bimanual UltraDexGrasp) and **smart-glasses human-video data pipelines** (AINA on Aria Gen 2). The thesis held: even the reference open dex-VLA — [[Dexora|ICRA-2026-Dexora]] (36-DoF dual-arm/dual-hand, **66.7%** vs GR00T N1's 51.7%) — keeps privileged-state RL distillation as its internal engine, and **force-without-a-sensor** ([[FD-VLA|ICRA-2026-FD-VLA]], a distilled force token that reportedly beats real F/T readings) reframes tactile/force as a *representation* problem. Deep-dive in §4b; full lists in [[ICRA Dexterous|ICRA-2026-Topic-Dexterous]] · [[Tactile|ICRA-2026-Topic-Tactile-Force]] · [[Bimanual|ICRA-2026-Topic-Bimanual]].
 
-**The headline 2024+ papers:** Dex1B · DexterityGen · RobustDexGrasp · DextrAH-G/RGB · AnyRotate · DexNDM · π0.5 (long-horizon in homes) · Figure Helix-02 (4-min dishwasher demo) · Gemini Robotics.
+6. **ICML 2026 added the *methods* layer (June 2026 refresh, §4c).** The methods venue contributed algorithm/representation/theory work rather than new hardware: **[[DexMachina|ICML-2026-DexMachina]]** (decaying virtual-controller curriculum for bimanual functional retargeting, Stanford + NVIDIA), **[[DECO|ICML-2026-DECO]]** (decoupled tactile-adapter diffusion transformer + DECO-50), **[[Tabero|ICML-2026-Tabero]]** (language-modulated grip force, −70% under "gently"), **[[CTSRL|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]]** (cross-sensor tactile representations), and **[[Joint-Space Empowerment|ICML-2026-Joint-Space-Empowerment-as-a-Theory]]** (an information-theoretic *theory* of dexterity). The thesis still holds — RL/retargeting/contact remain load-bearing.
+
+**The headline 2024+ papers:** Dex1B · DexterityGen · RobustDexGrasp · DextrAH-G/RGB · AnyRotate · DexNDM · π0.5 (long-horizon in homes) · Figure Helix-02 (4-min dishwasher demo) · Gemini Robotics · **DexMachina** (ICML 2026 bimanual retargeting).
 
 **Production-relevant deployment milestone:** Figure Helix-02's **4-minute autonomous dishwasher loading** on a humanoid is the longest-horizon real-world dex demo shipped in 2025. π0.5 cleans real kitchens/bedrooms; Gemini Robotics runs on bi-arm Franka + Apollo humanoid.
 
@@ -98,6 +100,22 @@ If RSS 2025 is where dex matured into a *stack*, ICRA 2026 (Vienna, June 2026) i
 
 ---
 
+## 4c. ICML 2026 — the dexterous/tactile methods cluster
+
+ICML 2026 (Seoul, July 2026) is the *methods* venue's turn. Of ~99 manipulation papers ([[ICML 2026 index|ICML-2026]]), a compact **dexterous · bimanual · tactile/force** cluster lands — and, true to ICML, it is **methodology-heavy** (retargeting algorithms, representation learning, information-theoretic theory, plug-in adapters) rather than hardware/systems. It reinforces §17's trends and adds an ML-flavored angle. Mapped onto the families:
+
+- **Family C/F (bimanual + human-demo retargeting) — the headline.** 🆕 **[[DexMachina|ICML-2026-DexMachina]]** (Stanford + NVIDIA; Mandi, Song, Fox, Mandlekar; [2505.24853](https://arxiv.org/abs/2505.24853)) is the cluster's strongest dex paper — *functional retargeting* for **bimanual** dex via an auto-curriculum of **virtual object controllers whose gains exponentially decay** as the policy learns, transferring long-horizon human hand-object clips (e.g. multi-step "Waffleiron") to multiple robot hands, plus a sim benchmark. The ML-venue counterpart to ICRA's retargeting/human-video thread (ManipTrans, AINA) — RL-tracking-from-human-demos rather than teleop.
+- **Family C+G (bimanual + tactile) — decoupled multimodal policies.** 🆕 **[[DECO|ICML-2026-DECO]]** (BAAI + TU Munich; [2602.05513](https://arxiv.org/abs/2602.05513)) is a **decoupled** multimodal diffusion transformer that disentangles vision / proprioception / tactile through separate conditioning paths, with a **plug-in LoRA tactile adapter** (<10% params) on a frozen vision-action backbone; releases the **DECO-50** 50 h bimanual dex-tactile dataset; **72.25%** avg (+21% over baseline; tactile adapter alone +10.25%, +20% on contact-rich). Solves Family B's "vision drowns out touch" via architecture rather than routing.
+- **Family G (tactile/force-language) — gentle, force-aware control.** 🆕 **[[Tabero|ICML-2026-Tabero]]** ([2605.27886](https://arxiv.org/abs/2605.27886)) pairs a vision-tactile-language benchmark (Isaac Lab tactile sim) with a VTLA model using a **decoupled force-position command interface**; it modulates grip force by linguistic adverb ("gently" → 3.7 N vs "firmly" → 32.4 N), **cutting average grip force >70%** under gentle instructions — the clearest "hold it gently / until you feel it" language↔force grounding yet, directly attacking the thin-language↔touch-grounding gap flagged in the [[Tactile VLA review|Review-Tactile-VLA]] (§5 #6). Without tactile, the hardest tasks score 0%.
+- **Family G (cross-sensor tactile representation) — the ICML echo of FTP-1.** 🆕 **[[CTSRL|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]]** learns **sensor-agnostic visuo-tactile representations** (Cross-Sensor Modulator + synthetic-then-real SSL) that generalize to **unseen tactile sensors** — the representation-level sibling of the cross-sensor *policy* push ([[FTP-1|Review-FTP-1]], [[AnyTouch 2|ICLR-2026-AnyTouch-2]]); cross-sensor axis detailed in the [[Tactile VLA review|Review-Tactile-VLA]].
+- **Family F (egocentric human-video) — pressure from video.** 🆕 **[[EgoTactile|ICML-2026-EgoTactile]]** estimates **full-hand grasp pressure for everyday objects from egocentric video** (EgoPressureDiff, video-diffusion backbone), including a bare-hand uninstrumented subset — pushing the human-video route from kinematics into *contact force*.
+- **Dexterity theory — a genuinely ICML contribution.** 🆕 **[[Joint-Space Empowerment|ICML-2026-Joint-Space-Empowerment-as-a-Theory]]** (Heald, Caggiano, Kumar, Sahani — MyoSuite lineage) proposes an **information-theoretic principle** (control over one's own body) to discover low-dimensional high-empowerment action manifolds for **overactuated musculoskeletal** systems, improving dexterity and sample efficiency. The cluster's only first-principles theory paper.
+- **Family D (contact-phase routing).** 🆕 **[[Move-Then-Operate|ICML-2026-Move-Then-Operate]]** splits manipulation into a coarse **"move"** phase and a contact-critical **"operate"** phase via a dual-expert policy with a learnable phase selector — **+24% over a π0 baseline** — the explicit-behavioral-phasing form of §8's "VLA for sequencing, specialist for contact."
+
+**Net read:** ICML 2026 doesn't overturn the dex thesis — RL / retargeting / contact mechanics still dominate — but it contributes the *methods layer*: DexMachina's decaying-controller curriculum, DECO's decoupled tactile adapter, Tabero's language↔force grounding, CTSRL's cross-sensor representations, and Joint-Space Empowerment's theory. The ICLR companion on the human-video axis is **[[Being-H0|ICLR-2026-Human-Video-Pretraining]]** (part-level motion tokenization from human-hand video → dex, [2507.15597](https://arxiv.org/abs/2507.15597)). Full venue context: [[ICML 2026 index|ICML-2026]].
+
+---
+
 ## 5. Family A — Foundation RL controllers (NEW in 2024+)
 
 **Pattern:** train a controller over *low-level dex primitives* (in-hand rotation, translation, finger gaiting) with massive RL at scale, then expose it as a steerable API that higher-level policies or teleop can call.
@@ -126,6 +144,7 @@ Dex-specific VLAs that treat *open-vocabulary grasping* as the foundation task.
 | **[[FoundationGrasp\|IROS-2025]]** | IROS 2025 | Foundation-scale grasp model |
 | **[[UniGraspTransformer\|CVPR-2025]]** | CVPR 2025 | Universal transformer over grasps |
 | **Dexonomy** | RSS 2025, [2504.18829](https://arxiv.org/abs/2504.18829) | Full **31-grasp-type taxonomy** synthesis — distinct angle from object-generality-focused DexGrasp Anything |
+| 🆕 **[[DemoGrasp\|ICLR-2026-DemoGrasp]]** | ICLR 2026, [OpenReview](https://openreview.net/forum?id=Bf4FeuW0Mr) | **Universal dexterous grasping from a *single* demonstration** — a demo-editor + RL-replay recipe on full arm+hand (not floating-wrist), no privileged contact; ~75% open-loop on training objects (PKU + BeingBeyond) |
 | **DexGraspNet 2.0** | 2024, [2410.23004](https://arxiv.org/abs/2410.23004) | Generative grasping in cluttered scenes |
 | **FunGrasp** | 2024, [2411.16755](https://arxiv.org/abs/2411.16755) | Functional grasping |
 
@@ -151,6 +170,8 @@ Two-handed dex manipulation exploded as a distinct sub-field in 2024. Flagship p
 | **DexMimicGen** | ICRA 2025 (NVIDIA), [2410.24185](https://arxiv.org/abs/2410.24185) | **Auto-generates 20K+ bimanual demos from 60 human demos** across 9 tasks, 3 sims, real world. Bimanual analog of MimicGen |
 | **BiDex (Bimanual Dexterity)** | 2024, [2411.13677](https://arxiv.org/abs/2411.13677) | <$30K total bimanual LEAP v2 + xArm teleop via Manus gloves. Beats SteamVR/Vision Pro for bimanual |
 | **BiDexHD** (Learning Diverse Bimanual Dex from Humans) | 2024, [2410.02477](https://arxiv.org/abs/2410.02477) | Teacher-student over bimanual datasets, shared two-stage reward |
+| 🆕 **[[DexMachina\|ICML-2026-DexMachina]]** | ICML 2026, [2505.24853](https://arxiv.org/abs/2505.24853) | **Functional retargeting** for bimanual dex; decaying virtual-object-controller curriculum transfers long-horizon human hand-object clips to multiple hands + sim benchmark (Stanford + NVIDIA) |
+| 🆕 **[[DECO\|ICML-2026-DECO]]** | ICML 2026, [2602.05513](https://arxiv.org/abs/2602.05513) | **Decoupled** multimodal diffusion transformer (vision/proprio/tactile split) + plug-in LoRA tactile adapter; **DECO-50** 50 h dataset; **72.25%** avg, **+21%** over baseline |
 | 🆕 **[[Dexora\|ICRA-2026-Dexora]]** | ICRA 2026, [2605.18722](https://arxiv.org/abs/2605.18722) | **Open-source 36-DoF dual-arm/dual-hand VLA** (AIRBOT ×2 + XHAND ×2); diffusion-transformer head + discriminator-guided PU training; **66.7%** dexterous success vs GR00T N1's 51.7% |
 | 🆕 **[[FD-VLA\|ICRA-2026-FD-VLA]]** | ICRA 2026, [2602.02142](https://arxiv.org/abs/2602.02142) | **Force-distilled** VLA — predicts a force token from vision+state, giving contact-rich dexterity **without a force/torque sensor** (distilled token beats real sensor readings) |
 | **AsymDex** | 2024, [2411.13020](https://arxiv.org/abs/2411.13020) | **Asymmetric bimanual RL** with relative coordinates; 7 bimanual tasks |
@@ -200,6 +221,8 @@ The 2024–26 RL wave moved *past* domain randomization toward **learned sim-to-
 | **RobustDexGrasp** | CoRL 2025, [2504.05287](https://arxiv.org/abs/2504.05287) | **97% sim / 94.6% real** on zero-shot dex grasping; **recovers from 250g disturbances** |
 | **[[ClutterDexGrasp\|CoRL-2025-ClutterDexGrasp]]** | CoRL 2025 Oral | First zero-shot sim-to-real **closed-loop** dex grasping in clutter |
 | **[[DexNDM\|ICLR-2026-DexNDM]]** | ICLR 2026 | **Per-joint neural dynamics correction** from seconds of real data — replaces brute DR |
+| 🆕 **[[D-REX\|ICLR-2026-D-REX]]** | ICLR 2026, [2603.01151](https://arxiv.org/abs/2603.01151) | **Differentiable real-to-sim-to-real** for dexterous grasping; HaMeR human-hand → dex-retargeting → Allegro, closes the gap with a differentiable sim loop (USC + Berkeley; Abbeel, Malik) |
+| 🆕 **[[OmniReset\|ICLR-2026-Emergent-Dexterity]]** | ICLR 2026, [2603.15789](https://arxiv.org/abs/2603.15789) | **Emergent dexterity from diverse resets + large-scale RL**; distilled visuomotor policy transfers **zero-shot to real** with robust *retrying* behavior (UW WEIRD Lab; Gupta) |
 
 **Trend: DR-only is dying.** The frontier is *learning the sim-to-real gap* (DexNDM per-joint correction, Lin et al. real-to-sim identification) rather than averaging across it.
 
@@ -215,6 +238,8 @@ Human hand data is orders of magnitude cheaper than robot teleop. Two sub-branch
 | **[[ManipTrans\|CVPR-2025]]** | CVPR 2025, [2503.21860](https://arxiv.org/abs/2503.21860) | Two-stage (generalist trajectory imitator + residual FT) transfer from human MoCap to dex robots; **releases DexManipNet** (3.3k episodes) |
 | **[[VidBot\|CVPR-2025]]** | CVPR 2025, [2503.07135](https://arxiv.org/abs/2503.07135) | Monocular human video → depth foundation model + SfM → metric 3D hand trajectories → diffusion policy. **+20% over SOTA zero-shot across 13 tasks** |
 | **DexMimicGen** | ICRA 2025, [2410.24185](https://arxiv.org/abs/2410.24185) | Scale bimanual demos 60 → 20K automatically |
+| 🆕 **[[Being-H0\|ICLR-2026-Human-Video-Pretraining]]** | ICLR 2026, [2507.15597](https://arxiv.org/abs/2507.15597) | **Physical instruction tuning** — pretrains a VLA from large-scale human-hand video with **part-level motion tokenization** + perspective alignment; transfers to dexterous robots (PKU / RUC / BeingBeyond) |
+| 🆕 **[[DexMachina\|ICML-2026-DexMachina]]** | ICML 2026, [2505.24853](https://arxiv.org/abs/2505.24853) | **Functional retargeting** from human hand-object clips via a decaying virtual-controller curriculum (also Family C) |
 
 ### 10.2 In-the-wild video + wearable interfaces
 | Paper | Year | Contribution |
@@ -246,8 +271,13 @@ IROS 2025 named tactile a full research track. The 2024–26 tactile cluster:
 | **ViTaSCOPE** | RSS 2025, [2506.12239](https://arxiv.org/abs/2506.12239) | Visuo-tactile implicit SDF + shear neural fields |
 | **[[VTAO-BiManip\|IROS-2025]]** | IROS 2025 | Visuo-Tactile-Action bimanual pretraining |
 | **Tactile Beyond Pixels** (Meta FAIR + GT) | CoRL 2025 | Pretrains tactile reps from **~1M contact-rich interactions** across 4 tactile modalities |
+| 🆕 **[[DECO\|ICML-2026-DECO]]** | ICML 2026, [2602.05513](https://arxiv.org/abs/2602.05513) | Decoupled diffusion transformer + **plug-in LoRA tactile adapter** (<10% params) on frozen backbone; tactile adapter alone **+10.25%** (+20% on contact-rich); DECO-50 dataset |
+| 🆕 **[[Tabero\|ICML-2026-Tabero]]** | ICML 2026, [2605.27886](https://arxiv.org/abs/2605.27886) | Vision-tactile-language benchmark + VTLA; **decoupled force-position interface**; language-modulated grip force (**−70%** under "gently"); no-tactile baseline = 0% |
+| 🆕 **[[CTSRL\|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]]** | ICML 2026 | **Sensor-agnostic** visuo-tactile representation (Cross-Sensor Modulator + synthetic→real SSL); generalizes to **unseen tactile sensors** |
+| 🆕 **[[EgoTactile\|ICML-2026-EgoTactile]]** | ICML 2026 | Full-hand **grasp pressure from egocentric video** (EgoPressureDiff); bare-hand uninstrumented subset |
+| 🆕 **[[DexMove\|ICLR-2026-DexMove]]** | ICLR 2026, [OpenReview](https://openreview.net/forum?id=dT3ZciXvNX) | **Tactile-guided *non-prehensile* dexterous manipulation** (push/slide/pivot) with Franka FR3 + Allegro + R-Tac fingertip markers (120 FPS); argues multi-finger distributed contacts beat a gripper for thin/round objects |
 
-Before 2024, tactile was a niche with a few hero papers. In 2024–26 it became a **multi-paper cluster per major venue**.
+Before 2024, tactile was a niche with a few hero papers. In 2024–26 it became a **multi-paper cluster per major venue** — and by ICML 2026 the tactile thread split into *policy-integration* (DECO's adapter, Tabero's force-language), *cross-sensor representation* (CTSRL, AnyTouch 2), and *human-video pressure* (EgoTactile). The cross-sensor axis is now its own story — see the [[Tactile VLA review|Review-Tactile-VLA]] (FTP-1, the first cross-sensor tactile *foundation policy*).
 
 ---
 
@@ -261,6 +291,7 @@ Cheap, 3D-printable, and under-actuated hardware catalyzes the "democratization"
 | **ORCA Hand** | 2025, [2504.04259](https://arxiv.org/abs/2504.04259) | ETH/Stocker. **<CHF 2K**, 17-DoF tendon-driven, integrated tactile; <8h assembly. Benchmarked on teleop/IL/sim-to-real RL |
 | **RUKA** | RSS 2025, [2504.13165](https://arxiv.org/abs/2504.13165) | NYU/Pinto. Tendon-driven 15-DoF 3D-printed; learns joint-to-actuator from MANUS mocap |
 | **[[KineSoft\|CoRL-2025]]** (Oral) | CoRL 2025 | Proprioception-only imitation on soft hands |
+| 🆕 **[[House of Dextra\|ICLR-2026-House-Of-Dextra]]** | ICLR 2026, [2512.03743](https://arxiv.org/abs/2512.03743) | **Cross-embodied co-design of dexterous hands** — jointly optimizes hand *morphology* and *policy* across embodiments; the design-the-hand-with-the-policy angle (UCSD/UCSB; X. Wang, H. Su) |
 | **ADAPT Hand** | 2024, [2404.05262](https://arxiv.org/abs/2404.05262) | Biomimetic distributed compliance |
 | **Soft Robotic Dynamic In-Hand Pen Spinning** | 2024, [2411.12734](https://arxiv.org/abs/2411.12734) | Soft-robot variant of pen spinning |
 
@@ -353,6 +384,16 @@ Arbitrary-object arbitrary-rotation under adversarial disturbance is **not solve
 9. **Cross-embodiment grasp generation is the one genuinely-converging foundation-model axis** — ICRA 2026's CEDex, MachaGrasp, T(R,O)-Grasp and bimanual UltraDexGrasp align robot kinematics to human-like contact and synthesize at the 10–20M-grasp scale across multiple hands. Note the scope: this consolidates *grasp synthesis*, not closed-loop dexterous *policy*.
 10. **Smart-glasses / wearable human-video is the dominant new dex-data route.** ICRA 2026's AINA (Aria Gen 2 "smart lenses"), DemoBot (single RGB-D human video → bimanual skills) and DemoDiffusion lift raw human video toward 4D, displacing teleop rigs as the multi-finger data engine — the venue's clearest scaling signature (extends Family F, §10).
 11. **Force-without-a-sensor — tactile/force becomes a learned representation.** [[FD-VLA|ICRA-2026-FD-VLA]] distills a force token (reportedly beating real F/T readings) and **SaTA** anchors tactile features to the hand frame for sub-mm USB-C mating (+30% over visuo-tactile baselines), while optical-tactile sim-to-real turned differentiable + physically-calibrated (DOT-Sim). Tactile is no longer just a hardware add-on. (Full ICRA insight: §4b.)
+
+**ICML 2026 additions (the methods-venue signature):**
+
+12. **Touch becomes language-conditioned and force-aware.** [[Tabero|ICML-2026-Tabero]] modulates grip force by linguistic adverb (−70% under "gently"), attacking the long-open language↔touch grounding gap (see [[Review-Tactile-VLA]] §5 #6); [[DECO|ICML-2026-DECO]] keeps sparse touch from being drowned by vision via a *decoupled* tactile adapter rather than a router. (Full ICML insight: §4c.)
+13. **Cross-sensor tactile generalization splits into representation vs. policy.** ICML's [[CTSRL|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]] (sensor-agnostic *representations*) and the arXiv frontier's [[FTP-1|Review-FTP-1]] (a cross-sensor *foundation policy*) are the two faces of the year's push past one-sensor-per-policy lock-in — see [[Review-Tactile-VLA]].
+14. **Dexterity gets a first-principles theory.** [[Joint-Space Empowerment|ICML-2026-Joint-Space-Empowerment-as-a-Theory]] frames coordination of overactuated hands as an information-theoretic *empowerment* objective — the rare 2026 dex paper that explains rather than benchmarks.
+
+**ICLR 2026 additions (genuinely-new angles surfaced by the completeness pass):**
+
+15. **The dex problem keeps fragmenting into new sub-tasks.** Three ICLR 2026 papers open angles the families above didn't have: **[[DexMove|ICLR-2026-DexMove]]** — *non-prehensile* dexterity (pushing/sliding/pivoting with multi-finger hands, not enclosure grasps); **[[House of Dextra|ICLR-2026-House-Of-Dextra]]** — *morphology-policy co-design* (design the hand and the policy jointly); and **[[DemoGrasp|ICLR-2026-DemoGrasp]]** — *single-demonstration* universal grasping. Meanwhile **[[D-REX|ICLR-2026-D-REX]]** (differentiable real-to-sim-to-real) and **[[OmniReset|ICLR-2026-Emergent-Dexterity]]** (emergent dexterity from diverse resets + large-scale RL, zero-shot real transfer) reinforce trend #2 — the sim-to-real frontier is learned correction and scale, not DR.
 
 ---
 
@@ -474,6 +515,8 @@ For completeness, the arc that everything above builds on:
 ## 22. Related wiki pages
 
 - **Dex papers with full summary:** [[DexNDM|ICLR-2026-DexNDM]] · [[UniHM|ICLR-2026-UniHM]] · [[RFS|ICLR-2026-RFS]] · [[DexUMI|CoRL-2025-DexUMI]] · [[ClutterDexGrasp|CoRL-2025-ClutterDexGrasp]] · [[DexVLA|CoRL-2025-DexVLA]]
+- **ICLR 2026 dex (completeness pass):** [[DemoGrasp|ICLR-2026-DemoGrasp]] · [[DexMove|ICLR-2026-DexMove]] · [[D-REX|ICLR-2026-D-REX]] · [[OmniReset|ICLR-2026-Emergent-Dexterity]] · [[House of Dextra|ICLR-2026-House-Of-Dextra]]
+- **ICML 2026 dex/tactile:** [[DexMachina|ICML-2026-DexMachina]] · [[DECO|ICML-2026-DECO]] · [[Tabero|ICML-2026-Tabero]] · [[CTSRL|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]] · [[EgoTactile|ICML-2026-EgoTactile]] · [[Joint-Space Empowerment|ICML-2026-Joint-Space-Empowerment-as-a-Theory]]
 - **Per-paper in-depth reviews:** [[Review-pi06]] · [[Review-pi07]] · [[Review-Fast-in-Slow]] · [[Review-VLM4VLA]]
 - **Methodology companions:** [[RL for VLA|RL]] · [[VLA Architectures|Review-VLA-Architecture]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]]
 

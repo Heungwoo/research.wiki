@@ -434,6 +434,7 @@ Pulling everything together, the operational definitions that are actually load-
 - [[Review: VLM↔Action Connection|Review-VLM-Action-Connection]] §4 — the seven distinct mechanisms by which S2 hands off to S1
 - [[Review: Fast-in-Slow|Review-Fast-in-Slow]] — deepest single-paper treatment of an *embedded* S1-in-S2
 - [[Review: GR00T Series|Review-GR00T-Series]] — the four-release NVIDIA dual-system humanoid VLA lineage
+- [[Review: Humanoid VLA|Review-Humanoid-VLA]] — applies this S0/S1/S2 stack to whole-body & bipedal loco-manipulation (balance × high-DoF action space × data collection)
 - [[Review: VLA Memory|Review-VLA-Memory]] — where memory sits in the cognitive stack
 - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]] · [[ThinkAct|NeurIPS-2025-ThinkAct]] · [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]] · [[VLA-OS|NeurIPS-2025-VLA-OS]] — the four NeurIPS 2025 papers that diversified the dual-system interface design space
 - [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] · [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]] — ICLR 2026 dual-system descendants
