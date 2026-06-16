@@ -4,6 +4,7 @@
 > **Authors:** Haoran Jiang, Jin Chen, Qingwen Bu, Li Chen, Modi Shi, Yanjie Zhang, Delong Li, Chuanzhe Suo, Chuang Wang, Zhihui Peng, Hongyang Li (Fudan University; OpenDriveLab & MMLab, HKU; AgiBot; SII)
 > **Category:** VLA Architecture — Humanoid
 > **Trend tag:** Trend 6
+> 📖 **In-depth review with figures:** [[Review-WholeBodyVLA]]
 
 ## Approach diagram
 
@@ -44,6 +45,8 @@ Extends the generalist-VLA recipe to whole-body humanoid control — historicall
 - GitHub: https://github.com/OpenDriveLab/WholebodyVLA
 
 ## Related pages
+- 📖 [[In-depth review (figures + ablations)|Review-WholeBodyVLA]]
+- [[Humanoid VLA review|Review-Humanoid-VLA]] (Family F1 — latent-vocabulary whole-body VLA)
 - [[UniHM|ICLR-2026-UniHM]] (dexterous-hand counterpart)
 
 ← Back to [[ICLR-2026]]
