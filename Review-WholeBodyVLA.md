@@ -17,7 +17,7 @@ WholeBodyVLA is one of the few **true bipedal loco-manipulation VLAs** — a pol
 2. **High-DoF whole-body action** → the VLA emits **two latent action codes** (manipulation + locomotion) decoded by a lightweight head into **upper-body joint angles + a discrete locomotion command** — a unified latent interface, not 27 raw joint targets.
 3. **Bipedal balance** → a dedicated **Loco-Manipulation-Oriented (LMO) RL controller** turns the high-level locomotion command into stable advancing/turning/squatting, replacing the brittle velocity-tracking controllers that wobble under arm motion.
 
-On AgiBot X2 it reaches **78.0% average task success**, **+21.3 points** over the strongest VLA baseline (OpenVLA-OFT + LMO) and **+36 points** over GR00T + LMO. The standout ablation: removing the LAM pretraining costs **~38.7 points**, and human-video pretraining gives the same success with **~8× fewer robot teleop trajectories**.
+On AgiBot X2 it reaches **78.0% average success** (mean over 6 subgoals), **+21.3 points** over the strongest VLA baseline (OpenVLA-OFT + LMO) and **+36 points** over GR00T + LMO. The standout ablation: removing the LAM pretraining costs **~38.7 points**, and human-video pretraining gives the same success with **~8× fewer robot teleop trajectories**.
 
 ---
 
@@ -94,16 +94,18 @@ The locomotion command is **discrete and intent-based**, not a velocity target:
 
 ## 4. Results
 
-**Main benchmark (3 loco-manipulation tasks on AgiBot X2, success rate):**
+> **Numbers verified against the arXiv HTML (v1) Table 2 & Table 3** — transcribed verbatim, averages independently re-derived. Earlier reconstructed per-task fractions have been replaced with the real per-subgoal values.
 
-| Method | Avg success | vs WholeBodyVLA |
-|---|---|---|
-| GR00T + LMO | 42.0% | −36.0 |
-| OpenVLA-OFT + LMO | 56.7% | **−21.3** |
-| Modular design | 64.0% | −14.0 |
-| **WholeBodyVLA** | **78.0%** | — |
+**Main benchmark — Table 2** (3 tasks, each split into **2 subgoals**; every subgoal scored over **25 trials**; *Avg* = mean of the 6 subgoal success rates). Values transcribed verbatim from the arXiv HTML; averages re-derived and confirmed (e.g. WholeBodyVLA (23+13+19+17+23+22)/150 = 78.0%).
 
-The headline **+21.3 points** is specifically over **OpenVLA-OFT + LMO** (the strongest learned-VLA baseline); WholeBodyVLA also beats the **modular** planner-plus-controller pipeline by +14, showing the unified approach wins over the traditional decomposition.
+| Method | Bag: Grasp | Bag: Move&Squat | Box: Squat&Grasp | Box: Rise&Turn | Cart: Grab | Cart: Push | **Avg** |
+|---|---|---|---|---|---|---|---|
+| Modular Design | 22/25 | 12/25 | 9/25 | 9/25 | 22/25 | 22/25 | 64.0% |
+| GR00T w/ LMO | 20/25 | 10/25 | 6/25 | 4/25 | 12/25 | 11/25 | 42.0% |
+| OpenVLA-OFT w/ LMO | 19/25 | 6/25 | 12/25 | 12/25 | 22/25 | 14/25 | 56.7% |
+| **WholeBodyVLA (ours)** | **23/25** | **13/25** | **19/25** | **17/25** | **23/25** | **22/25** | **78.0%** |
+
+Deltas: WholeBodyVLA beats **OpenVLA-OFT + LMO by +21.3**, **GR00T + LMO by +36.0**, and the **modular** planner-plus-controller pipeline by **+14.0** — the unified latent approach wins over the traditional decomposition. The hardest subgoals are the *manipulation-while-moving* ones (Box "Squat&Grasp" / "Rise&Turn"): WholeBodyVLA holds 19/25 and 17/25 where GR00T collapses to 6/25 and 4/25.
 
 **Ablations (what each component is worth):**
 
@@ -117,7 +119,14 @@ The headline **+21.3 points** is specifically over **OpenVLA-OFT + LMO** (the st
 
 Reading: the **LAM pretraining is the single biggest lever** (−38.7 without it); the **LMO controller** beats a conventional velocity-RL controller by **+24**; and **separating** the two LAMs beats sharing one (+12) — confirming the manipulation/locomotion modality-conflict argument.
 
-**Low-level locomotion accuracy (MuJoCo, position / orientation error):** forward-backward 0.21 m / 0.05 rad; lateral 0.55 m / 0.06 rad; turning 0.05 m / 0.19 rad. **Manipulation stability (CoM sway):** ~0.03 m whether standing or squatting — the arms move without toppling the base.
+**LMO ablation — Table 3** (MuJoCo). Locomotion accuracy is reported as **Position / Quaternion error** (mean ± std) for forward-backward, lateral, and turning; manipulation stability is **CoM sway (CoMS)** while standing / squatting (lower is better). Verbatim:
+
+| Method | Fwd & Back (Pos./Quat.) | Left & Right (Pos./Quat.) | Turning (Pos./Quat.) | CoMS Stand | CoMS Squat |
+|---|---|---|---|---|---|
+| **LMO (ours)** | **0.21±0.01 / 0.05±0.01** | **0.55±0.01 / 0.06±0.01** | **0.05±0.01 / 0.19±0.01** | **0.03±0.02** | **0.03±0.02** |
+| Vel.-based policy | 0.24±0.04 / 0.12±0.02 | 0.60±0.05 / 0.17±0.06 | 0.26±0.01 / 0.20±0.06 | 0.06±0.04 | 0.05±0.04 |
+
+The LMO controller is more accurate on every axis — most strikingly **turning position error 0.05 vs 0.26** and **forward orientation 0.05 vs 0.12** — and halves CoM sway, with much tighter variance. (Note: the second number is a **quaternion error**, not radians.)
 
 ![Figure 3 — generalization & data scaling: (a–b) success vs. number of teleop trajectories with/without human-video pretraining; (c) extended tasks (terrain traversal, long-horizon sequences, visual navigation).](https://arxiv.org/html/2512.11047v1/x3.png)
 
