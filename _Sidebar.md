@@ -35,7 +35,7 @@
   - [[Steerable Policies (Berkeley+PI)|Review-Steerable-Policies]] 🆕
   - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
-  - [[WholeBodyVLA (humanoid loco-manip)|Review-WholeBodyVLA]] 🆕
+  - [[WholeBodyVLA (humanoid loco-manip)|ICLR-2026-WholeBodyVLA]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
   - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
 
