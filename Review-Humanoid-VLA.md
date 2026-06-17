@@ -36,24 +36,26 @@ This is why humanoid VLA looks like **"a VLM bolted onto a learned whole-body co
 
 ## 3. The landscape — three layers and four families
 
+**The three-layer stack** — a slow VLM hands off to a fast policy, which hands off to a balance layer:
+
 ```mermaid
 flowchart TB
-  subgraph S2[System 2 — slow VLM · 1–10 Hz]
-    VLM["vision-language model<br/>→ latent / subtask / motion code"]
-  end
-  subgraph S1[System 1 — fast policy · 50–200 Hz]
-    POL["diffusion / flow / AR action head"]
-  end
-  subgraph S0[System 0 — reflex & balance · 500 Hz–1 kHz]
-    WBC["RL whole-body controller<br/>balance · gait · force"]
-  end
-  VLM --> POL --> WBC --> ROB["humanoid joints (19–36 DoF)"]
+  VLM["System 2 · slow VLM · 1–10 Hz<br/>latent / subtask / motion code"]
+  POL["System 1 · fast policy · 50–200 Hz<br/>diffusion / flow / AR head"]
+  WBC["System 0 · reflex & balance · 500 Hz–1 kHz<br/>RL whole-body controller"]
+  ROB["humanoid joints · 19–36 DoF"]
+  VLM --> POL --> WBC --> ROB
+```
 
+**The four families** — which approach fits your constraint:
+
+```mermaid
+flowchart TB
   Q{Which family?}
-  Q -- "VLA outputs a learned latent, RL WBC decodes" --> F1[F1. Latent-vocabulary whole-body VLA<br/>LeVERB · WholeBodyVLA]
-  Q -- "VLM→fast-policy split, per-embodiment projection" --> F2[F2. Dual-system manipulation VLA<br/>GR00T · Helix · DuoCore-FS · Galaxea]
-  Q -- "language→motion, no/limited vision" --> F3[F3. Language-to-motion controllers<br/>Lang-To-Loco · BFM-Zero · Humanoid-GPT]
-  Q -- "sim/human-video data engine feeding the above" --> F4[F4. Data & sim-to-real engines<br/>VideoMimic · VIRAL · EgoScale · Open-Sim-to-Real]
+  Q -- learned-latent VLA over an RL WBC --> F1[F1. Latent-vocabulary whole-body VLA<br/>LeVERB · WholeBodyVLA]
+  Q -- VLM then fast-policy split --> F2[F2. Dual-system manipulation VLA<br/>GR00T · Helix · DuoCore-FS · Galaxea]
+  Q -- language to motion / limited vision --> F3[F3. Language-to-motion controllers<br/>Lang-To-Loco · BFM-Zero · Humanoid-GPT]
+  Q -- sim or human-video data engine --> F4[F4. Data & sim-to-real engines<br/>VideoMimic · VIRAL · EgoScale · Open-Sim-to-Real]
 ```
 
 - **F1 — Latent-vocabulary whole-body VLA.** The VLA emits a *learned latent action token*; an RL WBC decodes it into balanced whole-body joint targets. The cleanest answer to all three axes at once. (LeVERB, WholeBodyVLA.)
