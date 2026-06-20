@@ -25,6 +25,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 | How do we improve dexterous manipulation? | [Dexterous Manipulation](Review-Dexterous-Manipulation) · [Tactile VLA](Review-Tactile-VLA) | Hand, tactile, force, in-hand manipulation |
 | How do we generalize across robots? | [Cross-Embodiment](Review-Cross-Embodiment) | Embodiment transfer, unified policies |
 | How do we run a VLA on a humanoid? | [Humanoid VLA](Review-Humanoid-VLA) · [System 0/1/2](Review-System-0-1-2) | Bipedal balance, whole-body DoF, data collection |
+| Should vision be built outside the VLM? | [Independent Visual Representation](Review-Independent-Visual-Representation) | Geometry, prediction, memory, dense encoders |
 | Which training framework / codebase? | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA (modular) vs TRI VLA Foundry (full pipeline) |
 
 ---
@@ -50,6 +51,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 ### VLA Core
 - [[VLA Architectures|Review-VLA-Architecture]] — 13 action-decoder categories; the canonical "what architecture?" review
+- [[Independent Visual Representation|Review-Independent-Visual-Representation]] 🆕 — when vision is built *outside* the VLM (geometry / prediction / memory / dense)
 - [[VLM↔Action Connection|Review-VLM-Action-Connection]] — 7 ways the VLM conditions the action expert
 - [[VLA Attention|Review-VLA-Attention]] — per-family attention masks (π · GR00T · StarVLA · Qwen-VL)
 - [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide

@@ -13,6 +13,7 @@
 - **Cross-paper:**
   - [[VLA Architectures|Review-VLA-Architecture]]
   - [[VLM↔Action Connection|Review-VLM-Action-Connection]]
+  - [[Independent Visual Representation|Review-Independent-Visual-Representation]] 🆕
   - [[System 0 / 1 / 2|Review-System-0-1-2]] 🆕
   - [[Humanoid VLA|Review-Humanoid-VLA]] 🆕
   - [[RL for VLA|RL]]
