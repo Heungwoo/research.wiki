@@ -3,6 +3,7 @@
 > **Venue:** ICML 2026 (Poster)
 > **Category:** World Model
 > **Traction (2026-06):** 42 citations (arXiv)
+> 📖 **In-depth review (insight · VLA comparison · limitations · figures):** [[Review-DreamDojo]]
 
 ![DreamDojo overview: latent actions as unified labels across human and robot data (Figure 1 from the DreamDojo authors, 2026)](assets/DreamDojo_fig1_overview.png)
 

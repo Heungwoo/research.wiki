@@ -39,6 +39,7 @@
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
   - [[WholeBodyVLA (humanoid loco-manip)|ICLR-2026-WholeBodyVLA]] 🆕
   - [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] 🆕
+  - [[DreamDojo (real-time world model)|Review-DreamDojo]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
   - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
 
