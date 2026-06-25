@@ -23,6 +23,7 @@
   - [[Tactile VLA|Review-Tactile-VLA]] 🆕
   - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] 🆕
   - [[World Models|Review-World-Models]] 🆕
+  - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] 🆕
   - [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] 🆕
 - **Per-paper / per-series:**
   - [[π0.7 (long-form)|Review-pi07]]
