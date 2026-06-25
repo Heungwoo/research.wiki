@@ -469,42 +469,10 @@ The ICRA 2026 cohort ([[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]]) ap
 
 NVIDIA's developer blog **"Pretrained to Imagine, Fine-Tuned to Act: The Rise of World-Action Models"** (developer.nvidia.com, June 2026) is NVIDIA's own editorial framing of the WAM thesis — and it explicitly cites *this very paper* (Zhang et al. [2603.22078](https://arxiv.org/abs/2603.22078)) as evidence that WAMs can reach strong robustness "without the broader training-data mixture used by VLA baselines." Read alongside **Cosmos 3** (launched June 1, 2026), it shows where NVIDIA thinks the field is going.
 
-### A. What the blog argues
+**In brief** (full, figure-rich treatment moved to the dedicated page **[[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]]**):
 
-- **Definition.** A WAM is *"a policy that starts from a pretrained world-model or video backbone and adapts it to represent or predict how the scene changes over time and emit corresponding actions."* The slogan — *pretrained to imagine, fine-tuned to act* — bets that **predicting future visual change correlates with the motor commands that cause it**, so a web-video prior offloads what robot data alone can't teach.
-- **Three paradigms** (the same family-axis as §4.1 here): **(1) Inverse-dynamics** (generate future frames → separate IDM head infers actions; e.g. LingBot-VA), **(2) Joint prediction** (one model denoises video *and* action tokens together; e.g. **DreamZero**), **(3) Representation-only** (use video features, skip generation at inference; e.g. Fast-WAM).
-- **Action-integration tricks:** action-as-extra-token; **action-as-image** (Cosmos Policy encodes *"action, proprioception, and value targets as synthetic latent frames"*); latent plans/actions.
-- **NVIDIA's own datapoint:** **DreamZero** (adapts **Wan 2.1-I2V-14B**, [2602.15922](https://arxiv.org/abs/2602.15922)) scores **1750 on RoboArena vs π0.5's 1622** while *"trained only on DROID"* (~50k demos) with no large cross-embodiment stage — the blog's headline "signal for WAMs."
-- **The costs it concedes** (consistent with §5.3 / §7.4 here): video token sequences are **~10× longer** than VLA sequences → inference **~590–800 ms vs ~190 ms for π0.5 (3–4×)**; action-tuning alone ~**9 ZFLOP** (+51 ZFLOP for video pretrain). And critically: **the language→action grounding gap "remains open"** even for modern VLAs.
-- **Where it bets:** *"the likely next generation of robot foundation models will be WAM+VLA hybrids"* (names π0.7's BAGEL subgoals, MOTUS, BagelVLA, Being-H0.7), plus **robotics-first foundation models** and **latent world models** (V-JEPA 2) for cheaper rollouts.
-
-### B. Cosmos 3 — NVIDIA's frontier WAM, in detail
-
-**Lineage.** The blog's named NVIDIA building blocks form a ladder that lands on **Cosmos 3** (launched June 1, 2026):
-
-| Stage | Model | Role in the "imagine → act" thesis |
-|---|---|---|
-| **Imagine** | **Cosmos / Cosmos-Predict** ([2501.03575](https://arxiv.org/abs/2501.03575)) | web-scale video world model — pure future-frame prediction |
-| **Fine-tune to act** | **[[Cosmos Policy|ICLR-2026-Cosmos-Policy]]** (Cosmos-Predict2-2B, [2601.16163](https://arxiv.org/abs/2601.16163)) | action-as-latent-frame WAM; 185-trajectory data efficiency (a top performer in *this* study) |
-| **Unify reason + imagine + act** | **Cosmos 3** (NVIDIA, Jun 1 2026) | a single **Mixture-of-Transformers omnimodel** — detailed below |
-
-**B.1 Architecture — reason *before* you generate.** NVIDIA describes Cosmos 3's MoT as pairing a **reasoning transformer** with an **expert generation transformer**: the reasoning block *"first interprets what is happening in a scene"* (object interactions, motion, spatial-temporal relations), and the generation block then *"uses that context to create physically grounded outputs"* — explicitly **video *and* action trajectories**. This is the blog's **monolithic joint-prediction WAM**, but with a **semantic-reasoning expert bolted in front** — NVIDIA's literal *"think before it acts."* It is the architectural opposite of a pure video backbone that denoises frames with no semantic stage.
-
-**B.2 Three product tiers** (launch newsroom):
-- **Cosmos 3 Super** — post-training robotics / AV models needing the **highest physics accuracy & generation quality** (available now).
-- **Cosmos 3 Nano** — **high-quality video + action reasoning "in a fraction of a second"** (available now) — the latency-conscious tier, aimed squarely at the §7.4 WAM-latency problem.
-- **Cosmos 3 Edge** — real-time edge inference (*coming soon*).
-- Released under **OpenMDW 1.1** (Linux Foundation); on Hugging Face / GitHub / build.nvidia.com / as NIM microservices.
-
-**B.3 One model, three developer roles** — NVIDIA frames Cosmos 3 as usable as any of:
-1. a **VLM** that reasons across modalities — *the grounding leg VLAs were strongest on in this study*;
-2. a **world / video foundation model** that simulates environments and predicts future states for **training and evaluation** — *the synthetic-data + WAM-eval leg* (cf. [[DreamGen|CoRL-2025-DreamGen]], [[GR00T-Dreams|Review-GR00T-Series]]);
-3. the **backbone for World-Action Models** that train robots for specific tasks — *the WAM leg this whole review is about*.
-   That a single pretraining spans all three is precisely the **WAM+VLA convergence** the blog predicts — not a bolted-on hybrid.
-
-**B.4 Native action generation.** Unlike a pure video WAM that needs a separate inverse-dynamics head, Cosmos 3 claims **native** numeric action output — *"joint angles, gripper positions and trajectory points."* Cited early robotics uses: **Agile Robots** (*"generate action-conditioned robot data for policy development"*) and the **NVIDIA GEAR team** (video action models for embodied agents).
-
-**B.5 Scale & benchmark claims (vendor-stated, unverified here).** NVIDIA's newsroom says Cosmos 3 trained on *"one of the largest multimodal physical AI datasets — billions of samples across text, image, video, sound and action trajectories"* (third-party coverage reports ~**20T tokens / ~1B images / 400M videos** — not confirmed by NVIDIA's own page). It claims to **"rank first"** across Physics-IQ / PAI-Bench / R-Bench (world-generation accuracy), **RoboLab and RoboArena (action policy)**, and VANTAGE-Bench / TAR (vision understanding) — *but no absolute scores are disclosed*. **Cosmos Coalition** launch partners: Agile Robots, Black Forest Labs, Generalist, LTX, Runway, Skild AI.
+- **The blog's thesis** — a WAM *"starts from a pretrained world-model or video backbone and adapts it to … emit corresponding actions"*; three paradigms (inverse-dynamics · joint-prediction · representation-only) matching §4.1 here. NVIDIA's datapoint: **DreamZero** ([2602.15922](https://arxiv.org/abs/2602.15922)) scores **RoboArena 1750 vs π0.5's 1622**, *trained only on DROID*. It **concedes** the costs this study measures — **~590–800 ms vs ~190 ms (3–4×)** latency, ~10× longer sequences, open grounding gap — and bets the *"next generation will be WAM+VLA hybrids"* (an editorial prediction, not a roadmap).
+- **Cosmos 3** (Jun 1 2026) — a single **Mixture-of-Transformers omnimodel** pairing a **reasoning transformer** with an **expert generation transformer** ("think before it acts"), with **native action output** (joint angles / gripper / waypoints), three tiers (**Super / Nano / Edge**, OpenMDW 1.1), and three developer roles (VLM · world model · WAM backbone). Scale and *"ranks first"* benchmarks are **vendor claims with no absolute scores**.
 
 ### C. How this reframes this review's verdict
 

@@ -71,6 +71,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 ### Evaluation & Robustness
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
+- [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] 🆕 — NVIDIA's "imagine→act" blog + Cosmos 3 deep-dive (figures/tables)
 
 **ML foundations:** [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]
 

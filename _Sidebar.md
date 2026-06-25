@@ -38,6 +38,7 @@
   - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
   - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
   - [[WholeBodyVLA (humanoid loco-manip)|ICLR-2026-WholeBodyVLA]] 🆕
+  - [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
   - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
 
