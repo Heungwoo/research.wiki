@@ -34,6 +34,16 @@ DexMachina is a **curriculum-based RL algorithm** whose core idea is **virtual o
 
 DexMachina turns a brittle long-horizon exploration problem into a tractable one by **handing control off gradually** from a privileged virtual controller to the learned policy. Beyond the algorithm, the released **simulation benchmark** (diverse articulated tasks × multiple dexterous hands) enables *functional* comparison of hardware designs — surfacing how hand morphology shapes achievable strategies — and lowers the barrier for future dexterous-manipulation research.
 
+## Is it a "dexterous controller" study? (controller vs policy-learning)
+
+A useful classification note, since the name "virtual *controller*" can mislead:
+
+- **The "controller" in the method is a virtual *object* controller, not a hand controller.** It is a spring-damper PD on the object (privileged sim info) used as a **training scaffold** whose gain decays — the contribution is a **curriculum learning algorithm**, not a control law / gain / impedance design for the hand.
+- **What it *produces* is a learned bimanual multi-finger *policy*** (hybrid action + wrist-joint bounds, state-based, PPO in Genesis, demo-conditioned, sim-only — not deployed on real hardware). So it *does* yield hand controllers in the broad "policy = controller" sense, and it studies how **hand morphology** shapes achievable strategies (a controller/embodiment-centric angle + a functional hardware benchmark).
+- **It is *not* a steerable / reusable low-level dexterous controller** in the sense of [[DexterityGen|Review-Dexterous-Manipulation]] (Family A — an RL-pretrained primitive library you steer). DexMachina is **Family C (bimanual) + Family F (human-demo retargeting)**: a method to *acquire* per-demo hand policies, not a low-level controller you call.
+
+**One line:** DexMachina is a **retargeting / curriculum policy-learning** method (it *learns* dexterous hand control from human demos), not a hand-controller *design* — read "dexterous controller" here as *learned policy*, not as a DexterityGen-style low-level/reusable controller.
+
 ## Links
 
 - arXiv: [2505.24853](https://arxiv.org/abs/2505.24853)
