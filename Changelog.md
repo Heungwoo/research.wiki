@@ -4,6 +4,7 @@ Reverse-chronological log of page additions and major updates to this wiki. Date
 
 ## 2026-07
 
+- **2026-07-24** — [[VLM4VLA (in-depth)|Review-VLM4VLA]] *(minor update)* — re-verified against arXiv v2 (May 2026): corrected π0 Calvin Task-3 (0.786 → 0.686, the only substantive v1→v2 change); added version history and explicit Tsinghua × Qwen affiliation split to the header.
 - **2026-07-24** — [[Qwen-RobotNav (in-depth)|Review-Qwen-RobotNav]] — navigation specialist on Qwen3-VL: parameterized observation interface (token budget · temporal decay · camera weights) with training-time randomization, 15.6M-sample corpus, agentic two-tier system (Qwen3.6-Plus planner + evidence notebook) with EQA SOTA; beats Qwen-VLA's nav numbers by ~15 pp.
 - **2026-07-24** — [[Qwen-RobotWorld (in-depth)|Review-Qwen-RobotWorld]] — language-actioned video world model: 20B double-stream MMDiT + frozen Qwen2.5-VL action encoder, 8.6M-pair EWK corpus with five-layer action-language annotation, Scene2Robot H2R editing; 1st on EWMBench/DreamGen Bench. Program page updated with both.
 - **2026-07-24** — [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] — cross-paper review of the Qwen team's VLA line (VLM4VLA → Qwen-VLA → Qwen-Robot Suite incl. RobotNav/RobotWorld): the shared doctrine (Qwen3.5-4B · flow matching · λ=0.1 VL co-training · synthetic-data scaling · language-as-interface), the diagnostic-to-flagship trace, and the internal contradictions between the two flagship VLAs.

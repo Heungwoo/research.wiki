@@ -1,10 +1,11 @@
 # In-Depth Review — VLM4VLA: Revisiting Vision-Language Models in VLA
 
-> **Paper:** VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models · ICLR 2026 (poster) · **arXiv:** [2601.03309](https://arxiv.org/abs/2601.03309)
+> **Paper:** VLM4VLA: Revisiting Vision-Language-Models in Vision-Language-Action Models · ICLR 2026 (poster) · **arXiv:** [2601.03309](https://arxiv.org/abs/2601.03309) (v1 Jan 6, 2026 · v2 May 30, 2026)
+> **Affiliation:** Tsinghua IIIS (Jianke Zhang, Xiaoyu Chen, Yanjiang Guo, Yucheng Hu, Jianyu Chen) × Qwen Team, Alibaba (Qiuyue Wang, Mingsheng Li, Jiajun Zhang, Shuai Bai, Junyang Lin)
 > **OpenReview:** https://openreview.net/forum?id=tc2UsBeODW
 > **Related summary:** [[VLM4VLA|ICLR-2026-VLM4VLA]]
 
-This is the long-form review page complementing the [[VLM4VLA summary|ICLR-2026-VLM4VLA]]. All numbers and claims below are from the paper (arXiv 2601.03309v1).
+This is the long-form review page complementing the [[VLM4VLA summary|ICLR-2026-VLM4VLA]]. All numbers and claims below are verified against the latest revision (arXiv 2601.03309v2, May 2026); the only substantive v1→v2 change is a corrected π0 Calvin Task-3 value (0.786 → 0.686, fixing an internal sum inconsistency — the 3.509 total was always correct).
 
 ---
 
@@ -115,7 +116,7 @@ The abstract frames the study as evaluating **"24 different VLMs that are either
 | Model | Task-1 | Task-2 | Task-3 | Task-4 | Task-5 | **Calvin ↑** |
 |---|---|---|---|---|---|---|
 | OpenVLA* | 0.792 | 0.644 | 0.499 | 0.368 | 0.245 | **2.548** |
-| π0* | 0.896 | 0.785 | 0.786 | 0.610 | 0.532 | **3.509** |
+| π0* | 0.896 | 0.785 | 0.686 | 0.610 | 0.532 | **3.509** |
 | Paligemma-1 | 0.914 | 0.813 | 0.692 | 0.599 | 0.488 | 3.506 |
 | Paligemma-2 | 0.901 | 0.775 | 0.669 | 0.575 | 0.486 | 3.406 |
 | Kosmos-2 | 0.878 | 0.721 | 0.591 | 0.498 | 0.408 | 3.096 |
