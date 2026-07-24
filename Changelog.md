@@ -4,6 +4,7 @@ Reverse-chronological log of page additions and major updates to this wiki. Date
 
 ## 2026-07
 
+- **2026-07-24** — [[Qwen-VLA (in-depth)|Review-Qwen-VLA]] *(minor update)* — re-verified against arXiv v2 (Jun 1, 2026): added the new no-T2A baseline (60.9% → T2A worth **+10.2 pp**) and the v2 clarification that T2A shares the downstream action representation (chunk-first-frame delta EEF); T2A ablation numbers aligned to v2's one-decimal precision. All benchmark tables unchanged between versions.
 - **2026-07-24** — [[VLM4VLA (in-depth)|Review-VLM4VLA]] *(minor update)* — re-verified against arXiv v2 (May 2026): corrected π0 Calvin Task-3 (0.786 → 0.686, the only substantive v1→v2 change); added version history and explicit Tsinghua × Qwen affiliation split to the header.
 - **2026-07-24** — [[Qwen-RobotNav (in-depth)|Review-Qwen-RobotNav]] — navigation specialist on Qwen3-VL: parameterized observation interface (token budget · temporal decay · camera weights) with training-time randomization, 15.6M-sample corpus, agentic two-tier system (Qwen3.6-Plus planner + evidence notebook) with EQA SOTA; beats Qwen-VLA's nav numbers by ~15 pp.
 - **2026-07-24** — [[Qwen-RobotWorld (in-depth)|Review-Qwen-RobotWorld]] — language-actioned video world model: 20B double-stream MMDiT + frozen Qwen2.5-VL action encoder, 8.6M-pair EWK corpus with five-layer action-language annotation, Scene2Robot H2R editing; 1st on EWMBench/DreamGen Bench. Program page updated with both.

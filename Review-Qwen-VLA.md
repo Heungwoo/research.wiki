@@ -3,7 +3,7 @@
 > **Paper:** *Qwen-VLA: Unifying Vision-Language-Action Modeling across Tasks, Environments, and Robot Embodiments*
 > **Authors:** Qiuyue Wang*, Mingsheng Li*, Jian Guan*, Jinhui Ye, Sicheng Xie, Yitao Liu, Junhao Chen, Zhixuan Liang, Jie Zhang, Xintong Hu, Xuhong Huang, Pei Lin, Junyang Lin, Dayiheng Liu, Shuai Bai† (corresponding), Jingren Zhou, + 24 contributors
 > **Affiliation:** Qwen Team, Alibaba Group (Tongyi Lab)
-> **arXiv:** [2605.30280](https://arxiv.org/abs/2605.30280) · v1 May 28, 2026 (34 pages, cs.RO)
+> **arXiv:** [2605.30280](https://arxiv.org/abs/2605.30280) · v1 May 28, 2026 · v2 Jun 1, 2026 (34 pages, cs.RO) — this review is verified against v2; the substantive v1→v2 additions are the no-T2A baseline (60.9%, making T2A worth +10.2 pp) and the T2A action-representation clarification in §4.2
 > **Code:** [github.com/QwenLM/Qwen-VLA](https://github.com/QwenLM/Qwen-VLA) · **Blog:** [qwen.ai/blog?id=qwenvla](https://qwen.ai/blog?id=qwenvla)
 > **Weights / License:** model weights and license terms not stated in the paper as of this review
 
@@ -172,10 +172,12 @@ The most distinctive design choice. The VLM is frozen; only the DiT trains; **im
 
 The §5.2.1 ablations are unusually thorough and produce four specific recommendations:
 
-- **Data composition.** Pure synthetic gets 64.06% downstream SFT, pure real gets 51.04%; the optimum is **~20% synthetic + 80% real**, reaching **71.09%**. Real anchors the prior in plausible dynamics; synthetic broadens language–action coverage.
-- **Full-sequence prediction beats chunk prediction.** +4.94 pp at 10% synthetic data, +2.86 pp at 0% synthetic. The decoder needs to see trajectory-level coherence; chunks fragment it.
-- **Sigmoid-Normal timestep distribution at T2A** is +5.73 pp over Beta. Without visual conditioning, intermediate noise levels carry the most learning signal for the language-action prior. Beta is then used at CPT/SFT where rich VLM conditioning is available.
-- **T2A converges fast: 2,000 steps is optimal.** Performance plateaus through 10k steps; at 40k steps overfitting kicks in (60.42%, vs. 71.09% at 2k).
+- **T2A itself is worth +10.2 pp** (added in v2): the no-T2A baseline scores 60.9%, vs 71.1% for the best T2A configuration — the most direct quantification of the warm-start's value.
+- **Data composition.** Pure synthetic gets 64.1% downstream SFT, pure real gets 51.0%; the optimum is **~20% synthetic + 80% real**, reaching **71.1%**. Real anchors the prior in plausible dynamics; synthetic broadens language–action coverage.
+- **Full-sequence prediction beats chunk prediction.** +4.9 pp at 10% synthetic data, +2.9 pp at 0% synthetic. The decoder needs to see trajectory-level coherence; chunks fragment it.
+- **Sigmoid-Normal timestep distribution at T2A** is +5.7 pp over Beta. Without visual conditioning, intermediate noise levels carry the most learning signal for the language-action prior. Beta is then used at CPT/SFT where rich VLM conditioning is available.
+- **T2A converges fast: 2,000 steps is optimal.** Performance plateaus through 10k steps (67.5% / 67.2%); at 40k steps overfitting kicks in (60.4%, vs. 71.1% at 2k).
+- **Action representation is identical between T2A and downstream stages** (clarified in v2): actions are delta end-effector displacements relative to the first frame of each chunk, with the embodiment prompt carrying the platform, normalisation convention, and prediction horizon — so the language-only prior transfers directly into the visually-conditioned stages.
 
 The "compression" framing is original — no other major VLA paper organizes the warm-start this way. It is functionally related to the *language-as-warm-start* arguments in OpenVLA-OFT and the *action-prior pretraining* of GR00T-N1's pseudo-action latent stage, but it is more aggressive: Qwen-VLA *forces* the prior to be purely language-conditioned.
 
@@ -544,11 +546,12 @@ Five design choices, all measured by SFT success rate on Simpler-WidowX:
 
 | Choice | Best setting | Effect of going off-best |
 |---|---|---|
+| T2A stage itself (baseline added in v2) | With T2A | Without T2A: 60.9% vs 71.1% (−10.2 pp) |
 | Data composition | 20% synthetic + 80% real | Pure real: −20 pp; pure synthetic: −7 pp |
-| Sequence prediction mode | Full-sequence | Chunk: −4.94 pp at 10% synthetic |
-| Visual input during T2A | None | Adding images: −2.87 pp |
+| Sequence prediction mode | Full-sequence | Chunk: −4.9 pp at 10% synthetic |
+| Visual input during T2A | None | Adding images: −2.9 pp |
 | Flow-matching timestep distribution | Sigmoid-Normal at T2A, Beta at SFT | All other combinations: −5.7 to −11.7 pp |
-| T2A training duration | 2,000 steps | 40k steps: −10.67 pp (overfitting) |
+| T2A training duration | 2,000 steps | 40k steps: −10.7 pp (overfitting) |
 
 ### 8.2 Vision-language co-training (§5.2.2)
 
@@ -609,7 +612,7 @@ Already covered above. Key observation: RL transfers without catastrophic forget
 5. **No discrete-diffusion VLA baseline.** [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]] hits 96.3% on LIBERO; Qwen-VLA-Instruct hits 97.9%. The two architectural families (Cat B vs. Cat D) are not directly compared. A LIBERO head-to-head with a single shared eval protocol would settle a long-running debate.
 6. **The "single generalist beats specialists" framing has caveats.** Several "specialist" baselines (e.g., ABot-M0 on LIBERO 98.6 vs Qwen-VLA's 97.9) actually beat Qwen-VLA. The fairer claim is "matches specialists on the easiest benchmarks, beats them on the harder ones".
 7. **VL co-training ablation is limited.** §5.2.2 shows VL+VLA matches VLA-only on Libero/Simpler and helps on RoboCasa/RoboTwin, but does not run the LBM-style "what fraction of VL data?" sweep that would settle the 8.5% choice. It also does not measure VLM-benchmark preservation (MMBench/GQA) the way LBM does — so the "prevents catastrophic forgetting" claim in §2.5 is asserted, not measured.
-8. **T2A ablations are run only on Simpler-WidowX.** The 71.09% peak is a single-benchmark result. Whether the 20%-synthetic-80%-real, Sigmoid-Normal-then-Beta, full-sequence, 2k-step optimum is the optimum for *all* embodiments and benchmarks is not verified — it is presented as a global recipe.
+8. **T2A ablations are run only on Simpler-WidowX.** The 71.1% peak is a single-benchmark result. Whether the 20%-synthetic-80%-real, Sigmoid-Normal-then-Beta, full-sequence, 2k-step optimum is the optimum for *all* embodiments and benchmarks is not verified — it is presented as a global recipe.
 9. **The 8.5% combined VL share is much lower than LBM's recipe.** LBM finds VL co-training is the *largest single-modality contribution*. Qwen-VLA's 8.5% is consistent with π series posture, but the LBM finding suggests there may be unrealized gain available from increasing it. The paper does not run this sweep.
 10. **No published failure-mode analysis.** Real-world experiments are short-horizon (≤ Table 5's six categories). Long-horizon deployment with recovery, replanning, and observation-of-failure is acknowledged as future work, not measured.
 
