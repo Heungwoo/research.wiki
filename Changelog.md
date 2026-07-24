@@ -2,6 +2,10 @@
 
 Reverse-chronological log of page additions and major updates to this wiki. Dates are page-addition dates; **month-level** where the exact day is approximate. Back to [[Home]].
 
+## 2026-07
+
+- **2026-07-24** — [[Qwen-RobotManip (in-depth)|Review-Qwen-RobotManip]] — the Qwen team's second VLA (arXiv 2606.17846): alignment-first scaling thesis (80-dim canonical rep · camera-frame delta EEF + CaPE · in-context adaptation), ~38,100 h open-data-only corpus (24,808 h human-to-robot synthesis across 15 platforms), new RoboTwin-IF / RoboTwin-XE OOD benchmarks, RoboChallenge Table30-v1 generalist #1.
+
 ## 2026-06
 
 - **2026-06-11** — [[Action Space: EEF vs Joint (in-depth)|Review-Demystifying-Action-Space]] — taxonomy (joint vs EEF · absolute vs delta · chunking), the EEF-vs-joint verdict, and the O(k)-vs-O(1) chunk-wise-delta result.
