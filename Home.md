@@ -36,12 +36,12 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 | Date | Page | Why it was added |
 |---|---|---|
+| 2026-07-24 | [Qwen Team's VLA Program](Review-Qwen-Team-VLA) | Cross-paper: VLM4VLA → Qwen-VLA → Qwen-Robot Suite — the vision, bets, contradictions |
 | 2026-07-24 | [Qwen-RobotManip (in-depth)](Review-Qwen-RobotManip) | Qwen's 2nd VLA — alignment-first scaling, camera-frame EEF, RoboChallenge #1 |
 | 2026-06-11 | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA vs TRI VLA Foundry — structure, pros/cons |
 | 2026-06-10 | [RoboMME (in-depth)](Review-RoboMME) | Memory implementation breakdown + full results |
 | 2026-06-08 | [ICML 2026 index](ICML-2026) | 99 manipulation papers + 🏅 Top-20 + 16 pages |
 | 2026-06 | [Qwen-VLA](Review-Qwen-VLA) | Qwen team's first dedicated VLA |
-| 2026-06 | [Tactile VLA](Review-Tactile-VLA) | Sensor + architecture trend review |
 
 ---
 
@@ -96,7 +96,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 *Per-paper / per-series pages — Problem → Method → Results → Significance.*
 
 ### Production / Generalist VLA
-- [[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π Series Evolution|pi-series-evolution]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] 🆕
+- [[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π Series Evolution|pi-series-evolution]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] · [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] 🆕
 
 ### Action Generation / Runtime
 - [[AsyncVLA|Review-AsyncVLA]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]

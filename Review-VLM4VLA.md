@@ -259,6 +259,7 @@ Raising input resolution from 224 → 512 → 768 doesn't improve Calvin scores 
 
 ## 10. Relation to this wiki
 
+- **[[Qwen Team's VLA Program|Review-Qwen-Team-VLA]]** — cross-paper review reading this paper as the diagnostic foundation of the Qwen VLA line (Qiuyue Wang / Mingsheng Li / Shuai Bai later authored [[Qwen-VLA|Review-Qwen-VLA]])
 - **[[VLM4VLA summary|ICLR-2026-VLM4VLA]]** — short version of this page
 - **[[ManipBench|CoRL-2025-ManipBench]]** — the earlier CoRL 2025 paper arguing the same thing via a VLM benchmark on low-level manipulation reasoning
 - **[[UniVLA|ICLR-2026-UniVLA]]** — action-as-first-class-modality direction, a possible answer

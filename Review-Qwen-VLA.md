@@ -661,6 +661,7 @@ Where Qwen-VLA *does not* change the calculus:
 
 ## 12. Related pages
 
+- [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] — cross-paper review placing this paper in the VLM4VLA → Qwen-VLA → Qwen-Robot Suite arc
 - [[Qwen-RobotManip|Review-Qwen-RobotManip]] — the Qwen team's *second* VLA (Jun 2026): alignment-first thesis, camera-frame delta EEF, cross-attention expert — its Table 19 ablation finds last-layer cross-attention beats this paper's concatenation wiring
 - [[π series evolution|pi-series-evolution]]
 - [[π0.6 long-form|Review-pi06]] · [[π0.7 long-form|Review-pi07]]

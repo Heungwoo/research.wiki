@@ -493,6 +493,7 @@ Direct points of tension worth tracking:
 
 ## 13. Related pages
 
+- [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] — cross-paper review placing this paper in the VLM4VLA → Qwen-VLA → Qwen-Robot Suite arc
 - [[Qwen-VLA|Review-Qwen-VLA]] — the sibling model; see §9.1 for the head-to-head
 - [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]] — the action-space debate this paper extends with the camera-frame axis
 - [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies

@@ -4,6 +4,7 @@ Reverse-chronological log of page additions and major updates to this wiki. Date
 
 ## 2026-07
 
+- **2026-07-24** — [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] — cross-paper review of the Qwen team's VLA line (VLM4VLA → Qwen-VLA → Qwen-Robot Suite incl. RobotNav/RobotWorld): the shared doctrine (Qwen3.5-4B · flow matching · λ=0.1 VL co-training · synthetic-data scaling · language-as-interface), the diagnostic-to-flagship trace, and the internal contradictions between the two flagship VLAs.
 - **2026-07-24** — [[Qwen-RobotManip (in-depth)|Review-Qwen-RobotManip]] — the Qwen team's second VLA (arXiv 2606.17846): alignment-first scaling thesis (80-dim canonical rep · camera-frame delta EEF + CaPE · in-context adaptation), ~38,100 h open-data-only corpus (24,808 h human-to-robot synthesis across 15 platforms), new RoboTwin-IF / RoboTwin-XE OOD benchmarks, RoboChallenge Table30-v1 generalist #1.
 
 ## 2026-06
