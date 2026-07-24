@@ -1,16 +1,15 @@
 # Cross-Paper Review — The Qwen Team's VLA Program: From VLM4VLA to the Qwen-Robot Suite
 
 > **Scope:** every VLA-relevant paper the Qwen team has authored or co-authored, read as one research program.
-> **Papers covered in depth:** [[VLM4VLA|Review-VLM4VLA]] (arXiv [2601.03309](https://arxiv.org/abs/2601.03309), ICLR 2026) · [[Qwen-VLA|Review-Qwen-VLA]] (arXiv [2605.30280](https://arxiv.org/abs/2605.30280)) · [[Qwen-RobotManip|Review-Qwen-RobotManip]] (arXiv [2606.17846](https://arxiv.org/abs/2606.17846))
-> **Suite context (abstract-level only):** Qwen-RobotNav (arXiv [2606.18112](https://arxiv.org/abs/2606.18112)) · Qwen-RobotWorld (arXiv [2606.17030](https://arxiv.org/abs/2606.17030))
-> **Caveat:** none of the three main papers cites the others. The "program" reconstructed here is an external reading from author lists, timing, and shared design choices — not the team's own stated roadmap.
+> **Papers covered in depth:** [[VLM4VLA|Review-VLM4VLA]] (arXiv [2601.03309](https://arxiv.org/abs/2601.03309), ICLR 2026) · [[Qwen-VLA|Review-Qwen-VLA]] (arXiv [2605.30280](https://arxiv.org/abs/2605.30280)) · [[Qwen-RobotManip|Review-Qwen-RobotManip]] (arXiv [2606.17846](https://arxiv.org/abs/2606.17846)) · [[Qwen-RobotNav|Review-Qwen-RobotNav]] (arXiv [2606.18112](https://arxiv.org/abs/2606.18112)) · [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] (arXiv [2606.17030](https://arxiv.org/abs/2606.17030))
+> **Caveat:** the papers barely cite one another (the only visible connection is RobotWorld evaluating zero-shot on RobotManip's RoboTwin-IF benchmark). The "program" reconstructed here is an external reading from author lists, timing, and shared design choices — not the team's own stated roadmap.
 
 ---
 
 ## 1. TL;DR
 
 1. **In six months (Jan–Jun 2026) the Qwen team went from diagnostic study to full embodied-AI stack.** The arc: **VLM4VLA** (Jan, with Tsinghua) asks *which VLM makes a good VLA and why*; **Qwen-VLA** (May) ships the first flagship generalist; the **Qwen-Robot Suite** (Jun 16–17) productizes the stack into three specialized models — RobotManip (manipulation VLA), RobotNav (navigation VLN), RobotWorld (video world model).
-2. **The program has a coherent core vision:** a natively-multimodal ~4B Qwen backbone + flow-matching continuous action expert + VL co-training at low loss weight (λ = 0.1 *in both flagships*) + single cross-embodiment policy switched by text prompts + masked canonical action tensors + **synthetic data as the scaling engine** + deep skepticism of in-distribution benchmarks + **language as the universal interface** across policy, navigation, and world model.
+2. **The program has a coherent core vision:** a natively-multimodal Qwen backbone (though the family fragments: Qwen3.5-4B in the flagships, Qwen3-VL in RobotNav, frozen Qwen2.5-VL in RobotWorld) + flow-matching continuous action experts for manipulation + joint VL co-training against forgetting (λ = 0.1 *in both flagships*, 1.0 in RobotNav) + single cross-embodiment policy switched by text prompts + masked canonical action tensors + **synthetic data as the scaling engine** + deep skepticism of in-distribution benchmarks + **language as the universal interface** across policy, navigation, and world model.
 3. **But the two flagship VLAs contradict each other on nearly every remaining axis:** VLM↔expert wiring (concatenation vs cross-attention — and RobotManip's own ablation votes against Qwen-VLA's choice), action space (native conventions vs camera-frame delta EEF), proprioception (omitted vs first-class), recipe (4-stage + RL vs single-phase, no RL), data posture (in-house teleop vs open-data-only). Two teams, one org, five weeks apart, zero cross-citations.
 4. **VLM4VLA reads as the program's empirical foundation** — its two actionable findings (the vision encoder is the bottleneck and must receive action gradients; sequential embodied-VQA fine-tuning hurts, so supervision must be *joint*) are followed by both flagships. Its most inconvenient finding (VLM benchmark scores don't predict VLA performance — a 1.7B Kosmos-2 beat a 31B Qwen3VL MoE) did *not* stop the team from building both flagships on its own newest Qwen3.5-4B.
 5. **The strategic break: closed weights.** Despite Qwen's open-weights LLM tradition, no weights are released for any robot model, and the RobotManip/RobotNav README states there is *no plan* to. Qwen enters embodied AI as a full-stack closed provider — the same posture as Physical Intelligence and Gemini Robotics, opposite to its own LLM identity and to NVIDIA's Apache-2.0 GR00T.
@@ -24,8 +23,8 @@
 | 2026-01 | **VLM4VLA** | 2601.03309 | Controlled study: 9 VLM backbones (24 variants) through a minimal <1%-new-params harness on Calvin / SimplerEnv / LIBERO-Long | ICLR 2026 poster; Tsinghua-led, Qwen co-authors |
 | 2026-05-28 | **Qwen-VLA** | 2605.30280 | Flagship generalist VLA: manipulation + navigation + AD-VQA, 11 embodiments + human MANO, 4-stage recipe (T2A → CPT → SFT → PPO RL) | Technical report, 34 pp |
 | 2026-06-16/17 | **Qwen-RobotManip** | 2606.17846 | Manipulation-specialist VLA: alignment-first thesis, camera-frame delta EEF, ~38,100 h open-data corpus, RoboChallenge #1 | Technical report, 44 pp |
-| 2026-06-16/17 | **Qwen-RobotNav** | 2606.18112 | VLN model: 15.6M curated samples; unifies instruction following, goal-directed navigation, target tracking, autonomous driving behind a parameterized interface for agentic systems | Technical report *(not deep-read for this review)* |
-| 2026-06-16/17 | **Qwen-RobotWorld** | 2606.17030 | Language-conditioned video world model: 60-layer double-stream MMDiT over frozen Qwen2.5-VL semantics + video-VAE latents; 8.6M-video EWK corpus (20+ embodiments); #1 on EWMBench / DreamGen Bench | Technical report *(not deep-read for this review)* |
+| 2026-06-16/17 | **Qwen-RobotNav** | 2606.18112 | Navigation specialist on Qwen3-VL (2B/4B/8B): parameterized observation interface (token budget · temporal decay · camera weights) with training-time randomization; 15.6M samples; SOTA on VLN-CE/ObjectNav/EVT-Bench/NAVSIM; agentic EQA SOTA with a Qwen3.6-Plus planner | Technical report, [in-depth review](Review-Qwen-RobotNav) |
+| 2026-06-16/17 | **Qwen-RobotWorld** | 2606.17030 | Language-actioned video world model: 20B 60-block double-stream MMDiT + frozen Qwen2.5-VL-7B action encoder + Wan-VAE; 8.6M-pair EWK corpus with five-layer action-language annotation; Scene2Robot H2R editing; 1st on EWMBench / DreamGen Bench, best open-source on WorldModelBench / PBench | Technical report, [in-depth review](Review-Qwen-RobotWorld) |
 
 The June trio was announced together as the **Qwen-Robot Suite**. Qwen-VLA (May) is conspicuously *not* part of the suite branding, and the suite's manipulation model is not an iteration of it — it is a different architecture from a different sub-team (§3).
 
@@ -65,9 +64,9 @@ The scorecard: the two *mechanistic* findings shaped both flagships; the *backbo
 
 Where the two VLAs agree, they agree strikingly precisely. This is the closest thing to a documented "Qwen VLA doctrine":
 
-1. **Qwen3.5-4B, natively multimodal, early fusion.** Both flagships use the identical backbone — interleaved visual tokens from a dynamic-resolution ViT, no bolt-on encoder. The ~4B choice independently converges with PI (Gemma3-4B) and TRI (PaliGemma2-3B): three labs, three VLM lineages, one size class.
+1. **Qwen3.5-4B, natively multimodal, early fusion — for the flagships.** Both manipulation flagships use the identical backbone — interleaved visual tokens from a dynamic-resolution ViT, no bolt-on encoder. The ~4B choice independently converges with PI (Gemma3-4B) and TRI (PaliGemma2-3B): three labs, three VLM lineages, one size class. *But the suite fragments this:* [[RobotNav|Review-Qwen-RobotNav]] runs on Qwen3-VL (2B/4B/8B) and [[RobotWorld|Review-Qwen-RobotWorld]] uses a *frozen* Qwen2.5-VL-7B as action encoder — three backbone generations across one program, with no stated rationale for the split.
 2. **Category B flow-matching continuous actions — no discrete action tokens anywhere.** No FAST heads, no VQ-VAE, no latent-action vocabularies in either paper (nor in the suite's world model, which uses *language* as its action interface). The program never even ablates discrete tokens — aligning with [[LBM|Review-LBM-Cotraining]]'s negative result by omission.
-3. **VL co-training at λ = 0.1 as the anti-forgetting mechanism.** Both flagships use joint VL supervision at exactly one-tenth weight of the action loss, and neither uses architectural insulation ([[KI|NeurIPS-2025-Knowledge-Insulation]]) or freezing. The number recurring across two otherwise-divergent papers suggests a shared internal recipe.
+3. **Joint VL co-training as the anti-forgetting mechanism — λ = 0.1 for manipulation, λ = 1.0 for navigation.** Both flagships use joint VL supervision at exactly one-tenth weight of the action loss, and neither uses architectural insulation ([[KI|NeurIPS-2025-Knowledge-Insulation]]) or freezing; the recurring 0.1 suggests a shared internal recipe. [[RobotNav|Review-Qwen-RobotNav]] keeps the *mechanism* (co-training against "collapse into reactive action-sequence mappers") but sets λ = 1.0 — a plausible domain difference (navigation's MSE waypoint loss is a weaker gradient source than flow matching), though no paper discusses it.
 4. **One generalist policy, cross-embodiment by prompt + masked canonical tensor.** Both encode the platform as *text* (Qwen-VLA's sentence template; RobotManip's structured fields) and both use zero-padded fixed action tensors with per-dimension loss masks. Neither uses per-embodiment heads (contrast GR00T's `CategorySpecificMLP`).
 5. **Synthetic data as the scaling engine, not teleop fleets.** Qwen-VLA: 7.2M rendering-free language-only trajectories + RoboInf vision synthesis. RobotManip: 24,808 h of human-to-robot re-rendering — 65% of its corpus. The program's data thesis is that *synthesis + curation infrastructure* substitutes for proprietary collection (RobotManip makes this explicit by using zero in-house teleop; Qwen-VLA still used >1,000 h in-house).
 6. **Benchmark skepticism as identity.** Qwen-VLA stakes its claim on *zero-shot* DOMINO transfer beating fine-tuned baselines; RobotManip escalates to a full manifesto (from-scratch matches pretrained in-distribution) and ships two new OOD benchmarks (RoboTwin-IF/XE). Both papers argue the field's standard evaluations reward memorization.
@@ -92,7 +91,7 @@ Condensed from [[Review-Qwen-RobotManip]] §9.1 (full table there):
 
 Two more observations:
 
-- **The generalist-vs-suite tension is a real fork.** Qwen-VLA argues one model should do manipulation *and* navigation (it evaluates on R2R/RxR); three weeks later the suite ships navigation as a separate model with a separate interface. Either the org is A/B-testing product shapes, or the Qwen-VLA line is being superseded — no public signal distinguishes these.
+- **The generalist-vs-suite fork now has a scoreboard.** Qwen-VLA argues one model should do manipulation *and* navigation (it evaluates on R2R/RxR); three weeks later the suite ships navigation as a separate model — and [[RobotNav-8B|Review-Qwen-RobotNav]] beats Qwen-VLA-Instruct on the *same* VLN-CE Val-Unseen splits by **+14.6 pp R2R SR (72.1 vs 57.5)** and **+16.9 pp RxR SR (76.5 vs 59.6)** (with vastly more navigation training data, to be fair). On this axis the specialist decomposition is empirically vindicated, which reads as the Qwen-VLA generalist line being superseded.
 - **Neither flagship evaluates the other, and neither compares against π0.6/π0.7.** The program's internal contradictions are exactly the controlled experiments the field wants (concat vs cross-attn at matched scale; T2A+RL vs alignment-first; state vs no-state under both action spaces), and only this team can run them.
 
 ---
@@ -103,8 +102,8 @@ Read as a product architecture, the June suite decomposes embodied intelligence 
 
 ```mermaid
 flowchart LR
-  subgraph AGENT["Agentic planner (LLM/VLM — implied, not shipped)"]
-    PLAN["Long-horizon goal decomposition<br/>task-mode switching in language"]
+  subgraph AGENT["Agentic planner (Qwen3.6-Plus — demonstrated for navigation, not released)"]
+    PLAN["Long-horizon goal decomposition<br/>task-mode + observation-config switching<br/>evidence-notebook memory"]
   end
   subgraph SUITE["Qwen-Robot Suite (Jun 2026)"]
     MANIP["Qwen-RobotManip<br/>manipulation VLA<br/>(flow-matching, camera-frame EEF)"]
@@ -124,9 +123,11 @@ flowchart LR
   class WORLD w
 ```
 
-- The decomposition maps cleanly onto the [[System 0/1/2|Review-System-0-1-2]] framing: RobotManip/RobotNav are System-1 executors, the (unshipped) planner is System-2, RobotWorld is the imagination module — with **language as the bus between every layer**.
-- RobotWorld's three stated application directions (synthetic data generation for policy training, virtual evaluation environments, language-guided planning signals) tie directly back to the two flagships' biggest gaps: RobotManip's synthesis-quality ceiling and the program's benchmark-skepticism (a world model as evaluator is the logical endpoint of "don't trust static benchmarks").
-- Missing from the suite, notably: an RL layer (Qwen-VLA's stage IV has no successor here), a dexterous-hand story beyond the canonical vector's 12 hand dims, and any humanoid whole-body control — the suite is arms-and-wheels, not humanoids ([contrast [[GR00T|Review-GR00T-Series]]).
+- The decomposition maps cleanly onto the [[System 0/1/2|Review-System-0-1-2]] framing: RobotManip/RobotNav are System-1 executors, the planner is System-2, RobotWorld is the imagination module — with **language as the bus between every layer**.
+- **The System-2 slot is demonstrated on the navigation side.** RobotNav ships an agent-facing tool interface — `nav_qwennav(L_i, τ_i, Φ_i)` with runtime-switchable task modes and observation configs — and a working two-tier system (Qwen3.6-Plus planner + trajectory-evidence harness + persistent evidence notebook) that sets EQA SOTA (HM-EQA 76.7, EXPRESS-Bench 79.27) with 77% fewer navigation steps, validated on a real robot. No equivalent planner-over-RobotManip system exists yet.
+- RobotWorld's three stated application directions (synthetic data generation for policy training, virtual evaluation environments, language-guided planning signals) tie directly back to the two flagships' biggest gaps: RobotManip's synthesis-quality ceiling and the program's benchmark-skepticism (a world model as evaluator is the logical endpoint of "don't trust static benchmarks"). The one visible hand-off so far: RobotWorld evaluates itself zero-shot on RobotManip's RoboTwin-IF benchmark. But RobotWorld's action interface is *language only* — it cannot consume the continuous actions its sibling VLAs emit, so the policy-evaluation loop remains structurally open.
+- The suite's data engines are siblings: RobotManip's H2R synthesis (15 platforms, 24,808 h) and RobotWorld's Scene2Robot training pairs (MANO → 14 robot arms, MuJoCo IK + inpainting) are the same pipeline pattern re-tasked — one produces training trajectories, the other paired video-editing supervision.
+- Missing from the suite, notably: an RL layer (Qwen-VLA's stage IV has no successor here), a dexterous-hand story beyond the canonical vector's 12 hand dims, and any humanoid whole-body control — the suite is arms-and-wheels, not humanoids (contrast [[GR00T|Review-GR00T-Series]]).
 
 ---
 
@@ -157,8 +158,8 @@ The ironic detail: **NVIDIA builds GR00T on Qwen's own open VLM while Qwen keeps
 1. A **Qwen-RobotManip 2 / unified successor** that resolves the wiring, state, and RL contradictions — ideally with the matched-scale internal comparisons only Qwen can run.
 2. An **action-aware Qwen backbone** — VLM4VLA's own open question. If any lab ships "a VLM pretrained *for* VLA," it should be the one that owns both the VLM pretraining pipeline and the diagnosis.
 3. **Weights or an API.** Every headline number in the program is currently unreproducible; RoboChallenge (#1, externally verified) is the only independent validation. A closed suite with no deployment channel is a paper program.
-4. The **agentic planner layer** the RobotNav interface is explicitly designed for — the System-2 slot in §6 is the suite's advertised but unshipped keystone.
-5. Whether **RobotWorld actually feeds RobotManip** (synthetic data / evaluation loop) in a documented way — the suite is currently three reports, not yet a demonstrated closed loop.
+4. ~~The agentic planner layer~~ **Partially delivered:** RobotNav's two-tier agentic system (Qwen3.6-Plus planner) is demonstrated with EQA SOTA and a real-robot episode. Still open: the equivalent planner over *RobotManip* (long-horizon manipulation), and any release of the planner harness itself.
+5. Whether **RobotWorld actually feeds RobotManip** (synthetic data / evaluation loop) in a documented way — RobotWorld now cross-evaluates on RobotManip's RoboTwin-IF benchmark, but no policy has been trained on its rollouts or evaluated inside it; its language-only action interface cannot yet consume VLA action outputs, so the loop remains open.
 
 ---
 
@@ -167,15 +168,15 @@ The ironic detail: **NVIDIA builds GR00T on Qwen's own open VLM while Qwen keeps
 - VLM4VLA: https://arxiv.org/abs/2601.03309 · [OpenReview](https://openreview.net/forum?id=tc2UsBeODW)
 - Qwen-VLA: https://arxiv.org/abs/2605.30280 · [blog](https://qwen.ai/blog?id=qwenvla)
 - Qwen-RobotManip: https://arxiv.org/abs/2606.17846 · [blog](https://qwen.ai/blog?id=qwen-robotmanip) · [GitHub](https://github.com/QwenLM/Qwen-RobotManip)
-- Qwen-RobotNav: https://arxiv.org/abs/2606.18112
-- Qwen-RobotWorld: https://arxiv.org/abs/2606.17030
+- Qwen-RobotNav: https://arxiv.org/abs/2606.18112 · [blog](https://qwen.ai/blog?id=qwen-robotnav) · [GitHub](https://github.com/QwenLM/Qwen-RobotNav)
+- Qwen-RobotWorld: https://arxiv.org/abs/2606.17030 · [blog](https://qwen.ai/blog?id=qwen-robotworld)
 - Suite announcement: [Alibaba Cloud blog](https://www.alibabacloud.com/blog/qwen-robot-suite-a-foundation-model-suite-for-physical-world-intelligence_603262)
 
 ---
 
 ## 10. Related pages
 
-- [[VLM4VLA (in-depth)|Review-VLM4VLA]] · [[Qwen-VLA (in-depth)|Review-Qwen-VLA]] · [[Qwen-RobotManip (in-depth)|Review-Qwen-RobotManip]] — the three constituent deep-dives
+- [[VLM4VLA (in-depth)|Review-VLM4VLA]] · [[Qwen-VLA (in-depth)|Review-Qwen-VLA]] · [[Qwen-RobotManip (in-depth)|Review-Qwen-RobotManip]] · [[Qwen-RobotNav (in-depth)|Review-Qwen-RobotNav]] · [[Qwen-RobotWorld (in-depth)|Review-Qwen-RobotWorld]] — the five constituent deep-dives
 - [[π series evolution|pi-series-evolution]] · [[GR00T series|Review-GR00T-Series]] — the competing lab-program reviews
 - [[LBM Co-training|Review-LBM-Cotraining]] — the co-training evidence base both flagships align with
 - [[VLA Architectures|Review-VLA-Architecture]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]] — where the wiring disagreement lives
