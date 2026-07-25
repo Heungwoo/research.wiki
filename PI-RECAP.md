@@ -1,8 +1,8 @@
 # π*0.6 + RECAP — A VLA That Learns From Experience
 
-> **Venue:** Physical Intelligence · **arXiv:** 2511.14759 (Nov 2025)
+> **Venue:** **RSS 2026** (Sydney, oral — VLA Models session; the conference's flagship VLA paper) · Physical Intelligence · **arXiv:** 2511.14759 (Nov 2025)
 > **Category:** Baseline (RL for VLA)
-> **Trend tag:** Trend 3
+> **Trend tag:** Trend 3 · [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] thread 1 (the VLA improvement loop)
 
 ## Approach diagram
 
@@ -33,7 +33,7 @@ Standard policy-gradient RL needs **action log-probabilities**. Flow-matching ac
 This is a supervised-style reformulation of advantage-weighted policy improvement that doesn't need explicit log-probs. RECAP ingests **heterogeneous data** — demonstrations, on-policy rollouts, and **expert teleoperated interventions** collected during autonomous execution (corrective actions are forced to `I_t = True`), which is the "Corrections" in the acronym.
 
 ## Results
-π*0.6 demonstrates experience-driven improvement on real-robot tasks (folding diverse laundry, assembling boxes, making espresso with professional equipment), recovering from corner cases π0.6 used to fail on. On the hardest tasks RECAP **more than doubles task throughput and roughly halves the failure rate**; simple enough to drop into any flow-matching policy.
+π*0.6 demonstrates experience-driven improvement on real-robot tasks (folding diverse laundry, assembling boxes, making espresso with professional equipment), recovering from corner cases π0.6 used to fail on. On the hardest tasks RECAP **more than doubles task throughput and roughly halves the failure rate**; simple enough to drop into any flow-matching policy. The RSS 2026 camera-ready abstract sharpens the deployment claims: **hours-long laundry folding in real homes**, reliable **factory box assembly**, and espresso drinks on a professional machine — advantage conditioning applied in *both* pre-training and post-training so the policy ingests "highly heterogeneous real-world experience" (demonstrations, rollouts, online corrections).
 
 ## Significance
 Unblocks RL for flow-matching VLAs. Combined with [[PLD|ICLR-2026-PLD]] (residual RL) and [[VLA-RFT|ICLR-2026-VLA-RFT]] (world-model RFT), RECAP closes the "RL for VLA is impractical" objection. It also defines an axis on which discrete-diffusion VLAs could have a structural edge — they expose log-probs natively — but RECAP removes the need to switch architectures purely for RL access.
@@ -45,7 +45,9 @@ Unblocks RL for flow-matching VLAs. Combined with [[PLD|ICLR-2026-PLD]] (residua
 
 ## Related pages
 - [[π0.6|PI-pi06]] (the base policy)
+- [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] — RECAP anchors the conference's RL-from-experience thread (alongside RLux-VLA, continual RFT, and self-improving world-model policies)
 - [[PLD|ICLR-2026-PLD]] (residual RL alternative)
 - [[VLA-RFT|ICLR-2026-VLA-RFT]] (world-model RFT alternative)
+- [[Qwen-VLA|Review-Qwen-VLA]] (ODE→SDE analytic log-prob — the third design point for flow-matching RL)
 
-← Back to [[ICLR-2026]] · Topic: [[RL]]
+← Back to [[ICLR-2026]] · [[RSS-2026-VLA-Manipulation-Survey]] · Topic: [[RL]]
