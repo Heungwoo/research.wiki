@@ -2,12 +2,12 @@
 
 A living research wiki for **Vision-Language-Action models, robot manipulation, humanoid intelligence, tactile/force interaction, world models, and robot-AI systems**.
 
-*286 pages · 7 venues · ~14 cross-paper reviews · updated 2026-06-11. The sidebar holds full navigation; this page routes you to the right entry.*
+*394 pages · 8 venues · ~16 cross-paper reviews · updated 2026-07-25. The sidebar holds full navigation; this page routes you to the right entry.*
 
 > **Start here:**
 > - [[VLA Architectures|Review-VLA-Architecture]] — choose the model family / action decoder
 > - [[π Series Evolution|pi-series-evolution]] — production-oriented VLA baseline evolution
-> - [[ICRA 2026 Survey|ICRA-2026-VLA-Manipulation-Survey]] — latest large-scale venue survey
+> - [[RSS 2026 Survey|RSS-2026-VLA-Manipulation-Survey]] — latest venue survey (the "improvement-loop" conference)
 > - 🕸️ [[Knowledge Graph|Knowledge-Graph]] — visual map of topics and papers
 
 ---
@@ -19,12 +19,16 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 | Which VLA architecture should we use? | [VLA Architectures](Review-VLA-Architecture) | Decoder, action representation, VLM–action coupling |
 | How should the VLM connect to the action expert? | [VLM↔Action Connection](Review-VLM-Action-Connection) | Early fusion, cross-attention, adapter, expert design |
 | How should attention / KV-cache be designed? | [VLA Attention](Review-VLA-Attention) | Runtime, memory, streaming, RTC compatibility |
-| How do we make inference real-time / faster? | [VLA Attention](Review-VLA-Attention) · [Fast-in-Slow](Review-Fast-in-Slow) | Async / dual-rate decoding, streaming inference |
+| How do we make inference real-time / faster? | [VLA Attention](Review-VLA-Attention) · [Fast-in-Slow](Review-Fast-in-Slow) · [Legato](RSS-2026-Legato) · [OAT](RSS-2026-OAT) | Async/dual-rate decoding; RSS 2026 made chunk continuation *trainable* (Legato beats RTC) and action decoding *anytime* (OAT prefix decoding) |
+| How does a deployed policy improve from its own experience? 🆕 | [RL for VLA](RL) · [π*0.6 + RECAP](PI-RECAP) · [RSS 2026 thread 1](RSS-2026-VLA-Manipulation-Survey) | The RSS 2026 headline question — advantage conditioning (RECAP), RL frameworks (RLux-VLA), reward models, verifier loops |
+| Can human video substitute for robot data? 🆕 | [H2R Emergence](RSS-2026-Human2Robot-Emergence) · [Ψ₀](Review-Psi0) · [HoMMI](RSS-2026-HoMMI) | The open fork: PI says transfer *emerges* with pre-training diversity; Ψ₀ says *decouple* (representation from human video, control from robot data) — pick per embodiment class |
+| What data should we co-train on? 🆕 | [LBM Co-training (ICLR)](Review-LBM-Cotraining) · [RSS 89-policy study](RSS-2026-LBM-Cotraining-Study) | VL + cross-embodiment data help cumulatively; discrete action tokens don't (triply replicated) |
+| How do we evaluate policies credibly? 🆕 | [PolaRiS](RSS-2026-PolaRiS) · [LIBERO-X](RSS-2026-LIBERO-X) · [RobotManip's OOD manifesto](Review-Qwen-RobotManip) | In-distribution benchmarks can't see pretraining value — use real-to-sim evals and capability-decomposed OOD protocols |
 | How do we handle long-horizon tasks? | [VLA Memory](Review-VLA-Memory) · [System 0/1/2](Review-System-0-1-2) | Memory, planning, task decomposition |
-| Do world models help VLA? | [World Models](Review-World-Models) · [WAM vs VLA Robustness](Review-WAM-vs-VLA-Robustness) | Prediction, robustness, sim/real reasoning |
-| How do we improve dexterous manipulation? | [Dexterous Manipulation](Review-Dexterous-Manipulation) · [Tactile VLA](Review-Tactile-VLA) | Hand, tactile, force, in-hand manipulation |
-| How do we generalize across robots? | [Cross-Embodiment](Review-Cross-Embodiment) | Embodiment transfer, unified policies |
-| How do we run a VLA on a humanoid? | [Humanoid VLA](Review-Humanoid-VLA) · [System 0/1/2](Review-System-0-1-2) | Bipedal balance, whole-body DoF, data collection |
+| Do world models help VLA? | [World Models](Review-World-Models) · [WAM vs VLA Robustness](Review-WAM-vs-VLA-Robustness) · [LDA-1B](RSS-2026-LDA-1B) · [mimic-video](RSS-2026-mimic-video) | No longer hypothetical: dynamics-pretrained models now beat π0.5-class VLAs on hardware (+48% dexterous, 10× sample efficiency) |
+| How do we improve dexterous manipulation? | [Dexterous Manipulation](Review-Dexterous-Manipulation) · [Tactile VLA](Review-Tactile-VLA) · [ViTacFormer](RSS-2026-ViTacFormer) · [Contact-Grounded Policy](RSS-2026-Contact-Grounded-Policy) | Hand, tactile, force, in-hand — RSS 2026 shift: predict *future contact*, don't just observe it |
+| How do we generalize across robots? | [Cross-Embodiment](Review-Cross-Embodiment) · hands: [DexGrasp-Zero](RSS-2026-DexGrasp-Zero) · [One-Hand](RSS-2026-One-Hand) | Embodiment transfer via canonical/camera-frame action spaces ([RobotManip](Review-Qwen-RobotManip)); now extended to 20+-DoF hands (85% zero-shot on unseen hardware) |
+| How do we run a VLA on a humanoid? | [Humanoid VLA](Review-Humanoid-VLA) · [Ψ₀](Review-Psi0) · [System 0/1/2](Review-System-0-1-2) | Bipedal balance, whole-body DoF, data collection — Ψ₀ is the open reference stack (VLM + MM-DiT + RL lower body) |
 | Should vision be built outside the VLM? | [Independent Visual Representation](Review-Independent-Visual-Representation) | Geometry, prediction, memory, dense encoders |
 | Which training framework / codebase? | [VLA Training Frameworks](Review-VLA-Training-Frameworks) | StarVLA (modular) vs TRI VLA Foundry (full pipeline) |
 
