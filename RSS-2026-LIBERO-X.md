@@ -1,10 +1,17 @@
 # LIBERO-X — Robustness Litmus for Vision-Language-Action Models
 
-> **Venue:** RSS 2026 (Datasets & Benchmarks session) · **Authors:** Guodong Wang, Chenkai Zhang, Qingjie Liu, Jinjin Zhang, Jiancheng Cai, Junjie Liu, Xinmin Liu (Beihang lineage)
+> **Venue:** RSS 2026 (Datasets & Benchmarks session) · **Authors:** Guodong Wang\*, Chenkai Zhang\*, Qingjie Liu, Jinjin Zhang, Jiancheng Cai, Junjie Liu, Xinmin Liu — **Meituan × Beihang University** · **arXiv:** [2602.06556](https://arxiv.org/abs/2602.06556) · [code](https://github.com/meituan/LIBERO-X)
 > **Category:** VLA benchmark
 > **Trend tag:** RSS 2026 thread 6 — the evaluation crisis
+> **Scale:** 5-level difficulty hierarchy · training set of **2,520 teleoperated demonstrations / 600 tasks / 100 scenes**
 
-*Compiled from the verified RSS 2026 abstract.*
+*Compiled from the verified RSS 2026 abstract and the paper's Fig. 1.*
+
+## Key figure
+
+![Benchmark comparison (Figure 1 of arXiv 2602.06556, © the authors)](assets/rss26_liberox_fig1.png)
+
+*Figure 1 of the paper. **(a) Original LIBERO:** one scene → one task → homogeneous trajectories, with test data closely mirroring training — the memorization trap. **(b) Current improvements (LIBERO-Plus/Pro):** reuse the original trajectories and perturb single dimensions independently, with no systematic difficulty progression. **(c) LIBERO-X:** training becomes one scene → *multiple* tasks → diverse trajectories (the multi-colored trajectory bundle), and evaluation becomes a **five-level pyramid** — L1 local spatial perturbation → L2 extended spatial perturbation → L3 scene-topology reconstruction → L4 visual-attribute variation → L5 semantic-equivalent instruction reformulation — with the inset bar chart showing representative VLA success collapsing 39.4 → 29.6 → 17.0 → 11.5 → 8.2 as levels stack. The pyramid *is* the paper's argument: degradation is graded and diagnosable, not binary.*
 
 ## Problem
 LIBERO-family benchmarks reward in-distribution pattern matching; existing protocols "provide limited or misleading assessments" because they don't capture real-world distribution shift — the same diagnosis as [[LIBERO-Plus|CVPR-2026-LIBERO-Plus]] and [[RobotManip §6.1|Review-Qwen-RobotManip]].

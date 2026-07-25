@@ -1,10 +1,16 @@
 # Legato — Learning Native Continuation for Action Chunking Flow Policies
 
-> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Yufeng Liu, Hang Yu, Juntu Zhao, Bocheng Li, … Dequan Wang, Yang Gao (Tsinghua / SJTU lineage)
+> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Yufeng Liu, Hang Yu, Juntu Zhao, Bocheng Li, … Dequan Wang, Yang Gao — **SJTU × Spirit AI × Tsinghua × Tongji × USTC** (work done during an internship at Spirit AI) · **arXiv:** [2602.12978](https://arxiv.org/abs/2602.12978) · [project](https://lyfeng001.github.io/Legato/)
 > **Category:** Real-time execution for chunked flow policies
 > **Trend tag:** RSS 2026 thread 7 — action representation & inference mechanics
 
-*Compiled from the verified RSS 2026 abstract.*
+*Compiled from the verified RSS 2026 abstract and the paper's Fig. 1.*
+
+## Key figure
+
+![Legato vs RTC (Figure 1 of arXiv 2602.12978, © the authors)](assets/rss26_legato_fig1.png)
+
+*Figure 1 of the paper. **Top:** smoothness (NSPARC) vs completion time across five real tasks (bowl, drawer, pickplace, towel, pour) — the Legato points (blue) sit left of and below their RTC counterparts (grey) on both axes: shorter execution *and* smoother trajectories. **Bottom:** an execution trace on the *pour* task — RTC's y-position trace shows multimodal switching with poor overlap alignment between the executed and discarded chunk continuations (photo inset: visible "hesitation"), while Legato's trace is smooth with well-aligned chunk overlaps ("moving"). Hesitation-induced slowdowns are the concrete cost that native continuation removes.*
 
 ## Problem
 Action chunking gives VLAs real-time throughput but discontinuities at chunk boundaries. [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]] patches this *externally* (inference-time guidance) — which causes spurious multimodal switching and trajectories that are never intrinsically smooth.

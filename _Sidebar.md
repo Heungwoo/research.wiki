@@ -42,6 +42,12 @@
   - [[DreamDojo (real-time world model)|Review-DreamDojo]] 🆕
   - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
   - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
+  - [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] 🆕
+  - [[Qwen-VLA|Review-Qwen-VLA]] 🆕
+  - [[Qwen-RobotManip|Review-Qwen-RobotManip]] 🆕
+  - [[Qwen-RobotNav|Review-Qwen-RobotNav]] 🆕
+  - [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] 🆕
+  - [[Ψ₀ humanoid foundation model|Review-Psi0]] 🆕
 
 ### 📌 Foundational / referenced works
 - [[OpenVLA|CoRL-2024-OpenVLA]]
@@ -65,6 +71,8 @@
   - [[IROS 2025|IROS-2025]] 🆕
 - [[ICRA]]
   - [[ICRA 2026|ICRA-2026]] 🆕
+- [[RSS]] 🆕
+  - [[RSS 2026|RSS-2026-VLA-Manipulation-Survey]] 🆕
 
 ### ICLR 2026
 - [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
@@ -254,3 +262,27 @@
   - [[Pretrained VLAs Resist Forgetting ★|ICML-2026-VLA-Forgetting]]
   - [[Demystifying Action Space|ICML-2026-Demystifying-Action-Space]]
   - [[RoboMME ★|ICML-2026-RoboMME]]
+
+### RSS 2026 🆕
+- [[Survey: VLA & Manipulation (RSS 2026)|RSS-2026-VLA-Manipulation-Survey]]
+- Flagships
+  - [[π*0.6 + RECAP|PI-RECAP]]
+  - [[Ψ₀ (in-depth)|Review-Psi0]]
+- RL / world models / video-action
+  - [[LDA-1B|RSS-2026-LDA-1B]]
+  - [[mimic-video|RSS-2026-mimic-video]]
+- Human data & co-training
+  - [[H2R Emergence (PI)|RSS-2026-Human2Robot-Emergence]]
+  - [[LBM Co-training Study (TRI)|RSS-2026-LBM-Cotraining-Study]]
+  - [[HoMMI|RSS-2026-HoMMI]]
+- Tactile / dexterous hands
+  - [[ViTacFormer|RSS-2026-ViTacFormer]]
+  - [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]]
+  - [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]]
+  - [[One Hand to Rule Them All|RSS-2026-One-Hand]]
+- Action representation / inference
+  - [[OAT|RSS-2026-OAT]]
+  - [[Legato|RSS-2026-Legato]]
+- Evaluation
+  - [[PolaRiS|RSS-2026-PolaRiS]]
+  - [[LIBERO-X|RSS-2026-LIBERO-X]]

@@ -1,10 +1,16 @@
 # DexGrasp-Zero — Morphology-Aligned Policy for Zero-Shot Cross-Embodiment Dexterous Grasping
 
-> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Yuliang Wu, Yanhan Lin, Wengkit Lao, Yuhao Lin, Yi-Lin Wei, Wei-Shi Zheng, Ancong Wu (Sun Yat-sen)
+> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Yuliang Wu, Yanhan Lin, WengKit Lao, Yuhao Lin, Yi-Lin Wei, Wei-Shi Zheng, Ancong Wu — **Sun Yat-sen University** · **arXiv:** [2603.16806](https://arxiv.org/abs/2603.16806) · [project](https://yliangwu.github.io/DexGrasp-Zero)
 > **Category:** Cross-embodiment dexterous grasping
 > **Trend tag:** RSS 2026 thread 5 — hands go cross-embodiment
 
-*Compiled from the verified RSS 2026 abstract.*
+*Compiled from the verified RSS 2026 abstract and the paper's Fig. 1.*
+
+## Key figure
+
+![Paradigm comparison (Figure 1 of arXiv 2603.16806, © the authors)](assets/rss26_dexgraspzero_fig1.png)
+
+*Figure 1 of the paper. **(a) Prior paradigm:** train on a simplified, lossy unified state space, output intermediate motion targets, then run per-hand *retargeting models* — which add complexity and can emit kinematically infeasible actions. **(b) This paradigm:** a single end-to-end policy over the lossless **morphology-aligned graph**, acting in a hand-agnostic **motion-primitive space**; physical joint commands come from a *fixed* per-hand mapping M_h — no trainable retargeting at all. **(c)** Real-world deployment grid on unseen hands: Leap (sr 0.88), Inspire (0.86), Revo2 (0.72) across everyday objects, with the four training hands (Allegro, Shadow, Ability, Schunk) shown at right. The train-on-4 / deploy-on-3-unseen split is the zero-shot claim made visible.*
 
 ## Problem
 Every new dexterous hand currently means re-learning grasping from scratch. Retargeting-based transfer (predict intermediate motion targets, map per-embodiment) introduces errors and violates embodiment-specific joint limits.
