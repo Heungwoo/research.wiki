@@ -2,7 +2,7 @@
 
 A living research wiki for **Vision-Language-Action models, robot manipulation, humanoid intelligence, tactile/force interaction, world models, and robot-AI systems**.
 
-*394 pages · 8 venues · ~16 cross-paper reviews · updated 2026-07-25. The sidebar holds full navigation; this page routes you to the right entry.*
+*395 pages · 8 venues · ~16 cross-paper reviews · updated 2026-07-25. The sidebar holds top-level navigation; detailed links live in the [[Reviews]] catalog and on each venue page.*
 
 > **Start here:**
 > - [[VLA Architectures|Review-VLA-Architecture]] — choose the model family / action decoder
@@ -49,35 +49,15 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 ---
 
-## 3. Core Topic Reviews
+## 3. In-Depth Reviews
 
-*Cross-paper landings — taxonomy, comparison tables, and a decision guide each.*
+**→ [[Full catalog of all reviews|Reviews]]** — every cross-paper topic review, lab program, and per-paper long-form.
 
-### VLA Core
-- [[VLA Architectures|Review-VLA-Architecture]] — 13 action-decoder categories; the canonical "what architecture?" review
-- [[Independent Visual Representation|Review-Independent-Visual-Representation]] 🆕 — when vision is built *outside* the VLM (geometry / prediction / memory / dense)
-- [[VLM↔Action Connection|Review-VLM-Action-Connection]] — 7 ways the VLM conditions the action expert
-- [[VLA Attention|Review-VLA-Attention]] — per-family attention masks (π · GR00T · StarVLA · Qwen-VL)
-- [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide
-- [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
+The most-used entry points:
 
-### Learning & Training
-- [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT
-- [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] 🆕 — StarVLA (Lego-modular) vs TRI VLA Foundry (LLM→VLM→VLA)
-
-### Robot Capability & Sensing
-- [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
-- [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × 2026 trends
-- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies (AnyBody falsifier)
-- [[World Models|Review-World-Models]] — what a world model predicts × how robotics uses it
-- [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
-- [[Humanoid VLA|Review-Humanoid-VLA]] 🆕 — whole-body & bipedal loco-manipulation: balance × high-DoF action space × data collection
-
-### Evaluation & Robustness
-- [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
-- [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] 🆕 — NVIDIA's "imagine→act" blog + Cosmos 3 deep-dive (figures/tables)
-
-**ML foundations:** [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]
+- **Topic reviews:** [[VLA Architectures|Review-VLA-Architecture]] · [[VLM↔Action|Review-VLM-Action-Connection]] · [[RL for VLA|RL]] · [[World Models|Review-World-Models]] · [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[Tactile VLA|Review-Tactile-VLA]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[Humanoid VLA|Review-Humanoid-VLA]] · [[VLA Memory|Review-VLA-Memory]]
+- **Lab & series programs:** [[π series|pi-series-evolution]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Qwen VLA program|Review-Qwen-Team-VLA]] · [[Ψ₀|Review-Psi0]] 🆕
+- **ML foundations:** [[ML hub|ML]]
 
 ---
 
@@ -96,25 +76,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 ---
 
-## 5. Key Paper / Series Deep-Dives
-
-*Per-paper / per-series pages — Problem → Method → Results → Significance.*
-
-### Production / Generalist VLA
-- [[π0.7|Review-pi07]] · [[π0.6|Review-pi06]] · [[π Series Evolution|pi-series-evolution]] · [[GR00T N1→N1.7|Review-GR00T-Series]] · [[Qwen-VLA|Review-Qwen-VLA]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] · [[Qwen-RobotNav|Review-Qwen-RobotNav]] · [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] · [[Ψ₀ humanoid foundation model|Review-Psi0]] 🆕
-
-### Action Generation / Runtime
-- [[AsyncVLA|Review-AsyncVLA]] · [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]
-
-### Data / Training / Evaluation
-- [[LBM Co-training (TRI)|Review-LBM-Cotraining]] · [[VLM4VLA|Review-VLM4VLA]] · [[RoboMME (memory benchmark)|Review-RoboMME]] · [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]]
-
-### Systems / World-model
-- [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] 🆕
-
----
-
-## 6. Foundational References
+## 5. Foundational References
 
 - [[OpenVLA|CoRL-2024-OpenVLA]] — open autoregressive 7B VLA baseline
 - [[ReKep|CoRL-2024-ReKep]] — training-free keypoint constraints
@@ -123,7 +85,7 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 
 ---
 
-## 7. Page Format / Maintenance Rule
+## 6. Page Format / Maintenance Rule
 
 **Per-paper pages** follow a fixed format:
 
@@ -144,6 +106,6 @@ A living research wiki for **Vision-Language-Action models, robot manipulation, 
 4. Recommended decision guide
 5. Open questions
 
-To add a page, follow `_Paper-Template.md` (path `<Venue>-<Year>-<short-name>.md`). Record additions in [[Changelog]].
+To add a page, follow `_Paper-Template.md` (path `<Venue>-<Year>-<short-name>.md`). Record additions in [[Changelog]]; new in-depth reviews also go in the [[Reviews]] catalog (the sidebar stays top-level-only — per-paper links live on venue pages and in [[Reviews]]).
 
 > **Disclaimer.** Summaries are compiled from public listings (conference sites, arXiv, OpenReview, blogs) and are *not* substitutes for the original papers — verify numbers against the source before citing.

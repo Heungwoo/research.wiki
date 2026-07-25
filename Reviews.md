@@ -1,0 +1,70 @@
+# 📖 In-Depth Reviews — full catalog
+
+Every cross-paper topic review, lab/series program review, and per-paper long-form in this wiki, in one place. The [[sidebar|Home]] links only the most-used entries; this page is the complete index.
+
+← Back to [[Home]] · visual map: [[Knowledge Graph|Knowledge-Graph]]
+
+---
+
+## 1. Cross-paper topic reviews
+
+*Taxonomy + comparison tables + decision guide each.*
+
+### VLA core
+- [[VLA Architectures|Review-VLA-Architecture]] — 13 action-decoder categories; the canonical "what architecture?" review (sub-pages: [[category details|Review-VLA-Architecture-Categories]] · [[paper table|Review-VLA-Architecture-Papers]])
+- [[VLM↔Action Connection|Review-VLM-Action-Connection]] — 7 ways the VLM conditions the action expert
+- [[VLA Attention|Review-VLA-Attention]] — per-family attention masks (π · GR00T · StarVLA · Qwen-VL)
+- [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide
+- [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
+- [[Independent Visual Representation|Review-Independent-Visual-Representation]] — when vision is built *outside* the VLM
+
+### Learning & training
+- [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT (RSS 2026: + advantage conditioning)
+- [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] — StarVLA (Lego-modular) vs TRI VLA Foundry
+- [[LBM Co-training Study|Review-LBM-Cotraining]] — TRI's co-training evidence base (sequel: [[RSS 89-policy study|RSS-2026-LBM-Cotraining-Study]])
+
+### Robot capability & sensing
+- [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
+- [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × trends
+- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies
+- [[Humanoid VLA|Review-Humanoid-VLA]] — whole-body & bipedal loco-manipulation
+- [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
+
+### World models, evaluation & robustness
+- [[World Models|Review-World-Models]] — what a world model predicts × how robotics uses it
+- [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
+- [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] — the "imagine→act" thesis deep-dive
+
+### ML foundations
+- [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]
+
+---
+
+## 2. Lab & series programs
+
+- [[π Series Evolution|pi-series-evolution]] — π0 → π0.5 → π0.6 → π*0.6/RECAP → π0.7; companion baselines: [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]] · [[π*0.6 + RECAP|PI-RECAP]]; long-forms: [[π0.6|Review-pi06]] · [[π0.7|Review-pi07]]
+- [[GR00T N1 → N1.7|Review-GR00T-Series]] — NVIDIA's open humanoid line
+- [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] — VLM4VLA → Qwen-VLA → Qwen-Robot Suite; constituents: [[Qwen-VLA|Review-Qwen-VLA]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] · [[Qwen-RobotNav|Review-Qwen-RobotNav]] · [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] · [[VLM4VLA|Review-VLM4VLA]]
+- [[Ψ₀ humanoid foundation model|Review-Psi0]] — USC PSI Lab × NVIDIA open humanoid stack (RSS 2026)
+
+---
+
+## 3. Per-paper long-forms
+
+### Architecture / runtime
+- [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[AsyncVLA|Review-AsyncVLA]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]
+
+### Data / training / evaluation
+- [[VLM4VLA|Review-VLM4VLA]] · [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]] · [[RoboMME (memory benchmark)|Review-RoboMME]]
+
+### World models / systems / tactile
+- [[DreamDojo|Review-DreamDojo]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[FTP-1 (foundation tactile policy)|Review-FTP-1]]
+
+### RSS 2026 per-paper pages (figure-illustrated)
+[[Ψ₀|Review-Psi0]] · [[π*0.6+RECAP|PI-RECAP]] · [[LDA-1B|RSS-2026-LDA-1B]] · [[mimic-video|RSS-2026-mimic-video]] · [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] · [[LBM co-training study|RSS-2026-LBM-Cotraining-Study]] · [[ViTacFormer|RSS-2026-ViTacFormer]] · [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]] · [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] · [[One-Hand|RSS-2026-One-Hand]] · [[PolaRiS|RSS-2026-PolaRiS]] · [[LIBERO-X|RSS-2026-LIBERO-X]] · [[OAT|RSS-2026-OAT]] · [[Legato|RSS-2026-Legato]] · [[HoMMI|RSS-2026-HoMMI]] — context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]]
+
+---
+
+*When adding a new review, list it here and in [[Changelog]]; the sidebar stays top-level-only.*
+
+← Back to [[Home]]

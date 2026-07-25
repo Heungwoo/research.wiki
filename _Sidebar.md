@@ -4,285 +4,35 @@
 - 🆕 [[Changelog]]
 - 🕸️ [[Knowledge Graph|Knowledge-Graph]]
 
-### 🧠 ML foundations 🆕
-- [[ML Foundations|ML]]
-  - [[Attention Variants|ML-Attention]]
-  - [[Normalization Variants|ML-Normalization]]
+### 📖 Reviews
+- **[[All in-depth reviews|Reviews]]** ← full catalog
+- [[VLA Architectures|Review-VLA-Architecture]]
+- [[RL for VLA|RL]]
+- [[World Models|Review-World-Models]]
+- [[Dexterous Manipulation|Review-Dexterous-Manipulation]]
+- [[Cross-Embodiment|Review-Cross-Embodiment]]
+- [[Humanoid VLA|Review-Humanoid-VLA]]
 
-### 📖 In-depth reviews
-- **Cross-paper:**
-  - [[VLA Architectures|Review-VLA-Architecture]]
-  - [[VLM↔Action Connection|Review-VLM-Action-Connection]]
-  - [[Independent Visual Representation|Review-Independent-Visual-Representation]] 🆕
-  - [[System 0 / 1 / 2|Review-System-0-1-2]] 🆕
-  - [[Humanoid VLA|Review-Humanoid-VLA]] 🆕
-  - [[RL for VLA|RL]]
-  - [[VLA Memory|Review-VLA-Memory]]
-  - [[Cross-Embodiment|Review-Cross-Embodiment]]
-  - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] 🆕
-  - [[Tactile VLA|Review-Tactile-VLA]] 🆕
-  - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] 🆕
-  - [[World Models|Review-World-Models]] 🆕
-  - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] 🆕
-  - [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] 🆕
-- **Per-paper / per-series:**
-  - [[π0.7 (long-form)|Review-pi07]]
-  - [[π0.6 (long-form)|Review-pi06]]
-  - [[VLM4VLA (long-form)|Review-VLM4VLA]]
-  - [[Fast-in-Slow (long-form)|Review-Fast-in-Slow]]
-  - [[Discrete Diffusion VLA (long-form)|Review-Discrete-Diffusion-VLA]]
-  - [[GR00T series N1 → N1.7|Review-GR00T-Series]]
-  - [[RoboMME (memory, in-depth)|Review-RoboMME]] 🆕
-  - [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]] 🆕
-  - [[Steerable Policies (Berkeley+PI)|Review-Steerable-Policies]] 🆕
-  - [[LBM Co-training Study (TRI)|Review-LBM-Cotraining]] 🆕
-  - [[AsyncVLA (Levine lab)|Review-AsyncVLA]] 🆕
-  - [[WholeBodyVLA (humanoid loco-manip)|ICLR-2026-WholeBodyVLA]] 🆕
-  - [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] 🆕
-  - [[DreamDojo (real-time world model)|Review-DreamDojo]] 🆕
-  - [[Genesis AI GENE-26.5|Review-Genesis-GENE]] 🆕
-  - [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] 🆕
-  - [[Qwen Team's VLA Program|Review-Qwen-Team-VLA]] 🆕
-  - [[Qwen-VLA|Review-Qwen-VLA]] 🆕
-  - [[Qwen-RobotManip|Review-Qwen-RobotManip]] 🆕
-  - [[Qwen-RobotNav|Review-Qwen-RobotNav]] 🆕
-  - [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] 🆕
-  - [[Ψ₀ humanoid foundation model|Review-Psi0]] 🆕
+### 🏷 Model lineages
+- [[π series|pi-series-evolution]]
+- [[GR00T N1→N1.7|Review-GR00T-Series]]
+- [[Qwen VLA program|Review-Qwen-Team-VLA]]
+- [[Ψ₀|Review-Psi0]] 🆕
 
-### 📌 Foundational / referenced works
-- [[OpenVLA|CoRL-2024-OpenVLA]]
-- [[ReKep|CoRL-2024-ReKep]]
-- [[AgiBot World Colosseo|IROS-2025-AgiBot-World]]
-- [[RoboBrain 2.0|RoboBrain-2]]
+### 🧠 ML foundations
+- [[ML hub|ML]]
 
-### Conferences
-- [[ICLR]]
-  - [[ICLR 2026|ICLR-2026]]
-- [[NeurIPS]]
-  - [[NeurIPS 2025|NeurIPS-2025]] 🆕
-- [[ICML]]
-  - [[ICML 2026|ICML-2026]] 🆕
-- [[CVPR]]
-  - [[CVPR 2026|CVPR-2026]] 🆕
-  - [[CVPR 2025|CVPR-2025]]
-- [[CoRL]]
-  - [[CoRL 2025|CoRL-2025]]
-- [[IROS]]
-  - [[IROS 2025|IROS-2025]] 🆕
-- [[ICRA]]
-  - [[ICRA 2026|ICRA-2026]] 🆕
-- [[RSS]] 🆕
-  - [[RSS 2026|RSS-2026-VLA-Manipulation-Survey]] 🆕
+### 🗓 Conferences
+*(each page indexes its per-paper pages)*
+- [[RSS 2026|RSS-2026-VLA-Manipulation-Survey]] 🆕
+- [[ICRA 2026|ICRA-2026]]
+- [[ICML 2026|ICML-2026]]
+- [[ICLR 2026|ICLR-2026]]
+- [[CVPR 2026|CVPR-2026]] · [[2025|CVPR-2025]]
+- [[NeurIPS 2025|NeurIPS-2025]]
+- [[CoRL 2025|CoRL-2025]]
+- [[IROS 2025|IROS-2025]]
 
-### ICLR 2026
-- [[Survey: VLA & Manipulation|ICLR-2026-VLA-Manipulation-Survey]]
-- PI technical reports *(companion baselines — not ICLR 2026 papers)*
-  - [[π0.7|PI-pi07]] 🆕
-  - [[π0.6|PI-pi06]]
-  - [[π*0.6 + RECAP|PI-RECAP]]
-  - [[π series evolution|pi-series-evolution]] 📊
-- Architecture (Discrete Diffusion)
-  - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
-  - [[Unified Diffusion VLA|ICLR-2026-Unified-Diffusion-VLA]]
-  - [[dVLA|ICLR-2026-dVLA]]
-  - [[DIVA & Fast-dVLA|ICLR-2026-DIVA-Fast-dVLA]]
-- Tokenizers / Efficiency
-  - [[FASTER|ICLR-2026-FASTER]]
-  - [[OmniSAT|ICLR-2026-OmniSAT]]
-  - [[HyperVLA|ICLR-2026-HyperVLA]]
-  - [[AutoQVLA|ICLR-2026-AutoQVLA]]
-- Memory / MoE / Cross-Embodiment
-  - [[HAMLET|ICLR-2026-HAMLET]]
-  - [[MemoryVLA|ICLR-2026-MemoryVLA]]
-  - [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]]
-  - [[X-VLA|ICLR-2026-X-VLA]]
-  - [[XR-1|ICLR-2026-XR-1]]
-  - [[UniVLA|ICLR-2026-UniVLA]]
-  - [[WholeBodyVLA|ICLR-2026-WholeBodyVLA]]
-  - [[Cosmos Policy|ICLR-2026-Cosmos-Policy]]
-  - [[VLM4VLA|ICLR-2026-VLM4VLA]]
-- Data & Benchmarks
-  - [[EgoDex|ICLR-2026-EgoDex]]
-  - [[RoboCasa365|ICLR-2026-RoboCasa365]]
-  - [[Human-Video Pretraining|ICLR-2026-Human-Video-Pretraining]]
-  - [[RoboArena ∞|ICLR-2026-RoboArena]]
-  - [[WorldGym|ICLR-2026-WorldGym]]
-- Training Approaches
-  - [[Actions as Language|ICLR-2026-Actions-as-Language]]
-  - [[InstructVLA|ICLR-2026-InstructVLA]]
-  - [[Hybrid Training|ICLR-2026-Hybrid-Training]]
-  - [[Embodied-R1|ICLR-2026-Embodied-R1]]
-  - [[Compose Your Policies|ICLR-2026-Compose-Your-Policies]]
-  - [[LBM Co-training Study (TRI)|ICLR-2026-LBM-Cotraining]] 🆕
-  - [[AsyncVLA (Levine lab)|ICLR-2026-AsyncVLA]] 🆕
-  - [[Steerable Policies (Berkeley+PI)|ICLR-2026-Steerable-Policies]] 🆕
-- Dexterous Manipulation
-  - [[DexNDM|ICLR-2026-DexNDM]]
-  - [[UniHM|ICLR-2026-UniHM]]
-  - [[RFS|ICLR-2026-RFS]]
-- RL for VLA *(see also topic [[RL]])*
-  - [[PLD|ICLR-2026-PLD]]
-  - [[VLA-RFT|ICLR-2026-VLA-RFT]]
-  - [[Stage-Aware RL|ICLR-2026-Stage-Aware-RL]]
-  - [[VITA|ICLR-2026-VITA]]
-  - [[Ctrl-World|ICLR-2026-Ctrl-World]]
-  - [[RL Tokens (RLT, PI)|ICLR-2026-RL-Tokens]] 🆕
-  - [[SimpleVLA-RL|ICLR-2026-SimpleVLA-RL]] 🆕
-
-### CVPR 2026 🆕
-- [[Survey: VLA & Manipulation (CVPR 2026)|CVPR-2026-VLA-Manipulation-Survey]]
-- VLA Architecture
-  - [[OptimusVLA|CVPR-2026-OptimusVLA]]
-  - [[Boost-FAN|CVPR-2026-Boost-FAN]]
-  - [[Fast-ThinkAct|CVPR-2026-Fast-ThinkAct]]
-  - [[DM0|CVPR-2026-DM0]]
-  - [[RDT2|CVPR-2026-RDT2]]
-  - [[DiT4DiT|CVPR-2026-DiT4DiT]]
-- Reasoning / CoT / Self-Correction
-  - [[ACoT-VLA|CVPR-2026-ACoT-VLA]]
-  - [[Action-Sketcher|CVPR-2026-Action-Sketcher]] *(Highlight)*
-  - [[CycleVLA|CVPR-2026-CycleVLA]]
-- World-Model / RL-augmented
-  - [[GigaBrain-0.5M|CVPR-2026-GigaBrain-0.5M]]
-  - [[Robo-Dopamine|CVPR-2026-Robo-Dopamine]]
-  - [[CoWVLA|CVPR-2026-CoWVLA]]
-- Egocentric & Human-Video
-  - [[UniDex|CVPR-2026-UniDex]]
-  - [[EgoVLA|CVPR-2026-EgoVLA]]
-  - [[EgoScale|CVPR-2026-EgoScale]]
-  - [[FunREC|CVPR-2026-FunREC]]
-- Humanoid / Loco-Manipulation
-  - [[VIRAL|CVPR-2026-VIRAL]]
-  - [[Open-Sim-to-Real|CVPR-2026-Open-Sim-to-Real]]
-  - [[Humanoid-GPT|CVPR-2026-Humanoid-GPT]]
-  - [[Gallant|CVPR-2026-Gallant]]
-- Affordance / Grounding
-  - [[RealVLG-R1|CVPR-2026-RealVLG-R1]]
-  - [[SaPaVe|CVPR-2026-SaPaVe]]
-  - [[PanoAffordanceNet|CVPR-2026-PanoAffordanceNet]] *(likely)*
-- Diffusion / Mobile
-  - [[AnchorVLA|CVPR-2026-AnchorVLA]] *(likely)*
-  - [[EchoVLA|CVPR-2026-EchoVLA]] *(likely)*
-- Tactile / Bimanual
-  - [[HapticVLA|CVPR-2026-HapticVLA]] *(likely)*
-  - [[HandX|CVPR-2026-HandX]]
-- Benchmarks / Robustness
-  - [[LIBERO-Plus|CVPR-2026-LIBERO-Plus]]
-  - [[RC-NF|CVPR-2026-RC-NF]]
-
-### NeurIPS 2025 🆕
-- [[Survey: VLA & Manipulation (NeurIPS 2025)|NeurIPS-2025-VLA-Manipulation-Survey]]
-- Spotlights
-  - [[Knowledge Insulation (PI)|NeurIPS-2025-Knowledge-Insulation]]
-  - [[SafeVLA|NeurIPS-2025-SafeVLA]]
-  - [[Latent Policy Barrier|NeurIPS-2025-Latent-Policy-Barrier]]
-  - [[Robo2VLM-1|NeurIPS-2025-Robo2VLM-1]]
-- Architecture / Dual-system
-  - [[ChatVLA-2|NeurIPS-2025-ChatVLA-2]]
-  - [[DreamVLA|NeurIPS-2025-DreamVLA]]
-  - [[VLA-OS|NeurIPS-2025-VLA-OS]]
-  - [[Fast-in-Slow|NeurIPS-2025-Fast-in-Slow]]
-  - [[ThinkAct|NeurIPS-2025-ThinkAct]]
-  - [[Chain-of-Action|NeurIPS-2025-Chain-of-Action]]
-- Training / Inference
-  - [[Real-Time Chunking|NeurIPS-2025-Real-Time-Chunking]]
-- RL for VLA
-  - [[What-Can-RL-Bring|NeurIPS-2025-What-Can-RL-Bring]]
-  - [[ReinFlow|NeurIPS-2025-ReinFlow]]
-- World models
-  - [[VideoVLA|NeurIPS-2025-VideoVLA]]
-
-### CoRL 2025
-- [[Survey: VLA & Manipulation (CoRL 2025)|CoRL-2025-VLA-Manipulation-Survey]]
-- Flagship
-  - [[π0.5|CoRL-2025-pi05]] *(Oral)*
-- Awards
-  - [[Fabrica|CoRL-2025-Fabrica]] *(Best Paper)*
-  - [[UniFP|CoRL-2025-UniFP]] *(Best Paper)*
-  - [[Visual Imitation → Humanoid|CoRL-2025-Visual-Imitation-Humanoid]] *(Best Student)*
-- VLA Architecture
-  - [[DexVLA|CoRL-2025-DexVLA]]
-  - [[TA-VLA|CoRL-2025-TA-VLA]]
-  - [[Streaming Flow Policy|CoRL-2025-Streaming-Flow-Policy]]
-- Training / inference
-  - [[ECoT-Lite|CoRL-2025-ECoT-Lite]]
-  - [[RoboMonkey|CoRL-2025-RoboMonkey]]
-- Dexterous / Cross-Embodiment
-  - [[DexUMI|CoRL-2025-DexUMI]]
-  - [[ClutterDexGrasp|CoRL-2025-ClutterDexGrasp]]
-  - [[X-Sim|CoRL-2025-X-Sim]]
-- Diffusion / RL / World models
-  - [[DSRL|CoRL-2025-DSRL]]
-  - [[DreamGen|CoRL-2025-DreamGen]]
-- Benchmarks
-  - [[ManipBench|CoRL-2025-ManipBench]]
-
-### ICRA 2026 🆕
-- [[Survey: VLA & Manipulation (ICRA 2026)|ICRA-2026-VLA-Manipulation-Survey]]
-- Sensor-grounded / reasoning
-  - [[FD-VLA|ICRA-2026-FD-VLA]]
-  - [[VLA-Reasoner|ICRA-2026-VLA-Reasoner]]
-- Efficiency / RL fine-tuning
-  - [[LightVLA (token pruning)|ICRA-2026-Token-Pruning]]
-  - [[Flow Policy Optimization|ICRA-2026-RFT-Flow]]
-- Data / dual-system / dexterous
-  - [[Galaxea + G0|ICRA-2026-Galaxea-G0]]
-  - [[Dexora|ICRA-2026-Dexora]]
-- Memory / goal / navigation / benchmark
-  - [[MAP-VLA|ICRA-2026-MAP-VLA]]
-  - [[Goal-VLA|ICRA-2026-Goal-VLA]]
-  - [[OmniVLA (navigation)|ICRA-2026-OmniVLA-Nav]]
-  - [[Rethinking VLA Practicality|ICRA-2026-VLA-Practicality]]
-
-### ICML 2026 🆕
-- [[ICML 2026 index|ICML-2026]] — 99 manip papers · 🏅 Top-20
-- Foundation / World model
-  - [[RDT2|CVPR-2026-RDT2]]
-  - [[DreamDojo|ICML-2026-DreamDojo]]
-  - [[Dual-Stream Diffusion (DUST)|ICML-2026-DUST]]
-- VLA Architecture
-  - [[XR-1|ICLR-2026-XR-1]]
-  - [[Discrete Diffusion VLA|ICLR-2026-Discrete-Diffusion-VLA]]
-  - [[BehaviorVLA|ICML-2026-BehaviorVLA]]
-  - [[VLANeXt|ICML-2026-VLANeXt]]
-- Human-video / Dexterous / Tactile
-  - [[Being-H0|ICLR-2026-Human-Video-Pretraining]]
-  - [[DexMachina|ICML-2026-DexMachina]]
-  - [[DECO|ICML-2026-DECO]]
-- Reasoning / Efficiency
-  - [[Latent Reasoning VLA|ICML-2026-Latent-Reasoning-VLA]]
-  - [[HALO|ICML-2026-HALO]]
-  - [[See What Matters|ICML-2026-See-What-Matters]]
-  - [[SpecPrune-VLA|ICML-2026-SpecPrune-VLA]]
-- RL / Decomposition
-  - [[VLAC (Progress Critic)|ICML-2026-VLAC]]
-  - [[LangForce|ICML-2026-LangForce]]
-- Insight / Memory *(Orals ★)*
-  - [[From Pixels to Tokens ★|ICML-2026-From-Pixels-to-Tokens]]
-  - [[Pretrained VLAs Resist Forgetting ★|ICML-2026-VLA-Forgetting]]
-  - [[Demystifying Action Space|ICML-2026-Demystifying-Action-Space]]
-  - [[RoboMME ★|ICML-2026-RoboMME]]
-
-### RSS 2026 🆕
-- [[Survey: VLA & Manipulation (RSS 2026)|RSS-2026-VLA-Manipulation-Survey]]
-- Flagships
-  - [[π*0.6 + RECAP|PI-RECAP]]
-  - [[Ψ₀ (in-depth)|Review-Psi0]]
-- RL / world models / video-action
-  - [[LDA-1B|RSS-2026-LDA-1B]]
-  - [[mimic-video|RSS-2026-mimic-video]]
-- Human data & co-training
-  - [[H2R Emergence (PI)|RSS-2026-Human2Robot-Emergence]]
-  - [[LBM Co-training Study (TRI)|RSS-2026-LBM-Cotraining-Study]]
-  - [[HoMMI|RSS-2026-HoMMI]]
-- Tactile / dexterous hands
-  - [[ViTacFormer|RSS-2026-ViTacFormer]]
-  - [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]]
-  - [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]]
-  - [[One Hand to Rule Them All|RSS-2026-One-Hand]]
-- Action representation / inference
-  - [[OAT|RSS-2026-OAT]]
-  - [[Legato|RSS-2026-Legato]]
-- Evaluation
-  - [[PolaRiS|RSS-2026-PolaRiS]]
-  - [[LIBERO-X|RSS-2026-LIBERO-X]]
+### 📌 Foundational
+- [[OpenVLA|CoRL-2024-OpenVLA]] · [[ReKep|CoRL-2024-ReKep]]
+- [[AgiBot World|IROS-2025-AgiBot-World]] · [[RoboBrain 2.0|RoboBrain-2]]
