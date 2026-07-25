@@ -21,6 +21,12 @@ flowchart TB
   end
 ```
 
+## Key figure
+
+![RECAP overview (Figure 1 of arXiv 2511.14759, © Physical Intelligence)](assets/rss26_pistar06_fig1.png)
+
+*Figure 1 of the π\*0.6 paper. **Left:** the heterogeneous training diet — diverse robotics data, sub-task commands, and multimodal web data. **Center:** the π\*0.6 VLA (high-level + low-level with action expert) conditioned on **language and an advantage token**, alongside a separate **VLM value function with a value head**. **Right:** the RECAP loop — rollouts on the three deployment task families (assembling boxes, making espresso drinks, folding diverse laundry) flow back through interventions-and-labeling into RL training. The advantage token is the entire RL interface: no log-probs, no policy-gradient machinery.*
+
 ## Problem
 Standard policy-gradient RL needs **action log-probabilities**. Flow-matching action experts (like the one in [[π0.6|PI-pi06]]) learn a deterministic vector field — they don't expose log-probs. So you cannot apply the standard RL toolkit to improve a shipped flow-matching VLA from its own experience.
 

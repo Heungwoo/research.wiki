@@ -1,10 +1,16 @@
 # mimic-video — Video-Action Models for Generalizable Robot Control Beyond VLAs
 
-> **Venue:** RSS 2026 (Imitation Learning session) · **Authors:** Jonas Pai, Liam Achenbach, Oliver Sanchez, Stefanos Charalambous, … Oier Mees, Elvis Nava (mimic robotics / ETH lineage)
+> **Venue:** RSS 2026 (Imitation Learning session) · **Authors:** Jonas Pai\*, Liam Achenbach\*, … Oier Mees, Elvis Nava — **mimic robotics × ETH Zürich × Microsoft Zürich × UC Berkeley** · **arXiv:** [2512.15692](https://arxiv.org/abs/2512.15692) · [project](https://mimic-video.github.io/)
 > **Category:** Video-action model (VAM) — alternative backbone class to VLAs
 > **Trend tag:** RSS 2026 thread 3 — video/world models vs the VLA backbone
 
-*Compiled from the verified RSS 2026 abstract.*
+*Compiled from the verified RSS 2026 abstract and the paper's Fig. 1; the video backbone is NVIDIA Cosmos-Predict2 (per the project page).*
+
+## Key figure
+
+![VLA vs VAM (Figure 1 of arXiv 2512.15692, © the authors)](assets/rss26_mimicvideo_fig1.png)
+
+*Figure 1 of the mimic-video paper. **Top:** the standard VLA pipeline — a VLM pretrained on static image-text pairs supplies semantics only, so large-scale robotics data must teach *both* dynamics and control in expensive post-training. **Bottom:** the Video-Action Model — a video model pretrained on video-text pairs already carries semantics *plus visual dynamics*, so small-scale robot data only has to teach control. **Right:** the payoff chart — success rate vs robot-data quantity, where the VAM at 10% of the data matches the VLA at 100% (the "10× sample efficiency" claim).*
 
 ## Problem
 VLA backbones are pretrained on **static, disconnected web data** — semantically rich but "blind to physical causality." The policy must therefore infer dynamics and temporal dependencies entirely from robot trajectories, creating an unsustainable expert-data burden.

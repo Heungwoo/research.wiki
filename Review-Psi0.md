@@ -30,6 +30,10 @@ Companion reviews: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Hum
 
 ## 3. Architecture
 
+![Psi-0 real-world loco-manipulation (Figure 1 of arXiv 2603.12263, © the authors)](assets/rss26_psi0_fig1.png)
+
+*Figure 1 of the Ψ₀ paper: a composite of Unitree G1 rollouts in the pantry evaluation environment — taking a cup from the coffee machine, pushing a cart, wiping the table, grasping a bottle into the sink, pushing the fridge door. The single scene captures the paper's task spectrum: dexterous-hand grasping, whole-body pushes, and locomotion between stations, all >2,000-step episodes at 30 Hz.*
+
 ```mermaid
 flowchart LR
   subgraph S2["System-2 — Qwen3-VL-2B-Instruct (pre-trained on EgoDex)"]

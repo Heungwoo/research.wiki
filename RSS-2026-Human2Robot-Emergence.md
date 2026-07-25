@@ -1,10 +1,16 @@
 # Emergence of Human to Robot Transfer in Vision-Language-Action Models
 
-> **Venue:** RSS 2026 (Imitation Learning session) · **Authors:** Simar Kareer, Karl Pertsch, James Darpinian, Judy Hoffman, Danfei Xu, Sergey Levine, Chelsea Finn, Suraj Nair — **Physical Intelligence × Georgia Tech**
+> **Venue:** RSS 2026 (Imitation Learning session) · **Authors:** Simar Kareer, Karl Pertsch, James Darpinian, Judy Hoffman, Danfei Xu, Sergey Levine, Chelsea Finn, Suraj Nair — **Physical Intelligence × Georgia Tech** · **arXiv:** [2512.22414](https://arxiv.org/abs/2512.22414)
 > **Category:** Human-video co-training for VLAs
 > **Trend tag:** RSS 2026 thread 2 — human data & cross-embodiment transfer
 
 *Compiled from the verified RSS 2026 abstract.*
+
+## Key figure
+
+![Emergence result (from arXiv 2512.22414, © Physical Intelligence)](assets/rss26_h2r_emergence_fig.png)
+
+*The paper's core result chart: **absolute score improvement from adding human data, as a function of robot pre-training diversity** (0% → 100% → 100%+cross-embodiment), across four evaluation tasks (bussing, spice, dresser, eggs). At 0–25% diversity human data contributes essentially nothing; gains appear at 50%, grow through 75–100%, and are largest with cross-embodiment data added (aggregate ≈+0.25, with individual tasks approaching +0.4). This is the emergence claim in one picture: the same human data is useless below a diversity threshold and transformative above it.*
 
 ## Problem
 Human videos are the obvious cheap, diverse data source for VLAs — but training on them requires a human↔robot mapping that has historically demanded manual engineering (retargeting, unified action spaces, domain adaptation). Does it have to?

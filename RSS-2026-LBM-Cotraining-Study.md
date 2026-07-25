@@ -1,10 +1,16 @@
 # A Systematic Study of Data Modalities and Strategies for Co-training Large Behavior Models
 
-> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Fanqi Lin, Kushal Arora, Jean Mercat, Haruki Nishimura, Paarth Shah, … Jose Barreiros — **Toyota Research Institute**
+> **Venue:** RSS 2026 (Manipulation session) · **Authors:** Fanqi Lin, Kushal Arora, Jean Mercat, Haruki Nishimura, Paarth Shah, … Jose Barreiros — **Toyota Research Institute** · **arXiv:** [2602.01067](https://arxiv.org/abs/2602.01067) · [project](https://co-training-lbm.github.io/)
 > **Category:** Empirical co-training study (LBM series)
 > **Trend tag:** RSS 2026 cross-cutting anchor — data recipes
 
-*Compiled from the verified RSS 2026 abstract.*
+*Compiled from the verified RSS 2026 abstract and the paper's Fig. 1.*
+
+## Key figure
+
+![Study overview (Figure 1 of arXiv 2602.01067, © Toyota Research Institute)](assets/rss26_lbm_cotraining_fig1.png)
+
+*Figure 1 of the study. **Top:** the experimental matrix — target robot data (sim + real) against the five co-training modalities: standard VL data (VQA/captioning/detection), language annotations for robot data (episode-, scripted-frame-, and VLM-frame-level), cross-embodiment robot data, human videos, and discrete robot action tokens (FAST + VQ-VAE). **Bottom-left:** the fixed policy under study — a VLM backbone + Action Flow Transformer, whose text head consumes annotations/captions/action-tokens while the flow head produces continuous actions. **Bottom-right:** the evaluation grid — sim seen/distribution-shift/unseen tasks plus real-world language-following and long-horizon dexterous tasks. Holding the architecture fixed while varying only the data is what makes the 89-policy comparison clean.*
 
 ## Problem
 LBM generalization is capped by robot-data coverage; co-training with heterogeneous data is the standard workaround — but **which modalities and which training strategies actually help** has never been measured systematically at scale.

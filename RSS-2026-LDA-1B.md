@@ -6,6 +6,12 @@
 
 *Compiled from the verified RSS 2026 abstract; arXiv ID cross-confirmed via [[Qwen-RobotManip|Review-Qwen-RobotManip]]'s reference list.*
 
+## Key figure
+
+![LDA-1B overview (Figure 1 of arXiv 2602.12215, © the authors)](assets/rss26_lda1b_fig1.png)
+
+*Figure 1 of the LDA-1B paper. **Left:** the three-tier data taxonomy of EI-30k — high-quality action data (real/sim robot + human), suboptimal/noisy action data, and actionless human videos, 30k+ hours in a unified LeRobot-style format with aligned coordinate systems. **Center:** each tier feeds a different objective — all tasks for high-quality data, dynamics for noisy data, forecasting for actionless video — into one model (the figure states **1.6B parameters**, ~10× prior UWM instantiations), with visual forecasting in **DINO latent space** rather than pixels. **Right:** headline real-robot comparisons vs π0.5 — contact-rich 42→63, dexterous 37→85, long-horizon 27→50 — and the data-efficient fine-tuning result (adding non-expert data: π0.5 drops 55→40 while LDA-1B rises 60→70).*
+
 ## Problem
 Behavior-cloning robot foundation models imitate expert actions but **discard the transferable dynamics knowledge** embedded in heterogeneous embodied data — failures, suboptimal rollouts, action-free video. The Unified World Model (UWM) formulation could exploit all of it, but prior instantiations don't scale to foundation level: coarse data usage, fragmented datasets, pixel-space redundancy.
 
