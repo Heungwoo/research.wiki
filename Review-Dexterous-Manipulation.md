@@ -520,4 +520,29 @@ For completeness, the arc that everything above builds on:
 - **Per-paper in-depth reviews:** [[Review-pi06]] · [[Review-pi07]] · [[Review-Fast-in-Slow]] · [[Review-VLM4VLA]]
 - **Methodology companions:** [[RL for VLA|RL]] · [[VLA Architectures|Review-VLA-Architecture]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]]
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+### Trend arc
+
+"RL is still the dex core" (this review's 2025 verdict) held for *in-hand skills* — RSS 2026's RL cluster delivered reactive catching, monocular-RGB in-hand reorientation via 3DGS-bridged sim-to-real (ViserDex), zero-shot tool manipulation (SimToolReal), and extrinsic dexterity in clutter. But the imitation side changed paradigm: **contact moved from observation to prediction**. [[ViTacFormer|RSS-2026-ViTacFormer]] trains the representation to *forecast future tactile signals* (cross-attended visuo-tactile latents; ≈+50% success; the current long-horizon record — 11 sequential stages, 2.5 min continuous on an anthropomorphic hand), and [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]] predicts coupled robot-state+tactile trajectories that a learned contact-consistency map converts into compliance-controller targets — the policy commands *contacts*, not poses.
+
+A third front opened: **cross-embodiment hands** ([[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]]: morphology-aligned graphs, 85% zero-shot on unseen hands; [[One-Hand|RSS-2026-One-Hand]]: canonical URDF + morphology latent, 81.9%) — the arm world's canonicalization agenda arriving at 20+ DoF; see [[Review-Cross-Embodiment]].
+
+### Approach standing
+
+| Approach | Strengths | Weaknesses | 2026 exemplars |
+|---|---|---|---|
+| Sim-to-real RL | Reactive, superhuman speed skills | Per-skill engineering; tactile sim gap (HydroShear-class shear models patching it) | Catching, ViserDex, SimToolReal |
+| Visuo-tactile IL + predictive contact | Task breadth, long-horizon | Teleop rig cost; anthropomorphic-hand hardware fragility | ViTacFormer, CGP |
+| Dexterous VLAs | Language-conditioned generality | Success trails specialists | Dexora-class |
+| Human-video-derived dexterity | Cheap data (DexImit from monocular video; SoftAct force-aware retargeting) | Embodiment gap at the finger level | RSS 2026 H2R cluster |
+
+### ⚠️ Limitations
+
+- **No dexterous foundation model exists** — every system above is skill- or suite-scoped.
+- Precision insertion remains unsolved across the board (Ψ₀ 2/10 disc insertion; RSS ARX study 0/10 screw insertion) — the field's shared failure case.
+- Long-horizon autonomy is measured in minutes, not hours; hand hardware reliability, not learning, is often the binding constraint.
+
 ← Back to [[Home]]

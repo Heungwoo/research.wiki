@@ -406,4 +406,28 @@ If you're shipping a cross-embodiment VLA and wondering where to spend a quarter
 - **Companion reviews:** [[Review-VLA-Memory]] · [[Review-pi07]] · [[Review-VLM4VLA]]
 - **Surveys:** [[ICLR 2026 survey|ICLR-2026-VLA-Manipulation-Survey]] · [[CoRL 2025 survey|CoRL-2025-VLA-Manipulation-Survey]]
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+### The 2026 reframe: alignment is the precondition, not a nicety
+
+The question flipped from "does cross-embodiment data help?" to "**your action representation decides whether it can**." [[Qwen-RobotManip|Review-Qwen-RobotManip]]'s controlled scaling ablation is the pivotal evidence: with naive zero-padded action spaces, more cross-embodiment data yields *no scaling law*; with a canonical 80-dim representation it scales; with **camera-frame delta EEF** it scales log-linearly *and* transfers zero-shot to unseen arms (RoboTwin-XE: 23.9% EEF vs 14.5% joint; UR5 5.6× better in camera frame). RSS 2026 then extended the agenda to hands: [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] (anatomically-grounded morphology graphs + fixed per-hand mapping, **85% zero-shot on unseen hands**, +59.5% over SOTA) and [[One-Hand|RSS-2026-One-Hand]] (canonical URDF + smooth morphology latent, 81.9% on an unseen 3-finger hand). [[LAP]]-style language-action pretraining and [[X-DiffVLA]]-style cross-embodied heads round out the RSS cluster.
+
+### Interface taxonomy (with trade-offs)
+
+| Interface | Pros | Cons | Proven at |
+|---|---|---|---|
+| Canonical padded tensor + per-dim masks | Simple, scales, one policy | Slot semantics must be curated per embodiment | Qwen suite, GR00T-class |
+| Camera-frame delta EEF (+CaPE) | Visual-action alignment; best zero-shot transfer; creates the scaling law | Needs calibrated intrinsics+extrinsics at train *and* test | RobotManip |
+| Morphology graphs / canonical URDF (hands) | Anatomy-grounded; no trainable retargeting | Hand-domain only so far | DexGrasp-Zero, One-Hand |
+| Embodiment prompts + in-context history | Zero architecture change | Weak alone (+2–3 pp prompt; history needs 10 denoise steps) | RobotManip ablations |
+
+### ⚠️ Limitations
+
+- Joint-space zero-shot transfer still fails (<5% on unseen morphologies) — the representation, not the data, is the bottleneck.
+- Morphology distance matters: Franka-class 7-DoF gaps resist even camera-frame transfer (5.9%); nobody transfers gripper↔dexterous-hand yet.
+- Calibration is a hidden deployment tax for the best-performing interface; uncalibrated fallbacks are under-evaluated.
+- Human↔robot remains the hardest embodiment pair — see [[Review-Human-Video-Transfer]] for that fork.
+
 ← Back to [[Home]]

@@ -338,4 +338,14 @@ Individual arXiv links are inline in the table (§3). Wiki cross-links:
 - [[Survey: VLA & Manipulation (ICLR 2026)|ICLR-2026-VLA-Manipulation-Survey]]
 - [[Survey: VLA & Manipulation (CoRL 2025)|CoRL-2025-VLA-Manipulation-Survey]]
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+**Trend.** 2025's answers were monolithic — memory modules inside the policy (the six architectures above). RSS 2026 shifted the frame twice: (1) **selective history beats full context** — key-history-frame retrieval (RSS #201) and memory-retrieval studies (RSS #10) show that curating *which* past frames enter the context outperforms naively long windows, and RobotManip's stochastic context sampling shows *why* (recency shortcuts collapse the mechanism); (2) **agentic decomposition arrived** — Qwen-RobotNav's two-tier system (planner decomposes; executor acts; a persistent *evidence notebook* survives context compression) set EQA SOTA with 77% fewer steps, the first production-grade externalized memory for embodied agents.
+
+**Approaches now on the table:** in-policy memory (end-to-end, fast / context cost + shortcut risk) · retrieval over episodic history (scales / bounded by retrieval quality) · agentic notebook memory (auditable, compressible / planner latency, interface design becomes the research object).
+
+**⚠️ Limitations.** Long-horizon *manipulation* benchmarks remain short — the autonomy record is ViTacFormer's 11 stages / 2.5 min; mid-task drift and recovery are barely measured ([[RoboMME|Review-RoboMME]] is the main probe); no manipulation-side equivalent of the RobotNav agentic demo exists yet.
+
 ← Back to [[Home]]

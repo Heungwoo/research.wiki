@@ -504,4 +504,21 @@ What the field still needs:
 - [[VLM↔Action Connection review|Review-VLM-Action-Connection]] — KI vs. cross-attention vs. shared-stack tradeoffs
 - [[π0.6 long-form review|Review-pi06]] · [[π0.7 long-form review|Review-pi07]] — the production baseline using KI
 
+---
+
+## 🗓 State of the Field — July 2026 survey update (co-training verdicts, consolidated)
+
+This page's ICLR 2026 findings now have a large-scale sequel — [[the RSS 2026 89-policy study|RSS-2026-LBM-Cotraining-Study]] (4,000 h data, 50M VL samples, 58k sim + 2,835 real rollouts) — plus independent replications. The consolidated verdict table:
+
+| Claim | Status | Evidence |
+|---|---|---|
+| VL co-training improves OOD generalization & language following | **Confirmed, 3 labs** | LBM ×2; Qwen-RobotManip (+8.2 pp RT-C2R Hard, −7 pp IF without it); RSS study |
+| Cross-embodiment robot data transfers | **Confirmed** | RSS study; RobotManip scaling ablation (conditional on aligned action space — see [[Review-Cross-Embodiment]]) |
+| Effective modalities **combine cumulatively** | Confirmed | RSS study |
+| Human video helps as a co-training modality | Confirmed (gripper-scale) | RSS study; [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] (with a diversity threshold) |
+| Discrete action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen program omission |
+| *Sequential* embodied-VQA fine-tuning | **Harmful** | [[VLM4VLA|Review-VLM4VLA]] (all 7 auxiliary tasks negative) — co-training must be *joint* |
+
+**⚠️ Open.** Mixture ratios remain art, not science (λ=0.1 manipulation vs 1.0 navigation in the Qwen suite, undiscussed); scheduling (single- vs multi-phase) shows effects but no theory; per-sample attribution of co-training gains does not exist.
+
 ← Back to [[Home]] · [[ICLR-2026]]

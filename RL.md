@@ -169,4 +169,32 @@ Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline
 - SimpleVLA-RL: https://arxiv.org/abs/2509.09674 , https://github.com/PRIME-RL/SimpleVLA-RL
 - PLD project: https://wenlixiao.com/self-improve-VLA-PLD
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+### Trend arc: from "impractical" to production
+
+| Stage | Milestone |
+|---|---|
+| ≤2025 | "RL for VLA is impractical": flow-matching policies expose no log-probs; on-robot exploration unsafe; benchmarks in-distribution |
+| Late 2025 | Three independent cracks in the log-prob wall: **advantage conditioning** ([[RECAP|PI-RECAP]] — sidesteps log-probs entirely), **learnable-noise likelihoods** ([[ReinFlow|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA|Review-Qwen-VLA]] — per-step Gaussian log-probs for PPO) |
+| RSS 2026 | **Production proof**: π*0.6 runs hours-long laundry / factory box assembly / espresso with >2× throughput and ~½ failure rate; an ecosystem forms — RLux-VLA (unified RL-for-VLA framework), continual RL fine-tuning against forgetting, [[Robometer]]-class reward models from trajectory comparisons, generator–verifier autonomous improvement, BC→Q-function extraction, timestep-modulated exploration (TMRL) |
+
+### Approach taxonomy (with trade-offs)
+
+| Approach | Mechanism | Pros | Cons |
+|---|---|---|---|
+| Advantage conditioning (RECAP) | Binarized advantage as a text token; condition on "positive" at deployment | No log-probs; ingests demos + rollouts + **corrections** uniformly; supervised-style stability | Coarse (binary) credit; needs a trained value function; improvement bounded by conditioning fidelity |
+| Direct PG on flow (ODE→SDE / ReinFlow) | Stochasticize denoising → tractable likelihoods → PPO | Principled; standard RL toolkit applies | More machinery; rollout data narrower (sim-heavy so far) |
+| Residual RL (PLD) | Small RL policy corrects a frozen base | Safe, bolt-on | Capped by base policy's support |
+| World-model RFT (VLA-RFT) | Fine-tune in imagination | No real-robot risk | Inherits WM fidelity limits, esp. contact |
+| Reward models (Robometer) | Preference/comparison-trained progress rewards | Unlocks unlabeled/failed data | Reward hacking risk unassessed at scale |
+
+### ⚠️ Limitations
+
+- Every published loop is domain-narrow: single deployment sites (π*0.6) or SimplerEnv-class sims (Qwen-VLA); no multi-site generalization of the *improvement* itself.
+- Continual RL forgetting is acknowledged (RSS #86) but unsolved; safety during autonomous exploration is procedural (human oversight), not methodological.
+- No shared benchmark for "improvement efficiency" (Δsuccess per robot-hour) — every paper reports its own protocol.
+
 ← Back to [[Home]]

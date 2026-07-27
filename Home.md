@@ -79,7 +79,7 @@
 
 **⚖️ Approaches.** Test-time guidance (drop-in, no retraining / spurious multimodal switching) · training-time continuation (intrinsically smooth / needs retraining, delay-range chosen at training) · anytime tokenization (compute-quality dial / AR-only) · async dual-rate systems ([Fast-in-Slow](Review-Fast-in-Slow), AsyncVLA).
 
-**⚠️ Limitations.** Almost no flagship publishes ms/chunk; edge deployment (quantization, Jetson-class) is measured only in navigation (Qwen-RobotNav: 196–204 ms); the Context-style history conditioning that helps robustness *raises* the denoising-step requirement (RobotManip: 4→10). → [VLA Attention](Review-VLA-Attention)
+**⚠️ Limitations.** Almost no flagship publishes ms/chunk; edge deployment (quantization, Jetson-class) is measured only in navigation (Qwen-RobotNav: 196–204 ms); the Context-style history conditioning that helps robustness *raises* the denoising-step requirement (RobotManip: 4→10). → **full survey: [Real-Time Execution](Review-Realtime-Execution)**
 </details>
 
 <details>
@@ -121,7 +121,7 @@
 
 **⚖️ Approaches.** Co-training (no pipeline / needs diversity threshold, gripper-class evidence only) · staged decoupling (data-efficient, humanoid-proven / two-stage complexity) · H2R synthesis (unlimited scale / retargeting + inpainting artifacts cap quality).
 
-**⚠️ Limitations.** The fork is unresolved — emergence is shown on gripper fleets, decoupling on a 36-DoF humanoid; nobody has tested both recipes on the same platform. → the fork is RSS 2026's sharpest open question.
+**⚠️ Limitations.** The fork is unresolved — emergence is shown on gripper fleets, decoupling on a 36-DoF humanoid; nobody has tested both recipes on the same platform. → **full survey: [Human Video → Robot Transfer](Review-Human-Video-Transfer)**
 </details>
 
 <details>
@@ -141,7 +141,7 @@
 
 **⚖️ Approaches.** Static sim benchmarks (cheap, comparable / saturated, memorization-prone) · capability-decomposed perturbation suites (diagnostic / still sim) · real-to-sim reconstruction (anchored to real scenes, scalable / physics fidelity for contact) · real-world rollouts with proper statistics (ground truth / cost, reproducibility).
 
-**⚠️ Limitations.** PolaRiS's real-correlation is validated mostly on π-family policies; contact-rich and deformable tasks still lack faithful sim evaluation; no community norm yet forces OOD reporting. → [OOD manifesto](Review-Qwen-RobotManip)
+**⚠️ Limitations.** PolaRiS's real-correlation is validated mostly on π-family policies; contact-rich and deformable tasks still lack faithful sim evaluation; no community norm yet forces OOD reporting. → **full survey: [VLA Evaluation](Review-VLA-Evaluation)**
 </details>
 
 ### 🦾 Embodiment

@@ -22,6 +22,11 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT (RSS 2026: + advantage conditioning)
 - [[VLA Training Frameworks|Review-VLA-Training-Frameworks]] — StarVLA (Lego-modular) vs TRI VLA Foundry
 - [[LBM Co-training Study|Review-LBM-Cotraining]] — TRI's co-training evidence base (sequel: [[RSS 89-policy study|RSS-2026-LBM-Cotraining-Study]])
+- [[Human Video → Robot Transfer|Review-Human-Video-Transfer]] 🆕 — the emergence / decoupling / synthesis fork
+- [[Real-Time Execution|Review-Realtime-Execution]] 🆕 — chunking, continuation, anytime decoding, async systems
+
+### Evaluation methodology
+- [[VLA Evaluation|Review-VLA-Evaluation]] 🆕 — the in-distribution indictment + the 2026 toolkit (perturbation pyramids, real-to-sim, statistics)
 
 ### Robot capability & sensing
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"

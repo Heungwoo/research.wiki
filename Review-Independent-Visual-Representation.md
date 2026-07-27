@@ -155,4 +155,16 @@ The trade is monotonic: **higher rungs gain more control-specific structure but 
 - **M (memory):** [[RoboMME|Review-RoboMME]] · [[MemoryVLA|ICLR-2026-MemoryVLA]]
 - **D (dense/SSL):** [[OpenVLA|CoRL-2024-OpenVLA]] · [[VER|ICLR-2026-VER]] · [[PixelVLA|ICLR-2026-PixelVLA]] · [[XR-1|ICLR-2026-XR-1]] · [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]]
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+**Trend.** [[VLM4VLA|Review-VLM4VLA]] (ICLR 2026) settled the diagnosis: general VLM scores don't predict control (r ≈ −0.36 on SimplerEnv); freezing the ViT is catastrophic (−21…−42 pp); **action-supervised vision-encoder fine-tuning is the one intervention that consistently helps (+18.1 pp)**. 2026 responses split three ways:
+
+1. **Keep the VLM ViT, align it with action signal** — cheapest and best-evidenced; implicitly what every end-to-end flagship (Qwen suite, Ψ₀) now does by letting flow-matching gradients reach the ViT.
+2. **Bolt on geometry** — manipulation-ready metric 3D (Robo3R), stereo cues (StereoVLA), point-action interaction (PointACT), camera-geometry encodings inside the action expert (RobotManip's CaPE) — strongest for spatial-OOD, at the price of calibration and pipeline complexity.
+3. **Swap toward dynamics encoders** — structured DINO-latent dynamics ([[LDA-1B|RSS-2026-LDA-1B]]) and video backbones ([[mimic-video|RSS-2026-mimic-video]]); physics priors without pixel-space modeling, overlapping with the [[World Models|Review-World-Models]] challenger thesis.
+
+**⚠️ Limitations.** No standardized recipe for action-supervised ViT fine-tuning exists; in-distribution benchmarks barely register the choice (effects appear only under spatial/OOD stress); geometry add-ons assume calibration quality that in-the-wild deployments lack.
+
 ← Back to [[Home]]

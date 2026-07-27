@@ -215,4 +215,24 @@ Privileged-state RL in sim, distilled to an RGB policy that transfers zero-shot:
 - **Controllers / substrate:** [[HWC-Loco|ICLR-2026-HWC-Loco]] · [[HVD|ICLR-2026-HVD-Offline-RL]] · [[LIFT|ICLR-2026-Pretrain-Finetune-Humanoid]] · [[UniFP|CoRL-2025-UniFP]]
 - **Data / sim-to-real engines:** [[VideoMimic|CoRL-2025-Visual-Imitation-Humanoid]] · [[VIRAL|CVPR-2026-VIRAL]] · [[Open-Sim-to-Real|CVPR-2026-Open-Sim-to-Real]] · [[Gallant|CVPR-2026-Gallant]] · [[EgoVLA|CVPR-2026-EgoVLA]]
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+### Trend arc
+
+RSS 2026 was humanoid loco-manipulation's coming-out: [[Ψ₀|Review-Psi0]] (open foundation model), HiWET (world-frame EE tracking beating body-frame formulations), HAIC (dynamics-aware world model for agile object interaction), EgoHumanoid and [[HoMMI|RSS-2026-HoMMI]] (robot-free demonstration pipelines), plus a deep whole-body-control bench (TeleGate, OmniXtreme, X-Loco, pixel-based locomotion). The reference recipe consolidated as the **triple system**: System-2 VLM (pre-trained on egocentric human video) + System-1 flow expert (post-trained on humanoid data only) + System-0 RL lower-body controller — Ψ₀'s instantiation beats co-trained baselines (incl. GR00T N1.6) by **>40 pp** using 800 h video + 30 h robot data.
+
+### The two forks that define the space
+
+1. **Data recipe:** co-train human+humanoid in one policy (GR00T/EgoVLA/H-RDT line) vs **decouple** representation-from-video / control-from-robot-data (Ψ₀) — the humanoid version of the [[human-video fork|Review-Human-Video-Transfer]]; current hardware evidence favors decoupling at 36-DoF scale.
+2. **Collection interface:** decoupled teleop rigs (Ψ₀'s PICO+MANUS+trackers; locomotion delegated to AMO) vs robot-free human interfaces (HoMMI's UMI+egocentric sensing; EgoHumanoid) — stability vs scalability.
+
+### ⚠️ Limitations
+
+- **Per-task fine-tuning sits inside every published loop** (Ψ₀: 80 demos/task) — no humanoid zero-shot generalist exists.
+- Payload and hand-DoF (Dex3-1-class, 7 DoF) cap task difficulty; precision insertion unsolved.
+- Evaluation lags arms by a generation: no humanoid OOD protocol, no perturbation suite, intervention-assisted scoring is the norm.
+- The System-0 RL controller buys stability but caps agility (no dynamic bracing/whole-body contact strategies in any VLA-driven stack yet).
+
 ← Back to [[Home]]

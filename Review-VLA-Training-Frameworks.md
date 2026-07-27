@@ -158,4 +158,12 @@ The same `main.py` runs **all three stages** by switching `--data.type` between 
 - [[VLA Architectures|Review-VLA-Architecture]] · [[RL for VLA|RL]] · [[Cross-Embodiment|Review-Cross-Embodiment]]
 - [[World Models|Review-World-Models]] (StarVLA's WM4A backbones)
 
+---
+
+## 🗓 State of the Field — July 2026 survey update
+
+**Trend.** The 2025 choice was StarVLA (Lego-modular research iteration) vs TRI VLA Foundry (LLM→VLM→VLA production pipeline). RSS 2026 added the tier both lacked: **RL-for-VLA infrastructure** — RLux-VLA positions itself as the unified platform for fair comparison of RL algorithms × VLA architectures, mirroring the field's pivot from training policies to *improving* them ([[RL]]). Evaluation infrastructure is likewise becoming framework-shaped ([[PolaRiS|RSS-2026-PolaRiS]] scene-builder + hub).
+
+**⚠️ Limitations.** No public framework covers pretrain → SFT → RL-from-deployment → OOD evaluation end-to-end; flagship recipes (π, Qwen suite) remain unreproducible in any open stack — weights withheld and hyperparameters partially undisclosed; framework fragmentation makes cross-paper numbers only loosely comparable.
+
 ← Back to [[Home]]
