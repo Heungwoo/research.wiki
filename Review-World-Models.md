@@ -175,14 +175,14 @@ Not a distinct prediction target but a **composition** that cuts across families
 
 ### 📈 Trend
 
-2025: supporting roles (data engines, evaluators, aux losses). H1 2026, on hardware: [[LDA-1B|RSS-2026-LDA-1B]] (dynamics+policy+forecasting in DINO latent space, 30k h) beats π0.5 by **+21/+48/+23%** (contact-rich/dexterous/long-horizon) and *gains* +10% from low-quality data BC discards; [[mimic-video|RSS-2026-mimic-video]] (Cosmos-Predict2 + IDM decoder) claims **10× sample efficiency**. "VLM backbones are blind to physical causality" is now a testable, partially-supported thesis. Census: RSS 2026 ran ~33 VLA vs ~15 WM papers.
+2025: supporting roles (data engines, evaluators, aux losses). H1 2026, on hardware: [[LDA-1B|RSS-2026-LDA-1B]] (dynamics+policy+forecasting in DINO latent space, 30k h) beats π0.5 by **+21/+48/+23%** (contact-rich/dexterous/long-horizon) and *gains* +10% from low-quality data BC discards; [[mimic-video|RSS-2026-mimic-video]] (Cosmos-Predict2 + IDM decoder) claims **10× sample efficiency**. "VLM backbones are blind to physical causality" is now a testable, partially-supported thesis. Census: RSS 2026 ran ~33 VLA vs ~15 WM papers; **ICML 2026 fields a mature 12-paper WM cluster** — [[DreamDojo|ICML-2026-DreamDojo]] (44,000 h egocentric human video → continuous-latent-action world model, distilled to **real-time 10.9 FPS**), [[LAC-WM|ICML-2026-Cross-Embodiment-Robot-Foundation-World-Models]] (latent-action conditioning beats explicit-action by up to +46.7% on unseen robots), and [[VLAW|ICML-2026-VLAW]] (policy↔WM co-improvement loop, +39.2% absolute).
 
 ### ⚖️ Approaches & trade-offs
 
 | Role | Exemplars | Pros | Cons |
 |---|---|---|---|
 | Data engine | DreamGen, GigaWorld, [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] | Mature, safe, scalable | Synthesis-fidelity ceiling |
-| Evaluator | Ctrl-World, WorldGym, RobotWorld (stated) | Kills benchmark drift | Language-actioned variants can't consume continuous policy actions — loop structurally open |
+| Evaluator | Ctrl-World, WorldGym, RobotWorld (stated); [[dWorldEval|ICML-2026-Scaling-Real-World-Robot-Policy-Evaluation]] (ICML 2026) | Kills benchmark drift | Language-actioned variants can't consume continuous policy actions; dWorldEval partially closes this by making **actions first-class tokens** in a discrete-diffusion WM |
 | VAM backbone | mimic-video, Cosmos-Policy | Dynamics priors, sample efficiency | Loses VLM instruction depth; awaits matched-scale replication |
 | Unified WM+policy | LDA-1B | Uses *all* data tiers incl. failures | Heaviest training |
 | Aux losses | FLARE, DreamVLA | Nearly free | Weakest signal |

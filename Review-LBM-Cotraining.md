@@ -522,7 +522,8 @@ From folklore to measurement: this page's ICLR 2026 study → [[the RSS 2026 89-
 | Cross-embodiment robot data transfers | **Confirmed** (conditional on aligned action space — [[Review-Cross-Embodiment]]) | RSS study; RobotManip scaling ablation |
 | Effective modalities combine **cumulatively** | Confirmed | RSS study |
 | Human video helps as a modality | Confirmed (gripper-scale, diversity-thresholded) | RSS study; [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] |
-| Discrete action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen omission |
+| Discrete *robot*-action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen omission |
+| Discrete ***latent*-action tokens as VLM supervision** | **Effective** — refines the scope of the row above | [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]] (ICML 2026 Oral): systematic comparison finds direct VLM supervision with discrete latent action tokens wins |
 | *Sequential* embodied-VQA fine-tuning | **Harmful** — co-training must be *joint* | VLM4VLA (all 7 auxiliary tasks negative) |
 
 ### ⚠️ Limitations & open problems
@@ -530,5 +531,6 @@ From folklore to measurement: this page's ICLR 2026 study → [[the RSS 2026 89-
 - Mixture ratios have no theory (λ=0.1 manipulation vs 1.0 navigation in the Qwen suite, undiscussed).
 - Scheduling (single- vs multi-phase) shows effects without explanation.
 - Per-sample attribution of co-training gains does not exist.
+- Budget-constrained adaptation has its own trade-off: ICML 2026's [[Escaping the Diversity Trap|ICML-2026-Escaping-the-Diversity-Trap-in]] identifies a coverage–density tension (anchor-first, then expand to risky boundaries) that pure mixture-ratio thinking misses.
 
 ← Back to [[Home]] · [[ICLR-2026]]

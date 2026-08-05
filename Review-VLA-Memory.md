@@ -355,11 +355,12 @@ RSS 2026 moved the frame twice: (1) **selective history beats full context** —
 | In-policy memory modules (the 6 architectures above) | End-to-end, fast | Context cost; recency-shortcut risk |
 | Retrieval over episodic history | Scales with episode length | Bounded by retrieval quality |
 | Agentic notebook memory (planner + executor) | Auditable, compressible, composable | Planner latency; interface design becomes the research object |
+| Hierarchical/spatial memory (ICML 2026) | [[HiMe|ICML-2026-HiMe]]: Executor/Sentry/Planner tiers with add/update/delete knowledge ops; [[SOMA|ICML-2026-Spatial-Memory-for-Out-of-Vision-Manipulation]]: persistent spatial-semantic memory enables out-of-view manipulation | Young; benchmark coverage thin |
 
 ### ⚠️ Limitations & open problems
 
 - Long-horizon *manipulation* autonomy record is 11 stages / 2.5 min (ViTacFormer) — minutes, not hours.
-- Drift and mid-task recovery are barely measured ([[RoboMME|Review-RoboMME]] is the main probe).
+- Drift and mid-task recovery are barely measured ([[RoboMME|Review-RoboMME]], now an ICML 2026 Oral, is the main probe; [[CAPS|ICML-2026-Drift-is-a-Sampling-Error]] reframes long-horizon instruction drift as a correctable sampling error — training-free SNR-triggered MCMC).
 - No manipulation-side equivalent of RobotNav's agentic demo exists yet.
 
 ← Back to [[Home]]

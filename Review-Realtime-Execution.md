@@ -16,6 +16,8 @@ A 2–7B VLA takes 100–300 ms per forward pass; robots need 10–50 Hz control
 | RSS 2026 | [[Legato|RSS-2026-Legato]] (native continuation) | Denoising initialized from a schedule-shaped mixture of committed actions + noise; flow dynamics reshaped for train/inference consistency; randomized schedules → controllable smoothness, variable delays | Beats RTC by ≈10% on *both* smoothness (NSPARC) and completion time across five real tasks |
 | RSS 2026 | [[OAT|RSS-2026-OAT]] (anytime decoding) | Ordered token space → every prefix decodes to a valid coarse action; more tokens refine it | A compute-quality *dial* rather than a boundary fix; AR-policies only |
 
+**ICML 2026 — the efficiency cluster (9+ papers), strongest of any venue.** Streaming: [[Reflex|ICML-2026-Reflex]] achieves **50 Hz stable streaming** (2.58× speedup, −54% reaction latency) via timestep-invariant attention partitioning with O(1) cache updates. Fewer/faster denoise steps: [[OMP|ICML-2026-OMP]] one-step MeanFlow, [[STEP|ICML-2026-STEP]] warm-started actions (+21.6% over baselines at 2 steps), [[Sparse ActionGen|ICML-2026-Sparse-ActionGen]] (4×). Token/channel pruning: [[GridS|ICML-2026-See-What-Matters]] (−76% FLOPs, no drop), [[SpecPrune-VLA|ICML-2026-SpecPrune-VLA]] (1.57–1.70×), [[EcoVLA|ICML-2026-EcoVLA]]. Reasoning latency: [[Latent Reasoning VLA|ICML-2026-Latent-Reasoning-VLA]] internalizes CoT (**−90% inference latency**), [[AVA-VLA|ICML-2026-Think-Less-Act-Early]] adds confidence-gated early exit. Policy-agnostic: [[Speedup Patch|ICML-2026-Speedup-Patch]] (1.8× via safe chunk downsampling). Chunk coherence gets its own treatments ([[FocalPolicy|ICML-2026-FocalPolicy]] frequency-optimized chunking).
+
 Parallel line — **architectural asynchrony**: dual-rate systems ([[Fast-in-Slow|Review-Fast-in-Slow]]: slow VLM cadence + fast action decoding), [[AsyncVLA|Review-AsyncVLA]], persistent-context AR experts (AR-VLA, RSS #85: the expert keeps its own history, VL prefixes refresh out-of-band), and action-to-action flow (RSS #209: warm-start denoising from the previous action instead of Gaussian noise).
 
 ## 3. Approach comparison
@@ -37,7 +39,7 @@ Parallel line — **architectural asynchrony**: dual-rate systems ([[Fast-in-Slo
 ## 5. ⚠️ Limitations
 
 - **Latency is the least-reported number in the field.** Among 2026 flagships, only scattered figures exist (π0.6 63 ms/chunk-class reports; Ψ₀ ~160 ms/pass; Qwen-RobotNav's deployment table); the Qwen manipulation suite reports none. No standard metric (ms/chunk? effective Hz? jerk?) exists.
-- Edge deployment is quantified only in navigation; manipulation-side FP8/TensorRT-class results are absent.
+- Edge deployment measurement is finally starting: the [[XPU characterization study|ICML-2026-Characterizing-Vision-Language-Action-Models-across-XPUs]] profiles VLAs across GPUs/NPUs (compute-bound VLM phase, memory-bound expert phase; 2.9–3.3× via phase-aware scheduling) — but manipulation-side FP8/TensorRT deployment reports remain rare.
 - Smoothness metrics (NSPARC etc.) are young; no benchmark scores hesitation/recovery under *forced* delay spikes.
 - All continuation methods assume the *policy* is the bottleneck; perception-latency (multi-view encoding) is unaddressed.
 

@@ -537,7 +537,8 @@ Three fronts at RSS 2026: (1) **sim-to-real RL cluster** — reactive catching, 
 | Sim-to-real RL | Reactive, superhuman-speed skills | Per-skill engineering; tactile sim gap (HydroShear patching shear) | Catching, ViserDex, SimToolReal |
 | Visuo-tactile IL + predictive contact | Task breadth, long horizon | Teleop rig cost; hand fragility | ViTacFormer, CGP |
 | Dexterous VLAs | Language-conditioned generality | Trails specialists on success | Dexora-class |
-| Human-video-derived dexterity | Cheap data | Finger-level embodiment gap | DexImit, SoftAct, TactAlign |
+| Human-video-derived dexterity | Cheap data | Finger-level embodiment gap | DexImit, SoftAct, TactAlign; [[DexMachina|ICML-2026-DexMachina]] (functional retargeting via decaying virtual-object controllers); [[EgoTactile|ICML-2026-EgoTactile]] (grasp *pressure* from egocentric video) |
+| Force-aware & sensor-agnostic tactile (ICML 2026) | Gentleness as a first-class objective; transfer across sensors | Young | [[Tabero|ICML-2026-Tabero]] (decoupled force-position VTLA, **−70% grip force** under "gentle" instructions); [[DECO|ICML-2026-DECO]] (+21%, plug-in tactile adapter + 50 h DECO-50 dataset); [[CTSRL|ICML-2026-Cross-Tactile-Sensor-Representation-Learning]] (unseen-sensor generalization) |
 
 ### ⚠️ Limitations & open problems
 

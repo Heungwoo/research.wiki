@@ -182,6 +182,7 @@ Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline
 | ≤2025 | "RL for VLA is impractical": flow policies expose no log-probs; on-robot exploration unsafe |
 | Late 2025 | Log-prob wall cracked 3 independent ways: **advantage conditioning** ([[RECAP|PI-RECAP]]), **learnable-noise likelihoods** ([[ReinFlow|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA|Review-Qwen-VLA]]) |
 | RSS 2026 | **Production proof:** π*0.6 runs hours-long laundry / box assembly / espresso at >2× throughput, ~½ failures; ecosystem forms — RLux-VLA framework, continual RFT, Robometer reward models, generator–verifier loops, BC→Q extraction, TMRL exploration |
+| ICML 2026 | **Reward/critic models & test-time RL mature:** [[VLAC|ICML-2026-VLAC]] pairwise progress critic for dense real-world rewards; [[LAGEA|ICML-2026-LAGEA]] turns VLM failure reflections into shaped rewards; [[ReLAM|ICML-2026-ReLAM]] keypoint subgoals from action-free video; model-based loops arrive ([[VLA-MBPO|ICML-2026-Towards-Practical-World-Model-based-Reinforcement]]; [[VLAW|ICML-2026-VLAW]] policy↔world-model co-improvement, **+39.2% absolute**); test-time critics ([[VLA-ATTC|ICML-2026-VLA-ATTC]] −50% failures on LIBERO-LONG over π0.5; [[TapSampling|ICML-2026-TapSampling]]) |
 
 ### ⚖️ Approaches & trade-offs
 
@@ -196,7 +197,7 @@ Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline
 ### ⚠️ Limitations & open problems
 
 - Every published loop is domain-narrow (single sites or SimplerEnv-class sims); no multi-site generalization of the *improvement* itself.
-- Continual-RL forgetting acknowledged but unsolved; exploration safety is procedural (human oversight), not methodological.
+- Continual learning is *less* dire than assumed — ICML 2026's Oral [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]] finds large pretrained VLAs barely forget, with simple Experience Replay reaching zero forgetting at small replay sizes — but this is measured for supervised adaptation; forgetting under *repeated RL* remains open. Exploration safety is still procedural (human oversight), not methodological.
 - No shared metric for improvement efficiency (Δsuccess per robot-hour).
 
 ← Back to [[Home]]

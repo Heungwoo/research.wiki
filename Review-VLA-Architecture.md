@@ -224,6 +224,7 @@ External references consulted:
 | 2023–24 | Autoregressive discrete tokens (RT-2, OpenVLA: FAST/bin vocabularies) | Reuse LLM machinery wholesale |
 | 2025 | **Flow-matching continuous experts** become the standard (π0.5/π0.6, GR00T N1.x, TRI LBM) | Continuous precision, multimodal actions, few-step inference |
 | H1 2026 | Flow universal in flagships (Qwen suite, Ψ₀'s MM-DiT); RL blocker solved 3 ways; **AR revived** by [[OAT|RSS-2026-OAT]] | RL-from-experience and anytime inference became requirements |
+| ICML 2026 | **Recipe & latent-action era**: [[VLANeXt|ICML-2026-VLANeXt]] distills 12 controlled findings into a recipe; [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]] (Oral) finds **discrete *latent*-action tokens are the best VLM supervision**; [[XR-1|ICLR-2026-XR-1]] (Oral) unifies vision-motion codes (12k+ real rollouts, 6 embodiments); [[Neural Implicit Action Fields|ICML-2026-Neural-Implicit-Action-Fields]] moves from waypoints to continuous-time action functions | ICML's signature: controlled studies over systems |
 
 ### ⚖️ Approaches & trade-offs
 
@@ -236,7 +237,7 @@ External references consulted:
 
 ### ✅ Established findings
 
-1. **Discrete action tokens as auxiliary co-training signal don't help** — 3× replicated (distinct from OAT's primary-representation use).
+1. **Discrete *robot*-action tokens as auxiliary co-training signal don't help** — 3× replicated. Scope matters: ICML 2026's [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]] (Oral) shows discrete ***latent*-action tokens as direct VLM supervision** *are* effective, and OAT wins with tokens as the *primary* representation — the negative verdict is specifically about raw-action-token auxiliaries.
 2. **~4B backbone + ~0.3–1B expert** is the convergent size class (π, LBM, Qwen, Ψ₀).
 3. **Action-representation alignment gates cross-embodiment scaling** — an architecture decision disguised as a data decision ([[Review-Cross-Embodiment]]).
 

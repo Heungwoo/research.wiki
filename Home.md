@@ -107,7 +107,7 @@
 |---|---|
 | **📈 Trend** | "Impractical" (2025) → log-prob wall cracked 3 ways → [π*0.6/RECAP](PI-RECAP) in production: 2× throughput, ~½ failures on laundry/boxes/espresso |
 | **⚖️ Approaches** | advantage conditioning *(no log-probs, eats corrections / coarse credit)* · direct PG on flow *(principled / machinery)* · residual RL *(safe / capped)* · world-model RFT *(no rollouts / WM fidelity)* |
-| **⚠️ Open** | Loops are domain-narrow; continual forgetting unsolved; exploration safety is procedural |
+| **⚠️ Open** | Loops are domain-narrow; exploration safety procedural; forgetting is milder than feared (ICML Oral: pretrained VLAs resist it) but untested under repeated RL |
 
 </details>
 
@@ -132,7 +132,7 @@
 | | |
 |---|---|
 | **📈 Trend** | Serving role (2025) → challenger evidence at RSS 2026: [LDA-1B](RSS-2026-LDA-1B) +48% dexterous over π0.5; [mimic-video](RSS-2026-mimic-video) 10× sample efficiency |
-| **⚖️ Approaches** | data engine *(mature / fidelity ceiling)* · evaluator *(promising / can't take continuous actions yet)* · VAM backbone *(dynamics priors / loses VLM depth)* · unified WM+policy *(all data tiers / heaviest)* · aux losses *(free / weak)* |
+| **⚖️ Approaches** | data engine *(mature / fidelity ceiling)* · evaluator *(promising / action-input gap — ICML's dWorldEval is the first crack)* · VAM backbone *(dynamics priors / loses VLM depth)* · unified WM+policy *(all data tiers / heaviest)* · aux losses *(free / weak)* |
 | **⚠️ Open** | Contact physics fidelity; VAM claims await matched-scale replication; 20B video models price out labs |
 
 </details>
@@ -160,7 +160,7 @@
 | | |
 |---|---|
 | **📈 Trend** | Folklore → measurement: two LBM studies (89 policies, 58k+2,835 rollouts) + independent Qwen/VLM4VLA confirmations |
-| **✅ Verdicts** | VL + cross-embodiment data help cumulatively · discrete action tokens don't (3× replicated) · co-training must be *joint*, not sequential |
+| **✅ Verdicts** | VL + cross-embodiment data help cumulatively · discrete *robot*-action tokens don't (3× replicated; *latent*-action tokens as VLM supervision do — ICML Oral) · co-training must be *joint*, not sequential |
 | **⚠️ Open** | Mixture ratios are art (λ=0.1 vs 1.0, undiscussed); no per-sample attribution |
 
 </details>

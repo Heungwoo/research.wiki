@@ -175,6 +175,7 @@ RSS 2026 added the tier both incumbents lacked: **RL-for-VLA frameworks** (RLux-
 | Lego-modular (StarVLA) | Fast research iteration, component swap | Not a production pipeline |
 | Full pipeline (TRI VLA Foundry) | LLM→VLM→VLA reproducibility | Heavier, opinionated |
 | RL platforms (RLux-VLA) | Fair RL comparisons, rollout infra | New; narrow scope |
+| Benchmarking frameworks ([[VLA-Arena|ICML-2026-VLA-Arena]], [[CaP-X|ICML-2026-CaP-X]] — ICML 2026) | Structured perturbation diagnostics (170 tasks, L0–L2); coding-agent evaluation | Evaluation-side only |
 
 ### ⚠️ Limitations & open problems
 

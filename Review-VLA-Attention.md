@@ -804,9 +804,11 @@ Since late 2025 the mask and cache are chosen for RTC-compatibility, chunk strea
 | Streaming-token designs (Stream-to-Act-class) | Continuous execution | Young, little benchmark coverage |
 | Hybrid linear attention (Qwen3.5-based VLAs) | Long-context cost | Control-quality impact unknown |
 
+**ICML 2026 — the deployment cluster arrives.** The strongest "make VLAs runnable" wave of any 2026 venue: [[Reflex|ICML-2026-Reflex]] exploits flow-timestep invariance to partition attention into static/sliding/dynamic regions with **O(1) cache updates** (2.58× speedup, **50 Hz stable streaming**); [[See What Matters|ICML-2026-See-What-Matters]]'s differentiable grid sampling cuts **76% of FLOPs with no success drop**; [[SpecPrune-VLA|ICML-2026-SpecPrune-VLA]] (1.57–1.70×) and [[EcoVLA|ICML-2026-EcoVLA]] (1.60×, 2.18× combined) prune training-free; and the [[XPU characterization study|ICML-2026-Characterizing-Vision-Language-Action-Models-across-XPUs]] establishes the field's first hardware profile — **VLM phase is compute-bound, action-expert phase is memory-bound** — enabling 2.9–3.3× via phase-aware scheduling.
+
 ### ⚠️ Limitations & open problems
 
-- Latency (ms/chunk) is the least-reported number in the field — see [[Review-Realtime-Execution]] for what little exists.
+- Latency (ms/chunk) is the least-reported number in the field — see [[Review-Realtime-Execution]] for what little exists; ICML's deployment cluster is the first systematic push to close this.
 - Linear-attention-for-control is the largest open experimental gap on this axis.
 - KV-cache behavior under multi-view, high-rate vision remains folklore; no benchmark isolates the attention axis.
 

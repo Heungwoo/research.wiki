@@ -172,6 +172,7 @@ The trade is monotonic: **higher rungs gain more control-specific structure but 
 | Action-align the VLM ViT (end-to-end grads or FAST-token FT) | Cheapest, best-evidenced; implicitly what flagships now do | Recipe not standardized |
 | Bolt-on metric 3D / stereo / camera-geometry encodings | Real spatial-OOD gains | Calibration + pipeline complexity |
 | Swap toward dynamics encoders (DINO-latent, video) | Physics priors without pixel modeling | Overlaps the VAM bet; loses VLM semantics |
+| ICML 2026 additions — 3D/motion-structured inputs | [[Any3D-VLA|ICML-2026-Any3D-VLA]] mixes sim/sensor/estimated point clouds for domain-agnostic 3D; [[GeoMoLa|ICML-2026-GeoMoLa]] learns motion latents from point-cloud *evolution* (4D) rather than appearance; [[Fourier features|ICML-2026-Fourier-Features-Let-Agents-Learn]] beat spectral bias for high-precision IL; [[RS-CL|ICML-2026-Contrastive-Representation-Regularization-for-Vision-Language-Action]] aligns features to proprioception (45.0→58.3% real) | Each targets one failure mode; no unified recipe |
 
 ### ⚠️ Limitations & open problems
 

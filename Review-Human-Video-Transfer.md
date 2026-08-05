@@ -35,6 +35,9 @@ Robot teleoperation costs dollars per trajectory and doesn't scale past fleets; 
 **Pros:** unlimited scale; output is directly consumable robot data; works for any downstream recipe.
 **Cons:** retargeting + inpainting artifacts cap quality (RobotManip's own stated limitation); base-placement and calibration heuristics; per-platform rendering cost.
 
+### 3.4 A fourth use emerges (ICML 2026) — video → world model
+Beyond policy training, human video now builds *world models*: [[DreamDojo|ICML-2026-DreamDojo]] pretrains a robot world model on **44,000 h** of egocentric human video with continuous latent actions, distilled to real-time (10.9 FPS) after robot fine-tuning — human video as the dynamics prior rather than the behavior prior. Related: [[UniCoD|ICML-2026-UniCoD]] (1M+ internet manipulation videos → unified continuous/discrete representations, +9–12% OOD), [[EgoTactile|ICML-2026-EgoTactile]] (grasp-pressure labels mined from egocentric video — a modality teleop can't record), and Being-H0's physical instruction tuning (also at ICML).
+
 ## 4. Cross-cutting infrastructure
 
 - **Datasets:** EgoDex (Vision Pro, 829 h, per-joint SE(3)) · EgoVerse (global, 1,965 tasks) · VITRA-processed Ego4D/EPIC · Humanoid Everyday (robot-side anchor). Annotation is converging on MANO parameters + fingertip keypoints.

@@ -333,11 +333,14 @@ Companion reviews:
 | Concatenation + joint self-attn | Qwen-VLA | Simplest | Re-attends full VLM state per denoise step | Loses narrowly in its sibling's ablation |
 | adaLN single token | TRI LBM | Cheapest | Information bottleneck | No 2026 head-to-head |
 | MM-DiT dual-stream | Ψ₀ | Timestep modulates VL & action branches separately | Newest, least replicated | Beats naive DiT on a real humanoid |
+| Mixture-of-Transformers dual-system | [[HALO|ICML-2026-HALO]], [[LaST₀|ICML-2026-LaST0]] (ICML 2026) | Separates low-frequency reasoning from high-frequency action experts in one model | Two-rate coherence | HALO +34.1% over π0 on RoboTwin |
+| Dual-expert phase routing | [[Move-Then-Operate|ICML-2026-Move-Then-Operate]] (ICML 2026) | Coarse "move" vs contact-critical "operate" experts, learned selector | Phase-label supervision needed | +24% over monolithic π0 |
 
 ### ⚠️ Limitations & open problems
 
 - Margins ~0.5 pp on single benchmarks; no matched-scale cross-lab comparison; the two Qwen flagships disagree internally with no reconciliation.
 - Latency implications (prefix-KV reuse vs full re-attention) are argued, never measured.
 - Ablations are manipulation-only; the ranking for whole-body/humanoid conditioning rests on Ψ₀'s single comparison.
+- A second axis opened at ICML 2026 — *what flows through the connection*: [[LangForce|ICML-2026-LangForce]]'s Bayesian decomposition shows naive wiring lets policies shortcut past language entirely (+11.3% OOD when countered) — wiring and grounding are not independent choices.
 
 ← Back to [[Home]]
