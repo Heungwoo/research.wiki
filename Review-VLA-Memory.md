@@ -340,12 +340,26 @@ Individual arXiv links are inline in the table (§3). Wiki cross-links:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-**Trend.** 2025's answers were monolithic — memory modules inside the policy (the six architectures above). RSS 2026 shifted the frame twice: (1) **selective history beats full context** — key-history-frame retrieval (RSS #201) and memory-retrieval studies (RSS #10) show that curating *which* past frames enter the context outperforms naively long windows, and RobotManip's stochastic context sampling shows *why* (recency shortcuts collapse the mechanism); (2) **agentic decomposition arrived** — Qwen-RobotNav's two-tier system (planner decomposes; executor acts; a persistent *evidence notebook* survives context compression) set EQA SOTA with 77% fewer steps, the first production-grade externalized memory for embodied agents.
+> **Verdict:** the frame shifted from bigger in-policy memory to *selective* history and *agentic* externalized memory — with navigation, not manipulation, holding the working demo.
 
-**Approaches now on the table:** in-policy memory (end-to-end, fast / context cost + shortcut risk) · retrieval over episodic history (scales / bounded by retrieval quality) · agentic notebook memory (auditable, compressible / planner latency, interface design becomes the research object).
+### 📈 Trend
 
-**⚠️ Limitations.** Long-horizon *manipulation* benchmarks remain short — the autonomy record is ViTacFormer's 11 stages / 2.5 min; mid-task drift and recovery are barely measured ([[RoboMME|Review-RoboMME]] is the main probe); no manipulation-side equivalent of the RobotNav agentic demo exists yet.
+RSS 2026 moved the frame twice: (1) **selective history beats full context** — key-history-frame retrieval (RSS #201) and memory-retrieval studies (RSS #10) outperform naively long windows, and RobotManip's stochastic context sampling shows *why* (recency shortcuts collapse the mechanism); (2) **agentic decomposition arrived** — Qwen-RobotNav's planner/executor split with a persistent *evidence notebook* (survives context compression, auditable belief revisions) set EQA SOTA with 77% fewer steps.
+
+### ⚖️ Approaches & trade-offs
+
+| Approach | Pros | Cons |
+|---|---|---|
+| In-policy memory modules (the 6 architectures above) | End-to-end, fast | Context cost; recency-shortcut risk |
+| Retrieval over episodic history | Scales with episode length | Bounded by retrieval quality |
+| Agentic notebook memory (planner + executor) | Auditable, compressible, composable | Planner latency; interface design becomes the research object |
+
+### ⚠️ Limitations & open problems
+
+- Long-horizon *manipulation* autonomy record is 11 stages / 2.5 min (ViTacFormer) — minutes, not hours.
+- Drift and mid-task recovery are barely measured ([[RoboMME|Review-RoboMME]] is the main probe).
+- No manipulation-side equivalent of RobotNav's agentic demo exists yet.
 
 ← Back to [[Home]]

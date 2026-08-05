@@ -2,6 +2,10 @@
 
 Reverse-chronological log of page additions and major updates to this wiki. Dates are page-addition dates; **month-level** where the exact day is approximate. Back to [[Home]].
 
+## 2026-08
+
+- **2026-08-05** — Decision-map restructure for scannability: every [[Home]] fold-out now leads with a prominent **📄 Deep dive →** link (previously buried after the limitations text) and compresses 📈 Trend / ⚖️ Approaches / ⚠️ Open into a compact 3-row label table; the 12 detail-page survey sections rewritten to a **uniform template** — `## 🗓 State of the Field (updated Aug 2026)` + one-line **Verdict** quote + `📈 Trend` / `⚖️ Approaches & trade-offs` / (optional `✅ Established findings`) / `⚠️ Limitations & open problems` — with content carried over and tightened; the three standalone surveys ([[Review-Human-Video-Transfer]] · [[Review-VLA-Evaluation]] · [[Review-Realtime-Execution]]) got matching *(updated Aug 2026)* headers with structure legends.
+
 ## 2026-07
 
 - **2026-07-27** — Decision-map topics upgraded to survey-report depth on their **detail pages**: a dated "State of the Field — July 2026" section (trend arc · approach taxonomy with trade-offs · limitations) added to 12 topic reviews ([[Review-VLA-Architecture]] · [[Review-VLM-Action-Connection]] · [[Review-VLA-Attention]] · [[Review-Independent-Visual-Representation]] · [[Review-VLA-Training-Frameworks]] · [[RL]] · [[Review-VLA-Memory]] · [[Review-World-Models]] · [[Review-Dexterous-Manipulation]] · [[Review-Cross-Embodiment]] · [[Review-Humanoid-VLA]] · [[Review-LBM-Cotraining]] consolidated-verdict table), and **three new topic surveys created** for previously page-less questions: [[Review-Human-Video-Transfer]] (emergence vs decoupling vs synthesis, with a decision guide), [[Review-VLA-Evaluation]] (the indictment, approach taxonomy, emerging norms), [[Review-Realtime-Execution]] (RTC→Legato arc, approach comparison, latency-reporting gap). Home fold-outs now link the full surveys; Reviews catalog updated.

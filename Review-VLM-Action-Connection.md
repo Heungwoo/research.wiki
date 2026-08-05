@@ -316,26 +316,28 @@ Companion reviews:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-### Trend arc
+> **Verdict:** first direct ablations favor last-layer cross-attention, but margins are ~0.5 pp — the wiring axis is live, not settled.
 
-2025 ended in a four-way standoff among wiring patterns, each championed by one lab: π's **same-stack MoE + prefix-KV**, GR00T's **cross-attention into VLM states**, TRI LBM's **adaLN single-token conditioning**, and Qwen-VLA's **concatenation + joint self-attention**. H1 2026 produced the first *direct* evidence: [[Qwen-RobotManip|Review-Qwen-RobotManip]]'s Table 19 ablation (last-layer cross-attention 87.5 > last-layer self-attention/concatenation 87.0 > layer-wise fusion 86.4 on LIBERO-Plus, at the lowest compute) and [[Ψ₀|Review-Psi0]]'s hardware ablation (SD3-style MM-DiT dual-modulation + joint attention consistently beats a naive cross-attending DiT head).
+### 📈 Trend
 
-### Current standing per pattern
+2025 ended in a four-way standoff, one pattern per lab (π's same-stack MoE + prefix-KV · GR00T's cross-attention · LBM's adaLN token · Qwen-VLA's concatenation). H1 2026 produced the first *direct* evidence: [[Qwen-RobotManip|Review-Qwen-RobotManip]] Table 19 (cross-attention 87.5 > concatenation 87.0 > layer-wise fusion 86.4 on LIBERO-Plus, at lowest cost) and [[Ψ₀|Review-Psi0]]'s hardware ablation (SD3-style MM-DiT dual modulation + joint attention > naive DiT head).
+
+### ⚖️ Approaches & trade-offs
 
 | Pattern | Champion | Pros | Cons | 2026 evidence |
 |---|---|---|---|---|
-| Same-stack MoE + prefix-KV | π0.6/0.7 | KV reuse, tight coupling | Backbone surgery, hard to retrofit | Production-proven, never directly ablated vs others |
-| Cross-attention (last layer) | GR00T, RobotManip | Decoupled, small experts suffice | One-way flow | **Wins both 2026 ablations** |
-| Concatenation + joint self-attn | Qwen-VLA | Simplest | Re-attends full VLM state per denoise step | Loses narrowly in its own sibling's ablation |
+| Same-stack MoE + prefix-KV | π0.6/0.7 | KV reuse, tight coupling | Backbone surgery, hard to retrofit | Production-proven; never directly ablated vs others |
+| Cross-attention (last layer) | GR00T, RobotManip | Decoupled; ~500M experts suffice | One-way information flow | **Wins both 2026 ablations** |
+| Concatenation + joint self-attn | Qwen-VLA | Simplest | Re-attends full VLM state per denoise step | Loses narrowly in its sibling's ablation |
 | adaLN single token | TRI LBM | Cheapest | Information bottleneck | No 2026 head-to-head |
-| MM-DiT dual-stream (new) | Ψ₀ | Timestep modulates VL & action branches separately | Newest, least replicated | Beats naive DiT on a real humanoid |
+| MM-DiT dual-stream | Ψ₀ | Timestep modulates VL & action branches separately | Newest, least replicated | Beats naive DiT on a real humanoid |
 
-### ⚠️ Limitations
+### ⚠️ Limitations & open problems
 
-- Margins are ~0.5 pp on single benchmarks; no matched-scale cross-lab comparison; the two Qwen flagships disagree internally with no reconciliation.
-- Latency implications of each wiring (prefix-KV reuse vs full re-attention) are argued, not measured.
-- All ablations are manipulation-only; whether the ranking holds for whole-body/humanoid conditioning is untested beyond Ψ₀'s single comparison.
+- Margins ~0.5 pp on single benchmarks; no matched-scale cross-lab comparison; the two Qwen flagships disagree internally with no reconciliation.
+- Latency implications (prefix-KV reuse vs full re-attention) are argued, never measured.
+- Ablations are manipulation-only; the ranking for whole-body/humanoid conditioning rests on Ψ₀'s single comparison.
 
 ← Back to [[Home]]

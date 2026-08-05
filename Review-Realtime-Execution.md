@@ -1,6 +1,6 @@
 # Cross-Paper Review — Real-Time Execution for VLA Policies
 
-> **Topic survey** · created July 2026. How big policies act smoothly at control rate: chunking, continuation, anytime decoding, async systems.
+> **Topic survey** *(updated Aug 2026)* · how big policies act smoothly at control rate: chunking, continuation, anytime decoding, async systems. Structure: 📈 trend · ⚖️ approaches · ⚠️ limitations.
 > Companion pages: [[RTC|NeurIPS-2025-Real-Time-Chunking]] · [[Legato|RSS-2026-Legato]] · [[OAT|RSS-2026-OAT]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[AsyncVLA|Review-AsyncVLA]] · [[VLA Attention|Review-VLA-Attention]] · [[Ψ₀|Review-Psi0]].
 
 ## 1. The problem

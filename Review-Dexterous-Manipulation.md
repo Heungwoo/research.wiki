@@ -522,27 +522,27 @@ For completeness, the arc that everything above builds on:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-### Trend arc
+> **Verdict:** RL still owns in-hand skills, but the IL side changed paradigm — contact moved from *observation* to *prediction*; cross-embodiment reached hands; precision insertion remains everyone's failure case.
 
-"RL is still the dex core" (this review's 2025 verdict) held for *in-hand skills* — RSS 2026's RL cluster delivered reactive catching, monocular-RGB in-hand reorientation via 3DGS-bridged sim-to-real (ViserDex), zero-shot tool manipulation (SimToolReal), and extrinsic dexterity in clutter. But the imitation side changed paradigm: **contact moved from observation to prediction**. [[ViTacFormer|RSS-2026-ViTacFormer]] trains the representation to *forecast future tactile signals* (cross-attended visuo-tactile latents; ≈+50% success; the current long-horizon record — 11 sequential stages, 2.5 min continuous on an anthropomorphic hand), and [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]] predicts coupled robot-state+tactile trajectories that a learned contact-consistency map converts into compliance-controller targets — the policy commands *contacts*, not poses.
+### 📈 Trend
 
-A third front opened: **cross-embodiment hands** ([[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]]: morphology-aligned graphs, 85% zero-shot on unseen hands; [[One-Hand|RSS-2026-One-Hand]]: canonical URDF + morphology latent, 81.9%) — the arm world's canonicalization agenda arriving at 20+ DoF; see [[Review-Cross-Embodiment]].
+Three fronts at RSS 2026: (1) **sim-to-real RL cluster** — reactive catching, monocular in-hand reorientation via 3DGS (ViserDex), zero-shot tool use (SimToolReal), extrinsic dexterity in clutter; (2) **predictive-contact IL** — [[ViTacFormer|RSS-2026-ViTacFormer]] forecasts future tactile signals (+50%; 11-stage / 2.5-min record on an anthropomorphic hand), [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]] predicts coupled state+tactile trajectories mapped to compliance targets — the policy commands *contacts*, not poses; (3) **cross-embodiment hands** — [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] (85% zero-shot unseen hands), [[One-Hand|RSS-2026-One-Hand]] (81.9%) — see [[Review-Cross-Embodiment]].
 
-### Approach standing
+### ⚖️ Approaches & trade-offs
 
-| Approach | Strengths | Weaknesses | 2026 exemplars |
+| Approach | Pros | Cons | 2026 exemplars |
 |---|---|---|---|
-| Sim-to-real RL | Reactive, superhuman speed skills | Per-skill engineering; tactile sim gap (HydroShear-class shear models patching it) | Catching, ViserDex, SimToolReal |
-| Visuo-tactile IL + predictive contact | Task breadth, long-horizon | Teleop rig cost; anthropomorphic-hand hardware fragility | ViTacFormer, CGP |
-| Dexterous VLAs | Language-conditioned generality | Success trails specialists | Dexora-class |
-| Human-video-derived dexterity | Cheap data (DexImit from monocular video; SoftAct force-aware retargeting) | Embodiment gap at the finger level | RSS 2026 H2R cluster |
+| Sim-to-real RL | Reactive, superhuman-speed skills | Per-skill engineering; tactile sim gap (HydroShear patching shear) | Catching, ViserDex, SimToolReal |
+| Visuo-tactile IL + predictive contact | Task breadth, long horizon | Teleop rig cost; hand fragility | ViTacFormer, CGP |
+| Dexterous VLAs | Language-conditioned generality | Trails specialists on success | Dexora-class |
+| Human-video-derived dexterity | Cheap data | Finger-level embodiment gap | DexImit, SoftAct, TactAlign |
 
-### ⚠️ Limitations
+### ⚠️ Limitations & open problems
 
-- **No dexterous foundation model exists** — every system above is skill- or suite-scoped.
-- Precision insertion remains unsolved across the board (Ψ₀ 2/10 disc insertion; RSS ARX study 0/10 screw insertion) — the field's shared failure case.
-- Long-horizon autonomy is measured in minutes, not hours; hand hardware reliability, not learning, is often the binding constraint.
+- **No dexterous foundation model exists** — everything is skill- or suite-scoped.
+- Precision insertion is the shared failure case (Ψ₀ 2/10 disc; RSS ARX study 0/10 screws).
+- Autonomy measured in minutes; hand hardware reliability, not learning, often binds.
 
 ← Back to [[Home]]

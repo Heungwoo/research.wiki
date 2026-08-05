@@ -787,12 +787,27 @@ The reason every-layer image+text cross-attn was a problem: in a typical batch, 
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-**Trend.** Attention design has shifted from following the backbone to following the *runtime*: RTC-compatibility, chunk streaming, and prefix-KV reuse now decide masks and caching. RSS 2026 moved the frontier again by *internalizing* the runtime patches — see the dedicated [[Real-Time Execution survey|Review-Realtime-Execution]] for the RTC → training-time-RTC → [[Legato|RSS-2026-Legato]] arc and [[OAT|RSS-2026-OAT]]'s anytime decoding.
+> **Verdict:** attention design now follows the runtime (RTC/streaming/prefix-KV), not the backbone — and the biggest new variable, linear attention, is entirely unablated for control.
 
-**New and untested:** hybrid linear-attention backbones entered VLAs via the Qwen suite (Qwen3.5's gated DeltaNet + interval GQA) with **no published ablation** of linear attention's effect on control quality — the largest open experimental gap on this page's axis. Context/history conditioning also interacts with attention budgets non-trivially: RobotManip's in-context variant needs 10 denoising steps where the base model needs 4.
+### 📈 Trend
 
-**⚠️ Limitations.** ms-per-chunk remains the least-reported number in the field; KV behavior under multi-view, high-rate vision is folklore; no benchmark isolates the attention axis.
+Since late 2025 the mask and cache are chosen for RTC-compatibility, chunk streaming, and prefix-KV reuse rather than backbone convention. 2026 additions: hybrid linear-attention backbones entered VLAs via the Qwen suite (Qwen3.5's gated DeltaNet + interval GQA) with **zero published ablation** of the effect on control quality; and history/context conditioning was shown to interact with attention budgets (RobotManip's in-context variant needs 10 denoising steps where the base needs 4).
+
+### ⚖️ Approaches & trade-offs
+
+| Design | Pros | Cons |
+|---|---|---|
+| Prefix-KV + parallel expert branch (π) | Cache reuse across denoise steps | Backbone coupling |
+| Full cross-attention re-read (GR00T / RobotManip) | Fresh conditioning per chunk | Re-encode cost each step |
+| Streaming-token designs (Stream-to-Act-class) | Continuous execution | Young, little benchmark coverage |
+| Hybrid linear attention (Qwen3.5-based VLAs) | Long-context cost | Control-quality impact unknown |
+
+### ⚠️ Limitations & open problems
+
+- Latency (ms/chunk) is the least-reported number in the field — see [[Review-Realtime-Execution]] for what little exists.
+- Linear-attention-for-control is the largest open experimental gap on this axis.
+- KV-cache behavior under multi-view, high-rate vision remains folklore; no benchmark isolates the attention axis.
 
 ← Back to [[Home]]

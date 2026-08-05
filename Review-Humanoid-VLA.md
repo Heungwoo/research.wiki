@@ -217,22 +217,26 @@ Privileged-state RL in sim, distilled to an RGB policy that transfers zero-shot:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-### Trend arc
+> **Verdict:** the triple-system recipe (VLM + flow expert + RL lower body) became the open reference at RSS 2026; data efficiency, not data volume, is the winning argument — and evaluation lags arms by a generation.
 
-RSS 2026 was humanoid loco-manipulation's coming-out: [[Ψ₀|Review-Psi0]] (open foundation model), HiWET (world-frame EE tracking beating body-frame formulations), HAIC (dynamics-aware world model for agile object interaction), EgoHumanoid and [[HoMMI|RSS-2026-HoMMI]] (robot-free demonstration pipelines), plus a deep whole-body-control bench (TeleGate, OmniXtreme, X-Loco, pixel-based locomotion). The reference recipe consolidated as the **triple system**: System-2 VLM (pre-trained on egocentric human video) + System-1 flow expert (post-trained on humanoid data only) + System-0 RL lower-body controller — Ψ₀'s instantiation beats co-trained baselines (incl. GR00T N1.6) by **>40 pp** using 800 h video + 30 h robot data.
+### 📈 Trend
 
-### The two forks that define the space
+RSS 2026 was humanoid loco-manipulation's coming-out: [[Ψ₀|Review-Psi0]] (open foundation model; 800 h video + 30 h robot data beats >10× co-trained corpora incl. GR00T N1.6 by **>40 pp**), HiWET (world-frame EE tracking beats body-frame), HAIC (dynamics-aware interaction WM), EgoHumanoid + [[HoMMI|RSS-2026-HoMMI]] (robot-free demonstration pipelines), plus a deep whole-body-control bench (TeleGate, OmniXtreme, X-Loco, pixel locomotion).
 
-1. **Data recipe:** co-train human+humanoid in one policy (GR00T/EgoVLA/H-RDT line) vs **decouple** representation-from-video / control-from-robot-data (Ψ₀) — the humanoid version of the [[human-video fork|Review-Human-Video-Transfer]]; current hardware evidence favors decoupling at 36-DoF scale.
-2. **Collection interface:** decoupled teleop rigs (Ψ₀'s PICO+MANUS+trackers; locomotion delegated to AMO) vs robot-free human interfaces (HoMMI's UMI+egocentric sensing; EgoHumanoid) — stability vs scalability.
+### ⚖️ Approaches & trade-offs
 
-### ⚠️ Limitations
+| Fork | Options | Trade-off |
+|---|---|---|
+| Data recipe | Co-train human+humanoid in one policy (GR00T/EgoVLA/H-RDT line) vs **decouple** video→representation / robot→control (Ψ₀) | Hardware evidence favors decoupling at 36-DoF scale — the humanoid face of the [[human-video fork|Review-Human-Video-Transfer]] |
+| Collection interface | Decoupled teleop rigs (PICO+MANUS+trackers; locomotion delegated) vs robot-free human interfaces (HoMMI's UMI+ego) | Stability & fidelity vs scalability |
+| Control stack | Whole-body end-to-end vs triple-system (System-0 RL lower body) | Expressiveness vs stability; RL controller caps agility (no dynamic bracing yet) |
 
-- **Per-task fine-tuning sits inside every published loop** (Ψ₀: 80 demos/task) — no humanoid zero-shot generalist exists.
-- Payload and hand-DoF (Dex3-1-class, 7 DoF) cap task difficulty; precision insertion unsolved.
-- Evaluation lags arms by a generation: no humanoid OOD protocol, no perturbation suite, intervention-assisted scoring is the norm.
-- The System-0 RL controller buys stability but caps agility (no dynamic bracing/whole-body contact strategies in any VLA-driven stack yet).
+### ⚠️ Limitations & open problems
+
+- **Per-task fine-tuning sits inside every published loop** (Ψ₀: 80 demos/task) — no humanoid zero-shot generalist.
+- Payload and hand-DoF (Dex3-1-class) cap difficulty; precision insertion unsolved.
+- No humanoid OOD protocol or perturbation suite; intervention-assisted scoring is the norm.
 
 ← Back to [[Home]]

@@ -213,35 +213,37 @@ External references consulted:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-*Written after RSS 2026; supplements the taxonomy above with the current trend arc, per-family standing, and limitations.*
+> **Verdict:** flow-matching experts are the production default; ordered tokenization (OAT) made AR competitive again; the family choice still rests on lab lineage, not controlled evidence.
 
-### Trend arc
+### 📈 Trend
 
 | Era | Dominant recipe | Driver |
 |---|---|---|
 | 2023–24 | Autoregressive discrete tokens (RT-2, OpenVLA: FAST/bin vocabularies) | Reuse LLM machinery wholesale |
-| 2025 | **Flow-matching continuous experts** become the production standard (π0.5/π0.6, GR00T N1.x, TRI LBM) | Continuous precision, multimodal action distributions, few-step inference |
-| H1 2026 | Flow matching universal in flagships (Qwen-VLA & RobotManip, Ψ₀'s MM-DiT); its RL blocker solved three ways; **AR revived** by ordered tokenization ([[OAT|RSS-2026-OAT]]) | RL-from-experience and anytime inference became first-class requirements |
+| 2025 | **Flow-matching continuous experts** become the standard (π0.5/π0.6, GR00T N1.x, TRI LBM) | Continuous precision, multimodal actions, few-step inference |
+| H1 2026 | Flow universal in flagships (Qwen suite, Ψ₀'s MM-DiT); RL blocker solved 3 ways; **AR revived** by [[OAT|RSS-2026-OAT]] | RL-from-experience and anytime inference became requirements |
 
-### Where each family stands (mid-2026)
+### ⚖️ Approaches & trade-offs
 
-- **Cat A — AR discrete tokens.** Was fading on precision/latency grounds; RSS 2026's OAT restored competitiveness (52.3% vs Diffusion Policy 41.0% aggregate over 20+ tasks) by fixing token *structure*: high compression + total decodability + causal order, giving prefix-decodable *anytime* actions — a compute-quality dial no flow head offers. Still single-paper evidence; untested at flagship scale.
-- **Cat B — flow-matching expert.** The default. Within-family wiring now matters more than the family choice (see [[Review-VLM-Action-Connection]]); chunk-boundary smoothness is solved at training time ([[Legato|RSS-2026-Legato]]); log-probs for RL are available via advantage conditioning ([[RECAP|PI-RECAP]]), learnable-noise likelihoods ([[ReinFlow|NeurIPS-2025-ReinFlow]]), or analytic ODE→SDE ([[Qwen-VLA|Review-Qwen-VLA]]).
-- **Cat D — discrete diffusion in-VLM.** Parallel decode + native log-probs remain attractive on paper; production traction still minimal in 2026 flagships.
-- **Emerging challenger — video/dynamics backbones (VAM/UWM).** [[mimic-video|RSS-2026-mimic-video]] (video backbone + inverse-dynamics decoder, 10× sample efficiency) and [[LDA-1B|RSS-2026-LDA-1B]] (+48% dexterous over π0.5) attack the premise that a *VLM* should be the backbone at all — see [[Review-World-Models]].
+| Family | Pros | Cons | 2026 status |
+|---|---|---|---|
+| AR discrete tokens | LLM-native, KV reuse, token-level reasoning | Lossy discretization, sequential decode | OAT restores competitiveness (52.3% vs DP 41.0% over 20+ tasks; anytime prefix decoding) — single-paper evidence |
+| Flow-matching expert | Continuous precision, multimodal, 4–10 steps | No native log-probs; chunk-boundary breaks | Default everywhere; log-probs via [[RECAP|PI-RECAP]] / [[ReinFlow|NeurIPS-2025-ReinFlow]] / ODE→SDE; boundaries fixed by [[Legato|RSS-2026-Legato]] |
+| Discrete diffusion in-VLM | Parallel decode, native log-probs | Little production traction | Dormant in 2026 flagships |
+| Video/dynamics backbone (VAM/UWM) | Physics priors, sample efficiency | Abandons VLM instruction depth | Challenger: [[mimic-video|RSS-2026-mimic-video]] 10×, [[LDA-1B|RSS-2026-LDA-1B]] +48% dexterous — see [[Review-World-Models]] |
 
-### Cross-cutting verdicts now safe to build on
+### ✅ Established findings
 
-1. **Discrete action tokens as auxiliary co-training signal don't help** — triply replicated (LBM ×2, Qwen omission). Distinct from OAT's use of tokens as the *primary* representation.
-2. **~4B backbone + ~0.3–1B expert** is the convergent size class (π, LBM, Qwen, Ψ₀'s 2B+0.5B).
-3. **Action-representation alignment gates cross-embodiment scaling** (RobotManip's scaling-law ablation) — an architecture decision disguised as a data decision.
+1. **Discrete action tokens as auxiliary co-training signal don't help** — 3× replicated (distinct from OAT's primary-representation use).
+2. **~4B backbone + ~0.3–1B expert** is the convergent size class (π, LBM, Qwen, Ψ₀).
+3. **Action-representation alignment gates cross-embodiment scaling** — an architecture decision disguised as a data decision ([[Review-Cross-Embodiment]]).
 
-### ⚠️ Limitations of current knowledge
+### ⚠️ Limitations & open problems
 
-- No matched-scale, matched-data comparison of AR vs flow vs discrete-diffusion exists; family choice still follows lab lineage.
-- Latency is systematically under-reported (the Qwen suite ships none), so the efficiency claims that motivate family choices are rarely checkable.
-- In-distribution benchmarks are insensitive to the architecture axis (from-scratch ≈ pretrained on LIBERO-class suites) — architecture claims need OOD evaluation to mean anything ([[Review-VLA-Evaluation]]).
+- No matched-scale, matched-data comparison of AR vs flow vs discrete diffusion exists.
+- Latency is systematically under-reported, so efficiency claims motivating family choice are unverifiable.
+- In-distribution benchmarks are insensitive to this axis — architecture claims need OOD evaluation ([[Review-VLA-Evaluation]]).
 
 ← Back to [[Home]]

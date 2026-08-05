@@ -157,14 +157,26 @@ The trade is monotonic: **higher rungs gain more control-specific structure but 
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-**Trend.** [[VLM4VLA|Review-VLM4VLA]] (ICLR 2026) settled the diagnosis: general VLM scores don't predict control (r ≈ −0.36 on SimplerEnv); freezing the ViT is catastrophic (−21…−42 pp); **action-supervised vision-encoder fine-tuning is the one intervention that consistently helps (+18.1 pp)**. 2026 responses split three ways:
+> **Verdict:** the vision encoder is the proven VLA bottleneck; the one intervention that reliably helps is action-supervised fine-tuning of the ViT — not more VQA.
 
-1. **Keep the VLM ViT, align it with action signal** — cheapest and best-evidenced; implicitly what every end-to-end flagship (Qwen suite, Ψ₀) now does by letting flow-matching gradients reach the ViT.
-2. **Bolt on geometry** — manipulation-ready metric 3D (Robo3R), stereo cues (StereoVLA), point-action interaction (PointACT), camera-geometry encodings inside the action expert (RobotManip's CaPE) — strongest for spatial-OOD, at the price of calibration and pipeline complexity.
-3. **Swap toward dynamics encoders** — structured DINO-latent dynamics ([[LDA-1B|RSS-2026-LDA-1B]]) and video backbones ([[mimic-video|RSS-2026-mimic-video]]); physics priors without pixel-space modeling, overlapping with the [[World Models|Review-World-Models]] challenger thesis.
+### 📈 Trend
 
-**⚠️ Limitations.** No standardized recipe for action-supervised ViT fine-tuning exists; in-distribution benchmarks barely register the choice (effects appear only under spatial/OOD stress); geometry add-ons assume calibration quality that in-the-wild deployments lack.
+[[VLM4VLA|Review-VLM4VLA]] (ICLR 2026) settled the diagnosis: general VLM scores don't predict control (r ≈ −0.36 on SimplerEnv); freezing the ViT is catastrophic (−21…−42 pp); **action-supervised vision fine-tuning gives +18.1 pp**. 2026 responses fork into geometry add-ons (Robo3R, StereoVLA, PointACT, RobotManip's CaPE) and dynamics-aligned encoders (DINO-latent in [[LDA-1B|RSS-2026-LDA-1B]], video backbones in [[mimic-video|RSS-2026-mimic-video]]).
+
+### ⚖️ Approaches & trade-offs
+
+| Approach | Pros | Cons |
+|---|---|---|
+| Action-align the VLM ViT (end-to-end grads or FAST-token FT) | Cheapest, best-evidenced; implicitly what flagships now do | Recipe not standardized |
+| Bolt-on metric 3D / stereo / camera-geometry encodings | Real spatial-OOD gains | Calibration + pipeline complexity |
+| Swap toward dynamics encoders (DINO-latent, video) | Physics priors without pixel modeling | Overlaps the VAM bet; loses VLM semantics |
+
+### ⚠️ Limitations & open problems
+
+- In-distribution benchmarks barely register the choice — effects appear only under spatial/OOD stress.
+- No standardized action-supervised ViT fine-tuning recipe exists.
+- Geometry add-ons assume calibration quality that in-the-wild deployments lack.
 
 ← Back to [[Home]]

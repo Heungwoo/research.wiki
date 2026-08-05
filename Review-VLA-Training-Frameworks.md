@@ -160,10 +160,26 @@ The same `main.py` runs **all three stages** by switching `--data.type` between 
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-**Trend.** The 2025 choice was StarVLA (Lego-modular research iteration) vs TRI VLA Foundry (LLM→VLM→VLA production pipeline). RSS 2026 added the tier both lacked: **RL-for-VLA infrastructure** — RLux-VLA positions itself as the unified platform for fair comparison of RL algorithms × VLA architectures, mirroring the field's pivot from training policies to *improving* them ([[RL]]). Evaluation infrastructure is likewise becoming framework-shaped ([[PolaRiS|RSS-2026-PolaRiS]] scene-builder + hub).
+> **Verdict:** modular (StarVLA) vs pipeline (TRI VLA Foundry) remains the base choice; RL-for-VLA infrastructure is the new third tier — and nothing yet covers the full lifecycle.
 
-**⚠️ Limitations.** No public framework covers pretrain → SFT → RL-from-deployment → OOD evaluation end-to-end; flagship recipes (π, Qwen suite) remain unreproducible in any open stack — weights withheld and hyperparameters partially undisclosed; framework fragmentation makes cross-paper numbers only loosely comparable.
+### 📈 Trend
+
+RSS 2026 added the tier both incumbents lacked: **RL-for-VLA frameworks** (RLux-VLA — unified platform for fair algorithm × architecture comparison), mirroring the field's pivot from training policies to *improving* them ([[RL]]). Evaluation is likewise becoming framework-shaped ([[PolaRiS|RSS-2026-PolaRiS]] scene-builder + sharing hub).
+
+### ⚖️ Approaches & trade-offs
+
+| Framework class | Pros | Cons |
+|---|---|---|
+| Lego-modular (StarVLA) | Fast research iteration, component swap | Not a production pipeline |
+| Full pipeline (TRI VLA Foundry) | LLM→VLM→VLA reproducibility | Heavier, opinionated |
+| RL platforms (RLux-VLA) | Fair RL comparisons, rollout infra | New; narrow scope |
+
+### ⚠️ Limitations & open problems
+
+- No public framework covers pretrain → SFT → RL-from-deployment → OOD evaluation end-to-end.
+- Flagship recipes (π, Qwen suite) are irreproducible in any open stack — weights withheld, hyperparameters partial.
+- Fragmentation makes cross-paper numbers only loosely comparable.
 
 ← Back to [[Home]]

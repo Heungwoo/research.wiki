@@ -506,19 +506,29 @@ What the field still needs:
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update (co-training verdicts, consolidated)
+## 🗓 State of the Field *(updated Aug 2026)*
 
-This page's ICLR 2026 findings now have a large-scale sequel — [[the RSS 2026 89-policy study|RSS-2026-LBM-Cotraining-Study]] (4,000 h data, 50M VL samples, 58k sim + 2,835 real rollouts) — plus independent replications. The consolidated verdict table:
+> **Verdict:** co-training is the best-measured question in the field — VL and cross-embodiment data compound; discrete action tokens don't; mixing must be joint, not sequential. Ratios remain art.
+
+### 📈 Trend
+
+From folklore to measurement: this page's ICLR 2026 study → [[the RSS 2026 89-policy sequel|RSS-2026-LBM-Cotraining-Study]] (4,000 h, 50M VL samples, 58k sim + 2,835 real rollouts) → independent confirmations from the Qwen program and [[VLM4VLA|Review-VLM4VLA]].
+
+### ✅ Consolidated verdicts
 
 | Claim | Status | Evidence |
 |---|---|---|
-| VL co-training improves OOD generalization & language following | **Confirmed, 3 labs** | LBM ×2; Qwen-RobotManip (+8.2 pp RT-C2R Hard, −7 pp IF without it); RSS study |
-| Cross-embodiment robot data transfers | **Confirmed** | RSS study; RobotManip scaling ablation (conditional on aligned action space — see [[Review-Cross-Embodiment]]) |
-| Effective modalities **combine cumulatively** | Confirmed | RSS study |
-| Human video helps as a co-training modality | Confirmed (gripper-scale) | RSS study; [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] (with a diversity threshold) |
-| Discrete action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen program omission |
-| *Sequential* embodied-VQA fine-tuning | **Harmful** | [[VLM4VLA|Review-VLM4VLA]] (all 7 auxiliary tasks negative) — co-training must be *joint* |
+| VL co-training improves OOD generalization & language following | **Confirmed, 3 labs** | LBM ×2; Qwen-RobotManip (+8.2 pp RT-C2R Hard); RSS study |
+| Cross-embodiment robot data transfers | **Confirmed** (conditional on aligned action space — [[Review-Cross-Embodiment]]) | RSS study; RobotManip scaling ablation |
+| Effective modalities combine **cumulatively** | Confirmed | RSS study |
+| Human video helps as a modality | Confirmed (gripper-scale, diversity-thresholded) | RSS study; [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] |
+| Discrete action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen omission |
+| *Sequential* embodied-VQA fine-tuning | **Harmful** — co-training must be *joint* | VLM4VLA (all 7 auxiliary tasks negative) |
 
-**⚠️ Open.** Mixture ratios remain art, not science (λ=0.1 manipulation vs 1.0 navigation in the Qwen suite, undiscussed); scheduling (single- vs multi-phase) shows effects but no theory; per-sample attribution of co-training gains does not exist.
+### ⚠️ Limitations & open problems
+
+- Mixture ratios have no theory (λ=0.1 manipulation vs 1.0 navigation in the Qwen suite, undiscussed).
+- Scheduling (single- vs multi-phase) shows effects without explanation.
+- Per-sample attribution of co-training gains does not exist.
 
 ← Back to [[Home]] · [[ICLR-2026]]

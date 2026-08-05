@@ -169,26 +169,28 @@ Not a distinct prediction target but a **composition** that cuts across families
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-### Trend arc
+> **Verdict:** world models graduated from serving VLAs to challenging them — dynamics-pretrained models now beat π0.5-class VLAs on hardware, though VLAs still outnumber them ~2:1 at the venues.
 
-2025: world models *served* VLAs (data engines, evaluators, aux losses) — a supporting role. H1 2026 delivered the challenger evidence on hardware: [[LDA-1B|RSS-2026-LDA-1B]] (unified dynamics+policy+forecasting over 30k h in structured DINO latent space) beats π0.5 by **+21/+48/+23%** on contact-rich/dexterous/long-horizon and *gains* +10% from low-quality trajectories BC pipelines discard; [[mimic-video|RSS-2026-mimic-video]] (Cosmos-Predict2 backbone + inverse-dynamics flow decoder) claims **10× sample efficiency** over VLA architectures. "VLM backbones are blind to physical causality" is now a testable, partially-supported thesis — while the volume census still favors VLAs ~2:1 at RSS 2026 (33 vs 15 papers).
+### 📈 Trend
 
-### Role taxonomy — current standing
+2025: supporting roles (data engines, evaluators, aux losses). H1 2026, on hardware: [[LDA-1B|RSS-2026-LDA-1B]] (dynamics+policy+forecasting in DINO latent space, 30k h) beats π0.5 by **+21/+48/+23%** (contact-rich/dexterous/long-horizon) and *gains* +10% from low-quality data BC discards; [[mimic-video|RSS-2026-mimic-video]] (Cosmos-Predict2 + IDM decoder) claims **10× sample efficiency**. "VLM backbones are blind to physical causality" is now a testable, partially-supported thesis. Census: RSS 2026 ran ~33 VLA vs ~15 WM papers.
 
-| Role | Exemplars | State |
-|---|---|---|
-| Data engine | DreamGen, GigaWorld, [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] (language-actioned, 8.6M-pair EWK) | Mature; synthesis-fidelity ceiling acknowledged |
-| Evaluator | Ctrl-World, WorldGym, EWM-class; RobotWorld's stated direction | Promising; the language-only action interface **cannot consume continuous policy actions yet** — the loop is structurally open |
-| Backbone / VAM | mimic-video, Cosmos-Policy | Strongest 2026 gains; awaits matched-scale replication vs π/GR00T |
-| Unified WM+policy | LDA-1B | Best data-inclusivity story; heaviest training |
-| Aux loss | FLARE, DreamVLA | Nearly free; weakest signal |
+### ⚖️ Approaches & trade-offs
 
-### ⚠️ Limitations
+| Role | Exemplars | Pros | Cons |
+|---|---|---|---|
+| Data engine | DreamGen, GigaWorld, [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] | Mature, safe, scalable | Synthesis-fidelity ceiling |
+| Evaluator | Ctrl-World, WorldGym, RobotWorld (stated) | Kills benchmark drift | Language-actioned variants can't consume continuous policy actions — loop structurally open |
+| VAM backbone | mimic-video, Cosmos-Policy | Dynamics priors, sample efficiency | Loses VLM instruction depth; awaits matched-scale replication |
+| Unified WM+policy | LDA-1B | Uses *all* data tiers incl. failures | Heaviest training |
+| Aux losses | FLARE, DreamVLA | Nearly free | Weakest signal |
 
-- Contact-rich physics fidelity remains the universal weak spot (also the blocker for WM-as-evaluator on manipulation).
-- 20B-class video backbones price out most labs; no small-model recipe with VAM-level claims yet.
-- Zero-shot WAM policies underperform fine-tuned VLAs on standard suites; the robustness advantage ([[Review-WAM-vs-VLA-Robustness]]) vs raw success trade-off is unresolved.
+### ⚠️ Limitations & open problems
+
+- Contact-rich physics fidelity is the universal weak spot (and the blocker for WM-as-evaluator on manipulation).
+- 20B-class video backbones price out most labs; no small-model VAM recipe yet.
+- Zero-shot WAM policies still underperform fine-tuned VLAs on standard suites; the robustness-vs-raw-success trade-off ([[Review-WAM-vs-VLA-Robustness]]) is unresolved.
 
 ← Back to [[Home]]

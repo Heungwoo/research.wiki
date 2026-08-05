@@ -1,6 +1,6 @@
 # Cross-Paper Review — Human Video → Robot Skill Transfer
 
-> **Topic survey** · created July 2026, after RSS 2026 made this the field's sharpest open fork.
+> **Topic survey** *(updated Aug 2026)* · created after RSS 2026 made this the field's sharpest open fork. Structure: 📈 trend · ⚖️ approaches · ⚠️ limitations · decision guide.
 > Companion pages: [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] · [[Ψ₀|Review-Psi0]] · [[HoMMI|RSS-2026-HoMMI]] · [[EgoDex|ICLR-2026-EgoDex]] · [[EgoScale|CVPR-2026-EgoScale]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] (H2R synthesis) · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[LBM co-training study|RSS-2026-LBM-Cotraining-Study]].
 
 ## 1. Why this became the central data question

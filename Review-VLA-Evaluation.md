@@ -1,6 +1,6 @@
 # Cross-Paper Review — Evaluating VLA Policies Credibly
 
-> **Topic survey** · created July 2026. The evaluation crisis and its 2026 answers.
+> **Topic survey** *(updated Aug 2026)* · the evaluation crisis and its 2026 answers. Structure: 📈 trend · ⚖️ approaches · ✅ emerging norms · ⚠️ limitations.
 > Companion pages: [[PolaRiS|RSS-2026-PolaRiS]] · [[LIBERO-X|RSS-2026-LIBERO-X]] · [[LIBERO-Plus|CVPR-2026-LIBERO-Plus]] · [[Qwen-RobotManip|Review-Qwen-RobotManip]] (the OOD manifesto) · [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] · [[RoboMME|Review-RoboMME]].
 
 ## 1. The indictment — why in-distribution benchmarking broke

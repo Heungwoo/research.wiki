@@ -171,30 +171,32 @@ Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline
 
 ---
 
-## 🗓 State of the Field — July 2026 survey update
+## 🗓 State of the Field *(updated Aug 2026)*
 
-### Trend arc: from "impractical" to production
+> **Verdict:** RL-from-experience went from "impractical" to production in twelve months — advantage conditioning is the deployed recipe; the open problems moved to breadth, forgetting, and safety.
+
+### 📈 Trend
 
 | Stage | Milestone |
 |---|---|
-| ≤2025 | "RL for VLA is impractical": flow-matching policies expose no log-probs; on-robot exploration unsafe; benchmarks in-distribution |
-| Late 2025 | Three independent cracks in the log-prob wall: **advantage conditioning** ([[RECAP|PI-RECAP]] — sidesteps log-probs entirely), **learnable-noise likelihoods** ([[ReinFlow|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA|Review-Qwen-VLA]] — per-step Gaussian log-probs for PPO) |
-| RSS 2026 | **Production proof**: π*0.6 runs hours-long laundry / factory box assembly / espresso with >2× throughput and ~½ failure rate; an ecosystem forms — RLux-VLA (unified RL-for-VLA framework), continual RL fine-tuning against forgetting, [[Robometer]]-class reward models from trajectory comparisons, generator–verifier autonomous improvement, BC→Q-function extraction, timestep-modulated exploration (TMRL) |
+| ≤2025 | "RL for VLA is impractical": flow policies expose no log-probs; on-robot exploration unsafe |
+| Late 2025 | Log-prob wall cracked 3 independent ways: **advantage conditioning** ([[RECAP|PI-RECAP]]), **learnable-noise likelihoods** ([[ReinFlow|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA|Review-Qwen-VLA]]) |
+| RSS 2026 | **Production proof:** π*0.6 runs hours-long laundry / box assembly / espresso at >2× throughput, ~½ failures; ecosystem forms — RLux-VLA framework, continual RFT, Robometer reward models, generator–verifier loops, BC→Q extraction, TMRL exploration |
 
-### Approach taxonomy (with trade-offs)
+### ⚖️ Approaches & trade-offs
 
 | Approach | Mechanism | Pros | Cons |
 |---|---|---|---|
-| Advantage conditioning (RECAP) | Binarized advantage as a text token; condition on "positive" at deployment | No log-probs; ingests demos + rollouts + **corrections** uniformly; supervised-style stability | Coarse (binary) credit; needs a trained value function; improvement bounded by conditioning fidelity |
-| Direct PG on flow (ODE→SDE / ReinFlow) | Stochasticize denoising → tractable likelihoods → PPO | Principled; standard RL toolkit applies | More machinery; rollout data narrower (sim-heavy so far) |
-| Residual RL (PLD) | Small RL policy corrects a frozen base | Safe, bolt-on | Capped by base policy's support |
-| World-model RFT (VLA-RFT) | Fine-tune in imagination | No real-robot risk | Inherits WM fidelity limits, esp. contact |
-| Reward models (Robometer) | Preference/comparison-trained progress rewards | Unlocks unlabeled/failed data | Reward hacking risk unassessed at scale |
+| Advantage conditioning (RECAP) | Binarized advantage as a token; condition "positive" at deployment | No log-probs; ingests demos+rollouts+**corrections** uniformly; stable | Coarse binary credit; needs a value function |
+| Direct PG on flow (ODE→SDE / ReinFlow) | Stochasticize denoising → likelihoods → PPO | Principled, standard toolkit | More machinery; sim-heavy so far |
+| Residual RL (PLD) | Small RL policy corrects frozen base | Safe, bolt-on | Capped by base support |
+| World-model RFT (VLA-RFT) | Fine-tune in imagination | No real-robot risk | Inherits WM fidelity limits |
+| Reward models (Robometer) | Comparison-trained progress rewards | Unlocks unlabeled/failed data | Reward hacking unassessed at scale |
 
-### ⚠️ Limitations
+### ⚠️ Limitations & open problems
 
-- Every published loop is domain-narrow: single deployment sites (π*0.6) or SimplerEnv-class sims (Qwen-VLA); no multi-site generalization of the *improvement* itself.
-- Continual RL forgetting is acknowledged (RSS #86) but unsolved; safety during autonomous exploration is procedural (human oversight), not methodological.
-- No shared benchmark for "improvement efficiency" (Δsuccess per robot-hour) — every paper reports its own protocol.
+- Every published loop is domain-narrow (single sites or SimplerEnv-class sims); no multi-site generalization of the *improvement* itself.
+- Continual-RL forgetting acknowledged but unsolved; exploration safety is procedural (human oversight), not methodological.
+- No shared metric for improvement efficiency (Δsuccess per robot-hour).
 
 ← Back to [[Home]]
