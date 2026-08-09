@@ -2,16 +2,24 @@
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** Humanoids · paper **#23**
 > **Authors:** Peifeng Jiang, Hong Liu, Jin Jin, Wenshuai Wang, Xia Li
-> **Program page:** <https://roboticsconference.org/program/papers/23/>
+> **arXiv:** [2605.21935](https://arxiv.org/abs/2605.21935) · [program page](https://roboticsconference.org/program/papers/23/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v1); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![Multi-modal Interactive Fields overview (Figure 1 of arXiv 2605.21935, © the authors)](assets/rss26_p23.jpg)
 
-Achieving safe manipulation-oriented navigation for humanoid robots is fundamentally challenged by two factors: locomotion-induced perceptual distortion (causing semantic-geometry distortion) and changes within the environment (causing map-reality mismatches). Existing static scene graphs often fail under these conditions, leading to interaction failures. To address this, we introduce the Multi-modal Interaction Field (MIF), a hierarchical framework that transforms the robot from a passive map-user into an active knowledge-evolver. MIF constructs three synergistic fields: (i) a denoised Appearance Field utilizing confidence-gated 3D Gaussian Splatting to suppress gait oscillation noise; (ii) a hierarchical Spatial Field for semantic reasoning; and (iii) Geometry Field, leveraging a Flow Matching based generative model to reconstruct high-fidelity meshes for rigorous Interaction Pose Safety (IPS) verification against the target object. Crucially, we propose a closed-loop Interaction and Adaptation Mechanism to adapt to environmental changes. By monitoring a multi-modal discrepancy score \mathcal{D}, the system autonomously distinguishes between sensor noise and genuine environmental changes (e.g., relocated objects), triggering a local evolution loop to rectify obsolete memory. Real-world experiments on a Unitree-G1 humanoid demonstrate that MIF significantly outperforms static baselines (HOV-SG), improving the success rate in dynamic relocation scenarios from 12% to 94%, while reducing semantic memory footprint by 91.4% via feature distillation.
+*The three coupled fields rendered over a reconstructed office scene: (1) an Appearance Field (3DGS semantic heatmap) for dense semantic grounding, (2) a Spatial Field (textual scene graph) that updates when an object is relocated — shown as the humanoid re-planning from the old to the new path — and (3) a Geometry Field that recovers a textured object mesh to verify the terminal interaction pose before manipulation.*
 
-## Wiki context
+## Problem
+Manipulation-oriented humanoid navigation needs scene memory that survives two coupled failure modes: locomotion-induced semantic-geometric distortion (bipedal camera jitter corrupts the map) and map-reality mismatch when objects are relocated, removed, or added. Existing semantic mapping and scene-graph systems (e.g., HOV-SG, ConceptGraphs) assume stable camera trajectories, static scenes, or coarse object geometry, so stale memory can drive the robot to obsolete coordinates or unsafe interaction poses.
 
-Related topic reviews: [[Review-Humanoid-VLA]] · [[Review-System-0-1-2]]
+## Method
+The Multi-modal Interactive Field (MIF) couples three fields in a closed perception-adaptation loop: a confidence-aware semantic 3D Gaussian Splatting **Appearance Field** whose per-Gaussian reliability gate suppresses gait-corrupted primitives; a topological scene-graph **Spatial Field** with a multi-modal discrepancy score D (positional + semantic + relational evidence, ROC-selected threshold τ = 0.45) that triggers spatially local memory updates instead of global re-scans; and an on-demand **Geometry Field** that reconstructs watertight object meshes with a Flow-Matching model from target-centered views to check Interaction Pose Safety (IPS: collision, kinematic reachability, stability). Feature distillation to 32-D semantics cuts VRAM below 4 GB. The system runs on a Unitree G1 humanoid with an RTX 4090 workstation in a ~100 m² office with 100+ object categories.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Results
+MIF achieves 92% semantic-grounding success with 0.18 m mean distance error under humanoid locomotion (vs 74%/0.35 m for HOV-SG, 65%/0.42 m for Feature-Splatting) and 94% IPS success with zero observed collisions and 0.12 m terminal error (point-cloud baseline: 62%, 32% collision rate). On scene-change tasks without a global rescan, MIF (Post-Update) reaches 94% / 98% / 86% success for relocated / removed / added objects, versus 12% / 10% / 0% for static HOV-SG memory. Feature distillation reduces semantic memory footprint by 91.4%; the Appearance Field updates incrementally at 22 FPS while mesh generation takes about 6.2 s asynchronously.
+
+## Significance
+A system-level answer to making humanoid scene memory revisable: the same reliability signal gates rendering, graph construction, and safety checking, and the 12%→94% relocation jump quantifies how much static scene-graph memory costs in dynamic homes and offices. Related wiki threads: [[Review-Humanoid-VLA]] · [[Review-System-0-1-2]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

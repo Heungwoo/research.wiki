@@ -4,7 +4,11 @@
 > **Authors:** Ziyi Zheng, Keqi Zhu, Hao Wu, Yanzhe Wang, Huixu Dong
 > **Program page:** <https://roboticsconference.org/program/papers/200/>
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*No public preprint found (searched arXiv, Aug 2026); summary derived from the verified program abstract. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+
+## Summary
+
+**Problem.** Thin objects (books, paper, fabric) are notoriously hard for robotic grippers, which typically demand highly precise approach and grasp motions, limiting robustness. **Method.** The authors design an underactuated gripper whose thumb carries an *active surface* (a driven belt-like contact) enabling in-hand repositioning of a target book without moving the arm or other fingers, while the compliant underactuated fingers exploit contact with the environment; a reconfigurable structure supports different book configurations. They derive a kinematic model to set initial grasp postures for two scenarios (books flat on a table and vertically packed on a shelf), and use a physical model of book–gripper–environment interaction to optimize structural parameters and the grasping strategy. **Results.** Experiments show robust grasping of flat thin objects (books, paper, fabric, a mouse pad), a high success rate on vertically packed books, and reliable completion of long sequential grasp-place tasks — all without complex control.
 
 ## Abstract
 
@@ -14,4 +18,4 @@ Robotic grippers face substantial challenges in grasping and manipulating thin o
 
 Related topic reviews: [[Review-Tactile-VLA]] · [[Review-Dexterous-Manipulation]]
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

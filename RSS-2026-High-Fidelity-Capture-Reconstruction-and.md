@@ -4,7 +4,11 @@
 > **Authors:** Arjun Lakshmipathy, Jonathan P. King, Ethan Zuo, Rohit Satishkumar, Hongyi Chen, Jeffrey Ichnowski, Dan Ding, Zackory Erickson, Nancy S. Pollard
 > **Program page:** <https://roboticsconference.org/program/papers/94/>
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*No public preprint found (searched arXiv, Aug 2026); summary derived from the verified program abstract. The abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+
+## Summary
+
+**Problem.** Robots are wanted for high-value clinical tasks like bathing, but current systems lack the safety and reliability needed for sustained, contact-rich physical interaction with humans, and collecting and transferring highly dynamic bathing demonstrations is difficult even with modern motion and tactile sensing. **Method.** The authors build a capture-reconstruction-transfer framework that uses contact regions as the key processing primitive, record a dataset of bathing demonstrations performed by trained clinicians on human subjects, and use it to design and control an arm-mounted dexterous soft hand executing bathing tasks on a mannequin with both open- and closed-loop strategies. **Results.** The dataset is claimed as the first with high-quality synchronized motion, shape, contact, and force during sustained contact-rich human-human interaction, the transfer strategies exercise these data across multiple levels of the robotics stack, and all materials are slated for public release for physical human-robot interaction (pHRI) research.
 
 ## Abstract
 
@@ -14,4 +18,4 @@ Despite the demand for robots in high-value clinical tasks like bathing, contemp
 
 Related topic reviews: [[Review-VLA-Evaluation]]
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

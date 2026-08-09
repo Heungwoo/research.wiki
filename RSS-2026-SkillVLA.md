@@ -2,16 +2,28 @@
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** VLA Models · paper **#82**
 > **Authors:** Xuanran Zhai, Zekai Huang, Longyan Wu, Qianyou Zhao, Qiaojun Yu, Jieji Ren, Ce Hao, Harold Soh
-> **Program page:** <https://roboticsconference.org/program/papers/82/>
+> **arXiv:** [2603.03836](https://arxiv.org/abs/2603.03836) · [program page](https://roboticsconference.org/program/papers/82/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v1); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![SkillVLA overview (Figure 1 of arXiv 2603.03836, © the authors)](assets/rss26_p82.jpg)
 
-Recent progress in vision–language–action (VLA) models has demonstrated strong potential for dual-arm manipulation, enabling complex behaviors and generalization to unseen environments. However, mainstream bimanual VLA formulations largely overlook the critical challenge of combinatorial diversity. Different pairings of single-arm behaviors can induce qualitatively distinct task behaviors, yet existing models do not explicitly account for this structure. We argue that effective bimanual VLAs should support skill reuse—the ability to recombine previously learned single-arm skills across novel left–right pairings—thereby avoiding the need to separately learn every possible combination. Current VLA designs entangle skills across arms, preventing such recomposition and limiting scalability. To address this limitation, we propose SkillVLA, a framework explicitly designed to enable skill reuse in dual-arm manipulation. Extensive experiments demonstrate that SkillVLA substantially improves skill composition, increasing overall success rate from 0% to 51%, and achieves strong performance on cooperative and long-horizon tasks.
+*Figure 1: from a dataset of dual-arm demonstrations SkillVLA identifies per-arm skills (stir/cake/smash objects; lift/shake per arm), learns them with a high-level VLM plus separate left/right low-level VLMs and action experts, then zero-shot recomposes them into unseen left-right combinations (e.g., "put cake in cup", "smash box") or adapts few-shot to dual-arm variants.*
 
-## Wiki context
+## Problem
 
-Related topic reviews: [[Review-VLA-Architecture]] · [[RL]]
+Bimanual behaviors are combinatorial: the number of left-right skill pairings grows quadratically with the skill set, yet mainstream bimanual VLAs predict a single concatenated action vector (or share one latent across arms), entangling the arms so the policy can only reproduce pairings seen in demonstrations. The paper names this failure "skill entanglement" — action-level entanglement from joint supervision and latent entanglement in action-expert VLAs — and formulates the bimanual skill-reuse problem.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Method
+
+SkillVLA uses a two-level reasoning pipeline built on the PaliGemma backbone released with π0.5: a frozen high-level VLM emits per-arm natural-language sub-prompts (u_L, u_R) as skill descriptors, and two separate low-level VLM streams (LoRA-fine-tuned) each encode the scene with their arm's prompt and drive per-arm flow-matching action experts. An adaptive cross-attention channel between the experts carries inter-arm messages, gated by a cooperation estimator that predicts a scalar α ∈ [0,1] from the high-level latent — identifying whether the current behavior is a composition of single-arm skills (α≈0, arms disentangled) or a genuine dual-arm skill (α≈1). Gate training combines a VLM prior loss, a sticky temporal-smoothness loss, and a sparsity term, with optional discretization of α to {0,1} for stability.
+
+## Results
+
+On nine unseen left-right recompositions of six learned skills (real dual-arm robot, Table I), SkillVLA averages 51% success while π0.5 and π0-FAST get 0% (idle-arm reversion, jitter) and TwinVLA 4%; on the seen skills all methods are comparable (SkillVLA 0.78 avg, Table II). On three highly cooperative tasks (Shake, Ball, Align), SkillVLA averages 0.48 vs. 0.47 for π0.5, and its no-cross-attention ablation collapses to 0.17 (Table III) — the communication channel matters. On the long-horizon Tubes and CollectItems tasks it matches baselines' progress score while cutting completion time by about 21% by parallelizing per-arm subtasks; in continual learning it reaches 20% zero-shot success on new dual-arm skills built from known single-arm parts.
+
+## Significance
+
+Directly targets a scaling flaw in bimanual VLAs — quadratic pairing growth — with an architectural fix (per-arm disentanglement plus gated communication) rather than more data, complementing the session's data-scaling entries. Related threads: [[Review-VLA-Architecture]] · [[Review-VLA-Architecture-Categories]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

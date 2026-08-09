@@ -2,16 +2,28 @@
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** Humanoids · paper **#22**
 > **Authors:** Dewei Wang, Xinmiao Wang, Chenyun Zhang, Jiyuan Shi, Yingnan Zhao, Chenjia Bai, Xuelong Li
-> **Program page:** <https://roboticsconference.org/program/papers/22/>
+> **arXiv:** [2603.03733](https://arxiv.org/abs/2603.03733) · [program page](https://roboticsconference.org/program/papers/22/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v2); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![X-Loco skill gallery (Figure 1 of arXiv 2603.03733, © the authors)](assets/rss26_p22.jpg)
 
-While recent advances have demonstrated strong performance in individual humanoid skills such as upright locomotion, fall recovery and whole-body coordination, learning a single policy that masters all these skills remains challenging due to the diverse dynamics and conflicting control objectives involved. To address this, we introduce X-Loco, a framework for training a vision-based generalist humanoid locomotion policy. X-Loco trains multiple oracle specialist policies and adopts a synergetic policy distillation with a case-adaptive specialist selection mechanism, which dynamically leverages multiple specialist policies to guide a vision-based student policy. This design enables the student to acquire a broad spectrum of locomotion skills, ranging from fall recovery to terrain traversal and whole-body coordination skills. To the best of our knowledge, X-Loco is the first framework to demonstrate vision-based humanoid locomotion that jointly integrates upright locomotion, whole-body coordination and fall recovery, while operating solely under velocity commands without relying on reference motions. Experimental results show that X-Loco achieves superior performance, demonstrated by tasks such as fall recovery and terrain traversal. Ablation studies further highlight that our framework effectively leverages specialist expertise and enhances learning efficiency.
+*Figure 1: the Unitree G1 running the single X-Loco policy through its skill spectrum — stair/box climbing, forward rolls, fall recovery back to standing, and traversal of complex terrains — driven only by velocity commands, proprioception, and depth vision (no reference motions).*
 
-## Wiki context
+## Problem
 
-Related topic reviews: [[Review-Humanoid-VLA]] · [[Review-System-0-1-2]]
+Humanoid controllers are fragmented by skill: exteroceptive terrain traversal, fall recovery, and whole-body coordination (WBC) are each solved by separate policies with conflicting reward designs and dynamics, so a robot cannot, e.g., autonomously resume walking after a fall. Motion-tracking and teleoperation approaches cover diverse behaviors but need reference motions or human input, sacrificing autonomy.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Method
+
+X-Loco trains three privileged oracle specialists sharing a unified action space — upright locomotion, fall recovery, and whole-body coordination (rolling, box climbing) — then distills them into one vision-based generalist student via synergetic policy distillation. Case-Adaptive Specialist Selection (CASS) queries the most relevant specialist for action guidance based on robot state and terrain; Specialist Annealing Rollout (SAR) mixes specialist-driven rollouts into training with a hysteresis-scheduled ratio (decay step 1e-4 per iteration when distillation MSE < 0.005, paused above 0.010); Stochastic Fall Injection (SFI) applies external disturbances during walking/climbing (conditioned on vulnerable scenarios like high-speed turns) so the policy learns locomotion-to-recovery transitions. The student uses an MoE architecture (2 experts) and a custom NVIDIA Warp parallel ray-casting depth-rendering pipeline; training is in IsaacLab, deployment on a Unitree G1 at 50 Hz over a 500 Hz PD loop.
+
+## Results
+
+In simulation (Table I), X-Loco averages 0.939 success on Upright Locomotion (vs. 0.799 PPO, 0.550 AHC; MoRE 0.921), 0.871 on WBC where MoRE/AHC/PPO fail entirely (BeyondMimic reaches 0.958 but cannot locomote or recover), and a perfect 1.000 on Recovery — matching the recovery specialist and recovering about 94.8% of the locomotion specialist's success rate. Ablations show CASS, SAR, SFI, and the MoE head each matter: without MoE success rates degrade across tasks, and SFI yields a higher post-fall recovery success rate (Table IV). Real-world G1 deployments demonstrate seamless transitions among the three core skill regimes, including resuming climbing after an induced fall on hybrid terrain.
+
+## Significance
+
+First vision-based humanoid controller unifying locomotion, whole-body coordination, and fall recovery under pure velocity commands — a distillation recipe for composing conflicting skills that complements the humanoid-foundation-policy thread. Related threads: [[Review-Humanoid-VLA]] · [[Review-System-0-1-2]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

@@ -4,7 +4,11 @@
 > **Authors:** Yanzhe Wang, Hao Wu, Ziyi Zheng, Huixu Dong
 > **Program page:** <https://roboticsconference.org/program/papers/177/>
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*No public preprint found (searched arXiv, Aug 6 2026); summary derived from the verified program abstract. Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+
+## Summary
+
+**Problem.** Soft grippers grasp safely thanks to compliance, but the viscoelasticity of soft polymers causes stress relaxation — grasping force continuously decays during holding, undermining stable, sustained grasps. **Method.** The authors present an integrated structure-perception-learning framework: a variable-stiffness soft gripper with onboard vision and infrared thermography that tracks deformation and the temperature field in real time, combined with a temperature-coupled viscoelastic force representation and a physics-informed learning model that reconstructs the force trend and explicitly compensates relaxation-induced decay during holding. **Results.** In a 280 s force-controlled grasp-and-hold task, the method holds the desired force with 0.066 N mean absolute error, outperforming fixed-aperture and instantaneous-only baselines by 80% and 95% respectively — supporting the paper's mechanism-AI co-design thesis (mechanisms shape feasible interactions; learning compensates residual viscoelastic uncertainty).
 
 ## Abstract
 

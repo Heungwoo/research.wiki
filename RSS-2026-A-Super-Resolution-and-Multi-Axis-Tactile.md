@@ -4,7 +4,11 @@
 > **Authors:** Hongxu Wei, Zhoulu, Peisen Xu, Yang Xu, Xuanyi Yang, Wei Zhao, Jiming Chen, Gaofeng Li
 > **Program page:** <https://roboticsconference.org/program/papers/199/>
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*No public preprint found (searched arXiv, Aug 6 2026); summary derived from the verified program abstract. Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+
+## Summary
+
+**Problem.** Adding a soft layer over a sensing array is a popular route to human-like super-resolution tactile skin, but most existing sensing units can measure only normal force, whereas manipulation needs multi-dimensional force information. **Method.** The paper proposes a tactile sensing unit built on a tiny monolithic tri-cantilever structure that decouples three-dimensional force, with a hybrid model-based + learning-based reconstruction algorithm; units are arrayed and covered with a soft silicone layer whose traction-coupling effects, exploited by deep learning, enable super-resolved estimation of 3D force magnitude and contact position. **Results.** The sensor achieves 0.19 N MAE for three-dimensional force estimation and 0.49 mm for contact localization — a 26-fold spatial-resolution improvement the authors state surpasses the state of the art — and is validated in teleoperated test-tube-into-rack transfer and stable grasping under external interference.
 
 ## Abstract
 

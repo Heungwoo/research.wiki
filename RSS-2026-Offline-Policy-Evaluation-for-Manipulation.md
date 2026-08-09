@@ -1,17 +1,29 @@
 # Offline Policy Evaluation for Manipulation Policies via Discounted Liveness Formulation
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** RL · paper **#154**
-> **Authors:** Hao Wang, Joshua Bowden, Colton Crosby, Somil Bansal
-> **Program page:** <https://roboticsconference.org/program/papers/154/>
+> **Authors:** Hao Wang, Joshua Bowden, Colton Crosby, Somil Bansal (USC, Stanford)
+> **arXiv:** [2605.11479](https://arxiv.org/abs/2605.11479) · [program page](https://roboticsconference.org/program/papers/154/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v1); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![Learned liveness value along manipulation episodes (Figure 1 of arXiv 2605.11479, © the authors)](assets/rss26_p154.jpg)
 
-Policy evaluation is a fundamental component of the development and deployment pipeline for robotic policies. In modern manipulation systems, this problem is particularly challenging: rewards are often sparse, task progression of evaluation rollouts are often non-monotonic as the policies exhibit recovery behaviors, and evaluation rollouts are necessarily of finite length. This finite length introduces truncation bias, breaking the infinite-horizon assumptions underlying standard methods relying on Bellman equations/principle of optimality. In this work, we propose a framework for offline policy evaluation from sparse rewards based on a liveness-based Bellman operator. Our formulation interprets policy evaluation as a task-completion problem and yields a conservative fixed-point value function that is robust to finite-horizon truncation. We analyze the theoretical properties of the proposed operator, including contraction guarantees, and show how it encodes task progression while mitigating truncation bias. We evaluate our method on two simulated manipulation tasks using both a Vision–Language–Action model and a diffusion policy. Empirical results demonstrate that our approach more accurately reflects task progress and substantially reduces truncation bias, outperforming classical baselines such as TD(0) and Monte Carlo policy evaluation.
+*Figure 1 shows three case-study episodes (LIBERO pick-and-place with π0, Robomimic square-peg insertion with a diffusion policy, real Franka cloth folding from human teleop) with the learned value on the right: the value trends toward −1 as the task progresses, spikes up at setbacks (bowl slips, grasp slips), and comes back down when the policy recovers — all learned from sparse episode-level labels only.*
 
-## Wiki context
+## Problem
 
-Related topic reviews: [[RL]] · [[Review-Dexterous-Manipulation]]
+Offline evaluation of manipulation policies is hard because rewards are sparse (success/time-out only), rollouts are finite (so failures and truncations are indistinguishable, causing truncation bias that makes standard Bellman-based estimators systematically underestimate performance), and modern policies exhibit recovery behaviors producing non-monotonic task progression.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Method
+
+The paper recasts policy evaluation as a **discounted liveness problem**: the value of a state is the expected minimum of a target function l(s) (+1 non-goal, −1 goal) along future rollouts, yielding the Bellman operator Ṽ(s) = (1−γ) + γ·min{l(s), Ṽ(s′)}, which is proven to be a contraction and whose fixed point is a deliberately conservative (pessimistic) estimate; values map monotonically to steps-to-completion (1−2γᵏ). A **two-stage bootstrapping** algorithm then reduces truncation bias: stage 1 computes well-defined values for predecessors of observed goal states; stage 2 bootstraps l(s) with these anchors, so the min operator propagates observed-success values backward through timed-out episodes that overlap successful ones — timed-out episodes are only penalized if they neither reach a goal nor intersect a successful episode. Value networks take SigLIP2 image embeddings plus proprioception and are trained with prioritized experience replay.
+
+## Results
+
+Across three case studies — LIBERO-Spatial pick-and-place evaluated on π0 (250-step time-out), Robomimic Square peg insertion with a diffusion policy (200 steps), and real Franka cloth folding from 150 human teleop episodes (300 steps) — the method beats TD(0), Monte Carlo, distributional MC, and the no-bootstrap ablation on the success and composite metrics while staying competitive on the failure metric (200-episode training sets, 50/50 success/time-out, 5 seeds). On cloth folding, the success metric exceeds the next-best baseline by more than 2×. The value function shows emergent predictive ability (a poor grasp raises the value before the slip occurs), and ablations show performance improves with dataset size and holds across SigLIP2/CLIP/DINOv2 encoders.
+
+## Significance
+
+A theoretically grounded fix for the truncation-bias problem that plagues offline evaluation of recovery-capable generalist policies — increasingly relevant as VLA developers rely on offline value estimates (cf. π*0.6-style value learning) for deployment decisions. Related wiki threads: [[RL]] · [[Review-Dexterous-Manipulation]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

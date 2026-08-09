@@ -2,16 +2,24 @@
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** Manipulation 1 · paper **#2**
 > **Authors:** Lorenzo Mazza, Ariel Rodriguez
-> **Program page:** <https://roboticsconference.org/program/papers/2/>
+> **arXiv:** [2601.21971](https://arxiv.org/abs/2601.21971) · [program page](https://roboticsconference.org/program/papers/2/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v2); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![Collaborative bowel grasping and retraction roll-outs (Figure 1 of arXiv 2601.21971, © the authors)](assets/rss26_p2.jpg)
 
-Imitation learning has achieved remarkable success in robotic manipulation, yet its application to surgical robotics remains challenging due to data scarcity, constrained workspaces, and the need for an exceptional level of safety and predictability. We present a supervised Mixture-of-Experts (MoE) architecture designed for phase-structured surgical manipulation tasks, which can be added on top of any autonomous policy. Unlike prior surgical robot learning approaches that rely on multi-camera setups or thousands of demonstrations, we show that a lightweight action decoder policy like Action Chunking Transformer (ACT) can learn complex, long-horizon manipulation from less than 150 demonstrations using solely stereo endoscopic images, when equipped with our architecture. We evaluate our approach on the collaborative surgical task of bowel grasping and retraction, where a robot assistant interprets visual cues from a human surgeon, executes targeted grasping on deformable tissue, and performs sustained retraction. We benchmark our method against state-of-the-art Vision-Language-Action (VLA) models and the standard ACT baseline. Our results show that generalist VLAs fail to acquire the task entirely, even under standard in-distribution conditions. Furthermore, while standard ACT achieves moderate success in-distribution, adopting a supervised MoE architecture significantly boosts its performance, yielding higher success rates in-distribution and demonstrating superior robustness in out-of-distribution scenarios, including novel grasp locations, reduced illumination, and partial occlusions. Notably, it generalizes to unseen testing viewpoints and also transfers zero-shot to ex vivo porcine tissue without additional training, offering a promising pathway toward in vivo deployment. To support this statement, we present qualitative preliminary results of policy roll-outs during in vivo porcine surgery. These results demonstrate that supervised MoE architectures provide a data-efficient approach for learning multi-step dexterous manipulation in visually constrained environments. Code and dataset will be released upon acceptance.
+*Three columns of policy roll-outs: the human-robot collaborative task on the OpenHELP phantom (left), zero-shot generalization to ex vivo porcine bowel (middle), and a preliminary in vivo porcine roll-out (right). In each, the surgeon-controlled gripper (bottom instrument) points to the target bowel segment (red rhomboid), then the robot assistant gripper (top instrument) grasps, waits, and retracts while maintaining tension.*
 
-## Wiki context
+## Problem
+Imitation learning for surgical robotics is limited by data scarcity, single-endoscope visual constraints, deformable-tissue dynamics, and strict safety/latency requirements that preclude large VLA models. Prior surgical policies (e.g., SRT-H) needed multi-camera setups and roughly 16,000 demonstrations; the authors target collaborative bowel grasping and retraction — where a robot assistant reads visual cues from the surgeon's instrument — from under 150 demonstrations using stereo endoscopic images only.
 
-Related topic reviews: [[Review-Dexterous-Manipulation]] · [[Review-Tactile-VLA]]
+## Method
+A supervised Mixture-of-Experts (MoE) block is added on top of the Action Chunking Transformer (ACT): the task is segmented into H = 5 phases, with H parallel action phase-experts, H gripper phase-experts (Bernoulli heads), and a gating network trained as a phase classifier with explicit cross-entropy supervision from automatically derived phase labels; final actions are phase-weighted mixtures. The policy is vision-only (stereo image pair, no proprioception), predicting chunks of delta Cartesian tip motions plus binary gripper actions. Setup uses two UR5e arms (one holding a Karl Storz stereo endoscope) on the OpenHELP phantom; 120 fixed-viewpoint episodes plus 50 random-viewpoint episodes; training took 3 hours for ACT/ACT+MoE vs 8 h for π0.5 and 14 h for SmolVLA.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Results
+In-distribution (20 phantom roll-outs): ACT+MoE reaches 17/20 end-to-end (85%) vs 10/20 for ACT (50%) — a 70% relative gain — while π0.5 and SmolVLA both score 0/20 end-to-end; ACT+MoE runs at 27 Hz vs 10 Hz (π0.5) and 3.3 Hz (SmolVLA). Out-of-distribution (novel grasp locations, reduced illumination, partial occlusions), ACT+MoE achieves 13/20 end-to-end vs 6/20 for ACT. Zero-shot on ex vivo porcine bowel it succeeds 12/15 (80%), and after retraining with the random-viewpoint data it hits 18/22 (82%) on unseen camera viewpoints; qualitative in vivo porcine roll-outs are also shown.
+
+## Significance
+Evidence that in extreme low-data, safety-critical regimes, a lightweight specialist with explicit phase supervision beats generalist VLAs outright — a useful data point for [[Review-Dexterous-Manipulation]] and for debates on when VLA scale helps ([[Review-VLA-Evaluation]]).
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]
