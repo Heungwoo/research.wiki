@@ -2,16 +2,24 @@
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** Imitation learning 2 · paper **#139**
 > **Authors:** Antonia Bronars, Younghyo Park, Pulkit Agrawal
-> **Program page:** <https://roboticsconference.org/program/papers/139/>
+> **arXiv:** [2604.02523](https://arxiv.org/abs/2604.02523) · [program page](https://roboticsconference.org/program/papers/139/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v1, 2 Apr 2026); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![Learning paradigms prefer different controller-gain regimes (Figure 1 of arXiv 2604.02523, © the authors)](assets/rss26_p139.jpg)
 
-Position controllers have become the dominant interface for executing learned manipulation policies. Yet a critical design decision remains understudied: how should we choose controller gains for policy learning? The conventional wisdom is to select gains based on desired task compliance or stiffness. However, this logic breaks down when controllers are paired with state-conditioned policies: effective stiffness emerges from the interplay between learned reactions and control dynamics, not from gains alone. We argue that gain selection should instead be guided by learnability: how amenable different gain settings are to the learning algorithm in use. In this work, we systematically investigate how position controller gains affect three core components of modern robot learning pipelines: offline imitation learning, reinforcement learning from scratch, and sim-to-real transfer. Through extensive experiments across multiple tasks and robot embodiments, we find that: (1) offline imitation learning benefits from compliant and overdamped gain regimes, (2) reinforcement learning can succeed across all gain regimes given compatible hyperparameter tuning, and (3) sim-to-real transfer is harmed by stiff and overdamped gain regimes. These findings reveal that optimal gain selection depends not on the desired task behavior, but on the learning paradigm employed.
+*Fig. 1: Position control law τ = Kp(q_d − q) − Kd·q̇ + τ_ff with proportional (Kp, stiffness) and derivative (Kd, damping) gains. The three heatmaps sweep the Kp–Kd grid and shade the regimes where each paradigm succeeds: (a) behavior cloning favors the compliant, overdamped corner (upper-left), (b) RL adapts to nearly any setting, and (c) sim-to-real is degraded by stiff and overdamped gains.*
 
-## Wiki context
+## Problem
+Position controllers are the dominant interface for executing learned manipulation policies, yet how to choose controller gains for policy learning is understudied. The conventional wisdom — pick gains for desired task compliance or stiffness — breaks down for state-conditioned policies, where effective stiffness emerges from the interplay of learned reactions and control dynamics rather than from gains alone.
 
-Related topic reviews: [[Review-LBM-Cotraining]] · [[RL]]
+## Method
+The paper reframes gain selection around learnability — how amenable a gain setting is to the learning algorithm — rather than desired task behavior. It systematically studies how proportional (Kp) and derivative (Kd) gains affect three core pipelines: offline imitation (behavior cloning), reinforcement learning from scratch, and sim-to-real transfer, running extensive experiments across multiple tasks and robot embodiments and reporting closed-loop success across Kp–Kd grids.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Results
+Three findings emerge: (1) behavior cloning benefits from compliant and overdamped gain regimes; (2) RL can succeed across all gain regimes given compatible hyperparameter tuning; and (3) sim-to-real transfer is harmed by stiff and overdamped gain regimes. The conclusion is that optimal gain selection depends on the learning paradigm employed, not on the desired task behavior.
+
+## Significance
+Provides practical guidance for a widely made but poorly understood design choice in robot learning pipelines, cutting across imitation, RL, and sim-to-real. Connects to [[Review-LBM-Cotraining]] and [[RL]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]

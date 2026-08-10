@@ -4,7 +4,11 @@
 > **Authors:** Ruolin Ye, Nayoung Ha, Shuaixing Chen, Qiandao Liu, Gavin Chen, Shaoyang Stassen, Mark Zolotas, Jose Barreiros, Tapomayukh Bhattacharjee
 > **Program page:** <https://roboticsconference.org/program/papers/11/>
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*No public preprint found (searched arXiv 2026-08-10); summary derived from the verified program abstract. Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+
+## Summary
+
+**Problem.** Robots in unstructured settings must satisfy dynamic constraints that change across tasks and even within one execution; a trained diffusion policy has no built-in way to adapt at runtime to newly encountered or evolving constraints. **Method.** RAG-Diff is a runtime-adaptation framework for a *frozen* transformer diffusion policy backed by retrieval-augmented memory. It maintains PrefMem, a bank of vision-language embeddings paired with state-action snippets and constraint annotations; at test time it retrieves the nearest entry and steers sampling two ways — I-Atten inserts the retrieved snippet as extra cross-attention memory tokens with a classifier-free-guidance-style update to bias denoising toward preference-consistent motion, while a predictive guidance mechanism uses the retrieved constraint parameters to discourage violations. **Results.** Demonstrated on physical robot caregiving (personalized, time-varying constraints): an adapted PushT sim with contact-force limits and regions-to-avoid, plus caregiving tasks (bed bathing, medicine delivery, shelf cleaning, feeding) in RCareWorld simulation and on a real robot, with real-world user studies on bed bathing. RAG-Diff improves both task success and constraint satisfaction over baselines including unguided diffusion and other guidance-/sampling-based variants (the abstract reports no specific numbers).
 
 ## Abstract
 

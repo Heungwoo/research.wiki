@@ -1,17 +1,25 @@
 # OopsieVerse: A Safety Benchmark with Damage-Aware Simulation for Robot Manipulation
 
 > **Venue:** RSS 2026 (Sydney, Jul 13–17) · **Session:** Datasets and Benchmarks · paper **#98**
-> **Authors:** Arnav Balaji, Arpit Bahety, Sriniket Ambatipudi, Daniel Lam, Junhong Xu, Roberto Martín-Martín
-> **Program page:** <https://roboticsconference.org/program/papers/98/>
+> **Authors:** Arnav Balaji, Arpit Bahety, Sriniket Ambatipudi, Daniel Lam, Junhong Xu, Roberto Martín-Martín (The University of Texas at Austin)
+> **arXiv:** [2606.31993](https://arxiv.org/abs/2606.31993) · [program page](https://roboticsconference.org/program/papers/98/)
 
-*Reference page generated from the official RSS 2026 program — the abstract below is **verbatim** from the program page (verified snapshot, Jul 2026). Trend placement and neighbors: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
+*Summary compiled from the arXiv paper (v1); all numbers quoted from the paper. Trend context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]].*
 
-## Abstract
+![Robots causing unmodeled damage — spilling water, mishandling objects (Figure 1 of arXiv 2606.31993, © the authors)](assets/rss26_p98.jpg)
 
-While robotic manipulation capabilities have advanced rapidly, physical safety remains a major barrier to deploying household robots: task success is insufficient if the robot damages itself or its surroundings. Simulation offers a harm-free alternative to costly and dangerous real-world training and evaluation, yet existing simulators lack general mechanisms to detect, quantify, and represent damage. To address this gap, we introduce OOPSIEVERSE, a unified simulation framework and benchmark for damage-aware household manipulation. At a theoretical level, OOPSIEVERSE augments an existing Markov Decision Problem with additional damage-related observations, rewards and/or termination conditions based on user preferences. OOPSIEVERSE provides damage as an explicit, physically-grounded, and task-agnostic signal by converting sources such as contact forces, temperature changes, and liquid interactions into corresponding mechanical, thermal or fluid damage. OOPSIEVERSE comprises two core elements: (1) DAMAGESIM, a simulator-agnostic framework for detecting and quantifying damage during navigation and manipulation, and (2) a suite of household tasks designed to evaluate common damage modes and distinguish between task completion and safe execution. We demonstrate the generality of our framework by instantiating DAMAGESIM in two simulators with different physics backends, OmniGibson (Nvidia Omniverse) and RoboCasa (MuJoCo). We further showcase the utility of OOPSIEVERSE across multiple use cases, including (1) guiding safer demonstration collection via real- time damage feedback, (2) learning safer manipulation policies through damage-conditioned imitation learning and reinforcement learning, (3) benchmarking the safety of state-of-the-art Vision Language Action policies, and (4) improving real-world safety of sim-to-real transferred policies. Together, our results highlight the potential of OOPSIEVERSE as an open-source foundation for systematic, scalable research on safe robot manipulation. For code and additional information, please refer to https:\oopsiverse-anon.github.io.
+*Figure 1 ("Oops, did I do that?"): Robots trained and evaluated in conventional simulation are unaware of the real-world damage their actions would cause — e.g. applying excessive forces, heating/freezing inappropriate objects, or spilling water on delicate items. OopsieVerse closes this gap with DamageSim (a general damage-aware plugin, instantiated in Omniverse and MuJoCo) and OopsieBench (32 household manipulation tasks) for evaluating safe robotic behavior.*
 
-## Wiki context
+## Problem
+Robotic manipulation benchmarks typically score only task completion, so a policy can "succeed" in simulation while relying on behaviors that would be unsafe or destructive in the real world. Existing simulators lack a general mechanism to detect, quantify, and represent damage, leaving safety as a major barrier to deploying household robots.
 
-Related topic reviews: [[Review-VLA-Evaluation]]
+## Method
+**OopsieVerse** augments a standard MDP with damage-related observations, rewards, and/or termination conditions. It converts physical sources — contact forces, temperature changes, and liquid interactions — into mechanical, thermal, and fluid damage signals. Two core components: (1) **DamageSim**, a simulator-agnostic, object-centric framework for detecting, tracking, and quantifying damage, instantiated in two backends (OmniGibson/Nvidia Omniverse and RoboCasa/MuJoCo); and (2) **OopsieBench**, a suite of 32 household manipulation tasks spanning common damage modes. The framework is demonstrated across four use cases: safer teleoperated demonstration collection via live damage feedback, damage-conditioned imitation and reinforcement learning, safety benchmarking of state-of-the-art VLAs, and improving real-world safety of sim-to-real policies.
 
-← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[Home]]
+## Results
+Live damage feedback during teleoperation cut the unsafe-behavior rate from 75% to 15% (a 60-point reduction) while keeping comparable task completion. Damage-penalty RL fine-tuning improved safe outcomes (e.g. Cereal Box safe completion 13% → 33%; a Gaussian policy from 20% → 100% safe success where a task-reward-only policy dropped the object). Benchmarking VLAs exposed a large safety-vs-success gap: on one task GR00T reached 73% completion / 18% safe completion, while π0 reached 17.5% completion / 0% safe completion.
+
+## Significance
+Provides an open-source foundation for systematic, damage-aware safety research and adds a physically grounded safety axis to VLA evaluation — see [[Review-VLA-Evaluation]].
+
+← Back to [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]] · [[RSS-2026-Papers]] · [[Home]]
