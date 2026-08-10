@@ -183,7 +183,7 @@ Not a distinct prediction target but a **composition** that cuts across families
 |---|---|---|---|
 | Data engine | DreamGen, GigaWorld, [[Qwen-RobotWorld|Review-Qwen-RobotWorld]] | Mature, safe, scalable | Synthesis-fidelity ceiling |
 | Evaluator | Ctrl-World, WorldGym, RobotWorld (stated); [[dWorldEval|ICML-2026-Scaling-Real-World-Robot-Policy-Evaluation]] (ICML 2026) | Kills benchmark drift | Language-actioned variants can't consume continuous policy actions; dWorldEval partially closes this by making **actions first-class tokens** in a discrete-diffusion WM |
-| VAM backbone | mimic-video, Cosmos-Policy | Dynamics priors, sample efficiency | Loses VLM instruction depth; awaits matched-scale replication |
+| VAM / WAM backbone | mimic-video, Cosmos-Policy, **[[DreamZero|Review-DreamZero]]** (14B, real-robot flagship: >2× over VLAs, 7 Hz) | Dynamics priors, sample efficiency, real-time | Loses VLM instruction depth; failures bottleneck on video quality; data-center inference floor |
 | Unified WM+policy | LDA-1B | Uses *all* data tiers incl. failures | Heaviest training |
 | Aux losses | FLARE, DreamVLA | Nearly free | Weakest signal |
 

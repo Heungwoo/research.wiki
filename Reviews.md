@@ -39,6 +39,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[World Models|Review-World-Models]] — what a world model predicts × how robotics uses it
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
 - [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] — the "imagine→act" thesis deep-dive
+- [[DreamZero (WAM-as-policy)|Review-DreamZero]] 🆕 — NVIDIA's 14B video-diffusion World Action Model; >2× over VLAs, real-time 7 Hz
 
 ### ML foundations
 - [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]

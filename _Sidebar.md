@@ -17,7 +17,8 @@
 - [[π series|pi-series-evolution]]
 - [[GR00T N1→N1.7|Review-GR00T-Series]]
 - [[Qwen VLA program|Review-Qwen-Team-VLA]]
-- [[Ψ₀|Review-Psi0]] 🆕
+- [[Ψ₀|Review-Psi0]]
+- [[DreamZero (WAM)|Review-DreamZero]] 🆕
 
 ### 🧠 ML foundations
 - [[ML hub|ML]]
