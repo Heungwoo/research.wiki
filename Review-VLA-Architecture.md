@@ -119,7 +119,7 @@ flowchart LR
   class V opt
 ```
 
-**Synthesis.** DYNA-2, Cosmos 3, and Being-H0.7 all converge on a **Mixture-of-Transformers**; the live design choices are now (i) *how many towers* (VLM? video? action?) and (ii) *which towers run at inference*. NVIDIA frames the endpoint two ways — **bolted-on** (π0.7, Cortex 2.0) vs **unified** (Cosmos 3, Being-H0.7) — while the reactive corner (DYNA-2, ω-0) shows a WM tower can be *training-only*, buying the world prior without E4's latency. Full model-side treatment: [[Review-World-Models]]; NVIDIA's thesis + Cosmos 3: [[Review-NVIDIA-WAM-Cosmos3]].
+**Synthesis.** DYNA-2, Cosmos 3, and Being-H0.7 all converge on a **Mixture-of-Transformers**; the live design choices are now (i) *how many towers* (VLM? video? action?) and (ii) *which towers run at inference*. NVIDIA frames the endpoint two ways — **bolted-on** (π0.7, Cortex 2.0) vs **unified** (Cosmos 3, Being-H0.7) — while the reactive corner (DYNA-2, ω-0) shows a WM tower can be *training-only*, buying the world prior without E4's latency. **Deep-dive with a three-expert (vision-as-separate-tower) comparison + a design guide: [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]].** Full model-side treatment: [[Review-World-Models]]; NVIDIA's thesis + Cosmos 3: [[Review-NVIDIA-WAM-Cosmos3]].
 
 ### 4.3 Hierarchical / dual-system pattern
 

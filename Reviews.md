@@ -17,6 +17,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide
 - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
 - [[Independent Visual Representation|Review-Independent-Visual-Representation]] — when vision is built *outside* the VLM
+- [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] 🆕 — the WAM+VLA convergence; three-expert MoT with vision as a separate tower (Motus · BagelVLA · HALO · BAGEL) + a design guide
 
 ### Learning & training
 - [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT (RSS 2026: + advantage conditioning)
