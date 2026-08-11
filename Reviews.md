@@ -24,6 +24,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[LBM Co-training Study|Review-LBM-Cotraining]] — TRI's co-training evidence base (sequel: [[RSS 89-policy study|RSS-2026-LBM-Cotraining-Study]])
 - [[Human Video → Robot Transfer|Review-Human-Video-Transfer]] 🆕 — the emergence / decoupling / synthesis fork
 - [[Real-Time Execution|Review-Realtime-Execution]] 🆕 — chunking, continuation, anytime decoding, async systems
+- [[Stellar VLA (continual imitation learning)|Review-Stellar-VLA]] 🆕 — Dirichlet-Process self-evolving knowledge space + knowledge-routed MoE *(preprint)*
 
 ### Evaluation methodology
 - [[VLA Evaluation|Review-VLA-Evaluation]] 🆕 — the in-distribution indictment + the 2026 toolkit (perturbation pyramids, real-to-sim, statistics)
@@ -40,6 +41,8 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]] — first controlled world-model-vs-VLA benchmark
 - [[NVIDIA WAM thesis + Cosmos 3|Review-NVIDIA-WAM-Cosmos3]] — the "imagine→act" thesis deep-dive
 - [[DreamZero (WAM-as-policy)|Review-DreamZero]] 🆕 — NVIDIA's 14B video-diffusion World Action Model; >2× over VLAs, real-time 7 Hz
+- [[ω-0 (humanoid latent WAM)|Review-Omega0]] 🆕 — reconstruction-free latent future prediction for concurrent whole-body loco-manipulation *(preprint)*
+- [[DYNA-2 (industry WAM)|Review-Dyna2]] 🆕 — Dyna Robotics' human-video-only world-action model; claimed 1M-hour scaling law *(company release — vendor claims)*
 
 ### ML foundations
 - [[ML hub|ML]] · [[Attention Variants|ML-Attention]] · [[Normalization Variants|ML-Normalization]]

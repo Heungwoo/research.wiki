@@ -12,9 +12,9 @@ Recent preprints and notable model releases reviewed **ahead of (or without) ven
 
 | Posted | Paper | arXiv | One-line |
 |---|---|---|---|
-| 2026-08 | **[[DYNA-2 (World-Action Model, human-video scaling law)|Review-Dyna2]]** | *(company announcement — no paper)* | Dyna Robotics' WAM on **~1M h human egocentric video, no robot data in pre-training**; joint next-frame+next-action; claims a smooth 1k→1M h scaling law (~50× EgoScale) and 87% vs 46% over its DYNA-1 VLA — **all vendor-reported, unverified** |
-| 2026-08 | **[[ω-0: Latent Predictive World Action Model for Concurrent Humanoid Loco-Manipulation\|Review-Omega0]]** | [2608.06375](https://arxiv.org/abs/2608.06375) | Whole-body humanoid WAM; reconstruction-free *latent* future prediction (not video) → SONIC control; single model does 11 household tasks at 81.8% vs 44.5% best baseline; ships the 40 h ω-HOME dataset |
-| 2025-11 → 2026-05 | **[[Stellar VLA: Continually Evolving Skill Knowledge\|Review-Stellar-VLA]]** | [2511.18085](https://arxiv.org/abs/2511.18085) | Continual imitation learning for a fixed-size ~1B VLA with 1% replay; Dirichlet-Process self-evolving knowledge space (T-Stellar/TS-Stellar) + knowledge-routed diffusion MoE; SOTA CIL on LIBERO + real dual-arm |
+| 2026-08 | **[[DYNA-2 (World-Action Model, human-video scaling law)\|Review-Dyna2]]** | *(company announcement — no paper)* | Dyna Robotics' WAM on **~1M h human egocentric video, no robot data in pre-training**; joint next-frame+next-action; claims a smooth 1k→1M h scaling law (~50× EgoScale) and 87% vs 46% over its DYNA-1 VLA — **all vendor-reported, unverified** |
+| 2026-08 | **[[ω-0 (humanoid loco-manipulation WAM)\|Review-Omega0]]** | [2608.06375](https://arxiv.org/abs/2608.06375) | Whole-body humanoid WAM; reconstruction-free *latent* future prediction (not video) → SONIC control; single model does 11 household tasks at 81.8% vs 44.5% best baseline; ships the 40 h ω-HOME dataset |
+| 2025-11 → 2026-05 | **[[Stellar VLA (continual skill knowledge)\|Review-Stellar-VLA]]** | [2511.18085](https://arxiv.org/abs/2511.18085) | Continual imitation learning for a fixed-size ~1B VLA with 1% replay; Dirichlet-Process self-evolving knowledge space (T-Stellar/TS-Stellar) + knowledge-routed diffusion MoE; SOTA CIL on LIBERO + real dual-arm |
 
 ---
 
