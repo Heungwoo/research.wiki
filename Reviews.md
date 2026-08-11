@@ -51,6 +51,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 *Reviewed ahead of venue publication — see [[Latest Papers|Latest-Papers]].*
 - [[ω-0 (humanoid WAM)|Review-Omega0]] 🆕 — latent-predictive whole-body loco-manipulation
 - [[Stellar VLA (continual learning)|Review-Stellar-VLA]] 🆕 — Dirichlet-Process knowledge space for CIL
+- [[DYNA-2 (WAM, human-video scaling)|Review-Dyna2]] 🆕 — Dyna Robotics' world-action model release *(company claims)*
 
 ## 2. Lab & series programs
 

@@ -58,4 +58,6 @@ Beyond policy training, human video now builds *world models*: [[DreamDojo|ICML-
 - Need maximal volume for a foundation run, tolerate artifacts? → **synthesize** (camp 3), and budget for curation.
 - All camps agree on one thing: *quality-tracked egocentric video with hand-pose annotation* is the substrate — collect that regardless.
 
+> **Industry watch (Aug 2026):** [[DYNA-2|Review-Dyna2]] pushes the synthesis-free *human-only pre-training* extreme — Dyna Robotics claims a WAM trained on ~1M h of human egocentric video with **no robot data in pre-training** and a smooth 1k→1M h scaling law. Company-reported, no technical paper; see the caveat on its page.
+
 ← Back to [[Home]] · [[Reviews]]
