@@ -91,6 +91,36 @@ The five sub-patterns reflect progressively more aggressive claims about how muc
 
 §5 Category E expands each sub-pattern with pros/cons and when to pick.
 
+### 4.2b World-model × VLA hybrids — the 2026 frontier
+
+E1–E5 each place a *single* world model at one point in the lifecycle. The frontier NVIDIA's WAM blog names (see [[NVIDIA WAM thesis|Review-NVIDIA-WAM-Cosmos3]] §2.6) is the **WAM+VLA hybrid**: fuse a world model and a VLA in *one* model because neither pure form closes the language→action grounding gap alone. Its canonical shape is a **three-tower Mixture-of-Transformers** — an understanding/VLM tower, a video-generation tower, and an action-expert tower, each with specialized weights, exchanging through **shared self-attention**. Two *orthogonal* axes organize the space:
+
+**Axis 1 — fusion style (how tightly the WM and VLA are joined).**
+
+| Style | How the WM fuses with the VLA | Detailed examples |
+|---|---|---|
+| **Modular / bolted-on** | a separate WM conditions a distinct action expert at test time | **[[π0.7\|PI-pi07]]** — BAGEL turns subtask text into subgoal *images*; the action expert executes on `obs + subgoal`. **Cortex 2.0** (Sereact) — WM generates candidate future trajectories in visual latent space, **scores them for progress / risk / efficiency**, then conditions execution (foresight planning). |
+| **Unified / single model** | one pretraining, per-modality towers fused from inception | **MOTUS** (unified latent-action WAM); **[[BagelVLA\|RSS-2026-BagelVLA]]** (interleaved vision-language-action generation); **Being-H0.7** (Play-LMP latent plans + InternVL3.5 understanding + Qwen3 actions + V-JEPA 2.1 encoders on the Being-H0.5 VLA); **[[Cosmos 3\|Review-NVIDIA-WAM-Cosmos3]]** (reasoning-tower + generation-tower MoT, native joint-angle/gripper action output). |
+
+**Axis 2 — where the WM sits at inference (in-path vs co-training).** Orthogonal to fusion style is *whether the video model actually runs at action time*:
+- **In the action path** (= E4): the model generates/consumes future frames to act — strongest prior, but **3–4× latency** ([[DreamZero\|Review-DreamZero]], [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]]).
+- **Co-training, dropped at inference → reactive** (the *lean* hybrid): a full video-generation stream is trained jointly but **not run at inference**, so the policy stays real-time. **[[DYNA-2\|Review-Dyna2]]** is a two-tower MoT (video + action) whose action head **never sees the video latent** and drops the video tower at inference — NVIDIA's three-tower hybrid *minus the VLM tower*. **[[ω-0\|Review-Omega0]]** does the same with *latent* (reconstruction-free) futures instead of pixels.
+
+```mermaid
+flowchart LR
+  IN[obs · language] --> U[Understanding / VLM tower<br/>grounding, reasoning]
+  IN --> V[Video-generation tower<br/>imagine future frames/latents]
+  U -. shared self-attention .- V
+  U --> A[Action-expert tower]
+  V -. shared self-attention .- A
+  A ==> OUT[action]
+  V -. kept in-path E4 — or dropped reactive .-> A
+  classDef opt fill:#eef,stroke:#88a;
+  class V opt
+```
+
+**Synthesis.** DYNA-2, Cosmos 3, and Being-H0.7 all converge on a **Mixture-of-Transformers**; the live design choices are now (i) *how many towers* (VLM? video? action?) and (ii) *which towers run at inference*. NVIDIA frames the endpoint two ways — **bolted-on** (π0.7, Cortex 2.0) vs **unified** (Cosmos 3, Being-H0.7) — while the reactive corner (DYNA-2, ω-0) shows a WM tower can be *training-only*, buying the world prior without E4's latency. Full model-side treatment: [[Review-World-Models]]; NVIDIA's thesis + Cosmos 3: [[Review-NVIDIA-WAM-Cosmos3]].
+
 ### 4.3 Hierarchical / dual-system pattern
 
 **Dual-system flow:** the observation feeds both a slow **System 2** (VLM, reasoning) and a fast **System 1** (small continuous action expert, ~50 Hz). System 2 passes a *subtask text / latent* down to System 1, which also reads the raw observation and emits actions at ~50 Hz. *π0.7 / GR00T N1 / HiMoE-VLA all instantiate this.*
@@ -138,6 +168,7 @@ The five sub-patterns reflect progressively more aggressive claims about how muc
 8. **"Zero modification" and efficiency backlash.** **VLA-0**, **SmolVLA**, **RoboMamba**, **FLOWER**, **NORA**, **Lite VLA** argue the field has overbuilt. Expect a 2026 shakeout where simple strong baselines displace many custom-head recipes.
 
 9. **Hybrid AR + diffusion emerges.** **[[HybridVLA|ICLR-2026-HybridVLA]]** (+14–19% over SOTA — confirmed at ICLR 2026), **AR-VLA**, **MMaDA-VLA**, **[[OneTwoVLA|ICLR-2026-OneTwoVLA]]** (adaptive AR-vs-reasoning switching) suggest the pure "AR vs diffusion" framing is ending — the winning recipe may combine both.
+10. **WAM+VLA hybrids converge on Mixture-of-Transformers (§4.2b).** NVIDIA's WAM blog predicts the next generation is **WAM+VLA hybrids** — a three-tower MoT (VLM + video-gen + action expert, shared self-attention) — as **bolted-on** ([[π0.7|PI-pi07]] BAGEL subgoal images, Cortex 2.0 foresight scoring) or **unified** ([[Cosmos 3|Review-NVIDIA-WAM-Cosmos3]], Being-H0.7, [[BagelVLA|RSS-2026-BagelVLA]], MOTUS). Meanwhile the **reactive** corner ([[DYNA-2|Review-Dyna2]], [[ω-0|Review-Omega0]]) keeps a video tower training-only and drops it at inference — the world prior without E4's 3–4× latency.
 
 ### ICRA 2026 developments
 
@@ -163,7 +194,9 @@ Third, **sensor grounding is ICRA's single largest cluster**, and its dominant t
 
 5. **Does reasoning CoT generalize, or does it just memorize traces?** ECoT, MolmoAct, VLA-R1, ACoT-VLA, Vlaser all report gains, but evaluations are on similar train/test distributions. Whether reasoning traces deliver real OOD generalization vs. just chain-lengthening is unresolved.
 
-6. **Is the 13-category taxonomy stable, or will VAMs + hybrid AR+diffusion collapse several categories into one?** If mimic-video / Genie-Envisioner's thesis holds (video backbones replace VLMs — E4) and HybridVLA's thesis holds (AR + diffusion unify — K), 2027 might reduce to 6–7 architectural families, not 13.
+6. **Is the 13-category taxonomy stable, or will VAMs + hybrid AR+diffusion collapse several categories into one?** If mimic-video / Genie-Envisioner's thesis holds (video backbones replace VLMs — E4) and HybridVLA's thesis holds (AR + diffusion unify — K), 2027 might reduce to 6–7 architectural families, not 13. A third pressure: **WAM+VLA hybrids (§4.2b)** may fold E entirely into F (dual-system) — a three-tower MoT is a dual-system stack with a video tower added.
+
+6b. **In a WAM+VLA hybrid, must the video tower run at inference?** DreamZero/Cosmos-Policy keep it in the action path (E4, 3–4× latency); [[DYNA-2|Review-Dyna2]] and [[ω-0|Review-Omega0]] drop it (co-training only → reactive) and still claim the world-prior benefit. Whether a training-only WM tower matches an in-path one at equal data is unablated — the central open question for the lean-hybrid bet.
 
 7. **Does E1 (auxiliary world-model loss) actually improve the action head, or only the representation?** Cosmos Policy, Vid2World, and Geometry-aware 4D Video all show better video-generation metrics but the *direct* benefit to action prediction (vs. extra regularization on shared features) hasn't been cleanly ablated. Without that ablation, E1 is empirically beneficial but theoretically unclear.
 
