@@ -63,6 +63,8 @@ flowchart LR
 - *Phase 3 — Specializing for the Target Robot:* fine-tune on target-robot data.
 - *Data pyramid* (quantity ↓, quality ↑): web data → egocentric human video → synthetic → task-agnostic → multi-robot trajectories → target-robot task data.
 
+![Motus's six-layer data pyramid — from a broad, abundant base (Web Data → Egocentric Human Videos → Synthetic → Task-Agnostic) up to scarce, high-quality tips (Multi-Robot → Target-Robot Task Trajectory Data) (data-pyramid figure from arXiv 2512.13030, © the authors)](assets/motus_fig_datapyramid.png)
+
 ---
 
 ## 4. Results (paper-reported)
