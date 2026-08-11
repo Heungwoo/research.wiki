@@ -28,6 +28,8 @@ One of the concrete instances of the **WAM+VLA hybrid** NVIDIA's blog predicts (
 
 ## 3. Architecture
 
+![Motus architecture — three experts (Video Gen. Model · Action Expert · Understanding Expert) coupled by a shared "Tri-modal Joint Attention", each with its own AdaLN/LayerNorm + QKV + FFN; video/action encoders & decoders on the outside, a frozen pre-trained VLM feeding the understanding expert (architecture figure from arXiv 2512.13030, © the authors)](assets/motus_fig_arch.png)
+
 **Mixture-of-Transformers, four towers, one scheduler.** Each modality is a specialized expert; the **UniDiffuser-style scheduler** sets per-modality noise levels so the *same* weights realize different models:
 
 ```mermaid

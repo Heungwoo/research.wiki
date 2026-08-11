@@ -243,7 +243,7 @@
 
 | | Most-used entries |
 |---|---|
-| **Topic reviews** | [[VLA Architectures\|Review-VLA-Architecture]] · [[VLM↔Action\|Review-VLM-Action-Connection]] · [[RL for VLA\|RL]] · [[World Models\|Review-World-Models]] · [[Dexterous\|Review-Dexterous-Manipulation]] · [[Tactile\|Review-Tactile-VLA]] · [[Cross-Embodiment\|Review-Cross-Embodiment]] · [[Humanoid\|Review-Humanoid-VLA]] · [[Memory\|Review-VLA-Memory]] |
+| **Topic reviews** | [[VLA Architectures\|Review-VLA-Architecture]] · [[VLA Hybrid Architectures\|Review-VLA-Hybrid-Architectures]] 🆕 · [[VLM↔Action\|Review-VLM-Action-Connection]] · [[RL for VLA\|RL]] · [[World Models\|Review-World-Models]] · [[Dexterous\|Review-Dexterous-Manipulation]] · [[Tactile\|Review-Tactile-VLA]] · [[Cross-Embodiment\|Review-Cross-Embodiment]] · [[Humanoid\|Review-Humanoid-VLA]] · [[Memory\|Review-VLA-Memory]] |
 | **Lab programs** | [[π series\|pi-series-evolution]] · [[GR00T N1→N1.7\|Review-GR00T-Series]] · [[Qwen VLA program\|Review-Qwen-Team-VLA]] · [[Ψ₀\|Review-Psi0]] · [[DreamZero\|Review-DreamZero]] 🆕 |
 | **ML foundations** | [[ML hub\|ML]] · [[Attention Variants\|ML-Attention]] · [[Normalization\|ML-Normalization]] |
 

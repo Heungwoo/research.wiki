@@ -27,6 +27,8 @@ Family: [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] · [[BagelV
 
 ## 3. Architecture
 
+![BAGEL's Mixture-of-Transformer-Experts — an Understanding expert (Next-Token Prediction) and a Generation expert (Velocity Prediction), each with its own QKV + FFN but sharing one "Multi-modal Self-Attention"; separate Text Tokenizer + Und Encoder (semantic) and Gen Encoder (pixel/VAE) feed the two experts (architecture figure from arXiv 2505.14683, © the authors)](assets/bagel_fig_arch.png)
+
 ```mermaid
 flowchart LR
   subgraph ENC[Dual visual encoders]

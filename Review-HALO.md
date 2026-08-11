@@ -27,6 +27,8 @@ Part of the WAM+VLA hybrid family: [[VLA Hybrid Architectures|Review-VLA-Hybrid-
 
 ## 3. Architecture
 
+![HALO's unified Mixture-of-Transformers — three experts (Multimodal Understanding · Visual Generation · Action Prediction) with independent parameters sharing one self-attention (Figure 1 from Shou et al., 2026, © the authors)](assets/HALO_fig1_arch.png)
+
 ```mermaid
 flowchart LR
   L[instruction + obs history] --> U[Understanding expert · AR<br/>Qwen2.5-1.5B · ViT+SigLIP2/NaViT]
@@ -47,6 +49,8 @@ flowchart LR
 **Training — two stages.**
 - *Stage 1 — Versatile Pre-training* (90k steps): VQA (LLaVA-NeXT-779k, CE) + Visual Generation (OXE + SSv2 video, flow-MSE) + Action (OXE, L₁). Loss `L = 0.25·L_CE + 0.5·L_MSE + L_L1`.
 - *Stage 2 — EM-CoT-Augmented Fine-tuning* (110k sim / 80k real): an **automated 3-phase EM-CoT pipeline** — (1) low-level actions → motion primitives by rule-matching, (2) **Qwen3-VL** adds dense textual reasoning + subtask decomposition, (3) each subtask's **terminal frame = visual subgoal**. Corpus: 2,500 sim demos + 320 real demos, co-trained with general VQA to prevent forgetting. Loss `L = L_r + L_ô + L_a`.
+
+![HALO's automated EM-CoT data pipeline — low-level actions → motion primitives (rule-based), VLM-augmented dense textual reasoning, and terminal-frame visual subgoals (Figure 2 from Shou et al., 2026, © the authors)](assets/HALO_fig2_pipeline.png)
 
 ---
 
