@@ -46,6 +46,12 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 
 ---
 
+## 1b. Latest-paper reviews (preprints)
+
+*Reviewed ahead of venue publication — see [[Latest Papers|Latest-Papers]].*
+- [[ω-0 (humanoid WAM)|Review-Omega0]] 🆕 — latent-predictive whole-body loco-manipulation
+- [[Stellar VLA (continual learning)|Review-Stellar-VLA]] 🆕 — Dirichlet-Process knowledge space for CIL
+
 ## 2. Lab & series programs
 
 - [[π Series Evolution|pi-series-evolution]] — π0 → π0.5 → π0.6 → π*0.6/RECAP → π0.7; companion baselines: [[π0.6|PI-pi06]] · [[π0.7|PI-pi07]] · [[π*0.6 + RECAP|PI-RECAP]]; long-forms: [[π0.6|Review-pi06]] · [[π0.7|Review-pi07]]

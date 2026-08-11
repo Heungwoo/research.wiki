@@ -3,6 +3,7 @@
 - [[Home]]
 - 🆕 [[Changelog]]
 - 🕸️ [[Knowledge Graph|Knowledge-Graph]]
+- 🆕 [[Latest Papers|Latest-Papers]]
 
 ### 📖 Reviews
 - **[[All in-depth reviews|Reviews]]** ← full catalog

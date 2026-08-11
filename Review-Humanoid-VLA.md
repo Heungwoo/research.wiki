@@ -239,4 +239,6 @@ RSS 2026 was humanoid loco-manipulation's coming-out: [[Ψ₀|Review-Psi0]] (ope
 - Payload and hand-DoF (Dex3-1-class) cap difficulty; precision insertion unsolved.
 - No humanoid OOD protocol or perturbation suite; intervention-assisted scoring is the norm.
 
+**Latest (preprint):** [[ω-0|Review-Omega0]] 🆕 — whole-body latent-predictive WAM for *concurrent* loco-manipulation (81.8% on 11 household tasks vs 44.5% ψ-0). See [[Latest Papers|Latest-Papers]].
+
 ← Back to [[Home]]

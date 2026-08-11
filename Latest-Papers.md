@@ -1,0 +1,25 @@
+# 🆕 Latest Papers — preprint tracker
+
+Recent arXiv preprints reviewed **ahead of venue publication**. These are fast-moving, often v1/early-revision works: numbers are quoted from the paper but unreplicated, and venue-of-record is pending. Once a paper is accepted, its page is cross-linked from the venue survey; until then it lives here.
+
+*Distinct from the [[conference surveys|Home]], which cover published/accepted work. Add newest first.*
+
+← Back to [[Home]] · full review catalog: [[Reviews]]
+
+---
+
+## In-depth reviews
+
+| Posted | Paper | arXiv | One-line |
+|---|---|---|---|
+| 2026-08 | **[[ω-0: Latent Predictive World Action Model for Concurrent Humanoid Loco-Manipulation\|Review-Omega0]]** | [2608.06375](https://arxiv.org/abs/2608.06375) | Whole-body humanoid WAM; reconstruction-free *latent* future prediction (not video) → SONIC control; single model does 11 household tasks at 81.8% vs 44.5% best baseline; ships the 40 h ω-HOME dataset |
+| 2025-11 → 2026-05 | **[[Stellar VLA: Continually Evolving Skill Knowledge\|Review-Stellar-VLA]]** | [2511.18085](https://arxiv.org/abs/2511.18085) | Continual imitation learning for a fixed-size ~1B VLA with 1% replay; Dirichlet-Process self-evolving knowledge space (T-Stellar/TS-Stellar) + knowledge-routed diffusion MoE; SOTA CIL on LIBERO + real dual-arm |
+
+---
+
+## Where these connect
+
+- **ω-0** extends [[Humanoid VLA|Review-Humanoid-VLA]] and sits in the [[World Models|Review-World-Models]] WAM taxonomy as the *latent-predictive* corner — a counterpoint to [[DreamZero|Review-DreamZero]]'s pixel-video WAM and to MotionWAM/DiT4DiT.
+- **Stellar VLA** advances the continual-learning thread from [[RL for VLA|RL]] and answers ICML 2026's [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]] with a structured (not just replay-based) recipe.
+
+← Back to [[Home]]

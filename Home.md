@@ -8,7 +8,8 @@
 **New here? Start with one of these:**
 🧭 [[VLA Architectures|Review-VLA-Architecture]] — choose the model family & action decoder · 
 📈 [[π Series Evolution|pi-series-evolution]] — the production-VLA baseline lineage · 
-🏆 [[RSS 2026 Survey|RSS-2026-VLA-Manipulation-Survey]] — the latest venue survey ("the improvement-loop conference") · 
+🏆 [[RSS 2026 Survey|RSS-2026-VLA-Manipulation-Survey]] — the latest venue survey · 
+🆕 [[Latest Papers|Latest-Papers]] — preprint tracker (pre-publication reviews) · 
 🕸️ [[Knowledge Graph|Knowledge-Graph]] — the visual map
 
 ---
@@ -223,7 +224,7 @@
 
 ## 🆕 2. Latest Updates
 
-*Newest first — full history in [[Changelog]].*
+*Newest first — full history in [[Changelog]]. Pre-publication preprint reviews live in [[Latest Papers|Latest-Papers]].*
 
 | Date | Page | What it adds |
 |---|---|---|
