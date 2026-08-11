@@ -18,6 +18,9 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
 - [[Independent Visual Representation|Review-Independent-Visual-Representation]] — when vision is built *outside* the VLM
 - [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] 🆕 — the WAM+VLA convergence; three-expert MoT with vision as a separate tower (Motus · BagelVLA · HALO · BAGEL) + a design guide
+  - [[Motus|Review-MOTUS]] 🆕 — unified scheduled MoT (understanding+video-gen+action, 8B, open)
+  - [[HALO|Review-HALO]] 🆕 — three-expert EM-CoT VLA (think→imagine→act); ablates the vision tower's value
+  - [[BAGEL|Review-BAGEL]] 🆕 — the base multimodal MoT recipe (VAE+ViT dual encoders) robot VLAs inherit
 
 ### Learning & training
 - [[RL for VLA|RL]] — residual · RL-token · outcome-conditioned · world-model RFT (RSS 2026: + advantage conditioning)

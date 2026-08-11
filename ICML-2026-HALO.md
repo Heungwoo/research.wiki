@@ -30,6 +30,8 @@ Evaluated on **RoboTwin 2.0** (50 tasks) against π₀, RDT, and Diffusion Polic
 HALO unifies textual reasoning, visual foresight, and action into a single MoT-based VLA, rather than bolting one reasoning modality onto a policy. The shared-attention three-expert design plus an automated EM-CoT data pipeline lets the model "think in words, imagine in pixels, then act" — yielding both higher success rates and notably better out-of-distribution robustness on a demanding bimanual benchmark.
 
 ## Links
+- **In-depth review:** [[HALO — in-depth|Review-HALO]] (full architecture, EM-CoT equations, ablation analysis, hybrid-family positioning)
+- **Hybrid-family comparison:** [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]]
 - arXiv: [2602.21157](https://arxiv.org/abs/2602.21157)
 - ICML 2026: https://icml.cc/virtual/2026/poster/61922
 

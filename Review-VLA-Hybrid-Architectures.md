@@ -42,8 +42,8 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | **[[Motus\|Review-MOTUS]]** (THU-ML, [2512.13030](https://arxiv.org/abs/2512.13030)) | understanding · **video-generation** · action | full future **video** (scheduler picks the mode) | optional — UniDiffuser scheduler switches it in/out | **8B** (VGM 5.0B · VLM 2.13B · act 641M · und 253M) | ✅ weights+code | RoboTwin 2.0 **88.66%** vs X-VLA 72.80 / π0.5 42.98 |
 | **[[BagelVLA\|RSS-2026-BagelVLA]]** (RSS'26 #83, [2602.09849](https://arxiv.org/abs/2602.09849)) | LLM · **generation** · action | subtask **keyframe** (single image) | **cheap** — Residual Flow Guidance, **1-step** denoise (1.2 s / 48-act chunk, 40–72 Hz) | 7B (Bagel) + 2B action | ✅ (on Bagel) | Calvin ABC-D **4.405** (π0 3.648); RoboTwin 2.0 75.26% clean; real 75.5% |
-| **[[HALO\|ICML-2026-HALO]]** (ICML'26, [2602.21157](https://arxiv.org/abs/2602.21157)) | semantic reasoning · **visual foresight** · action | visual **subgoal** | runs (subgoal) | — | — | **+34.1% over π0** on RoboTwin |
-| **BAGEL** *(base recipe)* (ByteDance-Seed [BAGEL-7B-MoT](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT)) | understanding · **generation** (2) | image (VAE **pixel** + ViT **semantic** dual encoders) | in-path (generation) | 7B active / 14B | ✅ | the multimodal MoT the robot models above inherit |
+| **[[HALO\|Review-HALO]]** (ICML'26, [2602.21157](https://arxiv.org/abs/2602.21157)) | semantic reasoning · **visual foresight** · action | visual **subgoal** | runs (subgoal, in-path) | ~4.5B (3×Qwen2.5-1.5B) | — | RoboTwin 2.0 Easy **80.5%** (π0 46.4, +34.1); Hard 26.4% |
+| **[[BAGEL\|Review-BAGEL]]** *(base recipe)* (ByteDance-Seed, [2505.14683](https://arxiv.org/abs/2505.14683)) | understanding · **generation** (2) | image (VAE **pixel** + ViT **semantic** dual encoders) | in-path (generation) | 7B active / 14B | ✅ | the multimodal MoT the robot models above inherit |
 
 **Structural variants** (not a vision-separate *three*-expert MoT, but the same fusion family — useful contrasts):
 
@@ -115,7 +115,7 @@ flowchart LR
 
 ## 8. Links
 
-- **Core papers:** [[Motus|Review-MOTUS]] ([2512.13030](https://arxiv.org/abs/2512.13030)) · [[BagelVLA|RSS-2026-BagelVLA]] ([2602.09849](https://arxiv.org/abs/2602.09849)) · [[HALO|ICML-2026-HALO]] ([2602.21157](https://arxiv.org/abs/2602.21157)) · BAGEL ([HF](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT))
+- **Core papers (in-depth):** [[Motus|Review-MOTUS]] ([2512.13030](https://arxiv.org/abs/2512.13030)) · [[BagelVLA|RSS-2026-BagelVLA]] ([2602.09849](https://arxiv.org/abs/2602.09849)) · [[HALO|Review-HALO]] ([2602.21157](https://arxiv.org/abs/2602.21157)) · [[BAGEL|Review-BAGEL]] ([2505.14683](https://arxiv.org/abs/2505.14683))
 - **Variants:** [[DYNA-2|Review-Dyna2]] · [[Being-H0.7|Review-Being-H07]] · [[ω-0|Review-Omega0]] · [[Cosmos 3 / NVIDIA WAM|Review-NVIDIA-WAM-Cosmos3]] · [[Cortex 2.0|Review-Cortex2]]
 - **Taxonomy & theory:** [[VLA Architectures §4.2b|Review-VLA-Architecture]] · [[World Models|Review-World-Models]] · [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]]
 - [[Latest Papers|Latest-Papers]] · [[Reviews]]

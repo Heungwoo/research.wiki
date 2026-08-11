@@ -30,6 +30,21 @@ One of the concrete instances of the **WAM+VLA hybrid** NVIDIA's blog predicts (
 
 **Mixture-of-Transformers, four towers, one scheduler.** Each modality is a specialized expert; the **UniDiffuser-style scheduler** sets per-modality noise levels so the *same* weights realize different models:
 
+```mermaid
+flowchart LR
+  IN[obs · language] --> UND[Understanding expert · 253M]
+  IN --> VGM[Video-generation expert · 5.0B]
+  IN --> ACT[Action expert · 641M]
+  VLM[VLM · 2.13B] --- UND
+  UND <-. shared self-attention .-> VGM
+  VGM <-. shared self-attention .-> ACT
+  UND <-. shared self-attention .-> ACT
+  SCHED[UniDiffuser scheduler<br/>sets per-modality noise level] -. selects mode .-> VGM
+  SCHED -. selects mode .-> ACT
+  ACT ==> OUT[action]
+```
+
+
 | Scheduler mode | What is conditioned on what | Equivalent model |
 |---|---|---|
 | clean obs → predict future frames | video from observation | **world model** |
