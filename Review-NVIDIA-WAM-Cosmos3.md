@@ -50,7 +50,7 @@ flowchart TB
 | Method | Idea | Example |
 |---|---|---|
 | **Action-as-token** | actions are a new modality alongside video tokens | many WAMs |
-| **Action-as-image** | encode action / proprioception / value as **synthetic latent frames** | [[Cosmos Policy|ICLR-2026-Cosmos-Policy]] |
+| **Action-as-image** | encode action / proprioception / value as **synthetic latent frames** | [[Cosmos Policy\|ICLR-2026-Cosmos-Policy]] |
 | **Latent plans / actions** | compress behaviour into learned latent abstractions | latent-action WAMs |
 
 ### 2.4 NVIDIA's headline datapoint — DreamZero on RoboArena
@@ -90,7 +90,7 @@ The blog's forward-looking conclusion — *"the likely next generation of robot 
 | Stage | Model | Role |
 |---|---|---|
 | **Imagine** | **Cosmos / Cosmos-Predict** ([2501.03575](https://arxiv.org/abs/2501.03575)) | web-scale video world model — pure future-frame prediction |
-| **Fine-tune to act** | **[[Cosmos Policy|ICLR-2026-Cosmos-Policy]]** (Cosmos-Predict2-2B, [2601.16163](https://arxiv.org/abs/2601.16163)) | action-as-latent-frame WAM; **185-trajectory** data efficiency; a top performer in [[Review-WAM-vs-VLA-Robustness]] |
+| **Fine-tune to act** | **[[Cosmos Policy\|ICLR-2026-Cosmos-Policy]]** (Cosmos-Predict2-2B, [2601.16163](https://arxiv.org/abs/2601.16163)) | action-as-latent-frame WAM; **185-trajectory** data efficiency; a top performer in [[Review-WAM-vs-VLA-Robustness]] |
 | **Unify reason + imagine + act** | **Cosmos 3** (Jun 1 2026) | single **MoT omnimodel** — §3.2 onward |
 
 ### 3.2 Architecture — reason *before* you generate

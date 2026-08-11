@@ -343,7 +343,7 @@ Submitted as `Lira_generalist`; joint control; 30 tasks / 4 embodiments (ARX5, A
 | Method | SR | Process score |
 |---|---|---|
 | **Qwen-RobotManip** | **45** | **59.83** |
-| [[DM0|CVPR-2026-DM0]]_generalist | 37 | 48.43 |
+| [[DM0\|CVPR-2026-DM0]]_generalist | 37 | 48.43 |
 | π0.5_generalist | 17.67 | 31.27 |
 | GR00T-MULTI | 15.33 | 32.29 |
 | π0_generalist | 9 | 20.22 |
@@ -439,7 +439,7 @@ Direct points of tension worth tracking:
 | Action space | Camera-frame delta EEF (+ abs joint mode) | Robot-frame continuous | Embodiment-projected continuous | Robot-frame continuous |
 | Camera geometry in the policy | **CaPE in attention (q,k,v,out) + intrinsics tokens** | No | No | No |
 | Data thesis | Open + H2R synthesis (65% synthetic) | In-house-heavy + web co-training | Data pyramid incl. ~20k h ego (EgoScale) | 523 h target + OXE + ego |
-| Anti-forgetting | 9:1 dual-stream co-training | Co-training + [[KI|NeurIPS-2025-Knowledge-Insulation]] | Partial-layer tuning | Frozen backbone + VL stream |
+| Anti-forgetting | 9:1 dual-stream co-training | Co-training + [[KI\|NeurIPS-2025-Knowledge-Insulation]] | Partial-layer tuning | Frozen backbone + VL stream |
 | In-context adaptation | **Yes (execution-history conditioning)** | No | No | No |
 | New benchmarks shipped | RoboTwin-IF, RoboTwin-XE | No | No | No |
 

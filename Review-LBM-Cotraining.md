@@ -521,9 +521,9 @@ From folklore to measurement: this page's ICLR 2026 study → [[the RSS 2026 89-
 | VL co-training improves OOD generalization & language following | **Confirmed, 3 labs** | LBM ×2; Qwen-RobotManip (+8.2 pp RT-C2R Hard); RSS study |
 | Cross-embodiment robot data transfers | **Confirmed** (conditional on aligned action space — [[Review-Cross-Embodiment]]) | RSS study; RobotManip scaling ablation |
 | Effective modalities combine **cumulatively** | Confirmed | RSS study |
-| Human video helps as a modality | Confirmed (gripper-scale, diversity-thresholded) | RSS study; [[H2R Emergence|RSS-2026-Human2Robot-Emergence]] |
+| Human video helps as a modality | Confirmed (gripper-scale, diversity-thresholded) | RSS study; [[H2R Emergence\|RSS-2026-Human2Robot-Emergence]] |
 | Discrete *robot*-action tokens as auxiliary signal | **No significant benefit — 3× replicated** | LBM ×2 + Qwen omission |
-| Discrete ***latent*-action tokens as VLM supervision** | **Effective** — refines the scope of the row above | [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]] (ICML 2026 Oral): systematic comparison finds direct VLM supervision with discrete latent action tokens wins |
+| Discrete ***latent*-action tokens as VLM supervision** | **Effective** — refines the scope of the row above | [[From Pixels to Tokens\|ICML-2026-From-Pixels-to-Tokens]] (ICML 2026 Oral): systematic comparison finds direct VLM supervision with discrete latent action tokens wins |
 | *Sequential* embodied-VQA fine-tuning | **Harmful** — co-training must be *joint* | VLM4VLA (all 7 auxiliary tasks negative) |
 
 ### ⚠️ Limitations & open problems

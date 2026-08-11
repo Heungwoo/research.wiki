@@ -50,11 +50,11 @@ The largest cluster. A 2D VLA borrows or builds a 3D-aware signal so it can reas
 
 | Paper | Venue | Independent rep | How built | Injection | Headline |
 |---|---|---|---|---|---|
-| **[[Spatial Forcing|ICLR-2026-Spatial-Forcing]]** | ICLR 2026 (OR euMVC1DO4k) | per-pixel spatial features of a **frozen VGGT** 3D model | cosine **alignment loss** between VLA tokens and VGGT features | **train-time aux loss only**; inference unchanged | LIBERO **98.5%**; **3.8× faster** train, **5.9× more data-efficient** |
-| **[[FALCON|ICLR-2026-Spatial-to-Actions]]** | ICLR 2026 (OR fzmittHfq3) | **Embodied Spatial Model** (~1B, VGGT-style) spatial tokens | separate ESM encoder w/ depth/pose/pointmap supervision | spatial tokens **added to the VLM action token** → action head | CALVIN ABC→D **4.40**; real **+25.6** vs SpatialVLA |
-| **[[Any3D-VLA|ICML-2026-Any3D-VLA]]** | ICML 2026 ([2602.00807](https://arxiv.org/abs/2602.00807)) | **point clouds** from sim + sensor + model-estimated depth | pre-trained point encoder; hybrid 3-source training | 3D embeddings **fused with 2D patches** into the VLA | zero-shot real **62.5%** (**+29.2**) |
-| **[[ST4VLA / SP-VLA|ICLR-2026-Spatially-Guided]]** | ICLR 2026 (OR eKhOrQWAVJ) | spatial-grounding pretraining + a **DiT actor with its own DINOv2** | 3M-sample spatial QA pretrain; querying transformer (0.5 gradient decay) | dual-system: VLM planner → DiT actor's visual encoder | SimplerEnv **84.6%** (vs SpatialVLA 75.1) |
-| **[[PA3FF|ICLR-2026-PA3FF]]** *(not a VLA)* | ICLR 2026 (OR qXfRXfAHOK) | **part-aware dense 3D feature field** (Sonata/PTv3 + contrastive) | self-sup + part/semantic contrastive refinement | frozen 3D field → **diffusion policy** (PADP) | PartInstruct **+9.4** vs GenDP; real unseen **53.75%** |
+| **[[Spatial Forcing\|ICLR-2026-Spatial-Forcing]]** | ICLR 2026 (OR euMVC1DO4k) | per-pixel spatial features of a **frozen VGGT** 3D model | cosine **alignment loss** between VLA tokens and VGGT features | **train-time aux loss only**; inference unchanged | LIBERO **98.5%**; **3.8× faster** train, **5.9× more data-efficient** |
+| **[[FALCON\|ICLR-2026-Spatial-to-Actions]]** | ICLR 2026 (OR fzmittHfq3) | **Embodied Spatial Model** (~1B, VGGT-style) spatial tokens | separate ESM encoder w/ depth/pose/pointmap supervision | spatial tokens **added to the VLM action token** → action head | CALVIN ABC→D **4.40**; real **+25.6** vs SpatialVLA |
+| **[[Any3D-VLA\|ICML-2026-Any3D-VLA]]** | ICML 2026 ([2602.00807](https://arxiv.org/abs/2602.00807)) | **point clouds** from sim + sensor + model-estimated depth | pre-trained point encoder; hybrid 3-source training | 3D embeddings **fused with 2D patches** into the VLA | zero-shot real **62.5%** (**+29.2**) |
+| **[[ST4VLA / SP-VLA\|ICLR-2026-Spatially-Guided]]** | ICLR 2026 (OR eKhOrQWAVJ) | spatial-grounding pretraining + a **DiT actor with its own DINOv2** | 3M-sample spatial QA pretrain; querying transformer (0.5 gradient decay) | dual-system: VLM planner → DiT actor's visual encoder | SimplerEnv **84.6%** (vs SpatialVLA 75.1) |
+| **[[PA3FF\|ICLR-2026-PA3FF]]** *(not a VLA)* | ICLR 2026 (OR qXfRXfAHOK) | **part-aware dense 3D feature field** (Sonata/PTv3 + contrastive) | self-sup + part/semantic contrastive refinement | frozen 3D field → **diffusion policy** (PADP) | PartInstruct **+9.4** vs GenDP; real unseen **53.75%** |
 
 Adjacent non-VLM exemplars (build vision fully separately): **[[EquAct|ICLR-2026-EquAct]]** (SE(3)-equivariant point-cloud transformer, [2505.21351](https://arxiv.org/abs/2505.21351)), **[[Cortical Policy|ICLR-2026-Cortical-Policy]]** (dual-stream VGGT-keypoint + gaze, RVT-2 lineage), **[[GeoMoLa|ICML-2026-GeoMoLa]]** (geometry-aware motion latents from 4D point-cloud prediction). These show the *pure* form of the idea — vision is its own geometric module, the VLM is absent.
 
@@ -68,11 +68,11 @@ Here the independent representation is a *forward* signal — predict the future
 |---|---|---|---|---|
 | **V-JEPA 2 / 2-AC** | [2506.09985](https://arxiv.org/abs/2506.09985) | future **latent embeddings** (frozen feature space) | plan by latent goal-matching | zero-shot Franka pick-place on <62 h robot data |
 | **DINO-WM** | [2411.04983](https://arxiv.org/abs/2411.04983) | future **DINOv2 patch features** | trajectory optimization in DINO space | zero-shot planning |
-| **[[DreamVLA|NeurIPS-2025-DreamVLA]]** | NeurIPS 2025 | structured cues: **dynamic mask + depth + DINOv2/SAM** | aux forecast heads → inverse-dynamics → diffusion head | real Franka **76.7%**; CALVIN **4.44** |
-| **[[ViPRA|ICLR-2026-ViPRA]]** | ICLR 2026 | **latent actions** (DINOv2 spatio-temporal VQ) + future frame | latent actions are the policy interface; frame-pred is pretrain-only | **+16.7** over LAPA on SIMPLER |
-| **[[CoWVLA|CVPR-2026-CoWVLA]]** | CVPR 2026 ([2603.03195](https://arxiv.org/abs/2603.03195)) | **motion-latent chain** (VidTwin video-VAE) + terminal latent | terminal latent = **subgoal** for the policy | LIBERO **95.6%** |
-| **[[MoLA|ICML-2026-From-Imagined-Futures-to-Executable]]** | ICML 2026 ([2605.12167](https://arxiv.org/abs/2605.12167)) | **mixture of latent actions** from semantic/depth/flow IDMs | one-step video diffusion → latent mixture → diffusion head | CALVIN **4.55**; real UR5e **73.0%** |
-| **[[Geometry-4D-Video|ICLR-2026-Geometry-4D-Video]]** | ICLR 2026 | joint **RGB + pointmap** latent video (cross-view 3D) | generated 4D video → pose → IK (geometry-first) | novel-view **0.64** vs DP3 0.25 |
+| **[[DreamVLA\|NeurIPS-2025-DreamVLA]]** | NeurIPS 2025 | structured cues: **dynamic mask + depth + DINOv2/SAM** | aux forecast heads → inverse-dynamics → diffusion head | real Franka **76.7%**; CALVIN **4.44** |
+| **[[ViPRA\|ICLR-2026-ViPRA]]** | ICLR 2026 | **latent actions** (DINOv2 spatio-temporal VQ) + future frame | latent actions are the policy interface; frame-pred is pretrain-only | **+16.7** over LAPA on SIMPLER |
+| **[[CoWVLA\|CVPR-2026-CoWVLA]]** | CVPR 2026 ([2603.03195](https://arxiv.org/abs/2603.03195)) | **motion-latent chain** (VidTwin video-VAE) + terminal latent | terminal latent = **subgoal** for the policy | LIBERO **95.6%** |
+| **[[MoLA\|ICML-2026-From-Imagined-Futures-to-Executable]]** | ICML 2026 ([2605.12167](https://arxiv.org/abs/2605.12167)) | **mixture of latent actions** from semantic/depth/flow IDMs | one-step video diffusion → latent mixture → diffusion head | CALVIN **4.55**; real UR5e **73.0%** |
+| **[[Geometry-4D-Video\|ICLR-2026-Geometry-4D-Video]]** | ICLR 2026 | joint **RGB + pointmap** latent video (cross-view 3D) | generated 4D video → pose → IK (geometry-first) | novel-view **0.64** vs DP3 0.25 |
 | **VLA-JEPA** | hybrid (see [[Review-WAM-vs-VLA-Robustness]]) | **future-state** predictive-encoder alignment on Qwen3-VL-2B | aux loss on the VLM backbone | LIBERO-Plus **77.9%** (between VLA & WAM) |
 
 **Key finding:** the recurring justification is *"pixels waste capacity"* — predicting RGB spends model budget on appearance/background irrelevant to control, and destabilizes long rollouts. Predicting a **latent** (DINO features, motion latents, pointmaps) is cheaper, more data-efficient, and (V-JEPA/DINO-WM) enables *zero-shot* planning. The cost: latent reps are opaque and weaker on fine-grained contact.
@@ -83,8 +83,8 @@ A VLA is largely Markovian; these add a **separate visual memory** of past frame
 
 | Paper | Venue | Independent rep | Injection | Headline |
 |---|---|---|---|---|
-| **[[RoboMME|Review-RoboMME]]** (perceptual memory) | ICML 2026 Oral ([2603.04639](https://arxiv.org/abs/2603.04639)) | past-frame **SigLIP visual tokens** (FrameSamp) | **AdaLN modulation of the *action expert* only**; VLM untouched | FrameSamp+Modul **44.51%** (vs no-mem 17.93%) |
-| **[[MemoryVLA|ICLR-2026-MemoryVLA]]** | ICLR 2026 ([2508.19236](https://arxiv.org/abs/2508.19236)) | **perceptual + cognitive memory banks** (256 visual tokens + 1 latent/step) | separate retrieval + gated fusion → **DiT action head** | real 12-task **84.0%**; long-horizon **+26** |
+| **[[RoboMME\|Review-RoboMME]]** (perceptual memory) | ICML 2026 Oral ([2603.04639](https://arxiv.org/abs/2603.04639)) | past-frame **SigLIP visual tokens** (FrameSamp) | **AdaLN modulation of the *action expert* only**; VLM untouched | FrameSamp+Modul **44.51%** (vs no-mem 17.93%) |
+| **[[MemoryVLA\|ICLR-2026-MemoryVLA]]** | ICLR 2026 ([2508.19236](https://arxiv.org/abs/2508.19236)) | **perceptual + cognitive memory banks** (256 visual tokens + 1 latent/step) | separate retrieval + gated fusion → **DiT action head** | real 12-task **84.0%**; long-horizon **+26** |
 
 **Key finding (and the link to JEPA the user noted):** both keep a visual representation *separate from the VLM token stream* and feed it to the **action side**. RoboMME's perceptual memory is a *backward* (retain-the-past) latent visual stream injected by AdaLN — structurally a "second visual representation," but **not** JEPA: it has no predictive objective. P-cluster latents are the *forward* (predict-the-future) mirror image. Stacking both = a policy conditioned on a past-memory latent **and** a future-prediction latent, neither touching the VLM. (See [[Review-RoboMME]] §3.4 for the AdaLN mechanism.)
 
@@ -94,10 +94,10 @@ The oldest thread: don't trust a single language-aligned encoder; add a self-sup
 
 | Paper | Venue | Independent rep | Injection | Headline |
 |---|---|---|---|---|
-| **[[OpenVLA|CoRL-2024-OpenVLA]]** *(seed)* | CoRL 2024 ([2406.09246](https://arxiv.org/abs/2406.09246)) | **DINOv2 (spatial) + SigLIP (semantic)** dual encoder | concatenated **pre-LLM** (one VLM, not a separate pathway) | beats RT-2-X (55B) by **+16.5** at 7B |
-| **[[VER|ICLR-2026-VER]]** | ICLR 2026 | **Vision Expert Library** distilled from DINOv2+CLIP+ViT, MoE-routed | dedicated vision encoder → any policy head (no VLM) | 11-task **74.7%** (vs Theia 67.1) |
-| **[[PixelVLA|ICLR-2026-PixelVLA]]** | ICLR 2026 ([2511.01571](https://arxiv.org/abs/2511.01571)) | **multiscale pixel-aware + SAM visual-prompt** encoders | added to a **frozen** OpenVLA via adapters | SimplerEnv **61.4%** (vs OpenVLA 32.7); **1.5%** of its train cost |
-| **[[XR-1|ICLR-2026-XR-1]]** | ICLR 2026 Oral | **Unified Vision-Motion Codes** (dual-branch VQ-VAE codebook) | shared discrete codebook as embodiment-free interface | UR-5e **~72%** (vs π0.5 ~62); >14k rollouts |
+| **[[OpenVLA\|CoRL-2024-OpenVLA]]** *(seed)* | CoRL 2024 ([2406.09246](https://arxiv.org/abs/2406.09246)) | **DINOv2 (spatial) + SigLIP (semantic)** dual encoder | concatenated **pre-LLM** (one VLM, not a separate pathway) | beats RT-2-X (55B) by **+16.5** at 7B |
+| **[[VER\|ICLR-2026-VER]]** | ICLR 2026 | **Vision Expert Library** distilled from DINOv2+CLIP+ViT, MoE-routed | dedicated vision encoder → any policy head (no VLM) | 11-task **74.7%** (vs Theia 67.1) |
+| **[[PixelVLA\|ICLR-2026-PixelVLA]]** | ICLR 2026 ([2511.01571](https://arxiv.org/abs/2511.01571)) | **multiscale pixel-aware + SAM visual-prompt** encoders | added to a **frozen** OpenVLA via adapters | SimplerEnv **61.4%** (vs OpenVLA 32.7); **1.5%** of its train cost |
+| **[[XR-1\|ICLR-2026-XR-1]]** | ICLR 2026 Oral | **Unified Vision-Motion Codes** (dual-branch VQ-VAE codebook) | shared discrete codebook as embodiment-free interface | UR-5e **~72%** (vs π0.5 ~62); >14k rollouts |
 
 **Key finding:** OpenVLA's DINOv2+SigLIP pairing is the *seed* of the whole thesis — "where" (DINO, spatial/self-supervised) + "what" (SigLIP, semantic) — but it still fuses *pre-LLM* into one VLM. VER and XR-1 push it further: a vision representation with its own training objective (distillation / vision-motion VQ) that is **architecturally independent** of the language model.
 
@@ -172,7 +172,7 @@ The trade is monotonic: **higher rungs gain more control-specific structure but 
 | Action-align the VLM ViT (end-to-end grads or FAST-token FT) | Cheapest, best-evidenced; implicitly what flagships now do | Recipe not standardized |
 | Bolt-on metric 3D / stereo / camera-geometry encodings | Real spatial-OOD gains | Calibration + pipeline complexity |
 | Swap toward dynamics encoders (DINO-latent, video) | Physics priors without pixel modeling | Overlaps the VAM bet; loses VLM semantics |
-| ICML 2026 additions — 3D/motion-structured inputs | [[Any3D-VLA|ICML-2026-Any3D-VLA]] mixes sim/sensor/estimated point clouds for domain-agnostic 3D; [[GeoMoLa|ICML-2026-GeoMoLa]] learns motion latents from point-cloud *evolution* (4D) rather than appearance; [[Fourier features|ICML-2026-Fourier-Features-Let-Agents-Learn]] beat spectral bias for high-precision IL; [[RS-CL|ICML-2026-Contrastive-Representation-Regularization-for-Vision-Language-Action]] aligns features to proprioception (45.0→58.3% real) | Each targets one failure mode; no unified recipe |
+| ICML 2026 additions — 3D/motion-structured inputs | [[Any3D-VLA\|ICML-2026-Any3D-VLA]] mixes sim/sensor/estimated point clouds for domain-agnostic 3D; [[GeoMoLa\|ICML-2026-GeoMoLa]] learns motion latents from point-cloud *evolution* (4D) rather than appearance; [[Fourier features\|ICML-2026-Fourier-Features-Let-Agents-Learn]] beat spectral bias for high-precision IL; [[RS-CL\|ICML-2026-Contrastive-Representation-Regularization-for-Vision-Language-Action]] aligns features to proprioception (45.0→58.3% real) | Each targets one failure mode; no unified recipe |
 
 ### ⚠️ Limitations & open problems
 

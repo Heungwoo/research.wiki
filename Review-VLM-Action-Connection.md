@@ -333,8 +333,8 @@ Companion reviews:
 | Concatenation + joint self-attn | Qwen-VLA | Simplest | Re-attends full VLM state per denoise step | Loses narrowly in its sibling's ablation |
 | adaLN single token | TRI LBM | Cheapest | Information bottleneck | No 2026 head-to-head |
 | MM-DiT dual-stream | Ψ₀ | Timestep modulates VL & action branches separately | Newest, least replicated | Beats naive DiT on a real humanoid |
-| Mixture-of-Transformers dual-system | [[HALO|ICML-2026-HALO]], [[LaST₀|ICML-2026-LaST0]] (ICML 2026) | Separates low-frequency reasoning from high-frequency action experts in one model | Two-rate coherence | HALO +34.1% over π0 on RoboTwin |
-| Dual-expert phase routing | [[Move-Then-Operate|ICML-2026-Move-Then-Operate]] (ICML 2026) | Coarse "move" vs contact-critical "operate" experts, learned selector | Phase-label supervision needed | +24% over monolithic π0 |
+| Mixture-of-Transformers dual-system | [[HALO\|ICML-2026-HALO]], [[LaST₀\|ICML-2026-LaST0]] (ICML 2026) | Separates low-frequency reasoning from high-frequency action experts in one model | Two-rate coherence | HALO +34.1% over π0 on RoboTwin |
+| Dual-expert phase routing | [[Move-Then-Operate\|ICML-2026-Move-Then-Operate]] (ICML 2026) | Coarse "move" vs contact-critical "operate" experts, learned selector | Phase-label supervision needed | +24% over monolithic π0 |
 
 ### ⚠️ Limitations & open problems
 

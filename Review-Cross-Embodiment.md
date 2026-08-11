@@ -424,8 +424,8 @@ If you're shipping a cross-embodiment VLA and wondering where to spend a quarter
 | Camera-frame delta EEF (+CaPE) | Visual-action alignment; best zero-shot; *creates* the scaling law | Calibrated cameras needed at train & test | RobotManip |
 | Morphology graphs / canonical URDFs | Anatomy-grounded; no trainable retargeting | Hands-only so far | DexGrasp-Zero, One-Hand |
 | Embodiment prompts + in-context history | No architecture change | Weak alone (+2–3 pp; history costs denoise steps) | RobotManip ablations |
-| Latent action/motion codes (ICML 2026) | Embodiment-agnostic by construction | Decoding fidelity per platform | [[XR-1|ICLR-2026-XR-1]] (Oral: unified vision-motion codes, 12k+ rollouts / 6 embodiments); [[LAC-WM|ICML-2026-Cross-Embodiment-Robot-Foundation-World-Models]] (+46.7% unseen-robot WM adaptation) |
-| Data-side augmentation (ICML 2026) | Works with any interface | Synthetic-render gap | [[OXE-AugE|ICML-2026-OXE-AugE]] re-renders OXE across 9 embodiments (4.4M trajectories; **+24–45%** on unseen robot-gripper combos); [[RDT2|CVPR-2026-RDT2]] scales 10k+ h UMI data to zero-shot cross-embodiment |
+| Latent action/motion codes (ICML 2026) | Embodiment-agnostic by construction | Decoding fidelity per platform | [[XR-1\|ICLR-2026-XR-1]] (Oral: unified vision-motion codes, 12k+ rollouts / 6 embodiments); [[LAC-WM\|ICML-2026-Cross-Embodiment-Robot-Foundation-World-Models]] (+46.7% unseen-robot WM adaptation) |
+| Data-side augmentation (ICML 2026) | Works with any interface | Synthetic-render gap | [[OXE-AugE\|ICML-2026-OXE-AugE]] re-renders OXE across 9 embodiments (4.4M trajectories; **+24–45%** on unseen robot-gripper combos); [[RDT2\|CVPR-2026-RDT2]] scales 10k+ h UMI data to zero-shot cross-embodiment |
 
 ### ⚠️ Limitations & open problems
 

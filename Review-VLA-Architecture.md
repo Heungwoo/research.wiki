@@ -223,17 +223,17 @@ External references consulted:
 |---|---|---|
 | 2023–24 | Autoregressive discrete tokens (RT-2, OpenVLA: FAST/bin vocabularies) | Reuse LLM machinery wholesale |
 | 2025 | **Flow-matching continuous experts** become the standard (π0.5/π0.6, GR00T N1.x, TRI LBM) | Continuous precision, multimodal actions, few-step inference |
-| H1 2026 | Flow universal in flagships (Qwen suite, Ψ₀'s MM-DiT); RL blocker solved 3 ways; **AR revived** by [[OAT|RSS-2026-OAT]] | RL-from-experience and anytime inference became requirements |
-| ICML 2026 | **Recipe & latent-action era**: [[VLANeXt|ICML-2026-VLANeXt]] distills 12 controlled findings into a recipe; [[From Pixels to Tokens|ICML-2026-From-Pixels-to-Tokens]] (Oral) finds **discrete *latent*-action tokens are the best VLM supervision**; [[XR-1|ICLR-2026-XR-1]] (Oral) unifies vision-motion codes (12k+ real rollouts, 6 embodiments); [[Neural Implicit Action Fields|ICML-2026-Neural-Implicit-Action-Fields]] moves from waypoints to continuous-time action functions | ICML's signature: controlled studies over systems |
+| H1 2026 | Flow universal in flagships (Qwen suite, Ψ₀'s MM-DiT); RL blocker solved 3 ways; **AR revived** by [[OAT\|RSS-2026-OAT]] | RL-from-experience and anytime inference became requirements |
+| ICML 2026 | **Recipe & latent-action era**: [[VLANeXt\|ICML-2026-VLANeXt]] distills 12 controlled findings into a recipe; [[From Pixels to Tokens\|ICML-2026-From-Pixels-to-Tokens]] (Oral) finds **discrete *latent*-action tokens are the best VLM supervision**; [[XR-1\|ICLR-2026-XR-1]] (Oral) unifies vision-motion codes (12k+ real rollouts, 6 embodiments); [[Neural Implicit Action Fields\|ICML-2026-Neural-Implicit-Action-Fields]] moves from waypoints to continuous-time action functions | ICML's signature: controlled studies over systems |
 
 ### ⚖️ Approaches & trade-offs
 
 | Family | Pros | Cons | 2026 status |
 |---|---|---|---|
 | AR discrete tokens | LLM-native, KV reuse, token-level reasoning | Lossy discretization, sequential decode | OAT restores competitiveness (52.3% vs DP 41.0% over 20+ tasks; anytime prefix decoding) — single-paper evidence |
-| Flow-matching expert | Continuous precision, multimodal, 4–10 steps | No native log-probs; chunk-boundary breaks | Default everywhere; log-probs via [[RECAP|PI-RECAP]] / [[ReinFlow|NeurIPS-2025-ReinFlow]] / ODE→SDE; boundaries fixed by [[Legato|RSS-2026-Legato]] |
+| Flow-matching expert | Continuous precision, multimodal, 4–10 steps | No native log-probs; chunk-boundary breaks | Default everywhere; log-probs via [[RECAP\|PI-RECAP]] / [[ReinFlow\|NeurIPS-2025-ReinFlow]] / ODE→SDE; boundaries fixed by [[Legato\|RSS-2026-Legato]] |
 | Discrete diffusion in-VLM | Parallel decode, native log-probs | Little production traction | Dormant in 2026 flagships |
-| Video/dynamics backbone (VAM/UWM) | Physics priors, sample efficiency | Abandons VLM instruction depth | Challenger: [[mimic-video|RSS-2026-mimic-video]] 10×, [[LDA-1B|RSS-2026-LDA-1B]] +48% dexterous — see [[Review-World-Models]] |
+| Video/dynamics backbone (VAM/UWM) | Physics priors, sample efficiency | Abandons VLM instruction depth | Challenger: [[mimic-video\|RSS-2026-mimic-video]] 10×, [[LDA-1B\|RSS-2026-LDA-1B]] +48% dexterous — see [[Review-World-Models]] |
 
 ### ✅ Established findings
 

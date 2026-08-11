@@ -180,9 +180,9 @@ Finally, ICRA reframes the sim-to-real and data axes that gate every RL pipeline
 | Stage | Milestone |
 |---|---|
 | ≤2025 | "RL for VLA is impractical": flow policies expose no log-probs; on-robot exploration unsafe |
-| Late 2025 | Log-prob wall cracked 3 independent ways: **advantage conditioning** ([[RECAP|PI-RECAP]]), **learnable-noise likelihoods** ([[ReinFlow|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA|Review-Qwen-VLA]]) |
+| Late 2025 | Log-prob wall cracked 3 independent ways: **advantage conditioning** ([[RECAP\|PI-RECAP]]), **learnable-noise likelihoods** ([[ReinFlow\|NeurIPS-2025-ReinFlow]]), **analytic ODE→SDE** ([[Qwen-VLA\|Review-Qwen-VLA]]) |
 | RSS 2026 | **Production proof:** π*0.6 runs hours-long laundry / box assembly / espresso at >2× throughput, ~½ failures; ecosystem forms — RLux-VLA framework, continual RFT, Robometer reward models, generator–verifier loops, BC→Q extraction, TMRL exploration |
-| ICML 2026 | **Reward/critic models & test-time RL mature:** [[VLAC|ICML-2026-VLAC]] pairwise progress critic for dense real-world rewards; [[LAGEA|ICML-2026-LAGEA]] turns VLM failure reflections into shaped rewards; [[ReLAM|ICML-2026-ReLAM]] keypoint subgoals from action-free video; model-based loops arrive ([[VLA-MBPO|ICML-2026-Towards-Practical-World-Model-based-Reinforcement]]; [[VLAW|ICML-2026-VLAW]] policy↔world-model co-improvement, **+39.2% absolute**); test-time critics ([[VLA-ATTC|ICML-2026-VLA-ATTC]] −50% failures on LIBERO-LONG over π0.5; [[TapSampling|ICML-2026-TapSampling]]) |
+| ICML 2026 | **Reward/critic models & test-time RL mature:** [[VLAC\|ICML-2026-VLAC]] pairwise progress critic for dense real-world rewards; [[LAGEA\|ICML-2026-LAGEA]] turns VLM failure reflections into shaped rewards; [[ReLAM\|ICML-2026-ReLAM]] keypoint subgoals from action-free video; model-based loops arrive ([[VLA-MBPO\|ICML-2026-Towards-Practical-World-Model-based-Reinforcement]]; [[VLAW\|ICML-2026-VLAW]] policy↔world-model co-improvement, **+39.2% absolute**); test-time critics ([[VLA-ATTC\|ICML-2026-VLA-ATTC]] −50% failures on LIBERO-LONG over π0.5; [[TapSampling\|ICML-2026-TapSampling]]) |
 
 ### ⚖️ Approaches & trade-offs
 

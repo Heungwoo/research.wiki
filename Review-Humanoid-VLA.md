@@ -229,7 +229,7 @@ RSS 2026 was humanoid loco-manipulation's coming-out: [[Ψ₀|Review-Psi0]] (ope
 
 | Fork | Options | Trade-off |
 |---|---|---|
-| Data recipe | Co-train human+humanoid in one policy (GR00T/EgoVLA/H-RDT line) vs **decouple** video→representation / robot→control (Ψ₀) | Hardware evidence favors decoupling at 36-DoF scale — the humanoid face of the [[human-video fork|Review-Human-Video-Transfer]] |
+| Data recipe | Co-train human+humanoid in one policy (GR00T/EgoVLA/H-RDT line) vs **decouple** video→representation / robot→control (Ψ₀) | Hardware evidence favors decoupling at 36-DoF scale — the humanoid face of the [[human-video fork\|Review-Human-Video-Transfer]] |
 | Collection interface | Decoupled teleop rigs (PICO+MANUS+trackers; locomotion delegated) vs robot-free human interfaces (HoMMI's UMI+ego) | Stability & fidelity vs scalability |
 | Control stack | Whole-body end-to-end vs triple-system (System-0 RL lower body) | Expressiveness vs stability; RL controller caps agility (no dynamic bracing yet) |
 

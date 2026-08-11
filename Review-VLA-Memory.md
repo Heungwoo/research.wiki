@@ -355,7 +355,7 @@ RSS 2026 moved the frame twice: (1) **selective history beats full context** —
 | In-policy memory modules (the 6 architectures above) | End-to-end, fast | Context cost; recency-shortcut risk |
 | Retrieval over episodic history | Scales with episode length | Bounded by retrieval quality |
 | Agentic notebook memory (planner + executor) | Auditable, compressible, composable | Planner latency; interface design becomes the research object |
-| Hierarchical/spatial memory (ICML 2026) | [[HiMe|ICML-2026-HiMe]]: Executor/Sentry/Planner tiers with add/update/delete knowledge ops; [[SOMA|ICML-2026-Spatial-Memory-for-Out-of-Vision-Manipulation]]: persistent spatial-semantic memory enables out-of-view manipulation | Young; benchmark coverage thin |
+| Hierarchical/spatial memory (ICML 2026) | [[HiMe\|ICML-2026-HiMe]]: Executor/Sentry/Planner tiers with add/update/delete knowledge ops; [[SOMA\|ICML-2026-Spatial-Memory-for-Out-of-Vision-Manipulation]]: persistent spatial-semantic memory enables out-of-view manipulation | Young; benchmark coverage thin |
 
 ### ⚠️ Limitations & open problems
 
