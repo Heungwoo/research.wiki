@@ -55,6 +55,9 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[ω-0 (humanoid WAM)|Review-Omega0]] 🆕 — latent-predictive whole-body loco-manipulation
 - [[Stellar VLA (continual learning)|Review-Stellar-VLA]] 🆕 — Dirichlet-Process knowledge space for CIL
 - [[DYNA-2 (WAM, human-video scaling)|Review-Dyna2]] 🆕 — Dyna Robotics' world-action model release *(company claims)*
+- [[Motus (unified latent-action WAM)|Review-MOTUS]] 🆕 — one scheduled 8B MoT = world model / VLA / IDM / video gen *(open weights)*
+- [[Cortex 2.0 (foresight-planning hybrid)|Review-Cortex2]] 🆕 — Sereact's world-model planner scores imagined futures *(deployment-reported)*
+- [[Being-H0.7 (latent world-action model)|Review-Being-H07]] 🆕 — posterior/prior latent reasoning, reactive at inference
 
 ## 2. Lab & series programs
 

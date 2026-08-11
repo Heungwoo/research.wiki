@@ -77,7 +77,7 @@ flowchart TB
 
 ### 2.6 Where NVIDIA bets (with an attribution note)
 
-The blog's forward-looking conclusion — *"the likely next generation of robot foundation models will be **WAM+VLA hybrids**"* — naming π0.7's BAGEL subgoals, **MOTUS**, **BagelVLA**, **Being-H0.7**; plus **robotics-first foundation models** and **latent world models** (V-JEPA 2) for cheaper rollouts.
+The blog's forward-looking conclusion — *"the likely next generation of robot foundation models will be **WAM+VLA hybrids**"*, canonically a **three-tower Mixture-of-Transformers** (understanding/VLM + video-generation + action expert, exchanging via shared self-attention) — naming, as **modular/bolted-on**: [[π0.7|PI-pi07]]'s BAGEL subgoal images, **[[Cortex 2.0|Review-Cortex2]]** (Sereact, foresight trajectory scoring); as **unified**: **[[MOTUS|Review-MOTUS]]**, **[[BagelVLA|RSS-2026-BagelVLA]]**, **[[Being-H0.7|Review-Being-H07]]**; plus **robotics-first foundation models** and **latent world models** (V-JEPA 2) for cheaper rollouts. See [[VLA Architectures §4.2b|Review-VLA-Architecture]] for the full hybrid taxonomy; the *reactive* corner ([[DYNA-2|Review-Dyna2]], [[ω-0|Review-Omega0]]) drops the video tower at inference.
 
 > **Attribution caveat.** This "future is hybrid" line is the **developer blog's editorial prediction** (NVIDIA authors synthesizing the field — most hybrid exemplars it cites are *non-NVIDIA*), **not** a binding corporate-roadmap statement. Notably, NVIDIA's *own* product move (Cosmos 3, below) is a **single-model unification**, not the bolted-on VLA+WM the cited examples illustrate.
 
