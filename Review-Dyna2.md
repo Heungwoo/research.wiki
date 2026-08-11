@@ -50,9 +50,9 @@ Companion reviews: [[World Models|Review-World-Models]] · [[DreamZero|Review-Dr
 | System | Backbone / target | Pre-training data | Scaling evidence | Openness |
 |---|---|---|---|---|
 | **DYNA-2** (this) | WAM, joint next-frame + next-action | **~1M h human video, no robot data** | Company-claimed 1k→1M h, no plateau (~50× EgoScale) | Closed; no paper |
-| [[DreamZero|Review-DreamZero]] | 14B pixel-video + action | ~500 h robot + video-only transfer | Backbone-size ablation (14B>5B); open weights | Open |
-| [[ω-0|Review-Omega0]] | Humanoid latent-predictive (reconstruction-free) | Public human motion (SONIC-replayed) + 40 h ω-HOME | Task-suite results, not a scaling curve | Preprint |
-| [[EgoScale|CVPR-2026-EgoScale]] | Ego-video dexterous pretraining | **20,854 h** action-labeled ego video | **Peer-reviewed log-linear law, R²=0.9983, +54%** | Paper |
+| [[DreamZero\|Review-DreamZero]] | 14B pixel-video + action | ~500 h robot + video-only transfer | Backbone-size ablation (14B>5B); open weights | Open |
+| [[ω-0\|Review-Omega0]] | Humanoid latent-predictive (reconstruction-free) | Public human motion (SONIC-replayed) + 40 h ω-HOME | Task-suite results, not a scaling curve | Preprint |
+| [[EgoScale\|CVPR-2026-EgoScale]] | Ego-video dexterous pretraining | **20,854 h** action-labeled ego video | **Peer-reviewed log-linear law, R²=0.9983, +54%** | Paper |
 
 The through-line: DYNA-2 takes the **EgoScale scaling-law thesis** and the **DreamZero/ω-0 joint video-action WAM formulation** and pushes both to commercial, human-only, ~50× scale. If a technical report substantiates the no-plateau 1M-hour curve, it would be a landmark for the "human data is the scaling substrate" camp ([[Review-Human-Video-Transfer]]); until then it's the boldest *claim*, not a verified result.
 
