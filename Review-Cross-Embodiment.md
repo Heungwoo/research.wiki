@@ -2,7 +2,7 @@
 
 > Compiled April 2026 · Focus: how recent VLA papers (π-series + ICLR 2026 + CoRL 2025 + 2024–2026 arXiv) train **one policy for many bodies**, and how those designs compare.
 
-This is a cross-paper review page. For per-paper summaries see the linked [[Cross-embodiment|#3-the-papers-in-this-review]] pages. Related reviews: [[Review-VLA-Memory]], [[Review-pi07]], [[Review-VLM4VLA]].
+This is a cross-paper review page organized by **how the training data is mixed**. For the *deployment* cut — **which papers run one frozen checkpoint on multiple robots at inference** (routed seen-robot vs zero-shot-to-unseen) — see the companion **[[Single-Checkpoint Multi-Robot Deployment|Review-Single-Checkpoint-Multi-Robot]]**. For per-paper summaries see the linked [[Cross-embodiment|#3-the-papers-in-this-review]] pages. Related reviews: [[Review-VLA-Memory]], [[Review-pi07]], [[Review-VLM4VLA]].
 
 ---
 

@@ -36,7 +36,8 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 ### Robot capability & sensing
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
 - [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × trends
-- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies
+- [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies *(training-data cut)*
+- [[Single-Checkpoint Multi-Robot Deployment|Review-Single-Checkpoint-Multi-Robot]] 🆕 — one *frozen* checkpoint controlling many robots at inference (routed seen-robot vs zero-shot-to-unseen: LAP · Green-VLA · Gemini Robotics 1.5 · RT-X · CrossFormer · π0.7)
 - [[Humanoid VLA|Review-Humanoid-VLA]] — whole-body & bipedal loco-manipulation
 - [[System 0 / 1 / 2|Review-System-0-1-2]] — the cognitive-tier framing for humanoid stacks
 
