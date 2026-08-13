@@ -50,7 +50,7 @@ The last column answers directly: **is target-hand teleop/robot data used for *f
 | **[[UniDex\|CVPR-2026-UniDex]]** (8 dex hands, 10M frames) | ● | ● |  | ● |  | ● |  | **Yes** |
 | **[[Being-H0/H0.7\|Review-Being-H07]]** (PKU, 200k h + 15k robot) | ● |  |  | ● |  | ● |  | **Yes** — 15k h robot |
 | 🆕 **GR-Dexter** (ByteDance Seed, [2512.24210](https://arxiv.org/abs/2512.24210), Jan'26) | ● | ● |  |  |  | ● |  | **Yes** — ~20 h/task (trains VLM + action DiT) |
-| 🆕 **Genesis GENE-26.5** (Genesis AI, May'26, *vendor*) | ● |  | ● |  | ● | ● | ● | **Yes** — **< 1 h** robot fine-tune |
+| 🆕 **[[Genesis GENE-26.5\|Review-Genesis-GENE]]** (Genesis AI, May'26, *vendor*) | ● |  | ● |  | ● | ● | ● | **Yes** — **< 1 h** robot fine-tune |
 | **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD, *vendor*) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set |
 | **[[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]** (PI) | ○ |  |  |  |  | ● |  | **Yes** — multi-robot teleop |
 | **[[T-Rex\|Review-T-Rex]]** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● | **Yes** — 100 h teleop |
@@ -72,7 +72,7 @@ The last column answers directly: **is target-hand teleop/robot data used for *f
 
 ### 3b. Recent additions (last ~3 months) & the teleop-for-fine-tuning verdict
 
-- 🆕 **Genesis AI — GENE-26.5** (May 2026, San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **glove demos + egocentric + internet video + simulation**, then **most tasks need < 1 h of task-specific robot data for fine-tuning**. → teleop/robot data is a *fine-tuning* requirement, minimized to **< 1 h**.
+- 🆕 **[[Genesis AI — GENE-26.5|Review-Genesis-GENE]]** (May 2026, Paris + San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **glove demos + egocentric + internet video + simulation**, then **most tasks need < 1 h of task-specific robot data for fine-tuning**. → teleop/robot data is a *fine-tuning* requirement, minimized to **< 1 h**.
 - 🆕 **GR-Dexter** (ByteDance Seed, Jan 2026). Explicit three-source pyramid — web VL + cross-embodiment real-robot (Fourier ActionNet ~140 h, OpenLoong 100k+, RoboMIND 107k) + **800 h human trajectories**. **~20 h/task bimanual teleop** (Meta Quest + MANUS) is used to **train both the VLM backbone and the action DiT** (21-DoF ByteDexter V2). → teleop = **training**, not eval.
 - **EgoScale** (NVIDIA/Berkeley/UMD). 20,854 h human-video pretrain + a **mid-training stage on aligned human-robot *play*** (robot data used for **training**; +54% over no-pretrain; 22-DoF hand).
 - 🆕 **Dexterous Point Policy** (KAIST, Jun 2026). The counter-example: trains **only on human-video keypoints, no robot data**; the robot appears **only at eval** (**75% vs a VLA baseline's 1%**) — the "zero-teleop-training" frontier.
@@ -124,6 +124,7 @@ In short: **teleop is still the quality anchor — but shrunk to a ≤1-hour fin
 - **Retargeting deep-dives:** [[DO AS I DO|Review-DoAsIDo]] ([2606.19333](https://arxiv.org/abs/2606.19333)) · [[AnyDexRT|Review-AnyDexRT]] ([2607.08341](https://arxiv.org/abs/2607.08341))
 - **Capture-interface deep-dives:** [[YUBI|Review-YUBI]] ([2606.10244](https://arxiv.org/abs/2606.10244)) · [[DexEXO|Review-DexEXO]] ([2603.17323](https://arxiv.org/abs/2603.17323))
 - **Tactile / industry deep-dives:** [[T-Rex|Review-T-Rex]] ([2606.17055](https://arxiv.org/abs/2606.17055)) · [[RLDX-1|Review-RLDX-1]] ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
-- **Recent additions (no page yet):** Genesis GENE-26.5 ([RobotReport](https://www.therobotreport.com/genesis-ai-introduces-gene-foundation-model-more-dexterous-manipulation/), *vendor*) · GR-Dexter (ByteDance, [2512.24210](https://arxiv.org/abs/2512.24210)) · Dexterous Point Policy (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
+- **Industry deep-dive:** [[Genesis GENE-26.5|Review-Genesis-GENE]] (Genesis AI, *vendor*)
+- **Recent additions (no page yet):** GR-Dexter (ByteDance, [2512.24210](https://arxiv.org/abs/2512.24210)) · Dexterous Point Policy (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
 
 ← Back to [[Reviews]] · [[Home]]
