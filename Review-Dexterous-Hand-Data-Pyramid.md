@@ -58,9 +58,9 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 | **[[DexNDM\|ICLR-2026-DexNDM]]** / RobustDexGrasp (sim2real RL) |  |  |  |  | ● | ● | ○ |
 | **Shared-Autonomy VR+HandVLA** ([2511.00139](https://arxiv.org/abs/2511.00139)) |  |  | ● | ○ |  | ● |  |
 | **MANUS / Open-TeleVision / ByteDexter** (teleop) |  |  | ● | ● |  | ● |  |
-| **RLDX-1** ([RLWRLD](https://www.rlwrld.ai/en/rldx-1), *industry*) | ○ |  | ● | ● | ● | ● | ○ |
+| **[[RLDX-1\|Review-RLDX-1]]** ([RLWRLD](https://www.rlwrld.ai/en/rldx-1), *industry*) | ○ |  | ● | ● | ● | ● | ○ |
 | **[[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]** (generalist) | ○ |  |  |  |  | ● |  |
-| **T-Rex** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● |
+| **[[T-Rex\|Review-T-Rex]]** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● |
 | **[[One-Hand\|RSS-2026-One-Hand]]** (cross-hand canonicalize) |  |  |  | ● | ○ |  |  |
 
 *Reading the columns:* human-video (L1) and retargeting (L4) are the most-shared columns — the field's center of gravity — while target-hand teleop (L6) remains the near-universal *quality anchor*. Tactile is still sparse (only the tactile-first works fill it).
@@ -93,7 +93,7 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 1. **The pyramid inverts — human-video scaling laws become the base.** [[EgoScale\|CVPR-2026-EgoScale]] shows dexterous performance scales **log-linearly (R²=0.9983)** with human-video hours; [[DYNA-2\|Review-Dyna2]] pushes to ~1M h; [[UniDex\|CVPR-2026-UniDex]] spans 8 hands. Teleop retreats to the scarce high-fidelity tip.
 2. **Device-free RGB video** drops the glove: VideoManip / [[DO AS I DO|Review-DoAsIDo]] reconstruct 4D hand-object dynamics from ordinary video — the cheapest possible L1→L4 path.
 3. **Calibration-free, operator-agnostic retargeting** makes L4 universal: [[AnyDexRT|Review-AnyDexRT]] (few-shot), [[DexEXO|Review-DexEXO]] / [[YUBI|Review-YUBI]] (wearability-first / no-retarget interfaces). If L4 becomes cheap and faithful, the whole base transfers.
-4. **Tactile/force as a first-class tier**, plus **cross-sensor foundations** (T-Rex, CTSRL, EgoTactile pressure-from-video) — recovering the signal the human-video base can't carry.
+4. **Tactile/force as a first-class tier**, plus **cross-sensor foundations** ([[T-Rex|Review-T-Rex]], CTSRL, EgoTactile pressure-from-video) — recovering the signal the human-video base can't carry.
 5. **Cross-hand / morphology co-design** — one pyramid, many hands: [[House of Dextra\|ICLR-2026-House-Of-Dextra]] (co-optimize morphology + policy), [[One-Hand\|RSS-2026-One-Hand]] (canonical URDF), UniDex's 8-hand suite.
 6. **Unified foundation that consumes every tier at once** — the WAM/MoT convergence ([[DYNA-2\|Review-Dyna2]], [[Motus\|Review-MOTUS]], Being-H0) trained across L1→L6 with a single checkpoint; see [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]].
 
@@ -107,6 +107,7 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 - **Key data papers:** [[EgoScale|CVPR-2026-EgoScale]] · [[UniDex|CVPR-2026-UniDex]] · [[EgoDex|ICLR-2026-EgoDex]] · [[DexUMI|CoRL-2025-DexUMI]] · [[DexMachina|ICML-2026-DexMachina]] · [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] · [[DexNDM|ICLR-2026-DexNDM]] · [[Being-H0|ICLR-2026-Human-Video-Pretraining]]
 - **Retargeting deep-dives:** [[DO AS I DO|Review-DoAsIDo]] ([2606.19333](https://arxiv.org/abs/2606.19333)) · [[AnyDexRT|Review-AnyDexRT]] ([2607.08341](https://arxiv.org/abs/2607.08341))
 - **Capture-interface deep-dives:** [[YUBI|Review-YUBI]] ([2606.10244](https://arxiv.org/abs/2606.10244)) · [[DexEXO|Review-DexEXO]] ([2603.17323](https://arxiv.org/abs/2603.17323))
-- **New (no page yet):** T-Rex ([2606.17055](https://arxiv.org/abs/2606.17055)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139)) · RLDX-1 ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
+- **Tactile / industry deep-dives:** [[T-Rex|Review-T-Rex]] ([2606.17055](https://arxiv.org/abs/2606.17055)) · [[RLDX-1|Review-RLDX-1]] ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
+- **New (no page yet):** Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
 
 ← Back to [[Reviews]] · [[Home]]

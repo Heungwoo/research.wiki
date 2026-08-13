@@ -40,6 +40,8 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
   - [[AnyDexRT|Review-AnyDexRT]] 🆕 — calibration-free, cross-hand human→robot retargeting (the L4 bridge, 7 hands)
   - [[YUBI|Review-YUBI]] 🆕 — handheld finger-driven gripper, deploy w/o retargeting; 8,434 h / 1.20M ep bimanual dataset
   - [[DexEXO|Review-DexEXO]] 🆕 — wearability-first exoskeleton, visual-match to a 6-DoF hand; beats DexUMI/teleop on contact-rich tasks
+  - [[T-Rex|Review-T-Rex]] 🆕 — variable-rate MoT with a fast tactile expert; reactive force control, +30pts over EgoScale on delicate tasks
+  - [[RLDX-1|Review-RLDX-1]] 🆕 — RLWRLD's dexterity-first foundation model (MSAT 4-stream); human-hand-first data *(vendor claims)*
 - [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × trends
 - [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies *(training-data cut)*
 - [[Single-Checkpoint Multi-Robot Deployment|Review-Single-Checkpoint-Multi-Robot]] 🆕 — one *frozen* checkpoint controlling many robots at inference (routed seen-robot vs zero-shot-to-unseen: LAP · Green-VLA · Gemini Robotics 1.5 · RT-X · CrossFormer · π0.7)
