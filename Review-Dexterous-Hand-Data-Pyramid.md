@@ -50,7 +50,8 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 | **[[DO AS I DO\|Review-DoAsIDo]]** ([2606.19333](https://arxiv.org/abs/2606.19333), 4D retarget) | ● |  |  | ● | ○ | ○ |  |
 | **VideoManip / RGB-video** ([2602.09013](https://arxiv.org/abs/2602.09013)) | ● |  |  | ● |  | ○ |  |
 | **[[DexUMI\|CoRL-2025-DexUMI]]** (sensorized glove) |  |  | ● | ● |  |  | ○ |
-| **YUBI** ([2606.10244](https://arxiv.org/abs/2606.10244)) / **DexEXO** ([2603.17323](https://arxiv.org/abs/2603.17323)) |  |  | ● | ● |  |  |  |
+| **[[YUBI\|Review-YUBI]]** ([2606.10244](https://arxiv.org/abs/2606.10244), 2-finger, no-retarget) |  |  | ● |  |  | ○ |  |
+| **[[DexEXO\|Review-DexEXO]]** ([2603.17323](https://arxiv.org/abs/2603.17323), wearable exo) |  |  | ● | ○ |  |  |  |
 | **[[AnyDexRT\|Review-AnyDexRT]]** ([2607.08341](https://arxiv.org/abs/2607.08341), calib-free) |  |  |  | ● |  |  |  |
 | **Dex1B / SynGrasp-1B / GraspVLA** (billion synth) |  |  |  | ○ | ● |  |  |
 | **[[DexGrasp-Zero\|RSS-2026-DexGrasp-Zero]]** (morphology-aligned) |  |  |  | ○ | ● |  |  |
@@ -91,7 +92,7 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 
 1. **The pyramid inverts — human-video scaling laws become the base.** [[EgoScale\|CVPR-2026-EgoScale]] shows dexterous performance scales **log-linearly (R²=0.9983)** with human-video hours; [[DYNA-2\|Review-Dyna2]] pushes to ~1M h; [[UniDex\|CVPR-2026-UniDex]] spans 8 hands. Teleop retreats to the scarce high-fidelity tip.
 2. **Device-free RGB video** drops the glove: VideoManip / [[DO AS I DO|Review-DoAsIDo]] reconstruct 4D hand-object dynamics from ordinary video — the cheapest possible L1→L4 path.
-3. **Calibration-free, operator-agnostic retargeting** makes L4 universal: [[AnyDexRT|Review-AnyDexRT]] (few-shot), DexEXO / YUBI (wearability-first). If L4 becomes cheap and faithful, the whole base transfers.
+3. **Calibration-free, operator-agnostic retargeting** makes L4 universal: [[AnyDexRT|Review-AnyDexRT]] (few-shot), [[DexEXO|Review-DexEXO]] / [[YUBI|Review-YUBI]] (wearability-first / no-retarget interfaces). If L4 becomes cheap and faithful, the whole base transfers.
 4. **Tactile/force as a first-class tier**, plus **cross-sensor foundations** (T-Rex, CTSRL, EgoTactile pressure-from-video) — recovering the signal the human-video base can't carry.
 5. **Cross-hand / morphology co-design** — one pyramid, many hands: [[House of Dextra\|ICLR-2026-House-Of-Dextra]] (co-optimize morphology + policy), [[One-Hand\|RSS-2026-One-Hand]] (canonical URDF), UniDex's 8-hand suite.
 6. **Unified foundation that consumes every tier at once** — the WAM/MoT convergence ([[DYNA-2\|Review-Dyna2]], [[Motus\|Review-MOTUS]], Being-H0) trained across L1→L6 with a single checkpoint; see [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]].
@@ -105,6 +106,7 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 - **Companion reviews:** [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[Human Video → Robot Transfer|Review-Human-Video-Transfer]] · [[Tactile VLA|Review-Tactile-VLA]] · [[Cross-Embodiment|Review-Cross-Embodiment]] · [[Single-Checkpoint Multi-Robot|Review-Single-Checkpoint-Multi-Robot]]
 - **Key data papers:** [[EgoScale|CVPR-2026-EgoScale]] · [[UniDex|CVPR-2026-UniDex]] · [[EgoDex|ICLR-2026-EgoDex]] · [[DexUMI|CoRL-2025-DexUMI]] · [[DexMachina|ICML-2026-DexMachina]] · [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] · [[DexNDM|ICLR-2026-DexNDM]] · [[Being-H0|ICLR-2026-Human-Video-Pretraining]]
 - **Retargeting deep-dives:** [[DO AS I DO|Review-DoAsIDo]] ([2606.19333](https://arxiv.org/abs/2606.19333)) · [[AnyDexRT|Review-AnyDexRT]] ([2607.08341](https://arxiv.org/abs/2607.08341))
-- **New (no page yet):** YUBI ([2606.10244](https://arxiv.org/abs/2606.10244)) · DexEXO ([2603.17323](https://arxiv.org/abs/2603.17323)) · T-Rex ([2606.17055](https://arxiv.org/abs/2606.17055)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139)) · RLDX-1 ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
+- **Capture-interface deep-dives:** [[YUBI|Review-YUBI]] ([2606.10244](https://arxiv.org/abs/2606.10244)) · [[DexEXO|Review-DexEXO]] ([2603.17323](https://arxiv.org/abs/2603.17323))
+- **New (no page yet):** T-Rex ([2606.17055](https://arxiv.org/abs/2606.17055)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139)) · RLDX-1 ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
 
 ← Back to [[Reviews]] · [[Home]]
