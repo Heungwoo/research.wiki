@@ -299,6 +299,9 @@ Cheap, 3D-printable, and under-actuated hardware catalyzes the "democratization"
 
 ## 13. Datasets (2024+)
 
+> **For the *data-source* view** — web-video → egocentric → glove/exo → retargeting → sim → target-hand teleop, with per-type pros/cons and an approach×data matrix — see **[[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]]**.
+
+
 | Dataset | Year | Size | Modality |
 |---|---|---|---|
 | **Dex1B** | RSS 2025, [2506.17198](https://arxiv.org/abs/2506.17198) | **1B** generated grasping + articulation demos | Synthetic, 3 hands |
