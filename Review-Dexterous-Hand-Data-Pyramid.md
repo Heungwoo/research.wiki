@@ -39,31 +39,45 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 
 ## 3. ⭐ One-table summary — which data each approach uses
 
-**● = core data source · ○ = auxiliary / eval · blank = not used.**
+**Marks now reflect *training necessity*, with eval-only shown separately (per request):**
+**●** required for training · **○** auxiliary (used in training, optional) · **△** *eval / deploy only — **not** training* · blank = not used.
+The last column answers directly: **is target-hand teleop/robot data used for *fine-tuning* (training)?** — **Yes** (+ volume) · **eval-only** · **No** (trained without robot teleop).
 
-| Approach (paper / company) | L1 web-video | L2 ego-dataset | L3 wearable | L4 retarget | L5 sim/synth | L6 target teleop | Tactile |
-|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| **[[EgoScale\|CVPR-2026-EgoScale]]** (NVIDIA, 20,854 h, scaling law) | ● | ● |  | ● |  | ○ |  |
-| **[[DYNA-2\|Review-Dyna2]]** (Dyna, ~1M h, *vendor*) | ● |  |  | ● |  | ○ |  |
-| **[[UniDex\|CVPR-2026-UniDex]]** (8 dex hands, 10M frames) | ● | ● |  | ● |  | ● |  |
-| **[[Being-H0/H0.7\|Review-Being-H07]]** (200k h human + 15k robot) | ● |  |  | ● |  | ○ |  |
-| **[[DO AS I DO\|Review-DoAsIDo]]** ([2606.19333](https://arxiv.org/abs/2606.19333), 4D retarget) | ● |  |  | ● | ○ | ○ |  |
-| **VideoManip / RGB-video** ([2602.09013](https://arxiv.org/abs/2602.09013)) | ● |  |  | ● |  | ○ |  |
-| **[[DexUMI\|CoRL-2025-DexUMI]]** (sensorized glove) |  |  | ● | ● |  |  | ○ |
-| **[[YUBI\|Review-YUBI]]** ([2606.10244](https://arxiv.org/abs/2606.10244), 2-finger, no-retarget) |  |  | ● |  |  | ○ |  |
-| **[[DexEXO\|Review-DexEXO]]** ([2603.17323](https://arxiv.org/abs/2603.17323), wearable exo) |  |  | ● | ○ |  |  |  |
-| **[[AnyDexRT\|Review-AnyDexRT]]** ([2607.08341](https://arxiv.org/abs/2607.08341), calib-free) |  |  |  | ● |  |  |  |
-| **Dex1B / SynGrasp-1B / GraspVLA** (billion synth) |  |  |  | ○ | ● |  |  |
-| **[[DexGrasp-Zero\|RSS-2026-DexGrasp-Zero]]** (morphology-aligned) |  |  |  | ○ | ● |  |  |
-| **[[DexNDM\|ICLR-2026-DexNDM]]** / RobustDexGrasp (sim2real RL) |  |  |  |  | ● | ● | ○ |
-| **Shared-Autonomy VR+HandVLA** ([2511.00139](https://arxiv.org/abs/2511.00139)) |  |  | ● | ○ |  | ● |  |
-| **MANUS / Open-TeleVision / ByteDexter** (teleop) |  |  | ● | ● |  | ● |  |
-| **[[RLDX-1\|Review-RLDX-1]]** ([RLWRLD](https://www.rlwrld.ai/en/rldx-1), *industry*) | ○ |  | ● | ● | ● | ● | ○ |
-| **[[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]** (generalist) | ○ |  |  |  |  | ● |  |
-| **[[T-Rex\|Review-T-Rex]]** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● |
-| **[[One-Hand\|RSS-2026-One-Hand]]** (cross-hand canonicalize) |  |  |  | ● | ○ |  |  |
+| Approach (paper / company) | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|---|
+| **[[EgoScale\|CVPR-2026-EgoScale]]** (NVIDIA/Berkeley/UMD, 20,854 h) | ● | ● |  | ● |  | ● |  | **Yes** — human-robot *play* mid-training |
+| **[[DYNA-2\|Review-Dyna2]]** (Dyna, ~1M h, *vendor*) | ● |  |  | ● |  | ● |  | **Yes** — 13 min–hours |
+| **[[UniDex\|CVPR-2026-UniDex]]** (8 dex hands, 10M frames) | ● | ● |  | ● |  | ● |  | **Yes** |
+| **[[Being-H0/H0.7\|Review-Being-H07]]** (PKU, 200k h + 15k robot) | ● |  |  | ● |  | ● |  | **Yes** — 15k h robot |
+| 🆕 **GR-Dexter** (ByteDance Seed, [2512.24210](https://arxiv.org/abs/2512.24210), Jan'26) | ● | ● |  |  |  | ● |  | **Yes** — ~20 h/task (trains VLM + action DiT) |
+| 🆕 **Genesis GENE-26.5** (Genesis AI, May'26, *vendor*) | ● |  | ● |  | ● | ● | ● | **Yes** — **< 1 h** robot fine-tune |
+| **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD, *vendor*) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set |
+| **[[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]** (PI) | ○ |  |  |  |  | ● |  | **Yes** — multi-robot teleop |
+| **[[T-Rex\|Review-T-Rex]]** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● | **Yes** — 100 h teleop |
+| **MANUS / Open-TeleVision / ByteDexter** (teleop) |  |  | ● | ● |  | ● |  | **Yes** — teleop *is* the data |
+| **Shared-Autonomy VR+HandVLA** ([2511.00139](https://arxiv.org/abs/2511.00139)) |  |  | ● | ○ |  | ● |  | **Yes** — teleop collects training data |
+| 🆕 **Dexterous Point Policy** (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) | ● |  |  | ○ |  | △ |  | **eval-only** — 75% vs VLA 1% |
+| **[[DO AS I DO\|Review-DoAsIDo]]** (Berkeley/NYU, 4D retarget) | ● |  |  | ● | ○ | △ |  | **eval-only** |
+| **VideoManip / RGB-video** ([2602.09013](https://arxiv.org/abs/2602.09013)) | ● |  |  | ● |  | △ |  | **eval-only** |
+| **[[DexUMI\|CoRL-2025-DexUMI]]** (sensorized glove) |  |  | ● | ● |  | △ | ○ | **No** — glove-trained; robot = deploy |
+| **[[YUBI\|Review-YUBI]]** (AIST, handheld, no-retarget) |  |  | ● |  |  | △ |  | **No** — handheld data = training |
+| **[[DexEXO\|Review-DexEXO]]** (UCLA, wearable exo) |  |  | ● | ○ |  | △ |  | **No** — exo-trained; robot = deploy |
+| **[[AnyDexRT\|Review-AnyDexRT]]** (SJTU, calib-free retarget) |  |  |  | ● |  | △ |  | **eval-only** — downstream training untested |
+| **Dex1B / SynGrasp-1B / GraspVLA** (billion synth) |  |  |  | ○ | ● |  |  | **No** — sim-trained |
+| **[[DexGrasp-Zero\|RSS-2026-DexGrasp-Zero]]** (morphology-aligned) |  |  |  | ○ | ● |  |  | **No** — sim-trained |
+| **[[DexNDM\|ICLR-2026-DexNDM]]** / RobustDexGrasp (sim2real RL) |  |  |  |  | ● | △ | ○ | **No** — sim-trained; real = deploy |
+| **[[One-Hand\|RSS-2026-One-Hand]]** (cross-hand canonicalize) |  |  |  | ● | ○ |  |  | **No** — retarget/sim; robot = eval |
 
-*Reading the columns:* human-video (L1) and retargeting (L4) are the most-shared columns — the field's center of gravity — while target-hand teleop (L6) remains the near-universal *quality anchor*. Tactile is still sparse (only the tactile-first works fill it).
+*Reading it (training-centric):* the corrected column shows the real split — **foundation & production models still fine-tune on a small target-hand teleop tip** (● L6 + "Yes"), while **device-free-video and capture-interface methods use the robot only for eval/deploy** (△, "eval-only"/"No"). So the pyramid **shrinks the teleop tip toward ~1 hour — it does not remove it** from training in the SOTA stacks.
+
+### 3b. Recent additions (last ~3 months) & the teleop-for-fine-tuning verdict
+
+- 🆕 **Genesis AI — GENE-26.5** (May 2026, San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **glove demos + egocentric + internet video + simulation**, then **most tasks need < 1 h of task-specific robot data for fine-tuning**. → teleop/robot data is a *fine-tuning* requirement, minimized to **< 1 h**.
+- 🆕 **GR-Dexter** (ByteDance Seed, Jan 2026). Explicit three-source pyramid — web VL + cross-embodiment real-robot (Fourier ActionNet ~140 h, OpenLoong 100k+, RoboMIND 107k) + **800 h human trajectories**. **~20 h/task bimanual teleop** (Meta Quest + MANUS) is used to **train both the VLM backbone and the action DiT** (21-DoF ByteDexter V2). → teleop = **training**, not eval.
+- **EgoScale** (NVIDIA/Berkeley/UMD). 20,854 h human-video pretrain + a **mid-training stage on aligned human-robot *play*** (robot data used for **training**; +54% over no-pretrain; 22-DoF hand).
+- 🆕 **Dexterous Point Policy** (KAIST, Jun 2026). The counter-example: trains **only on human-video keypoints, no robot data**; the robot appears **only at eval** (**75% vs a VLA baseline's 1%**) — the "zero-teleop-training" frontier.
+
+**Verdict on "is teleop used for fine-tuning?"** — **Yes, in every SOTA foundation stack**, but as a *small fine-tuning tip*: **Genesis < 1 h · DYNA-2 minutes–hours · GR-Dexter ~20 h/task · RLDX-1 small · EgoScale human-robot play · T-Rex 100 h**. Only **device-free-video** (Dexterous Point Policy, DO AS I DO) and **pure capture-interface** (DexUMI/YUBI/DexEXO) methods keep robot data **out of training** (eval/deploy only). The 2026 achievement is **collapsing the teleop fine-tuning tip toward ~1 hour**, not eliminating it.
 
 ---
 
@@ -83,8 +97,9 @@ The **dominant production recipe** for a humanoid 5-finger hand today is:
 - Most humanoid programs (Figure, Tesla Optimus, 1X, Unitree; and PI/GR00T-class generalists) lean **teleop + sim**; ICRA-2026 vendors (MANUS, TESOLLO, ByteDexter 20-DoF) center **glove-based dexterous teleop + software retargeting**.
 - **Shared autonomy** is the emerging cost-cutter: a human drives the *arm* (macro) via VR while an autonomous hand-VLA handles *fine finger control* (micro) — [2511.00139](https://arxiv.org/abs/2511.00139) — reducing operator burden that pure teleop can't scale past.
 - **Sim** remains the safe, force-labeled bulk (Dex1B, DexGrasp-Zero, sim-to-real RL like DexNDM/RobustDexGrasp).
+- **Teleop's role is now a *fine-tuning tip*, not the whole dataset (§3b).** The SOTA stacks pretrain on video/glove/sim, then fine-tune on a small on-hand teleop set — **Genesis GENE-26.5 < 1 h**, **GR-Dexter ~20 h/task**, DYNA-2 minutes–hours, T-Rex 100 h. Glove-first engines (Genesis's 1:1:1 tactile glove) push the "teleop replacement" further while still keeping a sub-hour fine-tune.
 
-In short: **teleop is still the quality anchor; sim is the safe bulk; human video is the new frontier base.**
+In short: **teleop is still the quality anchor — but shrunk to a ≤1-hour fine-tuning tip; sim is the safe bulk; human video / glove is the new frontier base.**
 
 ---
 
@@ -95,9 +110,10 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 3. **Calibration-free, operator-agnostic retargeting** makes L4 universal: [[AnyDexRT|Review-AnyDexRT]] (few-shot), [[DexEXO|Review-DexEXO]] / [[YUBI|Review-YUBI]] (wearability-first / no-retarget interfaces). If L4 becomes cheap and faithful, the whole base transfers.
 4. **Tactile/force as a first-class tier**, plus **cross-sensor foundations** ([[T-Rex|Review-T-Rex]], CTSRL, EgoTactile pressure-from-video) — recovering the signal the human-video base can't carry.
 5. **Cross-hand / morphology co-design** — one pyramid, many hands: [[House of Dextra\|ICLR-2026-House-Of-Dextra]] (co-optimize morphology + policy), [[One-Hand\|RSS-2026-One-Hand]] (canonical URDF), UniDex's 8-hand suite.
-6. **Unified foundation that consumes every tier at once** — the WAM/MoT convergence ([[DYNA-2\|Review-Dyna2]], [[Motus\|Review-MOTUS]], Being-H0) trained across L1→L6 with a single checkpoint; see [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]].
+6. **Unified foundation + a shrinking teleop tip** — full-stack engines consume every tier and drive the on-hand fine-tune toward ~1 hour: **Genesis GENE-26.5** (glove-first + < 1 h robot FT), **GR-Dexter** (three-source pyramid, ~20 h/task), **RLDX-1**, plus the WAM/MoT convergence ([[DYNA-2\|Review-Dyna2]], [[Motus\|Review-MOTUS]], Being-H0) trained across L1→L6 with one checkpoint; see [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]].
+7. **The "zero-teleop-training" frontier** — device-free-video methods that keep robot data out of training entirely (Dexterous Point Policy [2606.10614](https://arxiv.org/abs/2606.10614)-style keypoints, [[DO AS I DO|Review-DoAsIDo]]) — robot used only for eval. Whether these can match the sub-hour-fine-tune stacks is the open contest.
 
-**The through-line:** whoever makes **retargeting (L4)** faithful-and-cheap and **tactile (cross-cut)** scalable will convert the abundant human-video base into real 5-finger skill — those two bridges, not raw data volume, are the 2026–27 battleground.
+**The through-line:** whoever makes **retargeting (L4)** faithful-and-cheap and **tactile (cross-cut)** scalable will convert the abundant human-video/glove base into real 5-finger skill with a **≤1-hour teleop tip** — those two bridges (plus the shrinking tip), not raw data volume, are the 2026–27 battleground.
 
 ---
 
@@ -108,6 +124,6 @@ In short: **teleop is still the quality anchor; sim is the safe bulk; human vide
 - **Retargeting deep-dives:** [[DO AS I DO|Review-DoAsIDo]] ([2606.19333](https://arxiv.org/abs/2606.19333)) · [[AnyDexRT|Review-AnyDexRT]] ([2607.08341](https://arxiv.org/abs/2607.08341))
 - **Capture-interface deep-dives:** [[YUBI|Review-YUBI]] ([2606.10244](https://arxiv.org/abs/2606.10244)) · [[DexEXO|Review-DexEXO]] ([2603.17323](https://arxiv.org/abs/2603.17323))
 - **Tactile / industry deep-dives:** [[T-Rex|Review-T-Rex]] ([2606.17055](https://arxiv.org/abs/2606.17055)) · [[RLDX-1|Review-RLDX-1]] ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
-- **New (no page yet):** Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
+- **Recent additions (no page yet):** Genesis GENE-26.5 ([RobotReport](https://www.therobotreport.com/genesis-ai-introduces-gene-foundation-model-more-dexterous-manipulation/), *vendor*) · GR-Dexter (ByteDance, [2512.24210](https://arxiv.org/abs/2512.24210)) · Dexterous Point Policy (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
 
 ← Back to [[Reviews]] · [[Home]]
