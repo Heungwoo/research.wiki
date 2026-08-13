@@ -36,6 +36,8 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 ### Robot capability & sensing
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] — 70+ papers; "RL is still the dex core"
 - [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] 🆕 — data types (web-video → glove → retarget → sim → teleop) + one approach×data matrix + current/future insight
+  - [[Do As I Do|Review-DoAsIDo]] 🆕 — device-free everyday video → dexterous data via 4D reconstruction + dynamics-aware retargeting
+  - [[AnyDexRT|Review-AnyDexRT]] 🆕 — calibration-free, cross-hand human→robot retargeting (the L4 bridge, 7 hands)
 - [[Tactile VLA|Review-Tactile-VLA]] — how touch enters the policy × sensor hardware × trends
 - [[Cross-Embodiment|Review-Cross-Embodiment]] — one policy, many bodies *(training-data cut)*
 - [[Single-Checkpoint Multi-Robot Deployment|Review-Single-Checkpoint-Multi-Robot]] 🆕 — one *frozen* checkpoint controlling many robots at inference (routed seen-robot vs zero-shot-to-unseen: LAP · Green-VLA · Gemini Robotics 1.5 · RT-X · CrossFormer · π0.7)
