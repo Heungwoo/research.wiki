@@ -14,9 +14,9 @@ Companion: [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] (G
 ## 1. TL;DR
 
 1. **A full-stack, glove-first dexterous foundation model.** Genesis AI pairs **two proprietary pieces**: a **human-scale dexterous robotic hand** (mirrors the human hand in form and function) and a **data-collection glove with tactile-sensing electronic skin** that gives a **1:1:1 mapping between the glove, the human hand, and the robot hand** — so a person's demonstration transfers directly, with **no retargeting gap**.
-2. **A data engine, not just a model.** Claimed **~100× cheaper** glove hardware and **~5× more data-efficient** than traditional teleoperation, feeding pretraining from **glove demonstrations + egocentric video + internet human video + simulation**.
-3. **Simulation-heavy heritage.** Genesis AI (Zhou Xian, of the *Genesis* physics engine) leans on **high-realism simulation** to narrow the sim-to-real gap as part of the data mix.
-4. **Sub-hour fine-tuning (secondary-sourced).** Per coverage, **most tasks then require < 1 h of task-specific robot data for fine-tuning** — i.e. teleop/robot data is a *small fine-tuning tip*, not the training bulk (the primary PR does not state a figure).
+2. **A data engine, not just a model.** Claimed **~100× cheaper** glove hardware and **~5× more data-efficient** than traditional teleoperation, feeding pretraining from **real human data only — glove demonstrations + egocentric video + third-person/internet human video (>200,000 h)**.
+3. **No simulation in training (eval-only).** Despite Genesis AI's *Genesis* physics-engine heritage (Zhou Xian), GENE-26.5 **trains on real human data with "zero simulation training data"** — the **Genesis-World** simulator is used **only for closed-loop evaluation**, not as a training source.
+4. **Sub-hour fine-tuning (secondary-sourced).** Per coverage, **most tasks then require < 1 h of task-specific robot data (< 200 episodes for skills < 20 s) for fine-tuning** — teleop/robot data is a *small fine-tuning tip*, not the training bulk (the primary PR does not state a figure).
 5. **Demonstrated (unquantified) tasks:** 20-step meal cooking, smoothie prep, lab pipetting/experiments, wire harnessing, Rubik's-Cube solving, 4-object grasping, piano.
 
 ---
@@ -37,10 +37,11 @@ Companion: [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] (G
 |---|---|
 | **Dexterous robotic hand** | human-scale five-finger hand mirroring human form & function (DoF undisclosed) |
 | **Data-collection glove** | tactile-sensing e-skin glove; **1:1:1 glove ↔ human hand ↔ robot hand** mapping; ~100× cheaper, ~5× more data-efficient than teleop *(vendor)* |
-| **Data engine** | glove demos (collected at real work facilities) + egocentric video + internet human video + **high-realism simulation** |
+| **Data engine (training)** | **real human data only** — glove demos + egocentric video + third-person/internet human video (**>200,000 h**) |
+| **Simulation** | **Genesis-World, evaluation only** — "zero simulation training data" (**not** a training source) |
 | **Foundation model** | "purpose-built for robotics"; architecture/params **undisclosed** |
 
-**Pyramid placement:** L1 (ego + internet video) + **L3 (glove, tactile)** + L5 (simulation) → **L6 (< 1 h robot fine-tune)**, with **tactile** native via the glove e-skin. Teleop → fine-tune: **Yes, but minimized to < 1 h** (secondary-sourced).
+**Pyramid placement:** L1 (third-person/internet video) + L2 (egocentric video) + **L3 (glove, tactile)** → **L6 (< 1 h robot fine-tune)**, with **tactile** native via the glove e-skin. **No L5 in training** (sim = eval-only). Teleop → fine-tune: **Yes, minimized to < 1 h (< 200 episodes)** (secondary-sourced).
 
 ---
 
@@ -52,7 +53,7 @@ Cooking a 20-step meal · preparing a smoothie · lab experiments / pipetting ·
 
 ## 5. Significance & limitations
 
-**Significance.** GENE-26.5 is a notable full-stack bet that **co-designing the glove and the robot hand (1:1:1)** is the way to make human demonstrations transfer to a five-finger hand cheaply and at scale, with **tactile native from capture** and **simulation** filling the bulk — while retaining only a **sub-hour teleop fine-tune**. It's the commercial mirror of the research pyramid's "shrink the teleop tip" thesis.
+**Significance.** GENE-26.5 is a notable full-stack bet that **co-designing the glove and the robot hand (1:1:1)** is the way to make human demonstrations transfer to a five-finger hand cheaply and at scale, with **tactile native from capture** and a **real-human-data-only pretraining** base (>200k h; **no sim in training**) — while retaining only a **sub-hour teleop fine-tune**. It's the commercial mirror of the research pyramid's "shrink the teleop tip" thesis.
 
 **Limitations.**
 1. **Vendor claims only** — no paper, weights, benchmarks, or independent replication.
@@ -66,7 +67,7 @@ Cooking a 20-step meal · preparing a smoothie · lab experiments / pipetting ·
 ## 6. Links
 
 - **Sources:** [PR Newswire](https://www.prnewswire.com/news-releases/genesis-ai-unveils-gene-26-5--the-first-ai-brain-to-enable-robots-with-human-level-physical-manipulation-capabilities-302763638.html) · [The Robot Report](https://www.therobotreport.com/genesis-ai-introduces-gene-foundation-model-more-dexterous-manipulation/)
-- **Pyramid placement:** glove-first (L3) + video (L1) + sim (L5) + <1 h teleop tip (L6) + tactile — [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]]
+- **Pyramid placement:** glove-first (L3) + video (L1/L2) + <1 h teleop tip (L6) + tactile; **no sim in training** (sim = eval-only) — [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]]
 - **Industrial siblings:** [[DYNA-2|Review-Dyna2]] · [[RLDX-1|Review-RLDX-1]] · **glove/interface kin:** [[YUBI|Review-YUBI]] · [[DexUMI|CoRL-2025-DexUMI]] · [[DexEXO|Review-DexEXO]]
 - [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[Tactile VLA|Review-Tactile-VLA]]
 

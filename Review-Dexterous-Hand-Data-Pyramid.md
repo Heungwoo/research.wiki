@@ -37,24 +37,18 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 
 ---
 
-## 3. ⭐ One-table summary — which data each approach uses
+## 3. ⭐ Research papers — which data each method uses
 
-**Marks now reflect *training necessity*, with eval-only shown separately (per request):**
-**●** required for training · **○** auxiliary (used in training, optional) · **△** *eval / deploy only — **not** training* · blank = not used.
-The last column answers directly: **is target-hand teleop/robot data used for *fine-tuning* (training)?** — **Yes** (+ volume) · **eval-only** · **No** (trained without robot teleop).
+**Marks reflect *training necessity*, eval-only shown separately:**
+**●** required for training · **○** auxiliary (optional in training) · **△** *eval / deploy only — **not** training* · blank = not used. Last column: **is target-hand teleop/robot data used for *fine-tuning*?** — **Yes** (+ volume) · **eval-only** · **No**.
+*This table is **research papers / methods only**. Commercial foundation-model & humanoid-company programs are in **§3c**.*
 
-| Approach (paper / company) | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
+| Paper / method (group) | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|---|
 | **[[EgoScale\|CVPR-2026-EgoScale]]** (NVIDIA/Berkeley/UMD, 20,854 h) | ● | ● |  | ● |  | ● |  | **Yes** — human-robot *play* mid-training |
-| **[[DYNA-2\|Review-Dyna2]]** (Dyna, ~1M h, *vendor*) | ● |  |  | ● |  | ● |  | **Yes** — 13 min–hours |
 | **[[UniDex\|CVPR-2026-UniDex]]** (8 dex hands, 10M frames) | ● | ● |  | ● |  | ● |  | **Yes** |
 | **[[Being-H0/H0.7\|Review-Being-H07]]** (PKU, 200k h + 15k robot) | ● |  |  | ● |  | ● |  | **Yes** — 15k h robot |
-| 🆕 **GR-Dexter** (ByteDance Seed, [2512.24210](https://arxiv.org/abs/2512.24210), Jan'26) | ● | ● |  |  |  | ● |  | **Yes** — ~20 h/task (trains VLM + action DiT) |
-| 🆕 **[[Genesis GENE-26.5\|Review-Genesis-GENE]]** (Genesis AI, May'26, *vendor*) | ● |  | ● |  | ● | ● | ● | **Yes** — **< 1 h** robot fine-tune |
-| **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD, *vendor*) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set |
-| **[[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]** (PI) | ○ |  |  |  |  | ● |  | **Yes** — multi-robot teleop |
 | **[[T-Rex\|Review-T-Rex]]** ([2606.17055](https://arxiv.org/abs/2606.17055), tactile-reactive) |  |  |  |  |  | ● | ● | **Yes** — 100 h teleop |
-| **MANUS / Open-TeleVision / ByteDexter** (teleop) |  |  | ● | ● |  | ● |  | **Yes** — teleop *is* the data |
 | **Shared-Autonomy VR+HandVLA** ([2511.00139](https://arxiv.org/abs/2511.00139)) |  |  | ● | ○ |  | ● |  | **Yes** — teleop collects training data |
 | 🆕 **Dexterous Point Policy** (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) | ● |  |  | ○ |  | △ |  | **eval-only** — 75% vs VLA 1% |
 | **[[DO AS I DO\|Review-DoAsIDo]]** (Berkeley/NYU, 4D retarget) | ● |  |  | ● | ○ | △ |  | **eval-only** |
@@ -68,30 +62,36 @@ The last column answers directly: **is target-hand teleop/robot data used for *f
 | **[[DexNDM\|ICLR-2026-DexNDM]]** / RobustDexGrasp (sim2real RL) |  |  |  |  | ● | △ | ○ | **No** — sim-trained; real = deploy |
 | **[[One-Hand\|RSS-2026-One-Hand]]** (cross-hand canonicalize) |  |  |  | ● | ○ |  |  | **No** — retarget/sim; robot = eval |
 
-*Reading it (training-centric):* the corrected column shows the real split — **foundation & production models still fine-tune on a small target-hand teleop tip** (● L6 + "Yes"), while **device-free-video and capture-interface methods use the robot only for eval/deploy** (△, "eval-only"/"No"). So the pyramid **shrinks the teleop tip toward ~1 hour — it does not remove it** from training in the SOTA stacks.
+*Reading it:* even among *papers*, foundation-scale methods (EgoScale/UniDex/Being-H0/T-Rex) fine-tune on a target-hand teleop tip (● L6, "Yes"), while device-free-video (Dexterous Point Policy, DO AS I DO) and capture-interface (DexUMI/YUBI/DexEXO) methods keep the robot for **eval/deploy only** (△). The commercial programs (Genesis, DYNA-2, RLDX-1, GR-Dexter, π) are in **§3c**.
 
 ### 3b. Recent additions (last ~3 months) & the teleop-for-fine-tuning verdict
 
-- 🆕 **[[Genesis AI — GENE-26.5|Review-Genesis-GENE]]** (May 2026, Paris + San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **glove demos + egocentric + internet video + simulation**, then **most tasks need < 1 h of task-specific robot data for fine-tuning**. → teleop/robot data is a *fine-tuning* requirement, minimized to **< 1 h**.
+- 🆕 **[[Genesis AI — GENE-26.5|Review-Genesis-GENE]]** (May 2026, Paris + San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **real human data only — glove demos + egocentric + third-person/internet video (>200,000 h)**; **no simulation in training** (Genesis-World sim is *evaluation-only*, "zero simulation training data"). Then **most tasks need < 1 h of task-specific robot data (< 200 episodes) for fine-tuning**. → teleop/robot data is a *fine-tuning* requirement, minimized to **< 1 h**.
 - 🆕 **GR-Dexter** (ByteDance Seed, Jan 2026). Explicit three-source pyramid — web VL + cross-embodiment real-robot (Fourier ActionNet ~140 h, OpenLoong 100k+, RoboMIND 107k) + **800 h human trajectories**. **~20 h/task bimanual teleop** (Meta Quest + MANUS) is used to **train both the VLM backbone and the action DiT** (21-DoF ByteDexter V2). → teleop = **training**, not eval.
 - **EgoScale** (NVIDIA/Berkeley/UMD). 20,854 h human-video pretrain + a **mid-training stage on aligned human-robot *play*** (robot data used for **training**; +54% over no-pretrain; 22-DoF hand).
 - 🆕 **Dexterous Point Policy** (KAIST, Jun 2026). The counter-example: trains **only on human-video keypoints, no robot data**; the robot appears **only at eval** (**75% vs a VLA baseline's 1%**) — the "zero-teleop-training" frontier.
 
 **Verdict on "is teleop used for fine-tuning?"** — **Yes, in every SOTA foundation stack**, but as a *small fine-tuning tip*: **Genesis < 1 h · DYNA-2 minutes–hours · GR-Dexter ~20 h/task · RLDX-1 small · EgoScale human-robot play · T-Rex 100 h**. Only **device-free-video** (Dexterous Point Policy, DO AS I DO) and **pure capture-interface** (DexUMI/YUBI/DexEXO) methods keep robot data **out of training** (eval/deploy only). The 2026 achievement is **collapsing the teleop fine-tuning tip toward ~1 hour**, not eliminating it.
 
-### 3c. Industry data strategies — humanoid companies (2026)
+### 3c. Companies & industry programs — which data each uses
 
-Hardware-first humanoid makers are **teleop/fleet-first**: their data engine is *real-robot* demonstrations at scale — the near-inverse of the research pyramid's human-video base. (All figures are **vendor specs/claims**.)
+Commercial foundation-model & humanoid-hardware programs (separated from the research papers of §3, **same columns**). **All vendor specs/claims.** Hardware incumbents are teleop/fleet-first; software newcomers shrink L6 to a sub-hour tip. Marks are **training-use only** (△ = eval/deploy, not training).
 
-| Company (dexterous hand) | Primary data engine | Main tiers | Teleop → fine-tune? | Tac |
-|---|---|:--:|---|:--:|
-| **Figure** (Figure 03 · Helix 02) | **Fleet + deployment data** — 10 Gbps mmWave offload → fleet-wide training; palm cams + **3 g-sensitive fingertip tactile** in-policy; BMW Spartanburg line | L6 (fleet) + sim | **Yes** — fleet data *is* the training set | ● |
-| **Tesla** (Optimus Gen 3 · **22-DoF**, tendon, 25 actuators) | Teleop (data-collection center + mocap) + **factory real-world data** (Q2–Q3'26 deploy) + sim | L6 + L5 (+ first-person video) | **Yes** | (adding) |
-| **AgiBot / Zhiyuan** (GO-1 · modular 6-DoF dex) | **AgiBot World**: **>1M free-form teleop trajectories**, 100 robots, 4,000 m² facility, 3,000+ objects; GO-1 latent-action ([2503.06669](https://arxiv.org/abs/2503.06669)) | L6 (massive teleop) | **Yes** | ○ (visuo-tactile optional) |
-| **Unitree** (G1/H1 · Dex3-1 3-finger / Dex5) | Open teleop kits + open full-body dataset ([[Humanoid Everyday\|Review-Dexterous-Manipulation]] [2510.08807](https://arxiv.org/abs/2510.08807), G1 Dex3-1) | L6 | **Yes** | — |
-| **Fourier** (GR-1 / GR-2) | **ActionNet** ~140 h teleop dataset (feeds GR-Dexter, §3b) | L6 | **Yes** | — |
-| **Genesis AI** ([[GENE-26.5\|Review-Genesis-GENE]]) | Glove-first 1:1:1 + ego/internet video + sim | L3+L1+L5+L6 | **Yes — < 1 h** | ● |
-| **Dyna** ([[DYNA-2\|Review-Dyna2]]) · **RLWRLD** ([[RLDX-1\|Review-RLDX-1]]) | Human-video WAM / bare-hand + retarget + synthetic | L1(+L3/L5)+L6 | **Yes — min–hrs / small** | ○ |
+| Company / program (dexterous hand) | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|---|
+| **[[Genesis GENE-26.5\|Review-Genesis-GENE]]** (Genesis AI · glove + 5-finger) | ● | ● | ● |  | △ | ● | ● | **Yes — < 1 h** (< 200 ep); glove+video pretrain (>200k h), **zero sim training** (sim = eval) |
+| **[[DYNA-2\|Review-Dyna2]]** (Dyna · WAM) | ● |  |  | ● |  | ● |  | **Yes** — 13 min–hours |
+| **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD · MSAT) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set (+ synthetic training) |
+| **GR-Dexter** (ByteDance Seed · 21-DoF ByteDexter, [2512.24210](https://arxiv.org/abs/2512.24210)) | ● | ● |  |  |  | ● |  | **Yes** — ~20 h/task (trains VLM + action DiT) |
+| **Physical Intelligence** ([[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]) | ○ |  |  |  |  | ● |  | **Yes** — multi-robot teleop |
+| **Figure** (Figure 03 · Helix 02 · ~16-DoF) |  |  |  |  | ○ | ● | ● | **Yes** — 10 Gbps *fleet* offload → fleet-wide training |
+| **Tesla** (Optimus Gen 3 · **22-DoF**, tendon) | ○ |  |  |  | ○ | ● |  | **Yes** — teleop center + mocap + **factory** data |
+| **AgiBot / Zhiyuan** (GO-1 · 6-DoF dex, [2503.06669](https://arxiv.org/abs/2503.06669)) |  |  |  |  |  | ● | ○ | **Yes** — **> 1M** free-form teleop (4,000 m² facility) |
+| **Unitree** (G1/H1 · Dex3-1 / Dex5, [2510.08807](https://arxiv.org/abs/2510.08807)) |  |  |  |  |  | ● |  | **Yes** — open teleop + open full-body dataset |
+| **Fourier** (GR-1/GR-2 · ActionNet) |  |  |  |  |  | ● |  | **Yes** — ~140 h teleop dataset |
+| **Teleop tool vendors** (MANUS · Open-TeleVision · TESOLLO · ByteDexter) |  |  | ● | ● |  | ● |  | **Yes** — teleop *is* the data engine |
+
+*Fact-check note:* **Genesis trains on real human data only (glove + egocentric + third-person video, >200k h) — it does *not* use simulation as training data**; its Genesis-World simulator is for **closed-loop evaluation only** ("zero simulation training data"). Marked accordingly (L5 = △).
 
 **The industry split.** **Incumbents (Figure, Tesla, AgiBot, Unitree, Fourier) are teleop/fleet-first** — they scale L6 by *industrializing collection* (Figure's fleet mmWave offload, AgiBot's 4,000 m² facility, Tesla's factory floor); **newcomers (Genesis, Dyna, RLWRLD) are video/glove-first** — they *shrink L6* to a sub-hour tip. Both converge on the same goal — **make on-hand data cheaper** — one by industrializing teleop, the other by replacing it with human video/glove. Note the geography: **Chinese makers dominate the *open* large-scale teleop datasets** (AgiBot World >1M, Unitree open full-body), while **US labs (Figure, Tesla) keep fleet data proprietary**.
 
