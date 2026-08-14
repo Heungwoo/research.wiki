@@ -37,14 +37,16 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 
 ---
 
-## 3. ⭐ One table — which data each approach uses (📄 papers & 🏢 companies)
+## 3. ⭐ Which data each approach uses — papers & companies (separate tables)
 
 **Marks reflect *training necessity*, eval-only shown separately:**
-**●** required for training · **○** auxiliary (optional in training) · **△** *eval / deploy only — **not** training* · blank = not used. Last column: **is target-hand teleop/robot data used for *fine-tuning*?** — **Yes** (+ volume) · **eval-only** · **No**. **Companies grouped separately at the bottom (all vendor specs/claims).**
+**●** required for training · **○** auxiliary (optional in training) · **△** *eval / deploy only — **not** training* · blank = not used. Last column: **is target-hand teleop/robot data used for *fine-tuning*?** — **Yes** (+ volume) · **eval-only** · **No**. **🖐 = five-/multi-finger dexterous hand · 🤏 = gripper / 2-finger.**
 
-| Approach | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
+### 3a. Research papers / methods
+
+| Paper / method | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
 |---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|---|
-| **📄 RESEARCH PAPERS / METHODS** |  |  |  |  |  |  |  |  |
+| **🖐 five-/multi-finger dexterous hand** |  |  |  |  |  |  |  |  |
 | **[[EgoScale\|CVPR-2026-EgoScale]]** (NVIDIA/Berkeley/UMD, 20,854 h) | ● | ● |  | ● |  | ● |  | **Yes** — human-robot *play* mid-training |
 | **[[UniDex\|CVPR-2026-UniDex]]** (8 dex hands, 10M frames) | ● | ● |  | ● |  | ● |  | **Yes** |
 | **[[Being-H0/H0.7\|Review-Being-H07]]** (PKU, 200k h + 15k robot) | ● |  |  | ● |  | ● |  | **Yes** — 15k h robot |
@@ -60,22 +62,32 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 | **[[DexGrasp-Zero\|RSS-2026-DexGrasp-Zero]]** (morphology-aligned) |  |  |  | ○ | ● |  |  | **No** — sim-trained |
 | **[[DexNDM\|ICLR-2026-DexNDM]]** / RobustDexGrasp (sim2real RL) |  |  |  |  | ● | △ | ○ | **No** — sim-trained; real = deploy |
 | **[[One-Hand\|RSS-2026-One-Hand]]** (cross-hand canonicalize) |  |  |  | ● | ○ |  |  | **No** — retarget/sim; robot = eval |
-| **🏢 COMPANIES / INDUSTRY PROGRAMS** *(vendor claims)* |  |  |  |  |  |  |  |  |
-| **[[Genesis GENE-26.5\|Review-Genesis-GENE]]** (Genesis AI · glove + 5-finger) | ● | ● | ● |  | △ | ● | ● | **Yes — < 1 h** (< 200 ep); glove+video pretrain (>200k h), **zero sim training** (sim = eval) |
-| **[[DYNA-2\|Review-Dyna2]]** (Dyna · WAM) | ● |  |  | ● |  | ● |  | **Yes** — 13 min–hours |
-| **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD · MSAT) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set (+ synthetic training) |
+| **🤏 gripper / 2-finger (reference)** |  |  |  |  |  |  |  |  |
+| **[[YUBI\|Review-YUBI]]** (AIST · **2-finger bidigital**, handheld) |  |  | ● |  |  | △ |  | **No** — handheld data = training (8,434 h) |
+
+*Reading it (papers):* foundation-scale methods (EgoScale/UniDex/Being-H0/T-Rex) fine-tune on a target-hand teleop tip (● L6, "Yes"); **device-free-video** (Dexterous Point Policy, DO AS I DO) and **capture-interface** (DexUMI/DexEXO) methods keep the robot for **eval/deploy only** (△).
+
+### 3b. Companies & industry programs *(all vendor specs/claims)*
+
+| Company / program (hand) | L1 web-vid | L2 ego | L3 wearable | L4 retarget | L5 sim | L6 target-hand | Tac | **Teleop → fine-tune?** |
+|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|---|
+| **🖐 five-/multi-finger dexterous-hand companies** |  |  |  |  |  |  |  |  |
+| **[[Genesis GENE-26.5\|Review-Genesis-GENE]]** (Genesis AI · 5-finger + glove) | ● | ● | ● |  | △ | ● | ● | **Yes — < 1 h** (< 200 ep); glove+video pretrain (>200k h), **zero sim training** (sim = eval) |
+| **[[RLDX-1\|Review-RLDX-1]]** (RLWRLD · ALLEX 5-finger) | ○ |  | ● | ● | ● | ● | ○ | **Yes** — small teleop set (+ synthetic training) |
 | **GR-Dexter** (ByteDance Seed · 21-DoF ByteDexter, [2512.24210](https://arxiv.org/abs/2512.24210)) | ● | ● |  |  |  | ● |  | **Yes** — ~20 h/task (trains VLM + action DiT) |
 | **Figure** (Figure 03 · Helix 02 · ~16-DoF) |  |  |  |  | ○ | ● | ● | **Yes** — 10 Gbps *fleet* offload → fleet-wide training |
 | **Tesla** (Optimus Gen 3 · **22-DoF**, tendon) | ○ |  |  |  | ○ | ● |  | **Yes** — teleop center + mocap + **factory** data |
-| **AgiBot / Zhiyuan** (GO-1 · 6-DoF dex, [2503.06669](https://arxiv.org/abs/2503.06669)) |  |  |  |  |  | ● | ○ | **Yes** — **> 1M** free-form teleop (4,000 m² facility) |
-| **Unitree** (G1/H1 · Dex3-1 / Dex5, [2510.08807](https://arxiv.org/abs/2510.08807)) |  |  |  |  |  | ● |  | **Yes** — open teleop + open full-body dataset |
-| **Fourier** (GR-1/GR-2 · ActionNet) |  |  |  |  |  | ● |  | **Yes** — ~140 h teleop dataset |
+| **Unitree** (G1/H1 · Dex3-1 3-finger / Dex5, [2510.08807](https://arxiv.org/abs/2510.08807)) |  |  |  |  |  | ● |  | **Yes** — open teleop + open full-body dataset |
+| **Fourier** (GR-1/GR-2 · dex hand + ActionNet) |  |  |  |  |  | ● |  | **Yes** — ~140 h teleop dataset |
 | **Teleop tool vendors** (MANUS · Open-TeleVision · TESOLLO · ByteDexter) |  |  | ● | ● |  | ● |  | **Yes** — teleop *is* the data engine |
+| **🤏 gripper-based / generalist companies** |  |  |  |  |  |  |  |  |
+| **Physical Intelligence** ([[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]] · parallel-jaw gripper) | ○ |  |  |  |  | ● |  | **Yes** — multi-robot teleop |
+| **[[DYNA-2\|Review-Dyna2]]** (Dyna · **gripper-primary**; claims 5-finger, unverified) | ● |  |  | ● |  | ● |  | **Yes** — 13 min–hours |
+| **AgiBot / Zhiyuan** (GO-1 · **modular gripper** / opt. 6-DoF dex, [2503.06669](https://arxiv.org/abs/2503.06669)) |  |  |  |  |  | ● | ○ | **Yes** — **> 1M** free-form teleop (4,000 m² facility) |
 
-*Scope:* this table is **five-finger / multi-finger dexterous hands only**. Gripper & 2-finger setups (Physical Intelligence π, YUBI) are separated in **§3d** for reference.
-*Reading it:* foundation-scale **papers** (EgoScale/UniDex/Being-H0/T-Rex) *and* **companies** (Genesis, DYNA-2, RLDX-1, GR-Dexter, Figure, Tesla, AgiBot, Unitree, Fourier) all fine-tune on a target-hand teleop tip (● L6, "Yes"); only **device-free-video** (Dexterous Point Policy, DO AS I DO) and **pure capture-interface** (DexUMI/DexEXO) methods keep the robot for **eval/deploy only** (△). *Fact-check:* **Genesis uses no simulation in training** — glove+video only (>200k h); its Genesis-World sim is **eval-only** (L5 = △).
+*Fact-check:* **Genesis uses no simulation in training** — glove+video only (>200k h); its Genesis-World sim is **eval-only** (L5 = △). **Gripper-based** programs (π, Dyna, AgiBot) are included but **marked 🤏** — grippers/2-finger, not 5-finger dexterity; **Dyna's DYNA-2 *claims* a 5-finger extension (unverified)**.
 
-### 3b. Recent additions (last ~3 months) & the teleop-for-fine-tuning verdict
+### 3c. Recent additions (last ~3 months) & the teleop-for-fine-tuning verdict
 
 - 🆕 **[[Genesis AI — GENE-26.5|Review-Genesis-GENE]]** (May 2026, Paris + San Carlos; Zhou Xian; *vendor claims*). A glove-first **data engine**: a tactile-e-skin glove giving a **1:1:1 mapping glove ↔ human hand ↔ robot hand** (claimed **100× cheaper**, **5× more data-efficient** than teleop). Pretrained on **real human data only — glove demos + egocentric + third-person/internet video (>200,000 h)**; **no simulation in training** (Genesis-World sim is *evaluation-only*, "zero simulation training data"). Then **most tasks need < 1 h of task-specific robot data (< 200 episodes) for fine-tuning**.
 - 🆕 **GR-Dexter** (ByteDance Seed, Jan 2026). Explicit three-source pyramid — web VL + cross-embodiment real-robot (Fourier ActionNet ~140 h, OpenLoong 100k+, RoboMIND 107k) + **800 h human trajectories**. **~20 h/task bimanual teleop** (Meta Quest + MANUS) is used to **train both the VLM backbone and the action DiT** (21-DoF ByteDexter V2). → teleop = **training**, not eval.
@@ -84,20 +96,9 @@ Quantity grows downward; fidelity to the actual 5-finger hardware grows upward. 
 
 **Verdict on "is teleop used for fine-tuning?"** — **Yes, in every SOTA foundation stack**, but as a *small fine-tuning tip*: **Genesis < 1 h · DYNA-2 minutes–hours · GR-Dexter ~20 h/task · RLDX-1 small · EgoScale human-robot play · T-Rex 100 h**. Only **device-free-video** and **pure capture-interface** methods keep robot data **out of training** (eval/deploy only). The 2026 achievement is **collapsing the teleop fine-tuning tip toward ~1 hour**, not eliminating it.
 
-### 3c. The industry split (companies)
+### 3d. The industry split (companies)
 
-**Incumbents (Figure, Tesla, AgiBot, Unitree, Fourier) are teleop/fleet-first** — they scale L6 by *industrializing collection* (Figure's fleet mmWave offload, AgiBot's 4,000 m² facility, Tesla's factory floor); **newcomers (Genesis, Dyna, RLWRLD) are video/glove-first** — they *shrink L6* to a sub-hour tip. Both converge on the same goal — **make on-hand data cheaper** — one by industrializing teleop, the other by replacing it with human video/glove. Note the geography: **Chinese makers dominate the *open* large-scale teleop datasets** (AgiBot World >1M, Unitree open full-body), while **US labs (Figure, Tesla) keep fleet data proprietary**.
-
-### 3d. Reference — gripper / non-5-finger setups (excluded from the table above)
-
-*This page targets **five-finger dexterous hands**. The setups below use a **gripper or a 2-finger interface**, so they're kept here for reference/contrast — they scale data faster but don't test in-hand five-finger dexterity.*
-
-| Setup | End-effector | Primary data | Teleop → fine-tune? | Why separated |
-|---|---|---|---|---|
-| **Physical Intelligence** ([[π0.5\|CoRL-2025-pi05]] / [[π0.7\|PI-pi07]]) | parallel-jaw **gripper** (general VLA) | web/human video + multi-robot teleop | **Yes** — multi-robot teleop | not a dexterous hand — gripper generalist |
-| **[[YUBI\|Review-YUBI]]** (AIST) | **2-finger "bidigital"** handheld gripper | handheld gripper capture (8,434 h / 1.20M ep) | **No** — handheld data = training (mount-on-robot) | 2-finger, not 5-finger — UMI-style |
-
-*Takeaway:* UMI-style handheld grippers and parallel-jaw generalists win on **data-collection speed** (no retargeting, mount-on-robot), which is exactly why they're not on the 5-finger table — the tradeoff is losing in-hand dexterity and per-finger tactile.
+**Incumbents (Figure, Tesla, AgiBot, Unitree, Fourier) are teleop/fleet-first** — they scale L6 by *industrializing collection* (Figure's fleet mmWave offload, AgiBot's 4,000 m² facility, Tesla's factory floor); **newcomers (Genesis, Dyna, RLWRLD) are video/glove-first** — they *shrink L6* to a sub-hour tip. Both converge on the same goal — **make on-hand data cheaper** — one by industrializing teleop, the other by replacing it with human video/glove. Note the geography: **Chinese makers dominate the *open* large-scale teleop datasets** (AgiBot World >1M, Unitree open full-body), while **US labs (Figure, Tesla) keep fleet data proprietary**. *(Gripper/2-finger takeaway: UMI-style handheld grippers and parallel-jaw generalists — π, Dyna, AgiBot — win on data-collection speed but don't test in-hand five-finger dexterity.)*
 
 ---
 
