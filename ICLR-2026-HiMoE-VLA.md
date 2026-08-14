@@ -40,6 +40,7 @@ Decisive ablation on negative transfer: co-training CALVIN-ABC (EEF) + CALVIN-D 
 The MoE-based counterpart to [[X-VLA|ICLR-2026-X-VLA]] (soft prompts) and [[XR-1|ICLR-2026-XR-1]] (UVMC). All three are bets on **where** in the architecture embodiment heterogeneity should be handled — HiMoE places it in the feed-forward layers, X-VLA in the input prompt, XR-1 in the tokenizer / shared codebook.
 
 ## Links
+- **In-depth review:** [[HiMoE-VLA — in-depth|Review-HiMoE-VLA]] · multi-task context: [[Multi-Task VLA|Review-Multitask-VLA]]
 - [arXiv:2512.05693](https://arxiv.org/abs/2512.05693)
 - [OpenReview](https://openreview.net/forum?id=TX3oGD99CJ)
 - ICLR 2026 listing

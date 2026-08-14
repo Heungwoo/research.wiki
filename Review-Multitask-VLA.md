@@ -9,9 +9,9 @@
 
 Naively training (or merging) a single VLA over many tasks reliably *underperforms* per-task specialists. Six documented failure modes:
 
-1. **Negative transfer / gradient conflict.** Conflicting per-task gradients push shared weights toward compromises. [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] shows this directly — **co-training a dense π0 across mismatched action spaces (joint-angle vs EE) *lowers* its score**. It worsens under LoRA's low-rank capacity limit.
+1. **Negative transfer / gradient conflict.** Conflicting per-task gradients push shared weights toward compromises. [[HiMoE-VLA|Review-HiMoE-VLA]] shows this directly — **co-training a dense π0 across mismatched action spaces (joint-angle vs EE) *lowers* its score**. It worsens under LoRA's low-rank capacity limit.
 2. **Non-mergeability of specialists.** Even merging separately-finetuned experts fails: **[[MergeVLA|CVPR-2026-MergeVLA]]** finds naive merging gives **near-zero success**, because (a) LoRA adapters diverge in task-specific directions and (b) action-expert **self-attention feedback spreads task information across blocks**, preventing modular recombination.
-3. **Multi-task conflict + instability at scale.** As task count grows, joint optimization destabilizes. [[DyGRO-VLA|ICML-2026-DyGRO-VLA]] documents that **RL fine-tuning becomes unstable and less effective as tasks grow**, and a t-SNE study shows single-task tuning **drifts the task into an isolated cluster**, away from the shared feature space.
+3. **Multi-task conflict + instability at scale.** As task count grows, joint optimization destabilizes. [[DyGRO-VLA|Review-DyGRO-VLA]] documents that **RL fine-tuning becomes unstable and less effective as tasks grow**, and a t-SNE study shows single-task tuning **drifts the task into an isolated cluster**, away from the shared feature space.
 4. **Catastrophic forgetting.** Optimizing one task erodes others — DyGRO: **LIBERO-Spatial RFT sharply drops unrelated LIBERO-Object success**; the continual setting is worse ([[Stellar VLA|Review-Stellar-VLA]], [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]]).
 5. **Routing confusion / skill fragmentation.** In MoE policies, routing on low-level signals (e.g. diffusion noise level) **fragments reusable skills across experts** at skill boundaries, hurting transfer ([[SMoDP|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]]).
 6. **Instruction collapse / wrong-task selection.** With many tasks sharing scenes, the model latches onto **visual shortcuts and ignores the language**, executing the wrong task — the "Information Collapse" of [[LangForce|ICML-2026-LangForce]] and the "observation leakage" of [[DISC|RSS-2026-DISC]].
@@ -42,8 +42,8 @@ Naively training (or merging) a single VLA over many tasks reliably *underperfor
 | Cluster | Idea | Exemplars |
 |---|---|---|
 | **A. Model merging** | train specialists, *compose* them into one checkpoint | **[[MergeVLA\|CVPR-2026-MergeVLA]]** (task-mask LoRA + cross-attn-only + test-time router) |
-| **B. Mixture-of-Experts (route per task/skill)** | give each task/skill its own expert; shared backbone only consolidates | [[HiMoE-VLA\|ICLR-2026-HiMoE-VLA]] (hierarchical AS-MoE/HB-MoE, 32 experts top-4), [[SMoDP\|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]] (language-defined **skill** routing), [[SMP\|ICLR-2026-MoE-Diffusion-Skills]] (orthogonal **skill basis**), [[HALO\|Review-HALO]] (3-expert MoT) |
-| **C. Optimization / gradient control** | resolve gradient conflict during training | [[DyGRO-VLA\|ICML-2026-DyGRO-VLA]] (dynamic grouped residual optimization for cross-task RL), orthogonal gradient projection ([2601.09684](https://arxiv.org/abs/2601.09684)) |
+| **B. Mixture-of-Experts (route per task/skill)** | give each task/skill its own expert; shared backbone only consolidates | [[HiMoE-VLA\|Review-HiMoE-VLA]] (hierarchical AS-MoE/HB-MoE, 32 experts top-4), [[SMoDP\|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]] (language-defined **skill** routing), [[SMP\|ICLR-2026-MoE-Diffusion-Skills]] (orthogonal **skill basis**), [[HALO\|Review-HALO]] (3-expert MoT) |
+| **C. Optimization / gradient control** | resolve gradient conflict during training | [[DyGRO-VLA\|Review-DyGRO-VLA]] (dynamic grouped residual optimization for cross-task RL), orthogonal gradient projection ([2601.09684](https://arxiv.org/abs/2601.09684)) |
 | **D. Skill decomposition / hierarchy** | split a task into sub-skills, route per-phase | [[SMoDP\|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]], [[HALO\|Review-HALO]] (EM-CoT), [[Move-Then-Operate\|ICML-2026-Move-Then-Operate]] (phase experts), π0.5 hierarchy |
 | **E. Instruction grounding (right-task selection)** | force the policy to actually follow language | [[DISC\|RSS-2026-DISC]] (decouple instruction from state), [[LangForce\|ICML-2026-LangForce]] (penalize the vision shortcut), [[InstructVLA\|ICLR-2026-InstructVLA]] (instruction tuning) |
 | **F. Continual / knowledge-structured** | add tasks over time without forgetting | [[Stellar VLA\|Review-Stellar-VLA]] (Dirichlet-Process self-evolving knowledge space), [[Pretrained VLAs Resist Forgetting\|ICML-2026-VLA-Forgetting]] |
@@ -77,8 +77,8 @@ Naively training (or merging) a single VLA over many tasks reliably *underperfor
 ## 6. Links
 
 - **Anchor:** [[MergeVLA|CVPR-2026-MergeVLA]] ([2511.18810](https://arxiv.org/abs/2511.18810), CVPR 2026, [project](https://mergevla.github.io/))
-- **MoE / routing:** [[HiMoE-VLA|ICLR-2026-HiMoE-VLA]] · [[SMoDP|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]] · [[SMP|ICLR-2026-MoE-Diffusion-Skills]] · [[HALO|Review-HALO]]
-- **Optimization / continual:** [[DyGRO-VLA|ICML-2026-DyGRO-VLA]] · [[Stellar VLA|Review-Stellar-VLA]] · [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]]
+- **MoE / routing:** [[HiMoE-VLA|Review-HiMoE-VLA]] · [[SMoDP|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]] · [[SMP|ICLR-2026-MoE-Diffusion-Skills]] · [[HALO|Review-HALO]]
+- **Optimization / continual:** [[DyGRO-VLA|Review-DyGRO-VLA]] · [[Stellar VLA|Review-Stellar-VLA]] · [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]]
 - **Instruction grounding:** [[DISC|RSS-2026-DISC]] · [[LangForce|ICML-2026-LangForce]] · [[InstructVLA|ICLR-2026-InstructVLA]]
 - **Adapters / decomposition:** [[DECO|ICML-2026-DECO]] · [[GuidedVLA|RSS-2026-GuidedVLA]] · [[Move-Then-Operate|ICML-2026-Move-Then-Operate]]
 - **Taxonomy:** [[VLA Architectures|Review-VLA-Architecture]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]]

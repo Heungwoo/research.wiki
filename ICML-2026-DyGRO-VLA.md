@@ -28,6 +28,7 @@ On **LIBERO** under a 4-suite co-training protocol, DyGRO-VLA achieves leading o
 DyGRO-VLA reframes RL fine-tuning of VLAs as a *cross-task scaling* problem rather than a per-task precision problem. By protecting a shared latent space and routing learning through balanced RL residuals, it directly targets the catastrophic-forgetting and multi-task-conflict pathologies that limit current RL optimizers for generalist robot policies.
 
 ## Links
+- **In-depth review:** [[DyGRO-VLA — in-depth|Review-DyGRO-VLA]] · multi-task context: [[Multi-Task VLA|Review-Multitask-VLA]]
 - arXiv: [2605.17486](https://arxiv.org/abs/2605.17486)
 
 ← Back to [[ICML-2026]]
