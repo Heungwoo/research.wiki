@@ -79,6 +79,22 @@ The last column answers directly: **is target-hand teleop/robot data used for *f
 
 **Verdict on "is teleop used for fine-tuning?"** — **Yes, in every SOTA foundation stack**, but as a *small fine-tuning tip*: **Genesis < 1 h · DYNA-2 minutes–hours · GR-Dexter ~20 h/task · RLDX-1 small · EgoScale human-robot play · T-Rex 100 h**. Only **device-free-video** (Dexterous Point Policy, DO AS I DO) and **pure capture-interface** (DexUMI/YUBI/DexEXO) methods keep robot data **out of training** (eval/deploy only). The 2026 achievement is **collapsing the teleop fine-tuning tip toward ~1 hour**, not eliminating it.
 
+### 3c. Industry data strategies — humanoid companies (2026)
+
+Hardware-first humanoid makers are **teleop/fleet-first**: their data engine is *real-robot* demonstrations at scale — the near-inverse of the research pyramid's human-video base. (All figures are **vendor specs/claims**.)
+
+| Company (dexterous hand) | Primary data engine | Main tiers | Teleop → fine-tune? | Tac |
+|---|---|:--:|---|:--:|
+| **Figure** (Figure 03 · Helix 02) | **Fleet + deployment data** — 10 Gbps mmWave offload → fleet-wide training; palm cams + **3 g-sensitive fingertip tactile** in-policy; BMW Spartanburg line | L6 (fleet) + sim | **Yes** — fleet data *is* the training set | ● |
+| **Tesla** (Optimus Gen 3 · **22-DoF**, tendon, 25 actuators) | Teleop (data-collection center + mocap) + **factory real-world data** (Q2–Q3'26 deploy) + sim | L6 + L5 (+ first-person video) | **Yes** | (adding) |
+| **AgiBot / Zhiyuan** (GO-1 · modular 6-DoF dex) | **AgiBot World**: **>1M free-form teleop trajectories**, 100 robots, 4,000 m² facility, 3,000+ objects; GO-1 latent-action ([2503.06669](https://arxiv.org/abs/2503.06669)) | L6 (massive teleop) | **Yes** | ○ (visuo-tactile optional) |
+| **Unitree** (G1/H1 · Dex3-1 3-finger / Dex5) | Open teleop kits + open full-body dataset ([[Humanoid Everyday\|Review-Dexterous-Manipulation]] [2510.08807](https://arxiv.org/abs/2510.08807), G1 Dex3-1) | L6 | **Yes** | — |
+| **Fourier** (GR-1 / GR-2) | **ActionNet** ~140 h teleop dataset (feeds GR-Dexter, §3b) | L6 | **Yes** | — |
+| **Genesis AI** ([[GENE-26.5\|Review-Genesis-GENE]]) | Glove-first 1:1:1 + ego/internet video + sim | L3+L1+L5+L6 | **Yes — < 1 h** | ● |
+| **Dyna** ([[DYNA-2\|Review-Dyna2]]) · **RLWRLD** ([[RLDX-1\|Review-RLDX-1]]) | Human-video WAM / bare-hand + retarget + synthetic | L1(+L3/L5)+L6 | **Yes — min–hrs / small** | ○ |
+
+**The industry split.** **Incumbents (Figure, Tesla, AgiBot, Unitree, Fourier) are teleop/fleet-first** — they scale L6 by *industrializing collection* (Figure's fleet mmWave offload, AgiBot's 4,000 m² facility, Tesla's factory floor); **newcomers (Genesis, Dyna, RLWRLD) are video/glove-first** — they *shrink L6* to a sub-hour tip. Both converge on the same goal — **make on-hand data cheaper** — one by industrializing teleop, the other by replacing it with human video/glove. Note the geography: **Chinese makers dominate the *open* large-scale teleop datasets** (AgiBot World >1M, Unitree open full-body), while **US labs (Figure, Tesla) keep fleet data proprietary**.
+
 ---
 
 ## 4. The two load-bearing bridges (why the base doesn't reach the hand for free)
@@ -94,7 +110,8 @@ The **dominant production recipe** for a humanoid 5-finger hand today is:
 
 > **Teleoperation (MANUS glove / VR / exoskeleton) → retargeting → on-hand demos (L3 + L4 + L6)**, pretrained/augmented with **simulation + synthetic grasps (L5)**.
 
-- Most humanoid programs (Figure, Tesla Optimus, 1X, Unitree; and PI/GR00T-class generalists) lean **teleop + sim**; ICRA-2026 vendors (MANUS, TESOLLO, ByteDexter 20-DoF) center **glove-based dexterous teleop + software retargeting**.
+- **The industry splits two ways (§3c):** hardware **incumbents** (Figure fleet-offload, Tesla factory data, AgiBot's 4,000 m² facility + >1M-trajectory AgiBot World, Unitree/Fourier open teleop datasets) are **teleop/fleet-first**; software **newcomers** (Genesis glove-1:1:1, Dyna/RLWRLD human-video) shrink L6 to a **sub-hour tip**. Chinese makers lead the *open* large-scale teleop datasets; US labs keep fleet data proprietary.
+- ICRA-2026 vendors (MANUS, TESOLLO, ByteDexter 20-DoF) center **glove-based dexterous teleop + software retargeting**.
 - **Shared autonomy** is the emerging cost-cutter: a human drives the *arm* (macro) via VR while an autonomous hand-VLA handles *fine finger control* (micro) — [2511.00139](https://arxiv.org/abs/2511.00139) — reducing operator burden that pure teleop can't scale past.
 - **Sim** remains the safe, force-labeled bulk (Dex1B, DexGrasp-Zero, sim-to-real RL like DexNDM/RobustDexGrasp).
 - **Teleop's role is now a *fine-tuning tip*, not the whole dataset (§3b).** The SOTA stacks pretrain on video/glove/sim, then fine-tune on a small on-hand teleop set — **Genesis GENE-26.5 < 1 h**, **GR-Dexter ~20 h/task**, DYNA-2 minutes–hours, T-Rex 100 h. Glove-first engines (Genesis's 1:1:1 tactile glove) push the "teleop replacement" further while still keeping a sub-hour fine-tune.
@@ -125,6 +142,7 @@ In short: **teleop is still the quality anchor — but shrunk to a ≤1-hour fin
 - **Capture-interface deep-dives:** [[YUBI|Review-YUBI]] ([2606.10244](https://arxiv.org/abs/2606.10244)) · [[DexEXO|Review-DexEXO]] ([2603.17323](https://arxiv.org/abs/2603.17323))
 - **Tactile / industry deep-dives:** [[T-Rex|Review-T-Rex]] ([2606.17055](https://arxiv.org/abs/2606.17055)) · [[RLDX-1|Review-RLDX-1]] ([RLWRLD](https://www.rlwrld.ai/en/rldx-1))
 - **Industry deep-dive:** [[Genesis GENE-26.5|Review-Genesis-GENE]] (Genesis AI, *vendor*)
+- **Humanoid-company data engines (§3c):** [Figure 03](https://www.figure.ai/news/introducing-figure-03) · [Tesla Optimus Gen-3 hand](https://cybernews.com/entertainment/optimus-new-hand-upgrade/) · AgiBot World ([2503.06669](https://arxiv.org/abs/2503.06669)) · Unitree Humanoid Everyday ([2510.08807](https://arxiv.org/abs/2510.08807))
 - **Recent additions (no page yet):** GR-Dexter (ByteDance, [2512.24210](https://arxiv.org/abs/2512.24210)) · Dexterous Point Policy (KAIST, [2606.10614](https://arxiv.org/abs/2606.10614)) · Shared-Autonomy ([2511.00139](https://arxiv.org/abs/2511.00139))
 
 ← Back to [[Reviews]] · [[Home]]
