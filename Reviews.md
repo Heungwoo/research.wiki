@@ -31,6 +31,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[LBM Co-training Study|Review-LBM-Cotraining]] — TRI's co-training evidence base (sequel: [[RSS 89-policy study|RSS-2026-LBM-Cotraining-Study]])
 - [[Human Video → Robot Transfer|Review-Human-Video-Transfer]] 🆕 — the emergence / decoupling / synthesis fork
 - [[Real-Time Execution|Review-Realtime-Execution]] 🆕 — chunking, continuation, anytime decoding, async systems
+- [[RoboTTT (context scaling)|Review-RoboTTT]] 🆕 — NVIDIA GEAR: 8K-timestep context via Test-Time-Training fast weights in GR00T N1.7's DiT (constant latency)
 - [[Stellar VLA (continual imitation learning)|Review-Stellar-VLA]] 🆕 — Dirichlet-Process self-evolving knowledge space + knowledge-routed MoE *(preprint)*
 
 ### Evaluation methodology

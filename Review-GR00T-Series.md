@@ -3,6 +3,7 @@
 > **Author:** NVIDIA · **Papers / reports:** [GR00T N1 arXiv 2503.14734](https://arxiv.org/abs/2503.14734) (N1 only — N1.5/N1.6/N1.7 have no arXiv paper, only research blogs + HF model cards + GitHub code)
 > **Code:** https://github.com/NVIDIA/Isaac-GR00T (tags: `n1-release`, `n1.5-release`, `n1.6-release`, `n1.7-release`)
 > **N1.7 early access announcement:** https://forums.developer.nvidia.com/t/early-access-isaac-gr00t-n1-7-open-reasoning-vla-model-for-humanoid-robotics/366916
+> **Built on N1.7:** [[RoboTTT|Review-RoboTTT]] — adds Test-Time-Training fast-weight layers to the N1.7 DiT action head for 8K-timestep context (constant latency).
 
 **Architectural details below are read directly from the released code at each git tag** — not inferred from blog posts. The key architectural questions answered here are *which specific VLM layer feeds the DiT*, *what preprocessing sits between VLM and DiT*, and *how those choices evolved across four versions*.
 
