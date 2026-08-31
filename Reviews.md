@@ -15,6 +15,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[VLM↔Action Connection|Review-VLM-Action-Connection]] — 7 ways the VLM conditions the action expert
 - [[VLA Attention|Review-VLA-Attention]] — per-family attention masks (π · GR00T · StarVLA · Qwen-VL)
 - [[VLA Memory|Review-VLA-Memory]] — 6 memory architectures + decision guide
+- [[In-Context Imitation & Demo-Following|Review-In-Context-Imitation]] 🆕 — watch a demo, reproduce it (no per-task FT): cross-attention · recurrent · fast-weight/TTT · retrieval · token-ICL, mapped to RoboMME's imitation suite
 - [[Goal-Image Conditioning|Review-Goal-Image-Conditioning]] — goal/subgoal-image VLAs vs π0.7
 - [[Independent Visual Representation|Review-Independent-Visual-Representation]] — when vision is built *outside* the VLM
 - [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] 🆕 — the WAM+VLA convergence; three-expert MoT with vision as a separate tower (Motus · BagelVLA · HALO · BAGEL) + a design guide
