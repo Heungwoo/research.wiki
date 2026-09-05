@@ -28,6 +28,7 @@ Parallel line — **architectural asynchrony**: dual-rate systems ([[Fast-in-Slo
 | Training-time continuation (Legato-class) | Intrinsically smooth; delay-robust by randomization; faster completion | Requires retraining; delay range fixed at training | You own the training loop (the 2026 default) |
 | Anytime tokens (OAT) | Graceful degradation under compute pressure | AR-family only | Variable compute budget / early-commit control |
 | Async dual-rate | Decouples semantic and control rates | System complexity; two-model coherence | Reasoning-heavy tasks with fast reflex needs |
+| Single-step action head (IROS 2026 🆕) | **[[IMLE-VLA\|IROS-2026-IMLE-VLA]]** replaces the iterative diffusion/flow head with a **1-step cIMLE generator** — 55 Hz (3.67× π0.5), LIBERO 98.0%, keeps multimodality + robustness | Head-swap needs retraining; single-step on high-precision contact untested | You want to kill the multi-step sampling latency at the source |
 | Remote/cloud + RTC | Big models off-robot | Network variance (Qwen-RobotNav: server 196 ms avg but spiky vs Jetson-Thor 204 ms stable) | Fleet ops with reliable links; edge for latency-critical tasks |
 
 ## 4. Interactions that bite

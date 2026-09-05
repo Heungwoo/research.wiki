@@ -356,6 +356,7 @@ RSS 2026 moved the frame twice: (1) **selective history beats full context** —
 | Retrieval over episodic history | Scales with episode length | Bounded by retrieval quality |
 | Agentic notebook memory (planner + executor) | Auditable, compressible, composable | Planner latency; interface design becomes the research object |
 | Hierarchical/spatial memory (ICML 2026) | [[HiMe\|ICML-2026-HiMe]]: Executor/Sentry/Planner tiers with add/update/delete knowledge ops; [[SOMA\|ICML-2026-Spatial-Memory-for-Out-of-Vision-Manipulation]]: persistent spatial-semantic memory enables out-of-view manipulation | Young; benchmark coverage thin |
+| Structured vs parametric memory (IROS 2026 🆕) | dedicated *"Building Memory into VL Robot Agents"* session; **GaussMemory** (3D-Gaussian scene memory) & **PROMPT** (probabilistic memory trees) = **structured**; **TempoFit** (layer-wise temporal **KV memory** for long-horizon VLA) & RoboSSM (state-space) = **parametric/context** — the field bifurcates | Structured: build/maintain cost; parametric: opaque, bounded by context mechanism |
 
 ### ⚠️ Limitations & open problems
 
