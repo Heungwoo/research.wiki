@@ -95,7 +95,7 @@ Treat `[demo tokens; rollout tokens]` as one sequence and **predict the next act
 ## 7. Links
 
 - **Demo-conditioned / one-shot:** [[RoboTTT|Review-RoboTTT]] · [[VLBiMan|ICLR-2026-VLBiMan]] · Vid2Robot ([2403.12943](https://arxiv.org/abs/2403.12943)) · See-Once-Then-Act ([2512.07582](https://arxiv.org/abs/2512.07582)) · Behavior Prompting ([2606.30457](https://arxiv.org/abs/2606.30457)) · MimicDroid (2026)
-- **IROS 2026 🆕:** [[ICLR: In-Context Imitation with Visual Reasoning|IROS-2026-ICLR-Visual-Reasoning]] (E×visual-reasoning — image-space intent traces, USC) · **RoboSSM** (scalable in-context imitation via **state-space models** — linear-cost long context) — context: [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]] §5.2
+- **IROS 2026 🆕:** [[ICLR: In-Context Imitation with Visual Reasoning|IROS-2026-ICLR-Visual-Reasoning]] (E×visual-reasoning — image-space intent traces, USC) · **[[RoboSSM|IROS-2026-RoboSSM]]** (scalable in-context imitation via **state-space models** — linear-cost long context) — context: [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]] §5.2
 - **Memory-augmented VLAs:** [[HAMLET|ICLR-2026-HAMLET]] · [[MemoryVLA|ICLR-2026-MemoryVLA]] · [[MemER|ICLR-2026-Memory-Experience-Retrieval]] · [[MAP-VLA|ICRA-2026-MAP-VLA]] · [[Memory Retrieval|RSS-2026-Memory-Retrieval-in-Visuomotor-Policies]] · [[Long-Context IL|RSS-2026-Long-Context-Robot-Imitation-Learning-by]] · KEMO ([2606.23589](https://arxiv.org/abs/2606.23589))
 - **Benchmark & synthesis:** [[RoboMME|Review-RoboMME]] · [[VLA Memory|Review-VLA-Memory]] · [[VLA Architectures|Review-VLA-Architecture]]
 
