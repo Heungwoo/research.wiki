@@ -8,7 +8,7 @@
 **New here? Start with one of these:**
 🧭 [[VLA Architectures|Review-VLA-Architecture]] — choose the model family & action decoder · 
 📈 [[π Series Evolution|pi-series-evolution]] — the production-VLA baseline lineage · 
-🏆 [[RSS 2026 Survey|RSS-2026-VLA-Manipulation-Survey]] — the latest venue survey · 
+🏆 [[IROS 2026 Survey|IROS-2026-VLA-Manipulation-Survey]] 🆕 · [[RSS 2026 Survey|RSS-2026-VLA-Manipulation-Survey]] — the latest venue surveys · 
 🆕 [[Latest Papers|Latest-Papers]] — preprint tracker (pre-publication reviews) · 
 🕸️ [[Knowledge Graph|Knowledge-Graph]] — the visual map
 
@@ -260,6 +260,7 @@
 | [ICLR](ICLR) | 2026 | [Survey](ICLR-2026-VLA-Manipulation-Survey) | Architecture & representation (~211 papers) |
 | [NeurIPS](NeurIPS) | 2025 | [Survey](NeurIPS-2025-VLA-Manipulation-Survey) | Foundation-model training methods |
 | [CoRL](CoRL) | 2025 | [Survey](CoRL-2025-VLA-Manipulation-Survey) | Robot learning / benchmarks |
+| [IROS](IROS) | 2026 | [Survey](IROS-2026-VLA-Manipulation-Survey) 🆕 | Robustness/efficiency/deployment of learned & VLA policies (1,900+ papers; titles-level, pre-conf) |
 | [IROS](IROS) | 2025 | [Survey](IROS-2025-VLA-Manipulation-Survey) | Hardware, systems, deployment |
 
 ---
