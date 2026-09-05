@@ -12,7 +12,7 @@ A **VLA** grounds *language → action* directly; a **world/action model (WAM)**
 
 Two orthogonal design axes organize the whole hybrid space (full taxonomy in [[Review-VLA-Architecture]] §4.2b):
 - **Axis 1 — fusion style:** *modular / bolted-on* ([[π0.7|PI-pi07]], [[Cortex 2.0|Review-Cortex2]]) vs *unified single model* (this page).
-- **Axis 2 — where the vision model sits at inference:** *in the action path* (heavy, ~3–4× latency) vs *co-training only, dropped at inference* (reactive).
+- **Axis 2 — where the world/vision model sits *relative to the action path*:** ***in the action path*** (generate/consume frames to act — heavy, ~3–4× latency) · ***co-training tower, dropped at inference*** (reactive) · ***training-time critic only*** (🆕 IROS 2026 — the WM never touches deployment; it *scores* action chunks during offline RL post-training, then is absent — [[AtomVLA|IROS-2026-AtomVLA]]).
 
 ---
 
@@ -54,6 +54,7 @@ flowchart LR
 | **[[Cosmos 3\|Review-NVIDIA-WAM-Cosmos3]]** (NVIDIA) | reasoning · generation (2) | video **+** action from one gen tower | in-path | reason *before* generate |
 | **[[ω-0\|Review-Omega0]]** | latent-predictive + control | latent future | **dropped → reactive** | reconstruction-free (humanoid) |
 | **LingBot-VLA** (Ant) | VL backbone · action (2) | vision *inside* the VL backbone | — | Qwen2.5-VL + action expert — the 2-tower baseline |
+| **[[AtomVLA\|IROS-2026-AtomVLA]]** 🆕 (IROS'26) | VLA + separate **latent WM** (critic) | **latent** future (scoring, not generating) | **critic-only** — used in *offline RL post-training*, absent at deploy | LLM subtask decomposition → WM scores chunks → offline GRPO; LIBERO 97.0% |
 
 ---
 
@@ -70,10 +71,13 @@ flowchart LR
 - **In-path** (Cosmos-Policy/[[DreamZero|Review-DreamZero]], Cosmos 3): generate/consume frames to act → strongest prior, **3–4× latency** ([[Review-WAM-vs-VLA-Robustness]]).
 - **Cheap single-step** (BagelVLA's **RFG**): one denoising step extracts predictive visual features — "foresight without full image synthesis" — recovering real-time rates (40–72 Hz).
 - **Dropped → reactive** (DYNA-2, Being-H0.7, ω-0): the vision tower is *training-only*; inference is a plain fast policy. The world prior is baked into shared weights.
+- **Critic-only, at post-training** (🆕 [[AtomVLA|IROS-2026-AtomVLA]], IROS 2026): the WM is used *neither* in-path *nor* as a co-training tower — it **scores candidate action chunks against LLM-derived subtasks in latent space during offline GRPO**, enabling RL-quality post-training **without online robot rollouts**, then plays no role at deployment. This is the *cheapest* way to inject a world prior — it never costs inference latency *and* never needs the WM at train-time-in-the-loop; the tradeoff is the prior only shapes the policy indirectly (via reward), not the representation.
 
 **(d) How the vision tower yields action supervision from label-free video.** A recurring sub-problem, solved three ways: **optical-flow "delta action"** (Motus), **hand-pose pseudo-actions** (DYNA-2), **future-informed latent posterior** (Being-H0.7). This is what lets the vision tower pretrain on human/web video the action tower can't.
 
 **(e) Scale, openness, evidence.** Motus (8B, open) and BagelVLA (9B, open on Bagel) are the reproducible references; HALO reports only a relative +34.1% (ICML); the strongest *industrial* datapoints (Cosmos 3, DYNA-2) are vendor-reported and closed. No study yet ablates the **third tower's marginal value** against a 2-tower VL+action baseline at matched compute.
+
+**(f) IROS 2026 — what changed (🆕).** The insight is **reinforced, not overturned**: convergence continues and the **latent / low-inference-cost corner keeps winning**. Two refinements: (1) **[[AtomVLA|IROS-2026-AtomVLA]]** adds the **critic-only** hybrid mode above — a *third* answer on Axis 2 that pushes "cheapest world prior" to its limit (no inference cost, no in-the-loop WM at train time). (2) The WAM cluster broadened — **cross-embodiment world models for dexterous manipulation**, **DreamMimic** (humanoid loco-manip *via* a WM), **RoboDream** (WM as a *data factory*) — confirming [[World Models|Review-World-Models]]'s "one WM, many roles" thesis inside the hybrid frame (backbone · co-training tower · reactive prior · **offline critic** · data engine). The **marginal-value gap still stands** — even with AtomVLA, no head-to-head isolates the world-model contribution at matched compute.
 
 ---
 
@@ -108,7 +112,7 @@ flowchart LR
 
 1. **Does the third (vision) tower earn its parameters** vs a 2-tower VL+action at matched compute? No paper isolates this.
 2. **Which vision granularity wins per task class** (video vs keyframe vs latent)? Motus/BagelVLA/Being-H0.7 each argue a different point on the curve; no shared benchmark compares them.
-3. **Can the vision tower always be training-only (reactive)**, or do the hardest contact-rich / long-horizon tasks require in-path foresight? DYNA-2 and Being-H0.7 bet reactive; Cosmos 3 keeps it in-path.
+3. **Where should the world model sit — in-path, reactive co-training tower, or offline critic?** DYNA-2 and Being-H0.7 bet reactive; Cosmos 3 keeps it in-path; **[[AtomVLA|IROS-2026-AtomVLA]] (IROS 2026) bets critic-only** (WM shapes the policy via offline-RL reward, never at inference). Which mode wins on the hardest contact-rich / long-horizon tasks is open — and it may be *task-dependent* (in-path foresight for precise contact, critic-only for cheap long-horizon shaping).
 4. **Is the MoT a transient stage** that collapses into the dual-system (Cat F) taxonomy, or a durable family? (See [[Review-VLA-Architecture]] §8.)
 
 ---
@@ -116,7 +120,8 @@ flowchart LR
 ## 8. Links
 
 - **Core papers (in-depth):** [[Motus|Review-MOTUS]] ([2512.13030](https://arxiv.org/abs/2512.13030)) · [[BagelVLA|RSS-2026-BagelVLA]] ([2602.09849](https://arxiv.org/abs/2602.09849)) · [[HALO|Review-HALO]] ([2602.21157](https://arxiv.org/abs/2602.21157)) · [[BAGEL|Review-BAGEL]] ([2505.14683](https://arxiv.org/abs/2505.14683))
-- **Variants:** [[DYNA-2|Review-Dyna2]] · [[Being-H0.7|Review-Being-H07]] · [[ω-0|Review-Omega0]] · [[Cosmos 3 / NVIDIA WAM|Review-NVIDIA-WAM-Cosmos3]] · [[Cortex 2.0|Review-Cortex2]]
+- **Variants:** [[DYNA-2|Review-Dyna2]] · [[Being-H0.7|Review-Being-H07]] · [[ω-0|Review-Omega0]] · [[Cosmos 3 / NVIDIA WAM|Review-NVIDIA-WAM-Cosmos3]] · [[Cortex 2.0|Review-Cortex2]] · [[AtomVLA (critic-only, IROS'26)|IROS-2026-AtomVLA]]
+- **IROS 2026 context:** [[IROS 2026 survey §5.1|IROS-2026-VLA-Manipulation-Survey]]
 - **Taxonomy & theory:** [[VLA Architectures §4.2b|Review-VLA-Architecture]] · [[World Models|Review-World-Models]] · [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]]
 - [[Latest Papers|Latest-Papers]] · [[Reviews]]
 
