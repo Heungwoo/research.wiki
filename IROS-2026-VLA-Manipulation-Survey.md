@@ -2,7 +2,7 @@
 
 > **Venue:** IEEE/RSJ IROS 2026 · **Pittsburgh, USA · Sep 27 – Oct 1, 2026** · David L. Lawrence Convention Center.
 > **Source:** the **official IROS 2026 program** ([2026.ieee-iros.org/program](https://2026.ieee-iros.org/program/), public, login-free). Paper decisions announced **Jun 16, 2026**; **1,900+ contributed papers**, each presented as **both a talk and a poster** across 15 focused + 8 lightning rooms.
-> **⚠️ Sourcing caveat.** Compiled **before the conference** (Sep 2026): the program lists **titles + authors + sessions** but **abstracts are not yet public** (they publish to IEEE Xplore at/after the conference). This survey is therefore **title- and session-level, verified against the official program** — not abstract-verified like the [[RSS 2026|RSS-2026-VLA-Manipulation-Survey]] / [[ICML 2026|ICML-2026]] surveys. Per-paper deep dives await Xplore.
+> **Sourcing note.** Compiled from the official program **before the conference** (Sep 2026). The program's searchable index exposes **titles + authors + affiliations + abstracts** (searches run locally in-browser), so summaries here are **abstract-informed and program-verified**. Final IEEE Xplore versions publish at/after the conference; treat paper IDs (`#…`) as program IDs.
 
 ---
 
@@ -33,7 +33,7 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 
 ---
 
-## 3. Sampled papers by theme *(extracted from the official program; titles verified, abstracts pending)*
+## 3. Sampled papers by theme *(extracted from the official program; titles + authors + abstracts available)*
 
 ### 3.1 Vision-Language-Action models — *"Extending VLA Capabilities"* session
 - **AnyCamVLA** (#359) — zero-shot **camera/viewpoint** adaptation for viewpoint-robust VLAs.
@@ -83,15 +83,45 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 
 ---
 
-## 5. Caveats & how to extend this page
+## 5. Trend deep-dives (three requested lenses)
 
-- **Titles verified against the official program; abstracts, author lists, and per-paper detail are pending IEEE Xplore** (publishes at/after the conference). Numbers like `#359` are the program paper IDs.
-- **Coverage:** §3 samples the most VLA/manipulation-central sessions; the full in-scope set is ~40 sessions (§2). This page can be upgraded to a full per-paper index (like [[RSS 2026 Papers|RSS-2026-Papers]]) once Xplore abstracts are available.
+### 5.1 World-Action Models — *WAMs move from generation to manipulation policy & data*
+IROS 2026 has a substantial world-model manipulation cluster, and the center of gravity has shifted from *pretty video generation* toward **using the WAM as policy, evaluator, or data engine**:
+- **WAM as VLA post-training / policy:** **AtomVLA** — scalable post-training for manipulation via **predictive *latent* world models** (the reconstruction-free, deployable corner — cf. [[ω-0|Review-Omega0]], [[DYNA-2|Review-Dyna2]]); **RoDyn** — an interactive **robot-dynamic 2.5D world model** for manipulation; **Generalizable Robotic Insertion with World Models** (contact-rich).
+- **WAM × cross-embodiment / dexterity:** **Scaling Cross-Embodiment World Models for Dexterous Manipulation** — the WAM route to one model across hands/bodies (cf. [[Cross-Embodiment|Review-Cross-Embodiment]]).
+- **WAM × humanoid:** **DreamMimic** — whole-body loco-manipulation *via a world model*; **Learning Versatile Humanoid Manipulation with Touch Dreaming** — a *tactile* world model.
+- **WAM as data factory / evaluator:** **RoboDream** — **compositional world models for scalable robot data synthesis**; **GrndCtrl** — grounding world models via self-supervised reward alignment; plus surgical-policy online evaluation via a world foundation model.
+
+**Insight:** IROS 2026 confirms the [[World Models|Review-World-Models]] thesis at the *systems* level — the live questions are **latent-vs-pixel** (AtomVLA's latent WAM), **cross-embodiment scaling**, and **WAM-as-data/eval**, not whether WAMs help. The reconstruction-free **latent** WAM (deployable, low-latency) is the ascendant flavor, echoing [[ω-0|Review-Omega0]]/[[DYNA-2|Review-Dyna2]].
+
+### 5.2 Memory & In-Context Learning — *a first-class IROS track*
+IROS 2026 gives memory its own focused session (**"Building Memory into Vision-Language Robot Agents"**) plus an in-context-imitation thread — the applied face of [[VLA Memory|Review-VLA-Memory]], [[RoboMME|Review-RoboMME]], and [[In-Context Imitation|Review-In-Context-Imitation]]:
+- **Long-horizon memory representations:** **GaussMemory** — task-driven **3D Gaussian scene memory**; **PROMPT** — **probabilistic memory trees** for efficient skill reuse; **TempoFit** — plug-and-play **layer-wise temporal KV memory** for long-horizon VLA (the KV-cache-as-memory route, cf. [[RoboTTT|Review-RoboTTT]]).
+- **In-context imitation (watch-a-demo, no per-task FT):** **RoboSSM** — scalable in-context imitation via **state-space models** (linear-cost long context); **ICLR** (USC) — in-context imitation with **visual reasoning traces** (jointly generate anticipated image-space trajectories + actions), improving unseen-task generalization.
+- **Demonstration efficiency:** **IMLE-VLA** — single-step action generation (55 Hz, LIBERO **98.0%**), **ESPADA** — semantics-aware demo downsampling (~2× speedup), **"What Can Robot FMs Learn from Limited Human Demonstrations?"** (Toyota) — human-task-prior fine-tuning.
+
+**Insight:** the memory field is bifurcating into **explicit structured memory** (3D-Gaussian scene, memory trees) vs **parametric/context memory** (KV-cache, state-space, fast-weights) — exactly the [[In-Context Imitation §2|Review-In-Context-Imitation]] taxonomy, now with hardware-facing instances. **State-space models (RoboSSM) and KV-memory (TempoFit) are the efficiency answer to the long-context latency wall** that [[RoboTTT|Review-RoboTTT]] attacks with fast weights.
+
+### 5.3 Bimanual & Humanoid manipulation — *whole-body + two-hand coordination goes mainstream*
+Two-arm and humanoid manipulation are a large, distinct cluster:
+- **Bimanual policy & coordination:** **EquiBim** — **symmetry-equivariant** bimanual policy; **3D FlowMatch Actor** — one 3D policy for single **and** dual-arm; **Unified Learning of Temporal Task Structure and Action Timing** for bimanual; **Grasp, Handover, Rotate** — bimanual reorientation via **compositional diffusion + energy-based** models; **HapticVLA** — contact-rich bimanual VLA that needs **no inference-time tactile**.
+- **Bimanual planning / language:** **Grounded Vision-Language Interpreter for Long-Horizon Bimanual TAMP**; **Prompt-To-Product** — generative **assembly** via bimanual manipulation.
+- **Bimanual data & retargeting:** **Scalable Multi-Task Data Generation via RL for Language-Conditioned Bimanual Dexterous** manipulation; **SPIDER** — scalable **physics-informed dexterous retargeting** (cf. [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] L4).
+- **Humanoid whole-body loco-manipulation:** **ULTRA** — unified multimodal whole-body control; **CEER** — compliant end-effector + root as a **unified hierarchical interface**; **OmniDP** — **beyond-FOV** large-workspace humanoid manipulation via omnidirectional 3D perception; **AGILE** (workflow), **SteadyTray** (residual-RL balancing); **Responsibility-Induced Specialized Experts** — a **MoE-VLA** for humanoid loco-manipulation (cf. [[Multi-Task VLA|Review-Multitask-VLA]], [[HiMoE-VLA|Review-HiMoE-VLA]]).
+
+**Insight:** the frontier is **coordination structure**, not just adding a second arm — symmetry/equivariance (EquiBim), unified single/dual-arm policies (3D FlowMatch), explicit temporal-timing models, and **whole-body interfaces** that fold locomotion + two-hand manipulation into one controller (ULTRA/CEER). **Data is the bottleneck** — hence RL-based bimanual data generation and physics-informed retargeting (SPIDER). This is the hardware-grounded counterpart to [[Ψ₀|Review-Psi0]]/[[Humanoid VLA|Review-Humanoid-VLA]], and MoE-for-humanoid-VLA shows the [[multi-task interference|Review-Multitask-VLA]] fixes reaching whole-body control.
+
+---
+
+## 6. Caveats & how to extend this page
+
+- **Titles + authors + abstracts are program-verified** (the program's local search exposes them); final camera-ready versions land on IEEE Xplore at/after the conference. Numbers like `#359` are program paper IDs.
+- **Coverage:** §3 and §5 sample the most VLA/manipulation-central sessions and the three requested lenses (WAM, memory/in-context, bimanual/humanoid); the full in-scope set is ~40 sessions (§2). This page can be upgraded to a full per-paper index (like [[RSS 2026 Papers|RSS-2026-Papers]]) with abstract summaries per paper.
 - Intermediates saved during extraction: `iros26/sessions.md` (scratchpad).
 
 ---
 
-## 6. Links
+## 7. Links
 
 - **Official program:** [2026.ieee-iros.org/program](https://2026.ieee-iros.org/program/) · [Contributed talks](https://2026.ieee-iros.org/program/contributed_talks/) · [Poster sessions](https://2026.ieee-iros.org/program/poster_sessions/)
 - **Related topic reviews:** [[Multi-Task VLA|Review-Multitask-VLA]] · [[In-Context Imitation|Review-In-Context-Imitation]] · [[Egocentric Video Pre-Training|Review-Egocentric-Video-Pretraining]] · [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] · [[Single-Checkpoint Multi-Robot|Review-Single-Checkpoint-Multi-Robot]] · [[Real-Time Execution|Review-Realtime-Execution]]
