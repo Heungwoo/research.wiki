@@ -40,11 +40,11 @@ Store many experiences/keyframes and **retrieve** the ones relevant to the curre
 
 ### E. Token-sequence ICL (next-token prediction over demo + rollout)
 Treat `[demo tokens; rollout tokens]` as one sequence and **predict the next action token** — LLM-style ICL.
-- **In-Context Robot Transformer / ICRT** (ICRA 2025) — in-context imitation via next-token prediction. **Keypoint Action Tokens (KAT)** and **Instant Policy** are related graph/token-ICL variants.
-- **Behavior Prompting Policy** ([2606.30457](https://arxiv.org/abs/2606.30457)) — **demonstrations as prompts** for manipulation.
+- **[[In-Context Robot Transformer / ICRT|Review-ICRT]]** (ICRA 2025) — in-context imitation via next-token prediction over sensorimotor tokens (the cluster-E anchor). **Keypoint Action Tokens (KAT)** and **Instant Policy** are related graph/token-ICL variants.
+- **[[Behavior Prompting Policy|Review-Behavior-Prompting]]** ([2606.30457](https://arxiv.org/abs/2606.30457)) — **demonstrations as prompts** for manipulation; finds **task diversity** (not quantity) drives the prompting ability.
 
 ### F. Play-video in-context (learn from unstructured human play)
-- **MimicDroid** (2026) — **in-context learning for humanoid manipulation from human *play* videos** — the demo need not be a clean expert trajectory.
+- **[[MimicDroid|Review-MimicDroid]]** (ICRA 2026) — **in-context learning for humanoid manipulation from human *play* videos** — learns *to ICL* from unlabeled video, no teleop; ~2× real success.
 
 ---
 
@@ -63,8 +63,8 @@ Treat `[demo tokens; rollout tokens]` as one sequence and **predict the next act
 | **[[RoboTTT\|Review-RoboTTT]]** | human **video** (one-shot) | **fast-weight TTT** (C) | ✅ | parametric (fast weights) |
 | **[[HAMLET\|ICLR-2026-HAMLET]]** / **[[MemoryVLA\|ICLR-2026-MemoryVLA]]** | own history | recurrent / cognitive memory (B) | n/a (history) | latent / token buffer |
 | **[[MemER\|ICLR-2026-Memory-Experience-Retrieval]]** / **[[MAP-VLA\|ICRA-2026-MAP-VLA]]** | stored experiences | retrieval (D) | ✅ (retrieve) | external memory store |
-| **ICRT / Behavior Prompting** | demo token sequence | next-token ICL (E) | ✅ | in-context tokens |
-| **MimicDroid** | human **play** video | in-context (F) | ✅ | in-context |
+| **[[ICRT\|Review-ICRT]]** / **[[Behavior Prompting\|Review-Behavior-Prompting]]** | demo token sequence | next-token / cross-attn+diffusion ICL (E) | ✅ | in-context tokens |
+| **[[MimicDroid\|Review-MimicDroid]]** | human **play** video | in-context (F) | ✅ | in-context |
 
 *(✅ = specifies a new task by showing a demo, no gradient step per task.)*
 
