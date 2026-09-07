@@ -1,7 +1,10 @@
 # IROS 2026 — In-Hand Manipulation of Articulated Tools with Sim-to-Real Transfer
 
 > **Venue:** IROS 2026 (Pittsburgh) · paper **#3176** · **UC San Diego** (Atar, Huang, Richter, **Yip**).
+> **Paper:** [arXiv 2509.23075](https://arxiv.org/abs/2509.23075) · [project (UCSD ARCLab)](https://ucsdarclab.com/autopublication/in-hand-manipulation-of-articulated-tools-with-dexterous-robot-hands-with-sim-to-real-transfer/).
 > **Representative of:** *sim-to-real robustness × articulated-object manipulation* — a sim-trained base policy **refined online from hardware demos** to handle real-world friction/backlash on articulated tools (scissors, pliers, staplers, surgical instruments). Companions: [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[VLA Evaluation|Review-VLA-Evaluation]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![Pipeline — a simulation-trained base policy for the articulated-tool skill is augmented with a **sensor-driven refinement learned from hardware demonstrations** that fuses whole-hand **tactile + force–torque** feedback with the policy's action intent via cross-attention, adapting online to instance-specific articulation (friction/stiction/backlash) (pipeline figure from Atar et al., arXiv 2509.23075, © the authors)](assets/iros_articulated_pipeline.png)
 
 ## 1. Problem
 RL + sim-to-real advanced rigid-object manipulation, but policies stay **brittle for articulated mechanisms**: contact-rich dynamics need **stable grasping *and* simultaneous free in-hand articulation**. Real articulated objects and hands have **under-modeled friction, stiction, backlash** that widen the sim-to-real gap, and real tactile sensing falls short of the idealized sim.

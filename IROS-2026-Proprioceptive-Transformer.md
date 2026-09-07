@@ -1,7 +1,10 @@
 # IROS 2026 — Proprioceptive Transformer: Robust In-Hand Manipulation from Joint Sensing Only
 
 > **Venue:** IROS 2026 (Pittsburgh) · paper **#3215** · **ETH Zurich** (Yao, Yang, Kim, Sympetheros, **Katzschmann**) · **Best Paper / Best Student Paper Award session**.
+> **Paper:** [arXiv 2605.21330](https://arxiv.org/abs/2605.21330).
 > **Representative of:** *in-hand dexterity (reorientation)* — continuous cube rotation on a tendon-driven hand using **joint sensing alone**, no vision or tactile. Companions: [[Dexterous Manipulation|Review-Dexterous-Manipulation]] · [[RL for VLA|RL]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![Proprioceptive Transformer — a teacher trained by RL with privileged object info is distilled into PT, which consumes only **joint position/velocity histories** (16 magnetic angle sensors on the ORCA hand) through a Transformer that extracts implicit object state from temporal joint patterns; no vision/tactile at inference (figure from Yao et al., arXiv 2605.21330, © the authors)](assets/iros_pt_arch.png)
 
 ## 1. Problem
 In-hand manipulation usually leans on **vision or tactile** to track object state, while **joint sensing — the most readily available modality on any hand — is largely overlooked**, especially for **tendon-driven** hands. How far can **joint sensing alone** go?

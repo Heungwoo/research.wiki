@@ -1,7 +1,10 @@
 # IROS 2026 — DreamMimic: Visuomotor Whole-Body Loco-Manipulation via World Model
 
 > **Venue:** IROS 2026 (Pittsburgh) · paper **#279** · **Shanghai Jiao Tong University · Tsinghua University** (Yin, Lai) · code to be released.
+> **Paper:** [arXiv 2608.22278](https://arxiv.org/abs/2608.22278).
 > **Representative of:** *humanoid whole-body loco-manipulation × world models* — a WM used as **distillation supervision + representation**, not as an inference-time planner. Companions: [[Humanoid VLA|Review-Humanoid-VLA]] · [[World Models|Review-World-Models]] · [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![DreamMimic — privileged **specialist teachers** (trained in simulation with privileged obs) distill into a **visual generalist student** via **world-model-assisted distillation**: the world model supplies latent knowledge (proprio+visual prediction) as a representation + multi-step supervision, and **Performance-Conditioned Guidance** balances teacher guidance vs student exploration (pipeline figure from Yin & Lai, arXiv 2608.22278, © the authors)](assets/iros_dreammimic_pipeline.png)
 
 ## 1. Problem
 Vision-based **whole-body loco-manipulation** on humanoids is hard: **partial observability, contact-rich dynamics**, and learning **long-horizon** behaviors from high-dimensional visual input. The goal: a **vision-based** humanoid controller (no privileged state at deployment) that stays stable over long horizons.
