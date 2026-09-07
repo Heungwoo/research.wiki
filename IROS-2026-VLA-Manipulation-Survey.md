@@ -92,8 +92,12 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 | Long-horizon memory (retrofit) | **[[TempoFit\|IROS-2026-TempoFit]]** 📄 | training-free KV-cache memory |
 | Dexterous grasping — keypoint VLA | **[[DexKP-VLA\|IROS-2026-DexKP-VLA]]** 📄 | VLM semantics → keypoints → optimizer, zero-shot |
 | Dexterous grasping — reasoning | **[[VCoT-Grasp\|IROS-2026-VCoT-Grasp]]** 📄 | end-to-end grasp FM + visual chain-of-thought |
+| Deformable + tactile-in-loop | **[[MrGrasp\|IROS-2026-MrGrasp]]** 📄 | multi-rate VTLA, fast tactile loop under VLM planner |
+| In-hand reorientation | **[[Proprioceptive Transformer\|IROS-2026-Proprioceptive-Transformer]]** 📄 | joint-sensing-only cube rotation (award finalist) |
+| Sim-to-real + articulated objects | **[[Articulated-Tools Sim2Real\|IROS-2026-Articulated-Tools-Sim2Real]]** 📄 | sim base + hardware-demo tactile refinement |
+| Force-from-demonstration | **[[FILIC\|IROS-2026-FILIC]]** 📄 | dual-loop force-guided IL + impedance, no F/T sensor |
 
-*Coverage note:* this set spans efficiency · RL · WM-as-scaffold (3 modes) · bimanual (2) · in-context (2) · memory · dexterous grasping (2). Themes named in §2 but not yet given a dedicated page (deformable-object, force-from-demonstration, sim-to-real robustness, tactile-sensor, in-hand reorientation) are represented at the session level in §2 and can be promoted to full pages next.
+*Coverage note:* this set now spans **17 technical themes** — efficiency · RL · WM-as-scaffold (3 modes) · bimanual (2) · in-context (2) · memory · dexterous grasping (2) · deformable+tactile · in-hand · sim-to-real · force-LfD. This covers the manipulation program's core technical space; the remaining sessions in §2 are variations within these themes.
 
 ---
 
