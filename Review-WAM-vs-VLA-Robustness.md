@@ -510,6 +510,15 @@ If forced to pick a single sentence answer: **mixed-with-asymmetry**.
 
 The 2026 architectural meta-question — *will video-generation backbones replace VLM backbones for embodied AI?* — is **not yet answered** by this paper. The paper does show the WAM thesis is empirically defensible on visual robustness, but it does not show WAMs dominate when latency and geometric generalization are required. The next round of comparisons (π0.7 vs LingBot-VA on real bimanual, GR00T N1.7 vs Cosmos-Policy on humanoid loco-manip, dexterous tasks) will likely decide it.
 
+### 🗓 IROS 2026 update — the "versus" is dissolving into "WAM-as-scaffold" 🆕
+
+The [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]] full-coverage set shows the debate framing shifting. Across IROS 2026's representative WAM papers, **the world model is pushed out of the inference loop and into the training/representation scaffold** — none deploys the WM as the policy:
+- **[[AtomVLA|IROS-2026-AtomVLA]]** — WM as an **offline-RL critic** (scores action chunks, absent at deployment).
+- **[[DreamMimic|IROS-2026-DreamMimic]]** — WM (RSSM) as **distillation supervision + representation**; the deployed student is a plain vision policy.
+- **[[Scaling Cross-Embodiment WM|IROS-2026-Cross-Embodiment-WM]]** — WM as a **shared cross-embodiment interface** feeding classical **MPC**, not an end-to-end VLA.
+
+So the emerging answer to "WAM or VLA?" is neither: **the WAM is being absorbed as scaffolding (critic · distillation teacher · shared representation · MPC model) around a reactive VLA/policy** — which *sidesteps this study's latency verdict by construction* (the generative WM never runs at control rate). The in-path generative-WAM backbone (DreamZero / Cosmos-Policy) is now the minority position. Full treatment: [[VLA Hybrid Architectures §4.2b|Review-VLA-Hybrid-Architectures]] (Axis 2 gained a "critic-only" mode) and [[IROS 2026 survey §5.1|IROS-2026-VLA-Manipulation-Survey]].
+
 ---
 
 ## 12. Links

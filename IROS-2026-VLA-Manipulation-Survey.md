@@ -74,6 +74,29 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 
 ---
 
+## 3.6 ⭐ Representative papers by technical theme (full-coverage selection)
+
+**Selection criterion:** one **technically representative** paper per distinct *technical theme* across the in-scope program — chosen for **methodological distinctiveness** (a clearly different mechanism), not by lab/vendor prestige or citation. The aim is to cover the **technical space** of IROS 2026 manipulation; each has an in-depth full-paper analysis (📄).
+
+| Technical theme | Representative paper | Core mechanism |
+|---|---|---|
+| VLA efficiency / real-time | **[[IMLE-VLA\|IROS-2026-IMLE-VLA]]** 📄 | single-step cIMLE action head (55 Hz) |
+| Scalable online RL for VLA | **[[VLA-RL\|IROS-2026-VLA-RL]]** 📄 | trajectory-as-conversation + VLM process-reward |
+| WM as offline critic (post-training) | **[[AtomVLA\|IROS-2026-AtomVLA]]** 📄 | latent-WM scoring → offline GRPO |
+| WM as cross-embodiment interface | **[[Scaling Cross-Embodiment WM\|IROS-2026-Cross-Embodiment-WM]]** 📄 | particle-based shared WM + MPC |
+| WM as humanoid distillation scaffold | **[[DreamMimic\|IROS-2026-DreamMimic]]** 📄 | RSSM latent dynamics as distillation supervision |
+| Bimanual — unified 3D policy | **[[3D FlowMatch Actor\|IROS-2026-3D-FlowMatch-Actor]]** 📄 | 3D-scene-token flow matching, single+dual-arm |
+| Bimanual — symmetry prior | **[[EquiBim\|IROS-2026-EquiBim]]** 📄 | bilateral-equivariant policy |
+| In-context imitation — long context | **[[RoboSSM\|IROS-2026-RoboSSM]]** 📄 | state-space model (linear, extrapolates) |
+| In-context imitation — intent | **[[ICLR: Visual Reasoning\|IROS-2026-ICLR-Visual-Reasoning]]** 📄 | image-space reasoning traces |
+| Long-horizon memory (retrofit) | **[[TempoFit\|IROS-2026-TempoFit]]** 📄 | training-free KV-cache memory |
+| Dexterous grasping — keypoint VLA | **[[DexKP-VLA\|IROS-2026-DexKP-VLA]]** 📄 | VLM semantics → keypoints → optimizer, zero-shot |
+| Dexterous grasping — reasoning | **[[VCoT-Grasp\|IROS-2026-VCoT-Grasp]]** 📄 | end-to-end grasp FM + visual chain-of-thought |
+
+*Coverage note:* this set spans efficiency · RL · WM-as-scaffold (3 modes) · bimanual (2) · in-context (2) · memory · dexterous grasping (2). Themes named in §2 but not yet given a dedicated page (deformable-object, force-from-demonstration, sim-to-real robustness, tactile-sensor, in-hand reorientation) are represented at the session level in §2 and can be promoted to full pages next.
+
+---
+
 ## 4. What IROS 2026 signals (from the session structure)
 
 1. **VLA has its own dedicated sessions** (Extending VLA Capabilities; Building Memory into VL Robot Agents) — VLA is now a first-class IROS track, not scattered. The emphasis skews to **robustness (viewpoint, language gap, adversarial), efficiency (token pruning/merging, single-step), and memory** — maturity concerns, not just new backbones.
@@ -91,11 +114,18 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 ### 5.1 World-Action Models — *WAMs move from generation to manipulation policy & data*
 IROS 2026 has a substantial world-model manipulation cluster, and the center of gravity has shifted from *pretty video generation* toward **using the WAM as policy, evaluator, or data engine**:
 - **WAM as VLA post-training / policy:** **[[AtomVLA|IROS-2026-AtomVLA]]** 📄 — scalable post-training for manipulation via **predictive *latent* world models** used as a critic for **offline GRPO** (reconstruction-free, deployable corner — cf. [[ω-0|Review-Omega0]], [[DYNA-2|Review-Dyna2]]); **RoDyn** — an interactive **robot-dynamic 2.5D world model** for manipulation; **Generalizable Robotic Insertion with World Models** (contact-rich). *(AtomVLA has a full-paper analysis)*
-- **WAM × cross-embodiment / dexterity:** **Scaling Cross-Embodiment World Models for Dexterous Manipulation** — the WAM route to one model across hands/bodies (cf. [[Cross-Embodiment|Review-Cross-Embodiment]]).
-- **WAM × humanoid:** **DreamMimic** — whole-body loco-manipulation *via a world model*; **Learning Versatile Humanoid Manipulation with Touch Dreaming** — a *tactile* world model.
+- **WAM × cross-embodiment / dexterity:** **[[Scaling Cross-Embodiment World Models|IROS-2026-Cross-Embodiment-WM]]** 📄 — a **particle-based WM as a *shared geometric interface*** across human/robot hands + MPC (cf. [[Cross-Embodiment|Review-Cross-Embodiment]]).
+- **WAM × humanoid:** **[[DreamMimic|IROS-2026-DreamMimic]]** 📄 — whole-body loco-manipulation via a WM used as **distillation supervision + representation** (RSSM repurposed, not for planning); **Learning Versatile Humanoid Manipulation with Touch Dreaming** — a *tactile* world model.
 - **WAM as data factory / evaluator:** **RoboDream** — **compositional world models for scalable robot data synthesis**; **GrndCtrl** — grounding world models via self-supervised reward alignment; plus surgical-policy online evaluation via a world foundation model.
 
 **Insight:** IROS 2026 confirms the [[World Models|Review-World-Models]] thesis at the *systems* level — the live questions are **latent-vs-pixel** (AtomVLA's latent WAM), **cross-embodiment scaling**, and **WAM-as-data/eval**, not whether WAMs help. The reconstruction-free **latent** WAM (deployable, low-latency) is the ascendant flavor, echoing [[ω-0|Review-Omega0]]/[[DYNA-2|Review-Dyna2]].
+
+**🆕 WAM-vs-VLA trend update (from the full-coverage set).** A sharper pattern emerges once you look across *all* the IROS 2026 WAM papers: **the world model is being pushed out of the inference loop and into the training/representation scaffold.** Not one of the representative WAM papers runs the WM as the *deployed* policy —
+- **[[AtomVLA|IROS-2026-AtomVLA]]:** WM = **offline RL critic** (scores chunks, absent at deploy);
+- **[[DreamMimic|IROS-2026-DreamMimic]]:** WM = **distillation supervisor + representation** (RSSM repurposed away from planning; student is a plain vision policy);
+- **[[Scaling Cross-Embodiment WM|IROS-2026-Cross-Embodiment-WM]]:** WM = **shared cross-embodiment interface** feeding classical **MPC**, not an end-to-end VLA.
+
+This **extends** (not overturns) the convergence story in [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] and [[WAM vs VLA Robustness|Review-WAM-vs-VLA-Robustness]]: the 2025 debate was "WAM-backbone (imagine→act, in-path, 3–4× latency) vs VLA." IROS 2026 answers by **dissolving the versus** — the WAM survives as **critic / distillation-teacher / shared-representation / MPC-model**, i.e. a *training-time or representational* component, while the *deployed controller stays a reactive VLA/policy*. So the honest read is **not "WAM beats VLA" but "the WAM is being absorbed as scaffolding around a reactive VLA"** — the in-path generative WAM (DreamZero/Cosmos-Policy) is now the minority position, and the latency objection ([[Review-WAM-vs-VLA-Robustness]]) is sidestepped by construction.
 
 ### 5.2 Memory & In-Context Learning — *a first-class IROS track*
 IROS 2026 gives memory its own focused session (**"Building Memory into Vision-Language Robot Agents"**) plus an in-context-imitation thread — the applied face of [[VLA Memory|Review-VLA-Memory]], [[RoboMME|Review-RoboMME]], and [[In-Context Imitation|Review-In-Context-Imitation]]:
