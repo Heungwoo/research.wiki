@@ -1,7 +1,10 @@
 # IROS 2026 — TempoFit: Plug-and-Play Layer-Wise Temporal KV Memory for Long-Horizon VLA
 
 > **Venue:** IROS 2026 (Pittsburgh) · paper **#1170** · **Xi'an Jiaotong-Liverpool University** (Sun, Yang, Zhang, Ma, Wu, … Chen).
+> **Paper:** [arXiv 2603.07647](https://arxiv.org/abs/2603.07647) (Mar 2026).
 > **The training-free memory retrofit of IROS 2026** — give a *frozen* VLA history by **reusing its own prefix-attention K/V as a content-addressable runtime state** — no new tokens, no trainable modules. Companions: [[VLA Memory|Review-VLA-Memory]] · [[In-Context Imitation|Review-In-Context-Imitation]] · [[RoboTTT|Review-RoboTTT]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![TempoFit — (A) a frozen VLA runs per timestep; at one **selected memory layer** a compact **memory state** is carried forward across timesteps t−2 → t−1 → t; (B) inside that layer: current K/V are stored to a FIFO history, **parameter-free K-to-K retrieval** produces history logits that a **Frame-Gap Temporal Bias** (recency-weighted) adjusts, softmax-pools the history K/V, and injects them via **norm-preserving** residual loading before self-attention (method figure from Sun et al., arXiv 2603.07647, © the authors)](assets/iros26_tempofit_method.png)
 
 ## 1. Problem
 Pretrained VLAs are strong at **single-step** manipulation but their inference is **largely memoryless** — brittle in **non-Markovian long-horizon** settings (occlusion, state aliasing, subtle post-action changes). Prior fixes inject history either by **stacking frames** (scales visual tokens + latency, adds near-duplicate pixels) or by **learning extra temporal interfaces** (require (re-)training, may break the original single-frame inference graph).

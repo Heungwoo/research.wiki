@@ -1,13 +1,16 @@
 # IROS 2026 — 3D FlowMatch Actor: Unified 3D Policy for Single & Dual-Arm Manipulation
 
-> **Venue:** IROS 2026 (Pittsburgh) · paper **#4030** · **Carnegie Mellon University · NVIDIA** (Gkanatsios, Xu, Bronars, Mousavian, Ke, Fragkiadaki).
+> **Venue:** IROS 2026 (Pittsburgh) · paper **#4030** · **Carnegie Mellon University · NVIDIA · National Taiwan University** (Gkanatsios, Xu, Bronars, Mousavian, Ke, **Fragkiadaki**).
+> **Paper:** [arXiv 2508.11002](https://arxiv.org/abs/2508.11002) · [project](https://3d-flow-actor.github.io/) · [code](https://github.com/nickgkan/3d_flowmatch_actor).
 > **The bimanual-SOTA datapoint of IROS 2026** — one 3D flow-matching policy for **both single- and dual-arm** manipulation, ~**30× faster** than 3D-diffusion policies, **+41.4%** over the prior best on bimanual PerAct2. Companions: [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]] · [[VLA Architectures|Review-VLA-Architecture]] · [[Real-Time Execution|Review-Realtime-Execution]] · [[World Models|Review-World-Models]].
 
+![3D FlowMatch Actor — (a) architecture: a frozen image encoder lifts 2D image + depth into **3D scene tokens**; per-arm noised trajectory tokens (τ_L, τ_R) + proprioception tokens + language tokens feed a **denoising Transformer** with 3D relative attention, predicting per-arm flow velocities; (b) inference denoises both arms' trajectories jointly (architecture figure from Gkanatsios et al., arXiv 2508.11002, © the authors)](assets/iros26_3dfa_arch.png)
+
 ## 1. Idea
-**3DFA** combines **flow matching** for trajectory prediction with **3D pretrained visual scene representations** for learning from demonstration, using **3D relative attention between action and visual tokens** during denoising (building on 3D diffusion single-arm policies). The headline is a **unified architecture that handles single *and* dual-arm** without separate designs.
+**3DFA** combines **flow matching** for trajectory prediction with **3D pretrained visual scene representations** for learning from demonstration, using **3D relative attention between action and visual tokens** during denoising (building on 3D diffusion single-arm policies). The headline is a **unified architecture that handles single *and* dual-arm** without separate designs: a frozen image encoder lifts image+depth into **3D scene tokens**, and left/right **noised trajectory tokens** are denoised jointly by a Transformer that attends over scene, proprioception, and language tokens.
 
 ## 2. What's new
-- **~30× faster training and inference** than prior 3D-diffusion policies, via flow matching + system-level and architectural optimizations — *without sacrificing performance* (the latency answer for 3D policies, cf. [[Real-Time Execution|Review-Realtime-Execution]]).
+- **~30× faster training and inference** than prior 3D-diffusion policies, via flow matching + system-level and architectural optimizations — *without sacrificing performance*. Concretely on PerAct2: **training 21 days → 16 hours**, **inference 0.5 Hz → 18.2 Hz** (the latency answer for 3D policies, cf. [[Real-Time Execution|Review-Realtime-Execution]]).
 - **3D relative attention** between action tokens and 3D visual tokens — the inductive bias that grounds actions in scene geometry.
 - **Dense end-effector trajectory prediction** in the unimanual case — **eliminates motion planning**.
 

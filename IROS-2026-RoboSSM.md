@@ -1,7 +1,10 @@
 # IROS 2026 — RoboSSM: Scalable In-Context Imitation Learning via State-Space Models
 
-> **Venue:** IROS 2026 (Pittsburgh) · paper **#3133** · **KAIST · UT Austin** (Yoo, Hu, Zhu, Liu, Liu, Martín-Martín, **Peter Stone**) · **code:** [github.com/youngjuY/RoboSSM](https://github.com/youngjuY/RoboSSM).
+> **Venue:** IROS 2026 (Pittsburgh) · paper **#3133** · **KAIST · UT Austin** (Yoo, Hu, Zhu, Liu, Liu, Martín-Martín, **Peter Stone**).
+> **Paper:** [arXiv 2509.19658](https://arxiv.org/abs/2509.19658) · [OpenReview](https://openreview.net/forum?id=JG8p1yGI6U) · [code](https://github.com/youngjuY/RoboSSM).
 > **The state-space datapoint for in-context imitation** — replace the Transformer backbone of in-context imitation learning with an **SSM (Longhorn)** for **linear-time inference** and **strong long-prompt extrapolation**. Companions: [[In-Context Imitation|Review-In-Context-Imitation]] · [[RoboTTT|Review-RoboTTT]] · [[VLA Memory|Review-VLA-Memory]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![RoboSSM vs the Transformer-based ICL baseline (ICRT) as the number of test-time demonstrations grows to 32: **RoboSSM (orange) stays flat/rising** across LIBERO-Object and LIBERO-90 scenes, while **ICRT (purple) collapses toward 0** once prompts exceed the training length — SSMs extrapolate to long prompts where Transformers do not (results figure from Yoo et al., arXiv 2509.19658, © the authors)](assets/iros26_robossm_fig3.png)
 
 ## 1. Problem
 **In-context imitation learning (ICIL)** lets a robot learn a task from a **prompt of a few demonstrations** — no deployment-time parameter updates, so it supports **few-shot adaptation** to novel tasks. But recent ICIL methods are **Transformer-based**, which has **quadratic computational limits** and **underperforms when the prompt is longer than those seen at training** (poor length extrapolation).
@@ -12,7 +15,7 @@
 - The recurrent SSM state *is* the memory: context is compressed into a fixed-size state rather than an ever-growing attention cache — the same "memory as parametric state, not cache" idea as [[RoboTTT|Review-RoboTTT]]'s fast weights, but via SSM recurrence.
 
 ## 3. Results
-- On **LIBERO**, RoboSSM achieves **improved generalization to both unseen and long-horizon tasks** vs Transformer-based ICIL, specifically by **handling longer contexts at test time**.
+- On **LIBERO**, RoboSSM processes **prompts up to 16× longer than seen in training** and **outperforms the Transformer-based ICIL baseline (ICRT)** on unseen and long-horizon tasks — the gap widens exactly as the demonstration count grows (see figure: ICRT collapses past its training length while RoboSSM holds).
 - *"For the first time, SSMs are an efficient and scalable backbone for ICIL."* Code released.
 
 ## 4. Why it matters (in-context / memory lens)

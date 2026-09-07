@@ -1,7 +1,10 @@
 # IROS 2026 — AtomVLA: Scalable Post-Training for Manipulation via Predictive Latent World Models
 
 > **Venue:** IROS 2026 (Pittsburgh) · paper **#33** · **Huazhong Univ. of S&T · HKU · Tsinghua · Beihang** (Sun, Xu, Cao, … Chen).
+> **Paper:** [arXiv 2603.08519](https://arxiv.org/abs/2603.08519) (Mar 2026) · datasets/checkpoints/code to be released.
 > **The WAM×VLA datapoint of IROS 2026** — a **latent world model** used to *score* a VLA's action chunks during **offline post-training**, closing the instruction-grounding gap on long-horizon tasks. Companions: [[World Models|Review-World-Models]] · [[VLA Hybrid Architectures|Review-VLA-Hybrid-Architectures]] · [[Multi-Task VLA|Review-Multitask-VLA]] · [[DYNA-2|Review-Dyna2]] · [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]].
+
+![AtomVLA's two-stage pipeline — Stage I SFT (Qwen3-VL backbone + flow-matching action head); Stage II post-training: the frozen VLA rolls out k candidate action chunks in the environment, a **World-Model encoder scores them against subtask/goal frames**, and the resulting reward drives offline GRPO on the action head (architecture figure from Sun et al., arXiv 2603.08519, © the authors)](assets/iros26_atomvla_pipeline.png)
 
 ## 1. Problem
 VLAs execute complex multi-step behaviors better with **robust instruction grounding**, but current SFT relies on **coarse high-level instructions** — no explicit intermediate guidance — so long-horizon tasks suffer **compounding errors**. The paper frames this as an *instruction-grounding gap* and seeks a **scalable post-training** recipe to close it.

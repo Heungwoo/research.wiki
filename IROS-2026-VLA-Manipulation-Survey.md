@@ -46,7 +46,7 @@ Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robo
 - *(efficiency cross-listed)* **[[IMLE-VLA|IROS-2026-IMLE-VLA]]** (#4624) 📄 — single-step action head (55 Hz, LIBERO 98.0%) · **Fast Enough to Act** — spatio-temporal **visual-token merging** for low-latency VLAs.
 
 ### 3.2 Scaling & RL for policy learning — *"Scaling Up Robot Policy Learning"*
-- **VLA-RL** (#4707) — masterful, general manipulation via **scalable reinforcement learning** on a VLA.
+- **[[VLA-RL|IROS-2026-VLA-RL]]** (#4707) 📄 — masterful, general manipulation via **scalable reinforcement learning** on a VLA (OpenVLA-7B +4.5% LIBERO; real 60→90%). *(full-paper analysis)*
 - **Trajectory-Consistent Flow Matching** (#3959) — robust **visuomotor flow-matching** policy learning.
 - **LAR-MoE** (#1956) — **latent-aligned routing for Mixture-of-Experts** in robotic imitation (cf. [[Multi-Task VLA|Review-Multitask-VLA]] MoE cluster).
 - **Compositional Average-Velocity Modeling** (#4500) — efficient **diffusion offline RL**.

@@ -79,7 +79,7 @@ Naively training (or merging) a single VLA over many tasks reliably *underperfor
 - **Anchor:** [[MergeVLA|CVPR-2026-MergeVLA]] ([2511.18810](https://arxiv.org/abs/2511.18810), CVPR 2026, [project](https://mergevla.github.io/))
 - **MoE / routing:** [[HiMoE-VLA|Review-HiMoE-VLA]] · [[SMoDP|RSS-2026-Semantically-Structured-Mixture-of-Experts-for-Compositional]] · [[SMP|ICLR-2026-MoE-Diffusion-Skills]] · [[HALO|Review-HALO]]
 - **Optimization / continual:** [[DyGRO-VLA|Review-DyGRO-VLA]] · [[Stellar VLA|Review-Stellar-VLA]] · [[Pretrained VLAs Resist Forgetting|ICML-2026-VLA-Forgetting]]
-- **IROS 2026 🆕:** **VLA-RL** (scalable RL for masterful general manipulation) · **LAR-MoE** (latent-aligned routing MoE in imitation — cluster B) · **[[AtomVLA|IROS-2026-AtomVLA]]** (subtask grounding + offline GRPO — cluster C) · *Responsibility-Induced Specialized Experts* (MoE-VLA for humanoid loco-manip) — context: [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]]
+- **IROS 2026 🆕:** **[[VLA-RL|IROS-2026-VLA-RL]]** (scalable RL for masterful general manipulation) · **LAR-MoE** (latent-aligned routing MoE in imitation — cluster B) · **[[AtomVLA|IROS-2026-AtomVLA]]** (subtask grounding + offline GRPO — cluster C) · *Responsibility-Induced Specialized Experts* (MoE-VLA for humanoid loco-manip) — context: [[IROS 2026 survey|IROS-2026-VLA-Manipulation-Survey]]
 - **Instruction grounding:** [[DISC|RSS-2026-DISC]] · [[LangForce|ICML-2026-LangForce]] · [[InstructVLA|ICLR-2026-InstructVLA]]
 - **Adapters / decomposition:** [[DECO|ICML-2026-DECO]] · [[GuidedVLA|RSS-2026-GuidedVLA]] · [[Move-Then-Operate|ICML-2026-Move-Then-Operate]]
 - **Taxonomy:** [[VLA Architectures|Review-VLA-Architecture]] · [[VLM↔Action Connection|Review-VLM-Action-Connection]]
