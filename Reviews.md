@@ -99,9 +99,7 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 - [[DreamDojo|Review-DreamDojo]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[FTP-1 (foundation tactile policy)|Review-FTP-1]]
 
 ### RSS 2026 per-paper pages (figure-illustrated)
-- [[Ψ₀|Review-Psi0]] · [[π*0.6+RECAP|PI-RECAP]] · [[LDA-1B|RSS-2026-LDA-1B]] · [[mimic-video|RSS-2026-mimic-video]] · [[H2R Emergence|RSS-2026-Human2Robot-Emergence]]
-- [[LBM co-training study|RSS-2026-LBM-Cotraining-Study]] · [[ViTacFormer|RSS-2026-ViTacFormer]] · [[Contact-Grounded Policy|RSS-2026-Contact-Grounded-Policy]] · [[DexGrasp-Zero|RSS-2026-DexGrasp-Zero]] · [[One-Hand|RSS-2026-One-Hand]]
-- [[PolaRiS|RSS-2026-PolaRiS]] · [[LIBERO-X|RSS-2026-LIBERO-X]] · [[OAT|RSS-2026-OAT]] · [[Legato|RSS-2026-Legato]] · [[HoMMI|RSS-2026-HoMMI]] — context: [[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]]
+- 15 figure-illustrated per-paper pages (Ψ₀, π*0.6+RECAP, LDA-1B, mimic-video, ViTacFormer, PolaRiS, OAT, Legato, HoMMI…) are catalogued in the **[[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]]** and **[[RSS-2026-Papers]]** index.
 
 ---
 
