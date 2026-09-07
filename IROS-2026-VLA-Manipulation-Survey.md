@@ -31,6 +31,8 @@ Generalizable Dexterous Grasping · Building Dexterous Manipulation Skills · Co
 **D. Contact-rich & perception-for-manipulation**
 Planning Contact-Rich Manipulation Sequences · Perception and Learning for Robot/Robust Manipulation · Sensing Contact for Smarter Manipulation · Planning Manipulation Under Uncertainty and Constraints
 
+> **Out of scope — navigation & mobility.** IROS 2026 also runs a large **navigation** cluster (*Learning Robust Control for Visual Navigation · Safe and Predictive Robot Navigation · Modeling Motion and Environment for Navigation · Understanding and Navigating Crowded Social Spaces · Anticipating and Navigating Around Humans · New Signals and Maps for Drone Navigation*, plus VLN/social-nav and world-model-for-navigation work like NavThinker). This survey is manipulation-scoped; the **manipulation↔navigation crossover** (mobile manipulation, loco-manipulation, joint nav+manip planning) is where the two meet — see the navigation links in §7.
+
 ---
 
 ## 3. Sampled papers by theme *(extracted from the official program; titles + authors + abstracts available)*
@@ -126,6 +128,7 @@ Two-arm and humanoid manipulation are a large, distinct cluster:
 
 - **Official program:** [2026.ieee-iros.org/program](https://2026.ieee-iros.org/program/) · [Contributed talks](https://2026.ieee-iros.org/program/contributed_talks/) · [Poster sessions](https://2026.ieee-iros.org/program/poster_sessions/)
 - **Related topic reviews:** [[Multi-Task VLA|Review-Multitask-VLA]] · [[In-Context Imitation|Review-In-Context-Imitation]] · [[Egocentric Video Pre-Training|Review-Egocentric-Video-Pretraining]] · [[Dexterous-Hand Data Pyramid|Review-Dexterous-Hand-Data-Pyramid]] · [[Single-Checkpoint Multi-Robot|Review-Single-Checkpoint-Multi-Robot]] · [[Real-Time Execution|Review-Realtime-Execution]]
+- **Navigation & mobility (adjacent — out of this survey's manipulation scope):** [[Qwen-RobotNav|Review-Qwen-RobotNav]] · [[Embodied-Nav Foundation Model|ICLR-2026-Embodied-Nav-FM]] · [[OmniVLA-Nav|ICRA-2026-OmniVLA-Nav]] · [[CompassNav|ICLR-2026-CompassNav]] · [[CE-Nav|ICLR-2026-CE-Nav]] · [[Executable-3DGS-Nav|ICLR-2026-Executable-3DGS-Nav]] · **crossover:** [[Joint Navigation & Manipulation Planning|ICML-2026-Joint-Navigation-and-Manipulation-Planning]] · [[Humanoid loco-manipulation|Review-Humanoid-VLA]]
 - **Other venue surveys:** [[RSS 2026|RSS-2026-VLA-Manipulation-Survey]] · [[ICRA 2026|ICRA-2026-VLA-Manipulation-Survey]] · [[ICLR 2026|ICLR-2026-VLA-Manipulation-Survey]] · [[CVPR 2026|CVPR-2026-VLA-Manipulation-Survey]] · [[ICML 2026|ICML-2026]] · [[CoRL 2025|CoRL-2025-VLA-Manipulation-Survey]]
 
 ← Back to [[Reviews]] · [[Home]]
