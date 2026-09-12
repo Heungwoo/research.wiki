@@ -1,6 +1,6 @@
 # 📖 In-Depth Reviews — full catalog
 
-Every cross-paper topic review, lab/series program review, and per-paper long-form in this wiki, in one place. The [[sidebar|Home]] links only the most-used entries; this page is the complete index.
+Every **cross-paper topic review**, lab/series program review, and latest-paper review in this wiki. **Per-paper single-paper long-forms** live on a companion page: **[[Per-Paper Long-Forms|Reviews-Per-Paper]]**. The [[sidebar|Home]] links only the most-used entries.
 
 ← Back to [[Home]] · visual map: [[Knowledge Graph|Knowledge-Graph]]
 
@@ -87,22 +87,12 @@ Every cross-paper topic review, lab/series program review, and per-paper long-fo
 
 ---
 
-## 3. Per-paper long-forms
+## 3. Per-paper long-forms → moved to a dedicated page
 
-### Architecture / runtime
-- [[Discrete Diffusion VLA|Review-Discrete-Diffusion-VLA]] · [[Fast-in-Slow|Review-Fast-in-Slow]] · [[AsyncVLA|Review-AsyncVLA]] · [[DuoCore-FS|Review-DuoCore-FS]] · [[Steerable Policies|Review-Steerable-Policies]]
-
-### Data / training / evaluation
-- [[VLM4VLA|Review-VLM4VLA]] · [[Action Space: EEF vs Joint|Review-Demystifying-Action-Space]] · [[RoboMME (memory benchmark)|Review-RoboMME]]
-
-### World models / systems / tactile
-- [[DreamDojo|Review-DreamDojo]] · [[Genesis GENE-26.5|Review-Genesis-GENE]] · [[OmniVTA (visuo-tactile WM)|Review-OmniVTA]] · [[FTP-1 (foundation tactile policy)|Review-FTP-1]]
-
-### RSS 2026 per-paper pages (figure-illustrated)
-- 15 figure-illustrated per-paper pages (Ψ₀, π*0.6+RECAP, LDA-1B, mimic-video, ViTacFormer, PolaRiS, OAT, Legato, HoMMI…) are catalogued in the **[[RSS 2026 survey|RSS-2026-VLA-Manipulation-Survey]]** and **[[RSS-2026-Papers]]** index.
+**→ [[Per-Paper Long-Forms|Reviews-Per-Paper]]** — single-paper deep-dives (architecture/runtime · data/training/eval · world-models/tactile · hybrid-MoT · dexterous-hand data · multi-task/in-context · IROS 2026 full-paper analyses · RSS 2026 per-paper). *(Split out so this catalog renders quickly.)*
 
 ---
 
-*When adding a new review, list it here and in [[Changelog]]; the sidebar stays top-level-only.*
+*When adding a review: **topic reviews** go here, **per-paper long-forms** go in [[Reviews-Per-Paper]]; note it in [[Changelog]]; the sidebar stays top-level-only.*
 
 ← Back to [[Home]]

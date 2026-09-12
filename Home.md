@@ -239,7 +239,7 @@
 
 ## 📖 3. In-Depth Reviews
 
-**→ [[Full catalog|Reviews]]** — every topic review, lab program, and per-paper long-form in one page.
+**→ [[Topic reviews catalog|Reviews]]** — cross-paper topic reviews, lab programs, latest-paper reviews · **[[Per-paper long-forms|Reviews-Per-Paper]]** — single-paper deep-dives.
 
 | | Most-used entries |
 |---|---|

@@ -6,7 +6,7 @@
 - 🆕 [[Latest Papers|Latest-Papers]]
 
 ### 📖 Reviews
-- **[[All in-depth reviews|Reviews]]** ← full catalog
+- **[[All in-depth reviews|Reviews]]** ← topic catalog · [[per-paper|Reviews-Per-Paper]]
 - [[VLA Architectures|Review-VLA-Architecture]]
 - [[RL for VLA|RL]]
 - [[World Models|Review-World-Models]]
