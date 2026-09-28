@@ -6,6 +6,7 @@ CoRL is the natural sibling venue to ICLR for VLA work — typically more focuse
 
 | Year | Location | Survey |
 |---|---|---|
+| **CoRL 2026** 🆕 | Austin, Nov 9–12, 2026 | [[VLA & Manipulation Survey\|CoRL-2026-VLA-Manipulation-Survey]] *(preliminary — 687 accepted; official list pending)* |
 | [[CoRL 2025\|CoRL-2025]] | Seoul, Sept 27–30, 2025 | [[VLA & Manipulation Survey\|CoRL-2025-VLA-Manipulation-Survey]] *(live)* |
 
 ## Baseline / flagship papers at CoRL

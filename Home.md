@@ -259,6 +259,7 @@
 | [CVPR](CVPR) | 2026 | [Survey](CVPR-2026-VLA-Manipulation-Survey) | Vision-first VLA / perception (also [2025](CVPR-2025-VLA-Manipulation-Survey)) |
 | [ICLR](ICLR) | 2026 | [Survey](ICLR-2026-VLA-Manipulation-Survey) | Architecture & representation (~211 papers) |
 | [NeurIPS](NeurIPS) | 2025 | [Survey](NeurIPS-2025-VLA-Manipulation-Survey) | Foundation-model training methods |
+| [CoRL](CoRL) | 2026 | [Survey](CoRL-2026-VLA-Manipulation-Survey) 🆕 | Robot learning (687 accepted; preliminary — official list pending) |
 | [CoRL](CoRL) | 2025 | [Survey](CoRL-2025-VLA-Manipulation-Survey) | Robot learning / benchmarks |
 | [IROS](IROS) | 2026 | [Survey](IROS-2026-VLA-Manipulation-Survey) 🆕 | Robustness/efficiency/deployment of learned & VLA policies (1,900+ papers; titles-level, pre-conf) |
 | [IROS](IROS) | 2025 | [Survey](IROS-2025-VLA-Manipulation-Survey) | Hardware, systems, deployment |

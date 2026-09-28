@@ -32,7 +32,7 @@
 - [[ICLR 2026|ICLR-2026]]
 - [[CVPR 2026|CVPR-2026]] · [[2025|CVPR-2025]]
 - [[NeurIPS 2025|NeurIPS-2025]]
-- [[CoRL 2025|CoRL-2025]]
+- [[CoRL 2026|CoRL-2026-VLA-Manipulation-Survey]] 🆕 · [[2025|CoRL-2025]]
 - [[IROS 2026|IROS-2026-VLA-Manipulation-Survey]] · [[2025|IROS-2025]]
 
 ### 📌 Foundational
